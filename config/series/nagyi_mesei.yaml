@@ -20,10 +20,17 @@ cast:
     role: Papa – morcos-vicces, nem kér GPS-t, „minek az?” típus
     voice_id: NOpBlnGInO9m6vDvFkFC
   lili:
-    role: Lili, az unoka – kíváncsi, telefonos, riportot készít
+    role: Lili, a kislány unoka (kb. 8 éves) – kíváncsi, sokat kérdez, a családi oldalon
+      is ő írja a kérdéseket
     voice_id: rCmVtv8cYU60uhlsOo1M
   bodri:
     role: Bodri, a kutya – mindent hall, de nem adja tovább
+  anya:
+    role: Anya – a nagyi lánya, Lili anyukája; gyakorlatias, ő intézi a szinkront
+    voice_id: zKHQdbB8oaQ7roNTiDTK
+  apa:
+    role: Apa – a nagyi fia; kicsit szkeptikus, de lelkes
+    voice_id: rlxsbADLInnFyRAXDQLB
 used_topics:
 - 'Messze (levél): nagyi levelet ír, a válasz csak egy 👍'
 - 'GPS: papa nem kér GPS-t, végül a tehéntől kérdez utat'
@@ -40,3 +47,5 @@ platforms:
 - facebook
 - tiktok
 facebook_page_id: '1385958401267025'
+hashtag_rules: 'pontosan 5, magyar ékezetekkel: #nagyimeséi + 2 széles (#nagymama/#nagypapa/#nagyszülők,
+  #család) + 2 témás'

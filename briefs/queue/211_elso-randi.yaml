@@ -1,0 +1,41 @@
+# 11. Első randi – szereplők: nagyi, papa – 27 szó
+id: nm-h1-11-elso-randi
+series: nagyi_mesei
+brief: Első randi
+scene:
+  props:
+  - mozijegy
+  mood: este
+  cast:
+  - nagyi
+  - papa
+script:
+  hook_text: MOZI VAGY BÚCSÚ?
+  beats:
+  - speaker: nagyi
+    say: A könyv megkérdezte, hol volt az első randink.
+    shot: product
+    action: show_product
+  - speaker: papa
+    say: A moziban, persze!
+    shot: close
+    action: talk
+  - speaker: nagyi
+    say: Dehogy! A búcsúban voltunk.
+    shot: close
+    action: shrug
+  - speaker: papa
+    say: Itt a jegy, ezt nézd!
+    shot: prop
+    action: point_prop
+  - speaker: nagyi
+    say: Most mindketten felvettük. Majd az unokák eldöntik.
+    shot: close
+    action: laugh
+  caption: Mozi vagy búcsú? 💕 Fél évszázada vitatkoznak, most mindkét verzió fel van véve.
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagyszülők'
+  - '#család'
+  - '#szerelem'
+  - '#elsőrandi'

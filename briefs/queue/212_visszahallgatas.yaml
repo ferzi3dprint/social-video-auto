@@ -1,0 +1,41 @@
+# 12. TERMÉK – esti visszahallgatás – szereplők: nagyi, anya – 29 szó
+id: nm-h1-12-visszahallgatas
+series: nagyi_mesei
+brief: TERMÉK – esti visszahallgatás
+scene:
+  props:
+  - telefon_lejatszo
+  mood: este
+  cast:
+  - nagyi
+  - anya
+script:
+  hook_text: EZT MÉG SOSEM HALLOTTA
+  beats:
+  - speaker: anya
+    say: Anya, most hallgattam vissza a tegnapi mesédet.
+    shot: prop
+    action: point_prop
+  - speaker: nagyi
+    say: Melyiket, kicsim?
+    shot: close
+    action: think
+  - speaker: anya
+    say: Amikor tizenhat évesen eltévedtél Pesten. Ezt miért nem mondtad?
+    shot: close
+    action: lean_in
+  - speaker: nagyi
+    say: Mert eddig senki nem kérdezte.
+    shot: close
+    action: shrug
+  - speaker: nagyi
+    say: A könyv kérdezett. Én csak válaszoltam.
+    shot: product
+    action: show_product
+  caption: Este visszahallgatta anyja meséjét, és ezt még sosem hallotta. 🎧
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagymama'
+  - '#család'
+  - '#emlékek'
+  - '#ajándékötlet'

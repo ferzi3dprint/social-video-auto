@@ -9,8 +9,8 @@ import re
 
 import requests
 
-SHOTS = ["wide", "close", "product", "low"]
-ACTIONS = ["talk", "lean_in", "shrug", "show_product", "wave", "laugh", "point"]
+SHOTS = ["wide", "close", "product", "low", "prop"]
+ACTIONS = ["talk", "lean_in", "shrug", "show_product", "wave", "laugh", "point", "point_prop", "think", "nod"]
 
 SYSTEM = """Te egy magyar rövidvideós (TikTok, Reels, Shorts) szövegíró vagy, aki megállítja a görgetést.
 15-20 másodperces, függőleges, 3D animált videók forgatókönyvét írod.
@@ -35,7 +35,7 @@ NYELV: természetes, beszélt magyar, rövid mondatok, semmi reklámszag, semmi 
 Minden beat: "say" (a voiceover szó szerinti része, sorrendben), "shot" (egyike: %s),
 "action" (egyike: %s). A beatek "say" részei együtt pontosan a teljes voiceovert adják ki.
 caption: 1-2 mondat, az első 80 karakter maga is hook legyen; emoji mértékkel.
-hashtags: pontosan %%d darab, #-tel kezdődő, ékezet nélküli, kisbetűs; 2 széles + 3 szűk/témás.
+hashtags: pontosan %%d darab, #-tel kezdődő, kisbetűs, MAGYAR ÉKEZETEKKEL (pl. #nagymama #család #emlékek); 1 márka (#nagyimeséi) + 2 széles + 2 témás.
 Csak érvényes JSON-t adj vissza, magyarázat nélkül:
 {"hook_type": str, "hook_text": str, "voiceover": str, "beats": [{"say": str, "shot": str, "action": str}], "caption": str, "hashtags": [str]}
 """ % (", ".join(SHOTS), ", ".join(ACTIONS))
@@ -51,7 +51,7 @@ def _validate(script: dict, n_tags: int) -> dict:
     ht = (script.get("hook_text") or "").strip()
     script["hook_text"] = " ".join(ht.split()[:6])
     for i, b in enumerate(beats):
-        if i > 0 and b["shot"] == beats[i - 1]["shot"]:
+        if i > 0 and b["shot"] == beats[i - 1]["shot"] and b.get("speaker") == beats[i - 1].get("speaker"):
             b["shot"] = next(x for x in SHOTS if x != beats[i - 1]["shot"])
     if not script.get("voiceover"):
         script["voiceover"] = " ".join(b["say"] for b in beats)

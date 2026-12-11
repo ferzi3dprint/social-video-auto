@@ -64,9 +64,14 @@ def prepare(brief_path, cfg):
     json.dump(script, open(f"{wd}/script.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 
     print("[2/5] Hang")
-    raw = f"{wd}/voice_raw.wav"
+    fps = cfg["video"]["fps"]
+    multi = any(bt.get("speaker") and bt["speaker"] != "nagyi" for bt in script["beats"])
     try:
-        words, dur = tts.synthesize(script["voiceover"], raw, cfg, series)
+        if multi:
+            voice, words, beats, mouths, total = dialogue_audio(script, series, cfg, wd, fps)
+        else:
+            raw = f"{wd}/voice_raw.wav"
+            words, dur = tts.synthesize(script["voiceover"], raw, cfg, series)
     except tts.VoiceError as e:
         msg = (f"⛔️ A gyártás megállt ({vid}): {e}\n\nHa elfogyott az ElevenLabs-keret, töltsd fel. "
                "Utána a rendszer 3 órán belül magától folytatja (vagy szólj, és azonnal indítom).")
@@ -74,28 +79,91 @@ def prepare(brief_path, cfg):
         if telegram.enabled():
             telegram.send_text(msg)
         sys.exit(1)
-    voice = f"{wd}/voice.wav"
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af",
-                    f"adelay={int(PAD * 1000)}:all=1,apad=pad_dur={TAIL}", voice], check=True)
-    words = [(w, s + PAD, e + PAD) for w, s, e in words]
-    total = dur + PAD + TAIL
-    fps = cfg["video"]["fps"]
+    if not multi:
+        voice = f"{wd}/voice.wav"
+        subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af",
+                        f"adelay={int(PAD * 1000)}:all=1,apad=pad_dur={TAIL}", voice], check=True)
+        words = [(w, s + PAD, e + PAD) for w, s, e in words]
+        total = dur + PAD + TAIL
     n = math.ceil(min(total, cfg["video"]["max_seconds"] + 1) * fps)
+    if not multi:
+        beats = timeline.beat_times(script["beats"], words, n / fps)
+        mouths = {"nagyi": timeline.mouth_curve(voice, fps, n)}
+    cast = list(dict.fromkeys(["nagyi"] + [bt.get("speaker", "nagyi") for bt in script["beats"]]
+                              + list((brief.get("scene") or {}).get("cast", []))))
 
     plan = {
         "id": vid, "series": brief["series"], "fps": fps, "n_frames": n,
         "palette": series.get("palette", "warm"), "set": series.get("set", "cozy_room"),
         "character": series.get("character", "grandma"),
         "character_set": series.get("character_set", "toon"),
-        "beats": timeline.beat_times(script["beats"], words, n / fps),
-        "mouth": timeline.mouth_curve(voice, fps, n),
+        "beats": beats,
+        "mouth": mouths.get("nagyi", [0.0] * n),
+        "mouths": mouths,
+        "cast": cast,
         "words": words,
         "title": series["title"],
         "hook_text": script.get("hook_text", ""),
+        "scene": brief.get("scene") or {},
     }
     json.dump(plan, open(f"{wd}/plan.json", "w", encoding="utf-8"), ensure_ascii=False)
     shutil.copy(brief_path, f"{wd}/brief.yaml")
     return vid, plan
+
+
+def dialogue_audio(script, series, cfg, wd, fps, gap=0.22):
+    """Párbeszéd: beatenként a beszélő saját hangja; összefűzve, szereplőnkénti szájmozgással."""
+    import wave
+    import numpy as np
+    cast = series.get("cast", {})
+    sr = 48000
+    tracks, segs, words, t = [], [], [], PAD
+    for i, bt in enumerate(script["beats"]):
+        who = bt.get("speaker", "nagyi")
+        vid_ = (cast.get(who) or {}).get("voice_id")
+        if not vid_:
+            raise tts.VoiceError(f"Nincs hang beállítva ehhez a szereplőhöz: {who}")
+        w_path = f"{wd}/beat_{i:02d}.wav"
+        wds, _ = tts.synthesize(bt["say"], w_path, cfg, dict(series, voice_id=vid_))
+        with wave.open(w_path) as w:
+            a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32)
+        env = np.abs(a) > 600
+        idx = np.where(env)[0]
+        s0, s1 = (idx[0], idx[-1] + 1) if len(idx) else (0, len(a))
+        s0 = max(0, s0 - int(0.03 * sr))
+        a = a[s0:s1]
+        off = s0 / sr
+        words += [(x, ws - off + t, we - off + t) for x, ws, we in wds]
+        segs.append((who, t, t + len(a) / sr))
+        tracks.append((who, int(t * sr), a))
+        t += len(a) / sr + gap
+    total = t - gap + TAIL
+    n_samp = int(total * sr) + 1
+    mix = np.zeros(n_samp, np.float32)
+    per = {}
+    for who, st, a in tracks:
+        mix[st:st + len(a)] += a
+        per.setdefault(who, np.zeros(n_samp, np.float32))[st:st + len(a)] += a
+    voice = f"{wd}/voice.wav"
+    def _write(path, arr):
+        with wave.open(path, "w") as w:
+            w.setnchannels(1)
+            w.setsampwidth(2)
+            w.setframerate(sr)
+            w.writeframes(np.clip(arr, -32768, 32767).astype(np.int16).tobytes())
+    _write(voice, mix)
+    n = math.ceil(min(total, cfg["video"]["max_seconds"] + 1) * fps)
+    mouths = {}
+    for who, arr in per.items():
+        pth = f"{wd}/mouth_{who}.wav"
+        _write(pth, arr)
+        mouths[who] = timeline.mouth_curve(pth, fps, n)
+    beats = []
+    for i, (bt, (who, s, e)) in enumerate(zip(script["beats"], segs)):
+        beats.append({**bt, "speaker": who, "start": 0.0 if i == 0 else s - 0.12})
+    for i, bt in enumerate(beats):
+        bt["end"] = beats[i + 1]["start"] if i + 1 < len(beats) else n / fps
+    return voice, words, beats, mouths, total
 
 
 def render(vid, cfg, start=0, end=-1, res=None, workers=1):

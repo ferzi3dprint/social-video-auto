@@ -1,0 +1,41 @@
+# 3. TERMÉK – kérdés a családi oldalon – szereplők: nagyi, lili – 35 szó
+id: nm-h1-03-lili-kerdez
+series: nagyi_mesei
+brief: TERMÉK – kérdés a családi oldalon
+scene:
+  props:
+  - telefon_csaladi_oldal
+  mood: delutan
+  cast:
+  - nagyi
+  - lili
+script:
+  hook_text: EGY KÉRDÉS, ÉS MÁR VÁR IS
+  beats:
+  - speaker: lili
+    say: Mama, beírtam egy kérdést a családi oldalra!
+    shot: close
+    action: lean_in
+  - speaker: nagyi
+    say: És mit kérdeztél, kincsem?
+    shot: close
+    action: talk
+  - speaker: lili
+    say: 'Hogy milyen volt az első munkahelyed. Itt látod: még nincs a könyvön.'
+    shot: prop
+    action: point_prop
+  - speaker: nagyi
+    say: Vasárnap felkerül, és egy reggel a könyv felolvassa nekem.
+    shot: product
+    action: show_product
+  - speaker: lili
+    say: Én meg visszahallgatom!
+    shot: wide
+    action: wave
+  caption: Egy kérdés a családi oldalon, egy mese a nagyitól. 📖 Így kerül fel egy kérdés a Nagyi meséi könyvre.
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagymama'
+  - '#család'
+  - '#kérdések'
+  - '#ajándékötlet'

@@ -1,0 +1,42 @@
+# 9. Papa 80 lesz – szereplők: nagyi, papa, lili – 26 szó
+id: nm-h1-09-papa80
+series: nagyi_mesei
+brief: Papa 80 lesz
+scene:
+  props:
+  - torta80
+  mood: delutan
+  cast:
+  - nagyi
+  - papa
+  - lili
+script:
+  hook_text: MÁR MEGINT PULÓVER?
+  beats:
+  - speaker: papa
+    say: Nyolcvan éves lettem, és kaptam négy pulóvert.
+    shot: prop
+    action: shrug
+  - speaker: nagyi
+    say: Kettő ugyanolyan barna.
+    shot: close
+    action: laugh
+  - speaker: lili
+    say: Papa, én egy könyvet hoztam, ami kérdez!
+    shot: close
+    action: lean_in
+  - speaker: papa
+    say: Minek az nekem?
+    shot: close
+    action: think
+  - speaker: nagyi
+    say: Aztán három órán át mesélt bele.
+    shot: product
+    action: show_product
+  caption: Négy pulóver és egy könyv, ami kérdez. 🎂 Tippeld meg, melyik lett papa kedvence!
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagypapa'
+  - '#család'
+  - '#születésnap'
+  - '#ajándékötlet'

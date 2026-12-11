@@ -1,0 +1,41 @@
+# 5. Papa horgászik – szereplők: nagyi, papa – 33 szó
+id: nm-h1-05-horgasz
+series: nagyi_mesei
+brief: Papa horgászik
+scene:
+  props:
+  - horgasz
+  mood: reggel
+  cast:
+  - nagyi
+  - papa
+script:
+  hook_text: MINDEN ÉVBEN NAGYOBB LETT
+  beats:
+  - speaker: papa
+    say: Harminc éve fogtam. Akkora volt, mint egy kisbicikli!
+    shot: prop
+    action: point_prop
+  - speaker: nagyi
+    say: Tavaly még csak akkora volt, mint egy macska.
+    shot: close
+    action: shrug
+  - speaker: papa
+    say: Na de most már fel van véve!
+    shot: close
+    action: lean_in
+  - speaker: nagyi
+    say: A könyv megkérdezte, és papa mindent elmesélt.
+    shot: product
+    action: show_product
+  - speaker: nagyi
+    say: Jövőre majd összehasonlítjuk.
+    shot: close
+    action: laugh
+  caption: A hal minden évben nagyobb lett… 🎣 Most végre fel van véve, mekkora volt.
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagypapa'
+  - '#család'
+  - '#horgászat'
+  - '#családihumor'

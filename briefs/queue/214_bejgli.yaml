@@ -1,0 +1,46 @@
+# 14. Karácsonyi bejgli – szereplők: nagyi, lili – 32 szó
+id: nm-h1-14-bejgli
+series: nagyi_mesei
+brief: Karácsonyi bejgli
+scene:
+  props:
+  - bejgli
+  mood: este
+  decor: karacsony
+  cast:
+  - nagyi
+  - lili
+script:
+  hook_text: A TITKOS ÖSSZETEVŐ
+  beats:
+  - speaker: lili
+    say: Mama, miért a tiéd a legjobb bejgli?
+    shot: close
+    action: lean_in
+  - speaker: nagyi
+    say: Negyven éve nem árultam el senkinek.
+    shot: close
+    action: think
+  - speaker: nagyi
+    say: De idén a könyv kérdezte meg.
+    shot: prop
+    action: point_prop
+  - speaker: nagyi
+    say: Neki nem tudtam nemet mondani.
+    shot: product
+    action: show_product
+  - speaker: lili
+    say: És mi az?
+    shot: close
+    action: laugh
+  - speaker: nagyi
+    say: Kérdezd meg a saját nagyidat!
+    shot: close
+    action: wave
+  caption: Negyven évig titok volt a bejgli titkos összetevője. 🎄 Idén a könyv kérdezte meg.
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagymama'
+  - '#család'
+  - '#bejgli'
+  - '#karácsony'

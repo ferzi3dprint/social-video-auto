@@ -1,0 +1,41 @@
+# 8. Altatódal – szereplők: nagyi, lili – 33 szó
+id: nm-h1-08-altatodal
+series: nagyi_mesei
+brief: Altatódal
+scene:
+  props:
+  - altatodal
+  mood: ejjel
+  cast:
+  - nagyi
+  - lili
+script:
+  hook_text: EZT A DÉDUNOKA IS HALLJA
+  beats:
+  - speaker: lili
+    say: Mama, énekeld el megint azt a dalt!
+    shot: close
+    action: lean_in
+  - speaker: nagyi
+    say: Amit anyukádnak is énekeltem? Rendben.
+    shot: close
+    action: think
+  - speaker: nagyi
+    say: De csak halkan, mert a kistestvéred alszik.
+    shot: prop
+    action: nod
+  - speaker: nagyi
+    say: A könyv most felveszi, így megmarad.
+    shot: product
+    action: show_product
+  - speaker: lili
+    say: És egyszer az én babám is hallja majd!
+    shot: close
+    action: talk
+  caption: 'Nagyi altatója megmarad: évek múlva a dédunoka is ezt hallgatja. 🌙'
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagymama'
+  - '#család'
+  - '#altatódal'
+  - '#emlékek'

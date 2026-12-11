@@ -86,7 +86,7 @@ def build_nagyi_table():
 
     book = RealBook()
     book.root.scale = (0.55, 0.55, 0.55)
-    book.root.location = (0.12, 0.03, 0.0)
+    book.root.location = (0.17, 0.03, 0.0)
     book.root.rotation_euler = (0, 0, math.radians(-14))
     return book
 
@@ -199,65 +199,113 @@ class RealBook:
 
 # ----------------------------------------------------------------- figura: nagyi
 
-class FigGrandma:
-    def __init__(self, s=S_FIG):
+LOOKS = {
+    "nagyi": dict(skin="#E8B48E", hair="#D8D3CC", hair_style="bun", top="#B8524E", shirt="#F3EBDD",
+                  bottom="skirt", bottom_col="#4A3F5C", glasses=True, buttons=True, scale=1.0),
+    "papa":  dict(skin="#E3AE88", hair="#CFCAC4", hair_style="bald", top="#5A6B4A", shirt="#F3EBDD",
+                  bottom="pants", bottom_col="#4A4A52", glasses=True, mustache=True, scale=1.06),
+    "lili":  dict(skin="#F0C29E", hair="#6B4226", hair_style="pigtails", top="#F2B134", shirt="#FFFFFF",
+                  bottom="skirt", bottom_col="#F2B134", scale=0.74, head=1.1),
+    "anya":  dict(skin="#EDB792", hair="#5A3A26", hair_style="bob", top="#4E8B7A", shirt="#F3EBDD",
+                  bottom="pants", bottom_col="#3F4F6B", scale=1.0),
+    "apa":   dict(skin="#E3AE88", hair="#3B2A22", hair_style="short", top="#3F6E8C", shirt="#F3EBDD",
+                  bottom="pants", bottom_col="#4A4A52", beard=True, scale=1.05),
+}
+
+
+class Figure:
+    """Stilizált játékfigura a LOOKS alapján (nagyi, papa, lili, anya, apa)."""
+
+    def __init__(self, name="nagyi", loc=(-0.05, 0, 0), rot_deg=-18, look=None):
+        L = dict(LOOKS.get(name, LOOKS["nagyi"]), **(look or {}))
+        s = S_FIG * L.get("scale", 1.0)
+        hs = L.get("head", 1.0)
         S = lambda v: _S(v, s)
-        skin = mat("fskin", hexc("#E8B48E"), 0.55)
-        hair = mat("fhair", hexc("#D8D3CC"), 0.6)
-        card = mat("fcard", hexc("#B8524E"), 0.75)
-        blouse = mat("fblouse", hexc("#F3EBDD"), 0.6)
-        skirt = mat("fskirt", hexc("#4A3F5C"), 0.7)
-        shoe = mat("fshoe", hexc("#3B2A22"), 0.4)
-        black = mat("feye", hexc("#120D0B"), 0.15)
-        glint = mat("fglint", (1, 1, 1), 0.1, emit=4)
-        glass = mat("fgl", hexc("#8A5A34"), 0.3, metal=0.4)
-        cheek = mat("fck", hexc("#E58C7E"), 0.6)
-        self.root = empty("FigRoot", (-0.05, 0, 0))
-        self.root.rotation_euler = (0, 0, math.radians(-18))
+        n = name
+        skin = mat(n + "skin", hexc(L["skin"]), 0.55)
+        hair = mat(n + "hair", hexc(L["hair"]), 0.6)
+        top = mat(n + "top", hexc(L["top"]), 0.75)
+        shirt = mat(n + "shirt", hexc(L["shirt"]), 0.6)
+        bottom = mat(n + "bottom", hexc(L["bottom_col"]), 0.7)
+        shoe = mat(n + "shoe", hexc("#3B2A22"), 0.4)
+        black = mat(n + "eye", hexc("#120D0B"), 0.15)
+        glint = mat(n + "glint", (1, 1, 1), 0.1, emit=4)
+        cheek = mat(n + "ck", hexc("#E58C7E"), 0.6)
+        self.root = empty(n + "Root", loc)
+        self.root.rotation_euler = (0, 0, math.radians(rot_deg))
+        self.base_rot = math.radians(rot_deg)
         R = self.root
+        if L["bottom"] == "skirt":
+            for sd in (-1, 1):
+                cyl(f"{n}leg{sd}", S((0.11 * sd, 0, 0.22)), 0.055 * s, 0.36 * s, skin, parent=R)
+            cyl(n + "skirt", S((0, 0, 0.47)), 0.23 * s, 0.26 * s, bottom, parent=R)
+        else:
+            for sd in (-1, 1):
+                cyl(f"{n}leg{sd}", S((0.11 * sd, 0, 0.3)), 0.085 * s, 0.52 * s, bottom, parent=R)
         for sd in (-1, 1):
-            cyl(f"fleg{sd}", S((0.11 * sd, 0, 0.22)), 0.055 * s, 0.36 * s, skin, parent=R)
-            sphere(f"fshoe{sd}", S((0.11 * sd, -0.03, 0.04)), S((0.085, 0.12, 0.05)), shoe, R)
-        cyl("fskirt", S((0, 0, 0.47)), 0.23 * s, 0.26 * s, skirt, parent=R)
-        self.torso = empty("FTorso", S((0, 0, 0.6)), R)
+            sphere(f"{n}shoe{sd}", S((0.11 * sd, -0.03, 0.04)), S((0.085, 0.12, 0.05)), shoe, R)
+        self.torso = empty(n + "Torso", S((0, 0, 0.6)), R)
         T = self.torso
-        box("ftorso", S((0, 0, 0.15)), S((0.5, 0.34, 0.4)), card, 0.06 * s, T)
-        box("fblouse", S((0, -0.172, 0.17)), S((0.1, 0.02, 0.36)), blouse, 0.01 * s, T)
-        for i, z in enumerate((0.25, 0.15, 0.05)):
-            sphere(f"fbtn{i}", S((0.08, -0.175, z)), S((0.018, 0.01, 0.018)), mat(f"fbt{i}", hexc("#E8A33D"), 0.3), T, 12)
+        box(n + "torso", S((0, 0, 0.15)), S((0.5, 0.34, 0.4)), top, 0.06 * s, T)
+        box(n + "shirt", S((0, -0.172, 0.17)), S((0.1, 0.02, 0.36)), shirt, 0.01 * s, T)
+        if L.get("buttons"):
+            for i, z in enumerate((0.25, 0.15, 0.05)):
+                sphere(f"{n}btn{i}", S((0.08, -0.175, z)), S((0.018, 0.01, 0.018)), mat(f"{n}bt{i}", hexc("#E8A33D"), 0.3), T, 12)
         self.shoulders = {}
         for side, sd in (("L", -1), ("R", 1)):
-            a = empty(f"fsh{side}", S((0.27 * sd, 0, 0.3)), T)
-            cyl(f"farm{side}", S((0, 0, -0.14)), 0.06 * s, 0.28 * s, card, parent=a)
-            sphere(f"fhand{side}", S((0, 0, -0.31)), S((0.075, 0.075, 0.075)), skin, a, 24)
-            self.shoulders[side] = a
-        self.head = empty("FHead", S((0, 0, 0.62)), T)
+            a_ = empty(f"{n}sh{side}", S((0.27 * sd, 0, 0.3)), T)
+            cyl(f"{n}arm{side}", S((0, 0, -0.14)), 0.06 * s, 0.28 * s, top, parent=a_)
+            sphere(f"{n}hand{side}", S((0, 0, -0.31)), S((0.075, 0.075, 0.075)), skin, a_, 24)
+            self.shoulders[side] = a_
+        self.head = empty(n + "Head", S((0, 0, 0.62 + 0.36 * (hs - 1))), T)
         H = self.head
-        sphere("fface", (0, 0, 0), S((0.36, 0.34, 0.36)), skin, H, 48)
-        sphere("fhairc", S((0, 0.05, 0.07)), S((0.375, 0.355, 0.34)), hair, H, 48)
-        sphere("fbun", S((0, 0.1, 0.38)), S((0.15, 0.14, 0.13)), hair, H, 32)
+        S2 = lambda v: _S(v, s * hs)
+        sphere(n + "face", (0, 0, 0), S2((0.36, 0.34, 0.36)), skin, H, 48)
+        st = L["hair_style"]
+        if st == "bun":
+            sphere(n + "hairc", S2((0, 0.05, 0.07)), S2((0.375, 0.355, 0.34)), hair, H, 48)
+            sphere(n + "bun", S2((0, 0.1, 0.38)), S2((0.15, 0.14, 0.13)), hair, H, 32)
+        elif st == "bald":      # kopasz búb, oldalt és hátul ősz haj
+            sphere(n + "hairb", S2((0, 0.12, -0.02)), S2((0.37, 0.27, 0.27)), hair, H, 48)
+        elif st == "pigtails":
+            sphere(n + "hairc", S2((0, 0.05, 0.08)), S2((0.375, 0.355, 0.33)), hair, H, 48)
+            for sd in (-1, 1):
+                sphere(f"{n}tail{sd}", S2((0.4 * sd, 0.06, 0.02)), S2((0.1, 0.1, 0.16)), hair, H, 24)
+                sphere(f"{n}bow{sd}", S2((0.33 * sd, 0.04, 0.13)), S2((0.06, 0.03, 0.05)), mat(n + "bowm", hexc("#E05B6B"), 0.4), H, 12)
+        elif st == "bob":
+            sphere(n + "hairc", S2((0, 0.06, 0.04)), S2((0.39, 0.37, 0.37)), hair, H, 48)
+            box(n + "fringe", S2((0, -0.27, 0.2)), S2((0.5, 0.12, 0.12)), hair, 0.05 * s, H)
+        else:                    # rövid férfihaj
+            sphere(n + "hairc", S2((0, 0.06, 0.11)), S2((0.375, 0.35, 0.3)), hair, H, 48)
         self.eyes, self.brows = [], []
         for sd in (-1, 1):
-            sphere(f"fear{sd}", S((0.355 * sd, 0.02, -0.02)), S((0.05, 0.035, 0.075)), skin, H, 16)
-            e = empty(f"feyeE{sd}", S((0.12 * sd, -0.325, 0.02)), H)
-            sphere(f"feye{sd}", (0, 0, 0), S((0.028, 0.015, 0.04)), black, e, 16)
-            sphere(f"fglt{sd}", S((0.005, -0.013, 0.02)), S((0.008, 0.004, 0.01)), glint, e, 8)
+            sphere(f"{n}ear{sd}", S2((0.355 * sd, 0.02, -0.02)), S2((0.05, 0.035, 0.075)), skin, H, 16)
+            e = empty(f"{n}eyeE{sd}", S2((0.12 * sd, -0.325, 0.02)), H)
+            sphere(f"{n}eye{sd}", (0, 0, 0), S2((0.028, 0.015, 0.04)), black, e, 16)
+            sphere(f"{n}glt{sd}", S2((0.005, -0.013, 0.02)), S2((0.008, 0.004, 0.01)), glint, e, 8)
             self.eyes.append(e)
-            bpy.ops.mesh.primitive_torus_add(major_radius=0.085 * s, minor_radius=0.008 * s,
-                                             location=(0, 0, 0), rotation=(math.pi / 2, 0, 0))
-            g = bpy.context.object
-            g.data.materials.append(glass)
-            bpy.ops.object.shade_smooth()
-            g.parent = H
-            g.location = S((0.12 * sd, -0.345, 0.02))
-            b = sphere(f"fbrow{sd}", S((0.12 * sd, -0.315, 0.15)), S((0.05, 0.012, 0.01)),
-                       mat(f"fbr{sd}", hexc("#8E857C"), 0.7), H, 12)
+            if L.get("glasses"):
+                bpy.ops.mesh.primitive_torus_add(major_radius=0.085 * s * hs, minor_radius=0.008 * s * hs,
+                                                 location=(0, 0, 0), rotation=(math.pi / 2, 0, 0))
+                g = bpy.context.object
+                g.data.materials.append(mat(n + "gl", hexc("#8A5A34"), 0.3, metal=0.4))
+                bpy.ops.object.shade_smooth()
+                g.parent = H
+                g.location = S2((0.12 * sd, -0.345, 0.02))
+            b = sphere(f"{n}brow{sd}", S2((0.12 * sd, -0.315, 0.15)), S2((0.05, 0.012, 0.01)),
+                       mat(f"{n}br{sd}", hexc(L["hair"]) if st != "bald" else hexc("#9A928A"), 0.7), H, 12)
             self.brows.append(b)
-            sphere(f"fcheek{sd}", S((0.2 * sd, -0.27, -0.09)), S((0.05, 0.02, 0.03)), cheek, H, 16)
-        sphere("fnose", S((0, -0.355, -0.06)), S((0.04, 0.035, 0.035)), skin, H, 24)
-        self.mouth = sphere("fmouth", S((0, -0.325, -0.155)), S((0.06, 0.02, 0.01)),
-                            mat("fmouthm", hexc("#6A2E26"), 0.5), H, 24)
-        self.s = s
+            sphere(f"{n}cheek{sd}", S2((0.2 * sd, -0.27, -0.09)), S2((0.05, 0.02, 0.03)), cheek, H, 16)
+        sphere(n + "nose", S2((0, -0.355, -0.06)), S2((0.04, 0.035, 0.035)), skin, H, 24)
+        if L.get("mustache"):
+            sphere(n + "must", S2((0, -0.345, -0.11)), S2((0.1, 0.03, 0.028)), hair, H, 24)
+        if L.get("beard"):
+            sphere(n + "beard", S2((0, -0.2, -0.2)), S2((0.3, 0.2, 0.18)), mat(n + "bd", hexc(L["hair"]), 0.8), H, 32)
+        self.mouth = sphere(n + "mouth", S2((0, -0.325, -0.155)), S2((0.06, 0.02, 0.01)),
+                            mat(n + "mouthm", hexc("#6A2E26"), 0.5), H, 24)
+        self.s = s * hs
+        self.body_s = s
+        self.look_turn = 0.0   # a többiek felé fordulás (rad), a jelenet állítja
 
     def animate(self, action, k, t, local, mo):
         s = self.s
@@ -275,20 +323,33 @@ class FigGrandma:
             R = [lerp(R[0], -1.2, k), lerp(R[1], -0.9, k)]
             turn = math.radians(25) * k
             brow = 0.02
+        elif action == "point_prop":   # a bal oldali kellékre mutat és odanéz
+            L = [lerp(L[0], -1.15, k), lerp(L[1], 0.75, k)]
+            turn = math.radians(-28) * k
+            brow = 0.03
+        elif action == "think":        # kéz az állánál, fej félrebillen
+            L = [lerp(L[0], -1.9, k), lerp(L[1], -0.35, k)]
+            lean = 0.05 * k
+            brow = 0.04 * k
+        elif action == "nod":
+            lean = 0.06 * k * math.sin(t * 7)
+            R = [R[0] - 0.2 * k, R[1]]
         elif action == "lean_in":
             lean = 0.15 * k
             brow = 0.035
         elif action == "laugh":
             lean = -0.08 * k
             lift = 0.01 * k * abs(math.sin(t * 9))
+        elif action == "listen":       # hallgat: apró bólogatás, nem gesztikulál
+            lean = 0.02 * math.sin(t * 1.3)
         else:  # talk
             R = [R[0] - 0.35 * k * (0.5 + 0.5 * math.sin(t * 2.3)), R[1] - 0.25 * k]
         pop = 0.03 * math.sin(math.pi * min(1, local / 0.25)) if local < 0.25 else 0
         self.torso.scale = (1 - pop * 0.5, 1, 1 + 0.012 * math.sin(t * 2.2) + pop)
         self.torso.rotation_euler = (lean, 0, 0.04 * math.sin(t * 0.7))
-        self.torso.location.z = 0.6 * s + lift * s * 5
+        self.torso.location.z = 0.6 * self.body_s + lift * self.body_s * 5
         self.head.rotation_euler = (-0.05 * mo + 0.035 * math.sin(t * 1.7) - lean * 0.4,
-                                    0.06 * math.sin(t * 0.8), turn + 0.05 * math.sin(t * 0.6))
+                                    0.06 * math.sin(t * 0.8), turn + self.look_turn + 0.05 * math.sin(t * 0.6))
         self.mouth.scale = (s * (0.06 - 0.012 * mo), s * 0.02, s * (0.01 + 0.055 * mo))
         ph = (t + 0.4) % 3.1
         blink = 1 - math.sin(math.pi * ph / 0.16) if ph < 0.16 else 1
@@ -304,6 +365,15 @@ class FigGrandma:
 SHOTS = {
     "wide":    ((0.02, -0.5, 0.17),   (0.03, 0.1, 0.09),   32, (0.0, -0.02, 0.13)),
     "close":   ((-0.065, -0.3, 0.165), (-0.075, 0.0, 0.148), 50, (-0.065, -0.03, 0.155)),
-    "product": ((0.1, -0.4, 0.14),    (0.1, 0.0, 0.09),    40, (0.09, -0.03, 0.1)),
+    "product": ((0.15, -0.4, 0.14),   (0.15, 0.0, 0.09),   40, (0.14, -0.03, 0.1)),
     "low":     ((0.07, -0.34, 0.035), (-0.05, 0.0, 0.13),  28, (-0.05, -0.02, 0.13)),
 }
+
+
+def FigGrandma():
+    return Figure("nagyi")
+
+
+# szereplőhelyek az asztalon: (hely, elforgatás fokban – a középső nagyi felé fordulnak)
+SLOTS = {"nagyi": ((-0.05, 0.0, 0.0), -18), "right": ((0.33, -0.07, 0.0), -38),
+         "left": ((-0.25, 0.13, 0.0), 30), "back": ((0.2, 0.2, 0.0), -10)}

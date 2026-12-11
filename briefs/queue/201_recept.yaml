@@ -1,0 +1,41 @@
+# 1. Pogácsarecept – szereplők: nagyi, lili – 31 szó
+id: nm-h1-01-recept
+series: nagyi_mesei
+brief: Pogácsarecept
+scene:
+  props:
+  - pogacsa
+  mood: reggel
+  cast:
+  - nagyi
+  - lili
+script:
+  hook_text: SOHA NEM LESZ UGYANOLYAN
+  beats:
+  - speaker: lili
+    say: Mama, mennyi liszt kell a pogácsába?
+    shot: close
+    action: lean_in
+  - speaker: nagyi
+    say: Hát, amennyit felvesz, kincsem.
+    shot: close
+    action: shrug
+  - speaker: lili
+    say: De mama, ez nem recept!
+    shot: prop
+    action: point_prop
+  - speaker: nagyi
+    say: Na jó. Holnap a könyv megkérdezi, és lépésről lépésre elmondom.
+    shot: product
+    action: show_product
+  - speaker: lili
+    say: És a te hangodon marad meg!
+    shot: close
+    action: laugh
+  caption: „Egy kis liszt, amennyit felvesz…” 😅 Nagyi pogácsareceptje végre megmarad, az ő hangján.
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagymama'
+  - '#család'
+  - '#pogácsa'
+  - '#nagymamareceptje'

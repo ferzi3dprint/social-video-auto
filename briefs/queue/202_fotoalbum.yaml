@@ -1,0 +1,41 @@
+# 2. Fotóalbum – szereplők: nagyi, lili – 29 szó
+id: nm-h1-02-fotoalbum
+series: nagyi_mesei
+brief: Fotóalbum
+scene:
+  props:
+  - fotoalbum
+  mood: delutan
+  cast:
+  - nagyi
+  - lili
+script:
+  hook_text: KI EZ A FIÚ, NAGYI?
+  beats:
+  - speaker: lili
+    say: Mama, ki ez a fiú a régi fotón?
+    shot: prop
+    action: point_prop
+  - speaker: nagyi
+    say: Ó, az egy nagyon hosszú történet.
+    shot: close
+    action: think
+  - speaker: lili
+    say: Mondd el! Mondd el!
+    shot: close
+    action: lean_in
+  - speaker: nagyi
+    say: Majd ha a könyv megkérdezi, mindent elmesélek.
+    shot: product
+    action: show_product
+  - speaker: lili
+    say: Akkor kérdezze meg holnap!
+    shot: close
+    action: shrug
+  caption: Ki az a fiú a régi fotón? 👀 Nagyi végre elmeséli, és a könyv felveszi.
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagymama'
+  - '#család'
+  - '#régifotók'
+  - '#emlékek'

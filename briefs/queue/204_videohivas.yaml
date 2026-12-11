@@ -1,0 +1,41 @@
+# 4. Videóhívás – szereplők: nagyi, papa – 30 szó
+id: nm-h1-04-videohivas
+series: nagyi_mesei
+brief: Videóhívás
+scene:
+  props:
+  - videohivas
+  mood: delutan
+  cast:
+  - nagyi
+  - papa
+script:
+  hook_text: HALLOTOK? HALLOTOK?!
+  beats:
+  - speaker: nagyi
+    say: Hallotok? Látjátok a homlokomat?
+    shot: prop
+    action: point_prop
+  - speaker: papa
+    say: Mama, tíz perce csak a homlokod látszik.
+    shot: close
+    action: shrug
+  - speaker: nagyi
+    say: Na, ezért szeretem a könyvet.
+    shot: close
+    action: laugh
+  - speaker: nagyi
+    say: Egy gomb, és mesélek. Nincs kamera, nincs jelszó.
+    shot: product
+    action: show_product
+  - speaker: papa
+    say: Erre még én is képes vagyok.
+    shot: close
+    action: nod
+  caption: Tíz perc videóhívás, csak a homlok látszott. 😂 A könyvnél egy gomb, és nagyi mesél.
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagymama'
+  - '#család'
+  - '#videóhívás'
+  - '#nagyiéstechnika'

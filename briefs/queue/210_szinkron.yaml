@@ -1,0 +1,45 @@
+# 10. TERMÉK – vasárnapi szinkron – szereplők: nagyi, anya – 33 szó
+id: nm-h1-10-szinkron
+series: nagyi_mesei
+brief: TERMÉK – vasárnapi szinkron
+scene:
+  props:
+  - szinkron_kabel
+  mood: delutan
+  cast:
+  - nagyi
+  - anya
+script:
+  hook_text: WIFI NÉLKÜL. JELSZÓ NÉLKÜL.
+  beats:
+  - speaker: anya
+    say: Szia, anya! Hoztam az új kérdéseket.
+    shot: close
+    action: lean_in
+  - speaker: nagyi
+    say: És ehhez most mit kell csinálnom?
+    shot: close
+    action: think
+  - speaker: anya
+    say: Semmit. Egy kábel a telefonomra, és kész.
+    shot: prop
+    action: point_prop
+  - speaker: nagyi
+    say: Felmennek a kérdések, lejönnek a meséim.
+    shot: product
+    action: show_product
+  - speaker: anya
+    say: Wifi és jelszó nélkül.
+    shot: close
+    action: nod
+  - speaker: nagyi
+    say: Akkor főzök egy kávét.
+    shot: close
+    action: laugh
+  caption: Egy kábel, és a heti mesék már a családnál vannak. ☕ Wifi és jelszó nélkül, nagyi közben kávét főz.
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagymama'
+  - '#család'
+  - '#egyszerű'
+  - '#ajándékötlet'

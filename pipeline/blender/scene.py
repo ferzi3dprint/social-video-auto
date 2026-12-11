@@ -390,15 +390,30 @@ def main():
     if fig:
         import figurine
         sc.render.use_freestyle = False
+        import props
         rbook = figurine.build_nagyi_table()
+        scfg = plan.get("scene") or {}
+        prop_focus = props.build(scfg.get("props"))
+        props.apply_mood(scfg.get("mood"), scfg.get("cloth"), scfg.get("decor"))
         open_from = next((bb["start"] for bb in plan["beats"] if bb["action"] == "show_product"), None)
         cam, tgt = setup_camera()
         focus = empty("Focus", (0, 0, 0.13))
         cam.data.dof.focus_object = focus
         cam.data.dof.aperture_fstop = 5.6   # a figura egésze éles, a háttér finoman mosott
-        g = figurine.FigGrandma()
+        cast = plan.get("cast") or ["nagyi"]
+        free = ["right", "left", "back"]
+        figs = {}
+        for name in cast:
+            slot = "nagyi" if name == "nagyi" else free.pop(0)
+            loc, rot = figurine.SLOTS[slot]
+            figs[name] = figurine.Figure(name, loc, rot)
+        g = figs.get("nagyi") or next(iter(figs.values()))
+        mouths = plan.get("mouths") or {"nagyi": plan["mouth"]}
+        multi = len(figs) > 1
         book = None
-        shots = figurine.SHOTS
+        shots = dict(figurine.SHOTS)
+        pf = tuple(prop_focus)
+        shots["prop"] = ((pf[0] + 0.1, pf[1] - 0.27, pf[2] + 0.09), pf, 42, pf)
     else:
         build_set(plan.get("set", "cozy_room"), P)
         build_lights(P)
@@ -426,7 +441,50 @@ def main():
         prog = min(1.0, local / dur)
 
         # --- kamera: kemény vágás beatenként + lassú ráközelítés
-        (cp, ct, lens, fp) = shots[b["shot"]]
+        if fig:
+            speaker = b.get("speaker", "nagyi") if b.get("speaker", "nagyi") in figs else next(iter(figs))
+            for name, fg in figs.items():
+                mc = mouths.get(name)
+                mo = mc[min(f, len(mc) - 1)] if mc else 0.0
+                if name == speaker:
+                    fg.look_turn = 0.0
+                    fg.animate(b["action"], k, t, local, mo)
+                else:
+                    sp = figs[speaker].root.location
+                    d = sp - fg.root.location
+                    want = math.atan2(d.x, -d.y) - fg.base_rot
+                    fg.look_turn = max(-0.8, min(0.8, want)) * 0.8
+                    fg.animate("listen", k, t, local, mo)
+            ok = 0.0 if open_from is None else min(1.0, max(0.0, (t - open_from - 0.1) / 0.9))
+            rbook.animate(ok, t)
+            bpy.context.view_layer.update()
+            spk = figs[speaker]
+            head = spk.head.matrix_world.translation.copy()
+            if multi and b["shot"] in ("close", "low"):
+                face = Vector((math.sin(spk.base_rot), -math.cos(spk.base_rot), 0))
+                side = 0.35 * face.x
+                if b["shot"] == "close":
+                    cp = tuple(head + Vector((side * 0.3, -0.27, 0.012)))
+                    lens = 50
+                else:
+                    cp = tuple(head + Vector((side * 0.3 + 0.05, -0.24, -0.1)))
+                    lens = 30
+                ct = tuple(head)
+                fp = tuple(head + Vector((0, -0.03, 0)))
+            elif multi and b["shot"] == "wide":
+                xs = [fg.root.location.x for fg in figs.values()] + [0.17]
+                cx = (min(xs) + max(xs)) / 2
+                span = max(xs) - min(xs)
+                # álló (9:16) képen a vízszintes látószög kicsi: a távolság a csoport szélességéből jön
+                d = (span / 2 + 0.07) / math.tan(math.atan(10.125 / 30))
+                cp = (cx + 0.01, 0.04 - d, 0.07 + 0.03 * d)
+                ct = (cx, 0.04, 0.115)
+                lens = 30
+                fp = tuple(head + Vector((0, -0.03, 0)))
+            else:
+                (cp, ct, lens, fp) = shots[b["shot"]]
+        else:
+            (cp, ct, lens, fp) = shots[b["shot"]]
         push = 0.07 * smoothstep(prog)
         cpos = Vector(cp).lerp(Vector(ct), push)
         if bi == 0 and t < 0.7:
@@ -443,15 +501,13 @@ def main():
         tgt.location = Vector(ct)
         cam.data.lens = lens
         if fig:
-            g.animate(b["action"], k, t, local, mouth[min(f, len(mouth) - 1)])
-            ok = 0.0 if open_from is None else min(1.0, max(0.0, (t - open_from - 0.1) / 0.9))
-            rbook.animate(ok, t)
-            bpy.context.view_layer.update()
             # tűéles fókusz: mindig pontosan arra, akiről a kép szól (arc, vagy termék-shotnál a könyv)
             if b["shot"] == "product":
                 focus.location = rbook.root.matrix_world @ Vector((0.004, -0.04, 0.2))
+            elif b["shot"] == "prop" or (multi and b["shot"] in ("close", "low", "wide")):
+                focus.location = Vector(fp)
             else:
-                focus.location = g.head.matrix_world.translation + Vector((0, -0.03, 0))
+                focus.location = head + Vector((0, -0.03, 0))
 
         if g and not fig:
             mo = mouth[min(f, len(mouth) - 1)]

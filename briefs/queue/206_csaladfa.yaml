@@ -1,0 +1,41 @@
+# 6. Családfa – szereplők: nagyi, lili – 28 szó
+id: nm-h1-06-csaladfa
+series: nagyi_mesei
+brief: Családfa
+scene:
+  props:
+  - csaladfa
+  mood: delutan
+  cast:
+  - nagyi
+  - lili
+script:
+  hook_text: SENKI NEM TUDTA. ÉN IGEN.
+  beats:
+  - speaker: lili
+    say: Mama, családfát kell rajzolnom, de itt elakadtam.
+    shot: prop
+    action: point_prop
+  - speaker: nagyi
+    say: Dédpapa testvérei? Heten voltak.
+    shot: close
+    action: think
+  - speaker: lili
+    say: Heten?! Senki nem tudta a nevüket!
+    shot: close
+    action: lean_in
+  - speaker: nagyi
+    say: Mert senki nem kérdezte. A könyv viszont megkérdezte.
+    shot: product
+    action: show_product
+  - speaker: lili
+    say: Ötöst fogok kapni!
+    shot: close
+    action: laugh
+  caption: A fél rokonságot felhívták, nagyit senki. 🌳 Pedig ő mind a hét testvér nevét tudja.
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagymama'
+  - '#család'
+  - '#családfa'
+  - '#iskola'
