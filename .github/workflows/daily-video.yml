@@ -67,7 +67,7 @@ jobs:
         run: |
           N=${{ needs.prepare.outputs.frames }}; P=${{ matrix.part }}
           A=$(( P * N / 20 )); B=$(( (P + 1) * N / 20 - 1 ))
-          python -m pipeline.main render --id ${{ needs.prepare.outputs.id }} --start $A --end $B --res 720x1280
+          python -m pipeline.main render --id ${{ needs.prepare.outputs.id }} --start $A --end $B --res 1080x1920
       - uses: actions/upload-artifact@v4
         with:
           name: frames-${{ matrix.part }}

@@ -427,6 +427,14 @@ def main():
         (cp, ct, lens, fp) = shots[b["shot"]]
         push = 0.07 * smoothstep(prog)
         cpos = Vector(cp).lerp(Vector(ct), push)
+        if bi == 0 and t < 0.7:
+            # nyitó "rush-in": az első képkockától mozog a kamera, gyorsan beesik a beállításba
+            e = 1 - (1 - min(1.0, t / 0.7)) ** 3
+            far = Vector(ct) + (Vector(cp) - Vector(ct)) * 1.8
+            cpos = far.lerp(cpos, e)
+        elif local < 0.18:
+            # minden vágásnál apró "punch-in"
+            cpos = cpos.lerp(Vector(ct), 0.04 * (1 - local / 0.18))
         amp = 0.004 if fig else 0.02
         sway = Vector((amp * math.sin(t * 0.9), 0, amp * 0.6 * math.sin(t * 1.3)))
         cam.location = cpos + sway

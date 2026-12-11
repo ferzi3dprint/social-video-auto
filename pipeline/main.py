@@ -81,6 +81,7 @@ def prepare(brief_path, cfg):
         "mouth": timeline.mouth_curve(voice, fps, n),
         "words": words,
         "title": series["title"],
+        "hook_text": script.get("hook_text", ""),
     }
     json.dump(plan, open(f"{wd}/plan.json", "w", encoding="utf-8"), ensure_ascii=False)
     shutil.copy(brief_path, f"{wd}/brief.yaml")
@@ -125,7 +126,8 @@ def finish(vid, cfg):
     print("[4/5] Vágás + feliratok")
     w, h = cfg["video"]["width"], cfg["video"]["height"]
     chunks = timeline.caption_chunks([tuple(x) for x in plan["words"]])
-    compose.write_ass(chunks, f"{wd}/captions.ass", w, h, title=plan["title"])
+    compose.write_ass(chunks, f"{wd}/captions.ass", w, h, title=plan["title"],
+                      hook_text=plan.get("hook_text"), hook_end=min(3.0, plan["beats"][0]["end"] + 0.6))
     music = os.path.join(ROOT, "assets/music", f"{plan['series']}.mp3")
     mp4 = compose.compose(f"{wd}/frames", plan["fps"], f"{wd}/voice.wav", f"{wd}/captions.ass",
                           f"{wd}/{vid}.mp4", size=(w, h), music=music)

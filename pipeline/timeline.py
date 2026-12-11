@@ -43,7 +43,8 @@ def caption_chunks(words, max_words=3):
     chunks, cur = [], []
     for w in words:
         cur.append(w)
-        if len(cur) >= max_words or w[0][-1] in ".,!?":
+        short_tail = len(w[0].strip(".,!?")) <= 2 and w[0][-1] not in ".,!?"
+        if (len(cur) >= max_words and not short_tail) or w[0][-1] in ".,!?" or len(cur) >= max_words + 1:
             chunks.append((" ".join(x[0] for x in cur), cur[0][1], cur[-1][2]))
             cur = []
     if cur:

@@ -22,7 +22,7 @@ render:
   backend: local
   engine_gpu: BLENDER_EEVEE
   engine_cpu: CYCLES
-  cpu_samples: 24
+  cpu_samples: 40
   gpu_samples: 64
 
 voice:
@@ -39,7 +39,7 @@ script:
 
 publish:
   provider: upload-post
-  platforms: [instagram, facebook, tiktok]
+  platforms: [instagram, facebook, tiktok, youtube]
   ai_label: true        # AI-generált tartalom jelölése (TikTok/Meta szabály)
 
 schedule:
