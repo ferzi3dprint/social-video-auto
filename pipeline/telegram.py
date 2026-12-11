@@ -49,10 +49,12 @@ def decisions():
     """Visszaadja a {vid: 'ok'|'no'} döntéseket az utolsó üzenetekből."""
     if not enabled():
         return {}
-    r = requests.get(_api("getUpdates"), params={"timeout": 0}, timeout=60)
+    r = requests.get(_api("getUpdates"), params={"timeout": 0, "allowed_updates": json.dumps(["message", "callback_query"])},
+                     timeout=60)
     out = {}
     res = r.json().get("result", [])
-    print(f"[telegram] {len(res)} frissítés:", [list(u.keys())[1] if len(u) > 1 else "?" for u in res][-15:])
+    print(f"[telegram] {len(res)} frissítés:", [(list(u.keys())[1], (u.get("message") or {}).get("text"),
+                                                 (u.get("callback_query") or {}).get("data")) for u in res][-15:])
     for u in res:
         if "callback_query" in u:
             print("[telegram] gomb:", u["callback_query"].get("data"), u["callback_query"].get("message", {}).get("chat", {}).get("id"))
