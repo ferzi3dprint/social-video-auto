@@ -2,6 +2,7 @@
 
 TELEGRAM_BOT_TOKEN és TELEGRAM_CHAT_ID kell (ugyanaz a bot jó, mint a piaci összefoglalónál).
 """
+import json
 import os
 
 import requests
@@ -20,9 +21,12 @@ def send_preview(mp4, vid, script):
         print("[telegram] nincs beállítva, előnézet kihagyva")
         return
     text = (f"🎬 Új videó: {vid}\n\n{script['caption'].strip()}\n{' '.join(script['hashtags'])}\n\n"
-            f"Jóváhagyás a posztolási sorba: /ok {vid}   Elvetés: /no {vid}")
+            f"Ha jó, nyomd meg a ✅ Mehet gombot, és bekerül a posztolási sorba.")
     with open(mp4, "rb") as fh:
-        requests.post(_api("sendVideo"), data={"chat_id": os.environ["TELEGRAM_CHAT_ID"], "caption": text[:1024]},
+        kb = {"inline_keyboard": [[{"text": "✅ Mehet", "callback_data": f"ok:{vid}"},
+                                    {"text": "❌ Nem kell", "callback_data": f"no:{vid}"}]]}
+        requests.post(_api("sendVideo"), data={"chat_id": os.environ["TELEGRAM_CHAT_ID"], "caption": text[:1024],
+                                               "reply_markup": json.dumps(kb)},
                       files={"video": fh}, timeout=300).raise_for_status()
 
 
@@ -40,6 +44,12 @@ def decisions():
     r = requests.get(_api("getUpdates"), params={"timeout": 0}, timeout=60)
     out = {}
     for u in r.json().get("result", []):
+        cq = u.get("callback_query")
+        if cq and str(cq.get("message", {}).get("chat", {}).get("id")) == str(os.environ["TELEGRAM_CHAT_ID"]):
+            dec, _, vid = (cq.get("data") or "").partition(":")
+            if dec in ("ok", "no") and vid:
+                out[vid] = dec
+            continue
         msg = u.get("message") or {}
         if str(msg.get("chat", {}).get("id")) != str(os.environ["TELEGRAM_CHAT_ID"]):
             continue

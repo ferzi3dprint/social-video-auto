@@ -169,6 +169,10 @@ def approve(cfg):
         if st["state"] == "awaiting_approval" and st["id"] in dec:
             st["state"] = "approved" if dec[st["id"]] == "ok" else "rejected"
             print(f"{st['id']}: {st['state']}")
+            if telegram.enabled():
+                waiting = sum(1 for x in _statuses() if x["state"] == "approved") + (st["state"] == "approved")
+                telegram.send_text(f"👍 {st['id']} bekerült a sorba ({waiting}. a posztolásra várók között)."
+                                   if st["state"] == "approved" else f"🗑 {st['id']} kimarad.")
             _save(st)
 
 
