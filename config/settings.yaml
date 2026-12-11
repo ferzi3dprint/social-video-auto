@@ -44,7 +44,7 @@ publish:
 
 schedule:
   # Budapesti idő szerint; a GitHub workflow cronja UTC-ben van megadva
-  slots: ["11:30", "18:30"]
+  slots: ["12:30", "18:30"]
 
 # Sorozatok: config/series/<sorozat>.yaml – minden sorozat külön fájl
 # (karakter, díszlet, hang, hangnem, fiók, hashtagek, időzítés).
