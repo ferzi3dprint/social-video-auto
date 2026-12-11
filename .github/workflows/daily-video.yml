@@ -54,7 +54,7 @@ jobs:
     if: needs.prepare.outputs.id != ''
     runs-on: ubuntu-latest
     strategy:
-      matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] }
+      matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] }   # 16 szelet: 4 gép mindig szabad a jóváhagyásnak és a posztolásnak
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -65,7 +65,7 @@ jobs:
       - name: Képkocka-szelet renderelése
         run: |
           N=${{ needs.prepare.outputs.frames }}; P=${{ matrix.part }}
-          A=$(( P * N / 20 )); B=$(( (P + 1) * N / 20 - 1 ))
+          A=$(( P * N / 16 )); B=$(( (P + 1) * N / 16 - 1 ))
           python -m pipeline.main render --id ${{ needs.prepare.outputs.id }} --start $A --end $B --res 1080x1920
       - uses: actions/upload-artifact@v4
         with:
