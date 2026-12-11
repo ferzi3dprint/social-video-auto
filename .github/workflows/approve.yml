@@ -1,0 +1,39 @@
+# 15 percenként megnézi a Telegramot: "/ok <id>" -> posztol, "/no <id>" -> elvet.
+name: approve
+
+permissions:
+  contents: write
+  actions: read
+
+on:
+  schedule:
+    - cron: "*/15 6-22 * * *"
+  workflow_dispatch:
+
+jobs:
+  approve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r requirements.txt
+      - uses: dawidd6/action-download-artifact@v6
+        with:
+          workflow: daily-video.yml
+          name: video-.*
+          name_is_regexp: true
+          path: dl/
+          if_no_artifact_found: ignore
+      - name: Videók a helyükre
+        run: |
+          for d in dl/video-*; do [ -d "$d" ] || continue; id=${d#dl/video-}; mkdir -p output/$id; cp $d/*.mp4 output/$id/; done
+      - run: python -m pipeline.main approve
+        env:
+          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - run: |
+          git config user.name "video-bot" && git config user.email "bot@users.noreply.github.com"
+          git add output/*/status.json && git commit -m "Jóváhagyások" || true
+          git push

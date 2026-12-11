@@ -1,0 +1,100 @@
+# Napi 2 videó: brief -> forgatókönyv -> hang -> 3D render -> vágás -> Telegram előnézet / posztolás
+# Render: "github" módban a képkockákat 10 párhuzamos gépre osztja (nyilvános repóban ingyenes),
+#         "runpod" módban egy bérelt GPU-n fut (privát repóhoz ajánlott).
+name: daily-video
+
+permissions:
+  contents: write
+
+on:
+  schedule:
+    - cron: "30 10 * * *"   # 11:30 Budapest (télen UTC+1)
+    - cron: "30 17 * * *"   # 18:30 Budapest
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Próbaüzem (nem posztol)"
+        default: "1"
+
+env:
+  DRY_RUN: ${{ github.event.inputs.dry_run }}   # üres = settings.yaml dönt
+  ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+  ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+  UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+  TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+  TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+  RUNPOD_API_KEY: ${{ secrets.RUNPOD_API_KEY }}
+  RUNPOD_ENDPOINT_ID: ${{ secrets.RUNPOD_ENDPOINT_ID }}
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      id: ${{ steps.p.outputs.id }}
+      frames: ${{ steps.p.outputs.frames }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: sudo apt-get update && sudo apt-get install -y espeak-ng ffmpeg
+      - run: pip install -r requirements.txt
+      - name: Piper hang letöltése (ingyenes magyar hang)
+        run: |
+          mkdir -p voices && cd voices
+          base=https://huggingface.co/rhasspy/piper-voices/resolve/main/hu/hu_HU/anna/medium
+          curl -sLO $base/hu_HU-anna-medium.onnx && curl -sLO $base/hu_HU-anna-medium.onnx.json
+      - id: p
+        run: python -m pipeline.main prepare
+      - uses: actions/upload-artifact@v4
+        with: { name: work, path: output/ }
+
+  render:
+    needs: prepare
+    if: needs.prepare.outputs.id != ''
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r requirements.txt bpy
+      - uses: actions/download-artifact@v4
+        with: { name: work, path: output/ }
+      - name: Képkocka-szelet renderelése
+        run: |
+          N=${{ needs.prepare.outputs.frames }}; P=${{ matrix.part }}
+          A=$(( P * N / 10 )); B=$(( (P + 1) * N / 10 - 1 ))
+          python -m pipeline.main render --id ${{ needs.prepare.outputs.id }} --start $A --end $B --res 720x1280
+      - uses: actions/upload-artifact@v4
+        with:
+          name: frames-${{ matrix.part }}
+          path: output/${{ needs.prepare.outputs.id }}/frames/
+
+  finish:
+    needs: [prepare, render]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: { name: work, path: output/ }
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: frames-*
+          merge-multiple: true
+          path: output/${{ needs.prepare.outputs.id }}/frames/
+      - run: python -m pipeline.main finish --id ${{ needs.prepare.outputs.id }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: video-${{ needs.prepare.outputs.id }}
+          path: output/${{ needs.prepare.outputs.id }}/*.mp4
+      - name: Brief áthelyezése a done mappába + állapot mentése
+        run: |
+          git config user.name "video-bot" && git config user.email "bot@users.noreply.github.com"
+          git add briefs output/*/status.json output/*/script.json
+          git commit -m "Videó kész: ${{ needs.prepare.outputs.id }}" || true
+          git push

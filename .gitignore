@@ -1,0 +1,7 @@
+output/*/frames/
+output/*/*.wav
+output/*/*.mp3
+output/*/*.mp4
+output/*/render_*.log
+voices/
+__pycache__/

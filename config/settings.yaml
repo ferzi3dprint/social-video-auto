@@ -1,0 +1,85 @@
+# ---------------------------------------------------------------
+#  Social Video Auto – központi beállítások
+#  Minden fizetős szolgáltatás kulcsa GitHub Secretsben van, NEM itt.
+# ---------------------------------------------------------------
+
+# Próbaüzem: true = nem hív fizetős API-t, nem posztol, csak legyártja a videót.
+dry_run: true
+
+# Jóváhagyás: true = a kész videó Telegramra megy, és csak "/ok <id>" után posztol.
+require_approval: true
+
+video:
+  width: 1080          # végleges: 1080x1920 (9:16)
+  height: 1920
+  fps: 24
+  max_seconds: 20
+
+render:
+  # "runpod"  = bérelt GPU (EEVEE, gyors, privát)
+  # "github"  = GitHub gépek, CPU, Cycles (lassabb, ingyenes nyilvános repóban)
+  # "local"   = az a gép, ahol a pipeline fut (teszthez)
+  backend: local
+  engine_gpu: BLENDER_EEVEE
+  engine_cpu: CYCLES
+  cpu_samples: 16
+  gpu_samples: 64
+
+voice:
+  # "elevenlabs" = profi hang (fizetős), "piper" = ingyenes jó minőségű, "espeak" = csak teszthez
+  provider: elevenlabs   # profi hang; próbaüzemben automatikusan a fallbackot használja
+  fallback: piper
+  elevenlabs_model: eleven_v3
+  piper_voice: hu_HU-anna-medium
+
+script:
+  # "anthropic" = Claude API írja a forgatókönyvet; "offline" = a brief fájlban megadott szöveg
+  provider: offline
+  model: claude-sonnet-5-5
+
+publish:
+  provider: upload-post
+  platforms: [instagram, facebook, tiktok]
+  ai_label: true        # AI-generált tartalom jelölése (TikTok/Meta szabály)
+
+schedule:
+  # Budapesti idő szerint; a GitHub workflow cronja UTC-ben van megadva
+  slots: ["11:30", "18:30"]
+
+# ---------------------------------------------------------------
+#  Sorozatok – minden brief ezek egyikére hivatkozik
+# ---------------------------------------------------------------
+series:
+  nagyi_mesei:
+    title: "Nagyi meséi"
+    upload_post_user: nagyimeseihu
+    hashtags_count: 5            # mindig pontosan 5 hashtag
+    character: grandma
+    set: cozy_room
+    palette: warm
+    voice_id: ""                 # ElevenLabs hang ID (később)
+    tone: "meleg, nosztalgikus, de lendületes; a felnőtt gyerekeknek szól"
+    cta: "Rendeld elő a Nagyi meséi dobozt!"
+
+  karikatura:
+    title: "Karikatúra-sorozat"
+    upload_post_user: ""
+    hashtags_count: 5
+    character: grandma            # később saját karakter
+    set: studio
+    palette: bold
+    voice_id: ""
+    tone: "humoros, gyors, csattanós"
+    cta: ""
+
+  termekbemutato:
+    title: "Termékbemutató"
+    upload_post_user: ""
+    hashtags_count: 5
+    character: none
+    set: product_turntable
+    product_model: assets/product.glb   # ide jön a saját modelled (GLB/OBJ/STL)
+    palette: clean
+    voice_id: ""
+    tone: "prémium, magabiztos"
+    cta: ""

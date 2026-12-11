@@ -1,0 +1,191 @@
+"""Social Video Auto – vezérlő.
+
+Parancsok:
+  python -m pipeline.main make [--brief FILE] [--res 1080x1920] [--workers 2]
+      Következő brief a sorból -> forgatókönyv -> hang -> 3D render -> vágás -> előnézet/posztolás
+  python -m pipeline.main prepare --brief FILE        (osztott renderhez: csak terv + hang)
+  python -m pipeline.main render --id ID --start A --end B
+  python -m pipeline.main finish --id ID              (vágás + előnézet/posztolás)
+  python -m pipeline.main approve                     (Telegram /ok döntések -> posztolás)
+"""
+import argparse
+import glob
+import json
+import math
+import os
+import shutil
+import subprocess
+import sys
+import time
+
+import yaml
+
+from . import compose, publish, script_gen, telegram, timeline, tts
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PAD = 0.25    # csend a hang előtt (s)
+TAIL = 0.7    # utolsó kép kitartása (s)
+
+
+def load_cfg():
+    cfg = yaml.safe_load(open(os.path.join(ROOT, "config/settings.yaml"), encoding="utf-8"))
+    if os.getenv("DRY_RUN"):
+        cfg["dry_run"] = os.getenv("DRY_RUN") == "1"
+    return cfg
+
+
+def next_brief():
+    q = sorted(glob.glob(os.path.join(ROOT, "briefs/queue/*.yaml")))
+    if not q:
+        print("Nincs brief a sorban – nincs mit gyártani.")
+        sys.exit(0)
+    return q[0]
+
+
+def workdir(vid):
+    d = os.path.join(ROOT, "output", vid)
+    os.makedirs(d, exist_ok=True)
+    return d
+
+
+def prepare(brief_path, cfg):
+    brief = yaml.safe_load(open(brief_path, encoding="utf-8"))
+    series = cfg["series"][brief["series"]]
+    vid = brief["id"]
+    wd = workdir(vid)
+    print(f"[1/5] Forgatókönyv: {vid}")
+    script = script_gen.generate(brief, series, cfg)
+    json.dump(script, open(f"{wd}/script.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+
+    print("[2/5] Hang")
+    raw = f"{wd}/voice_raw.wav"
+    words, dur = tts.synthesize(script["voiceover"], raw, cfg, series)
+    voice = f"{wd}/voice.wav"
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af",
+                    f"adelay={int(PAD * 1000)}:all=1,apad=pad_dur={TAIL}", voice], check=True)
+    words = [(w, s + PAD, e + PAD) for w, s, e in words]
+    total = dur + PAD + TAIL
+    fps = cfg["video"]["fps"]
+    n = math.ceil(min(total, cfg["video"]["max_seconds"] + 1) * fps)
+
+    plan = {
+        "id": vid, "series": brief["series"], "fps": fps, "n_frames": n,
+        "palette": series.get("palette", "warm"), "set": series.get("set", "cozy_room"),
+        "character": series.get("character", "grandma"),
+        "beats": timeline.beat_times(script["beats"], words, n / fps),
+        "mouth": timeline.mouth_curve(voice, fps, n),
+        "words": words,
+        "title": series["title"],
+    }
+    json.dump(plan, open(f"{wd}/plan.json", "w", encoding="utf-8"), ensure_ascii=False)
+    shutil.copy(brief_path, f"{wd}/brief.yaml")
+    return vid, plan
+
+
+def render(vid, cfg, start=0, end=-1, res=None, workers=1):
+    wd = workdir(vid)
+    plan = json.load(open(f"{wd}/plan.json"))
+    rc = cfg["render"]
+    gpu = rc["backend"] == "runpod" or os.getenv("USE_GPU")
+    engine = rc["engine_gpu"] if gpu else rc["engine_cpu"]
+    samples = rc["gpu_samples"] if gpu else rc["cpu_samples"]
+    res = res or f"{cfg['video']['width']}x{cfg['video']['height']}"
+    end = plan["n_frames"] - 1 if end < 0 else end
+    print(f"[3/5] Render {start}-{end} ({engine}, {samples} minta, {res}, {workers} szál)")
+    scene = os.path.join(ROOT, "pipeline/blender/scene.py")
+    chunks = [(start + i * (end - start + 1) // workers, start + (i + 1) * (end - start + 1) // workers - 1)
+              for i in range(workers)]
+    procs = []
+    for a, b in chunks:
+        env = dict(os.environ, OMP_NUM_THREADS="1") if workers > 1 else os.environ
+        args = [sys.executable, scene, "--plan", f"{wd}/plan.json", "--out", f"{wd}/frames",
+                "--start", str(a), "--end", str(b), "--engine", engine,
+                "--samples", str(samples), "--res", res]
+        if workers > 1:
+            args += ["--threads", "1"]
+        procs.append(subprocess.Popen(args, env=env, stdout=open(f"{wd}/render_{a}.log", "w"),
+                                      stderr=subprocess.STDOUT))
+    t0 = time.time()
+    for p in procs:
+        if p.wait() != 0:
+            raise RuntimeError(f"Render hiba, lásd {wd}/render_*.log")
+    print(f"    kész {time.time() - t0:.0f} s alatt")
+
+
+def finish(vid, cfg):
+    wd = workdir(vid)
+    plan = json.load(open(f"{wd}/plan.json"))
+    script = json.load(open(f"{wd}/script.json", encoding="utf-8"))
+    series = cfg["series"][plan["series"]]
+    print("[4/5] Vágás + feliratok")
+    w, h = cfg["video"]["width"], cfg["video"]["height"]
+    chunks = timeline.caption_chunks([tuple(x) for x in plan["words"]])
+    compose.write_ass(chunks, f"{wd}/captions.ass", w, h, title=plan["title"])
+    music = os.path.join(ROOT, "assets/music", f"{plan['series']}.mp3")
+    mp4 = compose.compose(f"{wd}/frames", plan["fps"], f"{wd}/voice.wav", f"{wd}/captions.ass",
+                          f"{wd}/{vid}.mp4", size=(w, h), music=music)
+    print(f"    {mp4}")
+
+    print("[5/5] Kiadás")
+    status = {"id": vid, "series": plan["series"], "mp4": mp4, "state": "pending"}
+    if cfg.get("require_approval") and telegram.enabled():
+        telegram.send_preview(mp4, vid, script)
+        status["state"] = "awaiting_approval"
+    else:
+        status["result"] = publish.post_video(mp4, script, series, cfg)
+        status["state"] = "posted" if not cfg.get("dry_run") else "dry_run"
+    json.dump(status, open(f"{wd}/status.json", "w"), ensure_ascii=False, indent=2, default=str)
+    for q in glob.glob(os.path.join(ROOT, "briefs/queue/*.yaml")):
+        if yaml.safe_load(open(q, encoding="utf-8")).get("id") == vid:
+            shutil.move(q, os.path.join(ROOT, "briefs/done", os.path.basename(q)))
+    return status
+
+
+def approve(cfg):
+    dec = telegram.decisions()
+    for st_path in glob.glob(os.path.join(ROOT, "output/*/status.json")):
+        st = json.load(open(st_path))
+        if st["state"] != "awaiting_approval" or st["id"] not in dec:
+            continue
+        if dec[st["id"]] == "ok":
+            script = json.load(open(os.path.join(os.path.dirname(st_path), "script.json"), encoding="utf-8"))
+            st["result"] = publish.post_video(st["mp4"], script, cfg["series"][st["series"]], cfg)
+            st["state"] = "posted"
+        else:
+            st["state"] = "rejected"
+        json.dump(st, open(st_path, "w"), ensure_ascii=False, indent=2, default=str)
+        print(f"{st['id']}: {st['state']}")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd", choices=["make", "prepare", "render", "finish", "approve"])
+    ap.add_argument("--brief")
+    ap.add_argument("--id")
+    ap.add_argument("--start", type=int, default=0)
+    ap.add_argument("--end", type=int, default=-1)
+    ap.add_argument("--res")
+    ap.add_argument("--workers", type=int, default=1)
+    a = ap.parse_args()
+    cfg = load_cfg()
+    if a.cmd == "make":
+        vid, _ = prepare(a.brief or next_brief(), cfg)
+        render(vid, cfg, res=a.res, workers=a.workers)
+        finish(vid, cfg)
+    elif a.cmd == "prepare":
+        vid, plan = prepare(a.brief or next_brief(), cfg)
+        # GitHub matrixhoz: kiírja az azonosítót és a képkockaszámot
+        out = os.getenv("GITHUB_OUTPUT")
+        if out:
+            open(out, "a").write(f"id={vid}\nframes={plan['n_frames']}\n")
+        print(vid, plan["n_frames"])
+    elif a.cmd == "render":
+        render(a.id, cfg, a.start, a.end, a.res, a.workers)
+    elif a.cmd == "finish":
+        finish(a.id, cfg)
+    elif a.cmd == "approve":
+        approve(cfg)
+
+
+if __name__ == "__main__":
+    main()
