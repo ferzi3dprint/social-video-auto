@@ -18,8 +18,10 @@ cast:
     voice_id: JgQlYGzpXIS8wtMbmdFv
   papa:
     role: Papa – morcos-vicces, nem kér GPS-t, „minek az?” típus
+    voice_id: NOpBlnGInO9m6vDvFkFC
   lili:
     role: Lili, az unoka – kíváncsi, telefonos, riportot készít
+    voice_id: rCmVtv8cYU60uhlsOo1M
   bodri:
     role: Bodri, a kutya – mindent hall, de nem adja tovább
 used_topics:
