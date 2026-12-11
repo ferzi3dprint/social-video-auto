@@ -12,5 +12,45 @@
     "total_platforms": 3,
     "job_id": "3c83079d066c49bdb15eecc45e84e864"
   },
-  "posted_at": "2026-12-11 18:50"
+  "posted_at": "2026-12-11 18:50",
+  "extra_posts": [
+    {
+      "platforms": [
+        "youtube"
+      ],
+      "result": {
+        "success": true,
+        "results": {
+          "youtube": {
+            "success": true,
+            "post_id": "b3KJXhr-xIw",
+            "url": "https://www.youtube.com/watch?v=b3KJXhr-xIw",
+            "youtube_upload_status": "uploaded",
+            "youtube_processing_status": "processing",
+            "video_was_transcoded": false,
+            "changes": [],
+            "prevalidation_metadata": {
+              "width": 1080,
+              "height": 1920,
+              "fps": 24.0,
+              "duration": 15.75,
+              "container": "mov,mp4,m4a,3gp,3g2,mj2",
+              "video_codec": "h264",
+              "audio_codec": "aac"
+            },
+            "status": "completed",
+            "attempts": 1
+          }
+        },
+        "usage": {
+          "count": 4,
+          "limit": -1,
+          "last_reset": "2026-12-11T15:58:21.743399"
+        },
+        "request_id": "0c911331d6684489bc9a55518fcf1656",
+        "job_id": "4b73d7a5250b4e3b868251a9bb3d4926",
+        "status": "completed"
+      }
+    }
+  ]
 }
