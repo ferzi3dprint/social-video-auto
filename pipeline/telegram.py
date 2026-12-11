@@ -30,6 +30,14 @@ def send_preview(mp4, vid, script):
                       files={"video": fh}, timeout=300).raise_for_status()
 
 
+def send_audio(path, caption=""):
+    if not enabled():
+        return
+    with open(path, "rb") as fh:
+        requests.post(_api("sendAudio"), data={"chat_id": os.environ["TELEGRAM_CHAT_ID"], "caption": caption[:1024]},
+                      files={"audio": fh}, timeout=120).raise_for_status()
+
+
 def send_text(text):
     if not enabled():
         return

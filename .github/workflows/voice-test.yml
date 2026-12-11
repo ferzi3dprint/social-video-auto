@@ -1,0 +1,28 @@
+# HANGPRÓBA: egy mondatot felolvas a sorozat hangján, és elküldi a Telegram-botra.
+name: voice-test
+on:
+  workflow_dispatch:
+    inputs:
+      series: { description: "Sorozat", default: "nagyi_mesei" }
+      text: { description: "Szöveg", default: "Hát honnan tudnám, én sosem mértem! Egy kis liszt, amennyit felvesz." }
+  push:
+    branches: [main]
+    paths: [".github/workflows/voice-test.yml"]
+jobs:
+  voice:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: sudo apt-get update && sudo apt-get install -y espeak-ng ffmpeg
+      - run: pip install -r requirements.txt
+      - run: |
+          mkdir -p voices && cd voices
+          base=https://huggingface.co/rhasspy/piper-voices/resolve/main/hu/hu_HU/anna/medium
+          curl -sLO $base/hu_HU-anna-medium.onnx && curl -sLO $base/hu_HU-anna-medium.onnx.json
+      - run: python -m pipeline.main voice-test --series "${{ github.event.inputs.series || 'nagyi_mesei' }}" --text "${{ github.event.inputs.text || 'Hát honnan tudnám, én sosem mértem! Egy kis liszt, amennyit felvesz.' }}"
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}

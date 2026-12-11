@@ -200,15 +200,30 @@ def publish_next(cfg):
     _save(st)
 
 
+def voice_test(cfg, series_id, text):
+    """Hangpróba: a sorozat hangján felolvassa a szöveget, és elküldi Telegramra."""
+    series = cfg["series"][series_id]
+    os.makedirs(os.path.join(ROOT, "output"), exist_ok=True)
+    out = os.path.join(ROOT, "output", "hangproba.wav")
+    words, dur = tts.synthesize(text, out, cfg, series)
+    mp3 = out.replace(".wav", ".mp3")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", out, "-b:a", "192k", mp3], check=True)
+    used = "ElevenLabs" if os.path.exists(out.replace(".wav", ".mp3")) and tts.LAST_PROVIDER == "elevenlabs" else tts.LAST_PROVIDER
+    print(f"hangpróba: {used}, {dur:.1f} s")
+    telegram.send_audio(mp3, f"🎙 Hangpróba – {series['title']} ({used})")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["make", "prepare", "render", "finish", "approve", "publish-next"])
+    ap.add_argument("cmd", choices=["make", "prepare", "render", "finish", "approve", "publish-next", "voice-test"])
     ap.add_argument("--brief")
     ap.add_argument("--id")
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--end", type=int, default=-1)
     ap.add_argument("--res")
     ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--series", default="nagyi_mesei")
+    ap.add_argument("--text", default="Hát honnan tudnám, én sosem mértem! Egy kis liszt, amennyit felvesz.")
     a = ap.parse_args()
     cfg = load_cfg()
     if a.cmd == "make":
@@ -230,6 +245,8 @@ def main():
         approve(cfg)
     elif a.cmd == "publish-next":
         publish_next(cfg)
+    elif a.cmd == "voice-test":
+        voice_test(cfg, a.series, a.text)
 
 
 if __name__ == "__main__":

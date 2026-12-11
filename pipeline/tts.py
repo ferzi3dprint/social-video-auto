@@ -12,6 +12,8 @@ import wave
 import numpy as np
 import requests
 
+LAST_PROVIDER = ""
+
 
 def _wav_duration(path):
     with wave.open(path) as w:
@@ -87,6 +89,8 @@ def synthesize(text, out_wav, cfg, series):
     # ElevenLabs akkor megy, ha van kulcs és hang-ID; a próbaüzem csak a posztolást tiltja, a hangot nem
     if provider == "elevenlabs" and not (os.getenv("ELEVENLABS_API_KEY") and series.get("voice_id")):
         provider = vc.get("fallback", "espeak")
+    global LAST_PROVIDER
+    LAST_PROVIDER = provider
     try:
         if provider == "elevenlabs":
             words = _elevenlabs(text, out_wav, series["voice_id"], vc["elevenlabs_model"])
@@ -95,6 +99,11 @@ def synthesize(text, out_wav, cfg, series):
         else:
             words = _espeak(text, out_wav)
     except Exception as e:  # ha a fő szolgáltatás hibázik, ne álljon le a napi poszt
-        print(f"[tts] {provider} hiba: {e} -> fallback: {vc.get('fallback')}")
-        words = _espeak(text, out_wav)
+        print(f"[tts] {provider} hiba: {e} -> fallback")
+        fb = vc.get("fallback", "espeak")
+        LAST_PROVIDER = f"{fb} (az {provider} hibázott: {str(e)[:120]})"
+        try:
+            words = _piper(text, out_wav, vc["piper_voice"]) if fb == "piper" and provider != "piper" else _espeak(text, out_wav)
+        except Exception:
+            words = _espeak(text, out_wav)
     return words, _wav_duration(out_wav)
