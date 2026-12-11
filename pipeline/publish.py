@@ -27,6 +27,8 @@ def post_video(mp4, script, series, cfg):
         "youtube_title": (first_line[:95] + " #shorts")[:100],
         "youtube_description": caption[:4900],
     }
+    if series.get("facebook_page_id"):
+        payload["facebook_page_id"] = series["facebook_page_id"]   # a Nagyi Meséi HU oldalra, ne a személyes profilra
     if cfg["publish"].get("ai_label"):
         # Upload-Post ezt minden platform saját AI-jelölésére leképezi (TikTok is_aigc, Instagram AI info, YouTube)
         payload["is_ai_generated"] = "true"
