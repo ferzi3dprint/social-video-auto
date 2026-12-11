@@ -3,6 +3,14 @@
   "series": "nagyi_mesei",
   "order": "100_nagyi_hook_final.yaml-b",
   "file": "nagyi-hook-final-fnmw8.mp4",
-  "state": "awaiting_approval",
-  "voice_id": "fNmw8sukfGuvWVOp33Ge"
+  "state": "posted",
+  "voice_id": "fNmw8sukfGuvWVOp33Ge",
+  "result": {
+    "success": true,
+    "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=8ab9dc2490284925ada5bbc65ef26913. Docs: https://docs.upload-post.com/api/upload-status",
+    "request_id": "8ab9dc2490284925ada5bbc65ef26913",
+    "total_platforms": 3,
+    "job_id": "3c83079d066c49bdb15eecc45e84e864"
+  },
+  "posted_at": "2026-12-11 18:50"
 }
