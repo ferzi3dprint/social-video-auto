@@ -1,0 +1,38 @@
+{
+  "voiceover": "Tudod, mi vész el a legkönnyebben? A történeteim. Ha senki nem kérdez, én sem mesélek. Ez a kis könyv minden nap feltesz nekem egy kérdést, én csak válaszolok, ti pedig bármikor visszahallgathatjátok. Rendeld elő a Nagyi meséi dobozt!\n",
+  "beats": [
+    {
+      "say": "Tudod, mi vész el a legkönnyebben?",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "say": "A történeteim. Ha senki nem kérdez, én sem mesélek.",
+      "shot": "wide",
+      "action": "shrug"
+    },
+    {
+      "say": "Ez a kis könyv minden nap feltesz nekem egy kérdést,",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "say": "én csak válaszolok, ti pedig bármikor visszahallgathatjátok.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "say": "Rendeld elő a Nagyi meséi dobozt!",
+      "shot": "wide",
+      "action": "wave"
+    }
+  ],
+  "caption": "Nagyi minden nap mesél egy kicsit – a Nagyi meséi doboz kérdez, ő válaszol, a család pedig örökre megőrzi. 💛 Előrendelés a bioban!\n",
+  "hashtags": [
+    "#nagyimesei",
+    "#nagymama",
+    "#csaladitortenetek",
+    "#emlekek",
+    "#ajandekotlet"
+  ]
+}
