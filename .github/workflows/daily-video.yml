@@ -9,12 +9,12 @@ permissions:
   actions: write
 
 on:
-  push:
-    branches: [main]
-    paths: ["briefs/queue/*.yaml"]   # új témák feltöltése elindítja a gyártást
+  # push:   # IDEIGLENESEN SZÜNETEL – díszletek átdolgozása
+  #   branches: [main]
+  #   paths: ["briefs/queue/*.yaml"]
   workflow_dispatch:
-  schedule:
-    - cron: "15 */3 * * *"   # biztonsági háló: ha megállt (pl. elfogyott a hangkeret), 3 órán belül folytatja
+  # schedule:   # IDEIGLENESEN SZÜNETEL – díszletek átdolgozása
+  #   - cron: "15 */3 * * *"   # biztonsági háló: ha megállt (pl. elfogyott a hangkeret), 3 órán belül folytatja
 
 concurrency:
   group: produce
