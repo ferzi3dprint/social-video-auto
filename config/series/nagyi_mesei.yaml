@@ -1,0 +1,12 @@
+id: nagyi_mesei
+title: Nagyi meséi
+upload_post_user: nagyimeseihu
+hashtags_count: 5
+character: grandma
+set: cozy_room
+palette: warm
+voice_id: ''
+tone: meleg, nosztalgikus, de lendületes; a felnőtt gyerekeknek szól
+cta: Rendeld elő a Nagyi meséi dobozt!
+schedule:
+- '18:30'

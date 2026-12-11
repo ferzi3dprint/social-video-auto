@@ -12,7 +12,10 @@ API = "https://api.upload-post.com/api/upload"
 
 
 def post_video(mp4, script, series, cfg):
-    caption = script["caption"].strip() + "\n\n" + " ".join(script["hashtags"])
+    caption = script["caption"].strip()
+    if series.get("satire_label"):
+        caption += "\n\n" + series["satire_label"]
+    caption += "\n\n" + " ".join(script["hashtags"])
     payload = {
         "user": series.get("upload_post_user", ""),
         "title": caption[:2200],

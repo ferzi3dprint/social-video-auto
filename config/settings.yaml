@@ -46,40 +46,5 @@ schedule:
   # Budapesti idő szerint; a GitHub workflow cronja UTC-ben van megadva
   slots: ["11:30", "18:30"]
 
-# ---------------------------------------------------------------
-#  Sorozatok – minden brief ezek egyikére hivatkozik
-# ---------------------------------------------------------------
-series:
-  nagyi_mesei:
-    title: "Nagyi meséi"
-    upload_post_user: nagyimeseihu
-    hashtags_count: 5            # mindig pontosan 5 hashtag
-    character: grandma
-    set: cozy_room
-    palette: warm
-    voice_id: ""                 # ElevenLabs hang ID (később)
-    tone: "meleg, nosztalgikus, de lendületes; a felnőtt gyerekeknek szól"
-    cta: "Rendeld elő a Nagyi meséi dobozt!"
-
-  karikatura:
-    title: "Karikatúra-sorozat"
-    upload_post_user: ""
-    hashtags_count: 5
-    character: grandma            # később saját karakter
-    set: studio
-    palette: bold
-    voice_id: ""
-    tone: "humoros, gyors, csattanós"
-    cta: ""
-
-  termekbemutato:
-    title: "Termékbemutató"
-    upload_post_user: ""
-    hashtags_count: 5
-    character: none
-    set: product_turntable
-    product_model: assets/product.glb   # ide jön a saját modelled (GLB/OBJ/STL)
-    palette: clean
-    voice_id: ""
-    tone: "prémium, magabiztos"
-    cta: ""
+# Sorozatok: config/series/<sorozat>.yaml – minden sorozat külön fájl
+# (karakter, díszlet, hang, hangnem, fiók, hashtagek, időzítés).

@@ -29,6 +29,10 @@ TAIL = 0.7    # utolsó kép kitartása (s)
 
 def load_cfg():
     cfg = yaml.safe_load(open(os.path.join(ROOT, "config/settings.yaml"), encoding="utf-8"))
+    cfg["series"] = {}
+    for f in sorted(glob.glob(os.path.join(ROOT, "config/series/*.yaml"))):
+        ser = yaml.safe_load(open(f, encoding="utf-8"))
+        cfg["series"][ser["id"]] = ser
     if os.getenv("DRY_RUN"):
         cfg["dry_run"] = os.getenv("DRY_RUN") == "1"
     return cfg

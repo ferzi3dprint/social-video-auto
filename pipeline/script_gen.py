@@ -54,8 +54,13 @@ def generate(brief: dict, series: dict, cfg: dict) -> dict:
             raise RuntimeError("Offline módban a brief fájlnak tartalmaznia kell a 'script' részt")
         return _validate(dict(brief["script"]), n_tags)
 
+    rules = ""
+    if series.get("satire_label"):
+        rules = ("\nSZABÁLY: szatíra, csak a megadott kitalált szereplőkkel. Valós, létező személy, párt vagy cég "
+                 "nevét ne írd le, és senkinek ne adj a szájába mondatot. A téma lehet közéleti jelenség.\n"
+                 "Szereplők: " + "; ".join(c["role"] for c in series.get("cast", {}).values()))
     user = (
-        f"Sorozat: {series['title']}\nHangnem: {series.get('tone', '')}\n"
+        f"Sorozat: {series['title']}\nHangnem: {series.get('tone', '')}{rules}\n"
         f"Felhívás a végén (ha van): {series.get('cta', '')}\n\nBrief:\n{brief['brief']}"
     )
     r = requests.post(

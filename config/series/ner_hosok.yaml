@@ -1,0 +1,27 @@
+id: ner_hosok
+title: "NER Hősök"
+# Szatíra KITALÁLT típusfigurákkal. Valós, megnevezett személy nem szerepelhet,
+# és senkinek nem adunk a szájába kitalált mondatot. Minden poszt "szatíra" jelölést kap.
+satire_label: "Szatíra – a szereplők kitaláltak."
+upload_post_user: ""
+hashtags_count: 5
+character_set: figurine
+cast:
+  kazmer:
+    role: "Kázmér, a mindig nyerő vállalkozó – minden pályázatot megnyer, mindig meglepődik rajta"
+    look: {suit: "#2F3B52", shirt: "#F3EBDD", tie: "#C9A54A", skin: "#E8B48E", hair: "#3B2A22"}
+  jozsi:
+    role: "Átlag Józsi – a néző szemével csodálkozik, száraz megjegyzésekkel"
+    look: {jacket: "#6B7F5A", shirt: "#D8CBB0", skin: "#E3AE88", hair: "#8C7A66"}
+  elemer:
+    role: "Elemér polgármester – mindenhova stadiont tervez"
+    look: {suit: "#5A3E36", shirt: "#FFFFFF", sash: "#B8524E", skin: "#E8B48E", hair: "#BDB5AA"}
+  nora:
+    role: "Narratíva Nóra – kommunikációs igazgató, mindent megmagyaráz"
+    look: {blazer: "#7A2E3A", shirt: "#F3EBDD", skin: "#F0C29E", hair: "#C9A54A"}
+set: office_desk
+palette: bold
+voice_id: ""
+tone: "csípős, abszurd, gyors poénok; jelenséget figuráz ki, nem konkrét embert"
+cta: ""
+schedule: []
