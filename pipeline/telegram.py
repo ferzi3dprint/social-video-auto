@@ -51,7 +51,11 @@ def decisions():
         return {}
     r = requests.get(_api("getUpdates"), params={"timeout": 0}, timeout=60)
     out = {}
-    for u in r.json().get("result", []):
+    res = r.json().get("result", [])
+    print(f"[telegram] {len(res)} frissítés:", [list(u.keys())[1] if len(u) > 1 else "?" for u in res][-15:])
+    for u in res:
+        if "callback_query" in u:
+            print("[telegram] gomb:", u["callback_query"].get("data"), u["callback_query"].get("message", {}).get("chat", {}).get("id"))
         cq = u.get("callback_query")
         if cq and str(cq.get("message", {}).get("chat", {}).get("id")) == str(os.environ["TELEGRAM_CHAT_ID"]):
             dec, _, vid = (cq.get("data") or "").partition(":")
