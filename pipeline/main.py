@@ -54,7 +54,9 @@ def workdir(vid):
 
 def prepare(brief_path, cfg):
     brief = yaml.safe_load(open(brief_path, encoding="utf-8"))
-    series = cfg["series"][brief["series"]]
+    series = dict(cfg["series"][brief["series"]])
+    if brief.get("voice_id"):          # briefenként felülírható hang (pl. hangok összehasonlítása)
+        series["voice_id"] = brief["voice_id"]
     vid = brief["id"]
     wd = workdir(vid)
     print(f"[1/5] Forgatókönyv: {vid}")
