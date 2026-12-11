@@ -8,7 +8,6 @@ on:
   schedule:
     - cron: "30 11 * * *"   # 12:30 Budapest (télen UTC+1; nyári időszámításkor 13:30 lenne)
     - cron: "30 17 * * *"   # 18:30 Budapest
-    - cron: "30 20 11 12 *" # egyszeri extra: 2026.12.11. 21:30 – az első éles videóhoz (utána törölhető)
   workflow_dispatch:
 
 concurrency:

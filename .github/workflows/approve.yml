@@ -24,6 +24,8 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python -m pipeline.main approve
         env:
+          GH_TOKEN: ${{ github.token }}
+          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       - run: |

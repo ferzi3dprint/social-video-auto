@@ -182,6 +182,10 @@ def approve(cfg):
                 telegram.send_text(f"👍 {st['id']} bekerült a sorba ({waiting}. a posztolásra várók között)."
                                    if st["state"] == "approved" else f"🗑 {st['id']} kimarad.")
             _save(st)
+    # egyszeri kivétel: adott napig a jóváhagyott videó azonnal kimegy, nem várja a 12:30 / 18:30-at
+    until = str(cfg["publish"].get("immediate_until", ""))
+    if until and time.strftime("%Y-%m-%d") <= until and any(s["state"] == "approved" for s in _statuses()):
+        publish_next(cfg)
 
 
 def publish_next(cfg):
