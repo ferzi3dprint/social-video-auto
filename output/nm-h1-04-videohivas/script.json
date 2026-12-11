@@ -1,0 +1,44 @@
+{
+  "hook_text": "HALLOTOK? HALLOTOK?!",
+  "beats": [
+    {
+      "speaker": "nagyi",
+      "say": "Hallotok? Látjátok a homlokomat?",
+      "shot": "prop",
+      "action": "point_prop"
+    },
+    {
+      "speaker": "papa",
+      "say": "Mama, tíz perce csak a homlokod látszik.",
+      "shot": "close",
+      "action": "shrug"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Na, ezért mesélek inkább a könyvnek.",
+      "shot": "close",
+      "action": "laugh"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Egy gomb, és mesélek. A gyerekek vasárnap meghallgatják.",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "papa",
+      "say": "És még a homlokodat sem kell látniuk.",
+      "shot": "close",
+      "action": "nod"
+    }
+  ],
+  "caption": "Tíz perc videóhívás, csak a homlok látszott. 😂 A könyvnél egy gomb, és nagyi mesél.",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagymama",
+    "#család",
+    "#videóhívás",
+    "#nagyiéstechnika"
+  ],
+  "voiceover": "Hallotok? Látjátok a homlokomat? Mama, tíz perce csak a homlokod látszik. Na, ezért mesélek inkább a könyvnek. Egy gomb, és mesélek. A gyerekek vasárnap meghallgatják. És még a homlokodat sem kell látniuk."
+}
