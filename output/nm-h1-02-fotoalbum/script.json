@@ -1,0 +1,44 @@
+{
+  "hook_text": "KI EZ A FIÚ, NAGYI?",
+  "beats": [
+    {
+      "speaker": "lili",
+      "say": "Mama, ki ez a fiú a régi fotón?",
+      "shot": "prop",
+      "action": "point_prop"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Ó, az egy nagyon hosszú történet.",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "lili",
+      "say": "Akkor beírom a családi oldalra: ki volt az első szerelmed?",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Ha a könyv megkérdezi, elmesélem. Az egészet.",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "lili",
+      "say": "Ezt az egész család hallani akarja!",
+      "shot": "close",
+      "action": "laugh"
+    }
+  ],
+  "caption": "Ki az a fiú a régi fotón? 👀 Lili beírta a kérdést, a könyv majd megkérdezi, nagyi elmeséli.",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagymama",
+    "#család",
+    "#régifotók",
+    "#emlékek"
+  ],
+  "voiceover": "Mama, ki ez a fiú a régi fotón? Ó, az egy nagyon hosszú történet. Akkor beírom a családi oldalra: ki volt az első szerelmed? Ha a könyv megkérdezi, elmesélem. Az egészet. Ezt az egész család hallani akarja!"
+}
