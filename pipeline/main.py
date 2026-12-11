@@ -240,6 +240,45 @@ def _save(st):
     json.dump(st, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2, default=str)
 
 
+HU_DAYS = ["hétfő", "kedd", "szerda", "csütörtök", "péntek", "szombat", "vasárnap"]
+HU_MONTHS = ["jan.", "febr.", "márc.", "ápr.", "máj.", "jún.", "júl.", "aug.", "szept.", "okt.", "nov.", "dec."]
+
+
+def _now_bp():
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    return datetime.now(ZoneInfo("Europe/Budapest"))
+
+
+def next_slots(cfg, n):
+    """A következő n posztolási időpont (budapesti idő)."""
+    from datetime import timedelta
+    now = _now_bp()
+    slots = [tuple(map(int, x.split(":"))) for x in cfg["schedule"]["slots"]]
+    out, day = [], now.replace(second=0, microsecond=0)
+    while len(out) < n:
+        for h, m in slots:
+            t = day.replace(hour=h, minute=m)
+            if t > now + timedelta(minutes=2):
+                out.append(t)
+        day = (day + timedelta(days=1)).replace(hour=0, minute=0)
+    return out[:n]
+
+
+def fmt_slot(t):
+    today = _now_bp().date()
+    rel = {0: "ma", 1: "holnap"}.get((t.date() - today).days)
+    if rel:
+        return f"{rel} ({HU_MONTHS[t.month - 1]} {t.day}., {HU_DAYS[t.weekday()]}) {t:%H:%M}"
+    return f"{HU_DAYS[t.weekday()]} ({HU_MONTHS[t.month - 1]} {t.day}.) {t:%H:%M}"
+
+
+def _approved_queue():
+    """Jóváhagyott, még ki nem tett videók a jóváhagyás sorrendjében."""
+    q = [x for x in _statuses() if x["state"] == "approved"]
+    return sorted(q, key=lambda x: (x.get("approved_at", ""), x.get("order", "")))
+
+
 def approve(cfg):
     """Telegram /ok és /no döntések -> approved / rejected (a posztolás a publish-next dolga)."""
     dec = telegram.decisions()
@@ -247,11 +286,21 @@ def approve(cfg):
         if st["state"] == "awaiting_approval" and st["id"] in dec:
             st["state"] = "approved" if dec[st["id"]] == "ok" else "rejected"
             print(f"{st['id']}: {st['state']}")
-            if telegram.enabled():
-                waiting = sum(1 for x in _statuses() if x["state"] == "approved") + (st["state"] == "approved")
-                telegram.send_text(f"👍 {st['id']} bekerült a sorba ({waiting}. a posztolásra várók között)."
-                                   if st["state"] == "approved" else f"🗑 {st['id']} kimarad.")
+            if telegram.enabled() and st["state"] == "rejected":
+                telegram.send_text(f"🗑 {st['id']} kimarad, nem kerül ki.")
+            if st["state"] == "approved":
+                st["approved_at"] = time.strftime("%Y-%m-%d %H:%M")
             _save(st)
+            st["_path"] = None
+            if st["state"] == "approved" and telegram.enabled():
+                queue = _approved_queue()
+                pos = next((i for i, x in enumerate(queue) if x["id"] == st["id"]), len(queue) - 1)
+                when = next_slots(cfg, pos + 1)[pos]
+                ser = cfg["series"][st["series"]]
+                plats = ", ".join(p.capitalize() if p != "tiktok" else "TikTok" for p in (ser.get("platforms") or cfg["publish"]["platforms"]))
+                telegram.send_text(f"👍 Sorba állítva: {st['id']}\n🗓 Posztolás: {fmt_slot(when)}\n📲 {plats}\n"
+                                   f"({pos + 1}. a sorban)")
+            continue
     # egyszeri kivétel: adott napig a jóváhagyott videó azonnal kimegy, nem várja a 12:30 / 18:30-at
     until = str(cfg["publish"].get("immediate_until", ""))
     if until and time.strftime("%Y-%m-%d") <= until and any(s["state"] == "approved" for s in _statuses()):
@@ -260,7 +309,17 @@ def approve(cfg):
 
 def publish_next(cfg):
     """A soron következő jóváhagyott videót posztolja (a 'videos' release-ből tölti le)."""
-    ready = [s for s in _statuses() if s["state"] == "approved"]
+    # dupla posztolás ellen: ha az elmúlt 45 percben már ment ki videó, most nem posztol
+    from datetime import datetime
+    last = max((x.get("posted_at", "") for x in _statuses() if x["state"].startswith("posted")), default="")
+    if last:
+        try:
+            if (datetime.utcnow() - datetime.strptime(last, "%Y-%m-%d %H:%M")).total_seconds() < 45 * 60:
+                print(f"Az utolsó poszt {last} UTC volt, most kihagyom (dupla indítás).")
+                return
+        except ValueError:
+            pass
+    ready = _approved_queue()
     if not ready:
         print("Nincs jóváhagyott, még ki nem tett videó.")
         if telegram.enabled():
