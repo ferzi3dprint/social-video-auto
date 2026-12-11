@@ -8,7 +8,7 @@ import math
 import bpy
 from mathutils import Vector
 
-from scene import box, cyl, empty, hexc, mat, sphere, smoothstep, lerp, build_book
+from scene import box, cyl, empty, hexc, mat, sphere, smoothstep, lerp
 
 S_FIG = 0.12
 
@@ -84,12 +84,113 @@ def build_nagyi_table():
     area("rim2", (-0.4, 0.4, 0.3), (0, 0, 0.12), 25, (1, 0.7, 0.45), 0.2)
     area("fill", (0.6, -0.5, 0.2), (0, 0, 0.1), 3, (0.7, 0.8, 1), 0.6)
 
-    book = build_book({"accent": "#E8A33D"} | {k: "#000000" for k in
-                      ("wall", "wall2", "floor", "chair", "cardigan", "blouse", "skin", "hair", "bg")})
-    book.scale = (0.55, 0.55, 0.55)
-    book.location = (0.115, 0.03, 0.09)
-    book.rotation_euler = (math.radians(-6), 0, math.radians(-28))
+    book = RealBook()
+    book.root.scale = (0.55, 0.55, 0.55)
+    book.root.location = (0.12, 0.03, 0.0)
+    book.root.rotation_euler = (0, 0, math.radians(-14))
     return book
+
+
+# ----------------------------------------------------------------- a valódi Nagyi meséi könyv, figura-stílusban
+ASSETS = __import__("os").path.join(__import__("os").path.dirname(__import__("os").path.abspath(__file__)), "..", "..", "assets")
+
+
+def _img_mat(name, path, emit=0.0):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    b = nt.nodes["Principled BSDF"]
+    tex = nt.nodes.new("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(path)
+    nt.links.new(tex.outputs["Color"], b.inputs["Base Color"])
+    b.inputs["Roughness"].default_value = 0.6
+    if emit:
+        nt.links.new(tex.outputs["Color"], b.inputs["Emission Color"])
+        b.inputs["Emission Strength"].default_value = emit
+    return m
+
+
+class RealBook:
+    """Álló könyv: zsálya borító népi virágmintával és belenyomott címmel; kinyitva bal oldalt csontszínű lap
+    fotóablakkal, jobb oldalt krém panel kijelzővel, nagy kerek gombbal és világító fénygyűrűvel."""
+    W, D, H, T = 0.22, 0.06, 0.30, 0.01   # szélesség, mélység, magasság, fedélvastagság
+
+    def __init__(self, title="Nagyi meséi", cover="#8FA58A", motif="#F1E7D3", accent="#D6A645"):
+        W, D, H, T = self.W, self.D, self.H, self.T
+        m_cover = mat("bk_cover", hexc(cover), 0.8)
+        m_motif = mat("bk_motif", hexc(motif), 0.75)
+        m_bone = mat("bk_bone", hexc("#EFE6D6"), 0.7)
+        m_cream = mat("bk_cream", hexc("#F1E7D3"), 0.7)
+        m_screen = mat("bk_screen", hexc("#15181C"), 0.15)
+        m_btn = mat("bk_btn", hexc(cover), 0.45)
+        self.m_ring = mat("bk_ring", hexc("#FFE3B0"), 0.3, emit=0.0)
+        self.m_text = mat("bk_scrtext", hexc("#F1E7D3"), 0.4, emit=0.0)
+        self.root = empty("RealBook", (0, 0, 0))
+        R = self.root
+        # könyvtest (hátlap + lapél), előlapja a krém panel
+        box("bk_body", (0, 0.0, H / 2), (W, D, H), m_cover, 0.008, R)
+        box("bk_pages", (0.004, -D / 2 + 0.002, H / 2), (W - 0.018, 0.006, H - 0.02), m_cream, 0.003, R)
+        # kijelző (felső rész) – szöveg bekapcsoláskor világít
+        box("bk_screen", (0.004, -D / 2 - 0.0015, H * 0.7), (0.14, 0.004, 0.085), m_screen, 0.004, R)
+        bpy.ops.object.text_add(location=(0, 0, 0), rotation=(math.pi / 2, 0, 0))
+        tx = bpy.context.object
+        tx.data.body = title
+        tx.data.align_x = "CENTER"
+        tx.data.align_y = "CENTER"
+        tx.data.size = 0.022
+        tx.data.materials.append(self.m_text)
+        tx.parent = R
+        tx.location = (0.004, -D / 2 - 0.0042, H * 0.7)
+        # nagy kerek gomb + fénygyűrű (alsó rész)
+        cyl("bk_button", (0.004, -D / 2 - 0.006, H * 0.32), 0.042, 0.012, m_btn, (math.pi / 2, 0, 0), R, 48)
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.05, minor_radius=0.0045, location=(0, 0, 0),
+                                         rotation=(math.pi / 2, 0, 0))
+        rg = bpy.context.object
+        rg.data.materials.append(self.m_ring)
+        bpy.ops.object.shade_smooth()
+        rg.parent = R
+        rg.location = (0.004, -D / 2 - 0.003, H * 0.32)
+        # fedél: zsanér a bal élen, a fedél +X felé nyúlik
+        self.hinge = empty("bk_hinge", (-W / 2, -D / 2 - T / 2 - 0.001, 0), R)
+        Hn = self.hinge
+        box("bk_coverboard", (W / 2, 0, H / 2), (W, T, H + 0.004), m_cover, 0.004, Hn)
+        # belső oldal: csontszín + fotóablak (10×15 arány)
+        box("bk_inner", (W / 2, T / 2 + 0.0008, H / 2), (W - 0.016, 0.0016, H - 0.016), m_bone, 0.002, Hn)
+        box("bk_photo", (W / 2, T / 2 + 0.0018, H * 0.55), (0.1, 0.0012, 0.15),
+            _img_mat("bk_photo", __import__("os").path.join(ASSETS, "book_photo.png")), 0, Hn)
+        bpy.context.object.rotation_euler = (0, 0, math.pi)   # a kép a fedél belső oldaláról nézve álljon jól
+        # külső oldal: belenyomott cím + népi virágminta
+        bpy.ops.object.text_add(location=(0, 0, 0), rotation=(math.pi / 2, 0, 0))
+        ct = bpy.context.object
+        ct.data.body = title
+        ct.data.align_x = "CENTER"
+        ct.data.size = 0.026
+        ct.data.extrude = 0.0008
+        ct.data.materials.append(m_motif)
+        ct.parent = Hn
+        ct.location = (W / 2, -T / 2 - 0.0006, H * 0.8)
+        m_acc = mat("bk_acc", hexc(accent), 0.6)
+        cx, cz = W / 2, H * 0.45
+        for i in range(8):        # virág szirmai
+            a = i / 8 * 2 * math.pi
+            p = sphere(f"bk_petal{i}", (cx + 0.028 * math.cos(a), -T / 2 - 0.0008, cz + 0.028 * math.sin(a)),
+                       (0.012, 0.0015, 0.02), m_motif, Hn, 16)
+            p.rotation_euler = (0, -a + math.pi / 2, 0)
+        sphere("bk_center", (cx, -T / 2 - 0.001, cz), (0.012, 0.002, 0.012), m_acc, Hn, 16)
+        for sd in (-1, 1):        # levelek
+            lf = sphere(f"bk_leaf{sd}", (cx + 0.05 * sd, -T / 2 - 0.0008, cz - 0.045), (0.018, 0.0015, 0.008), m_acc, Hn, 12)
+            lf.rotation_euler = (0, 0.6 * sd, 0)
+        for i in range(10):       # pöttyös keret
+            sphere(f"bk_dot{i}", (0.03 + i * 0.0178, -T / 2 - 0.0008, H * 0.2), (0.003, 0.001, 0.003), m_motif, Hn, 8)
+
+    def animate(self, open_k, t):
+        """open_k: 0 = csukva, 1 = nyitva. Nyitáskor bekapcsol a kijelző és felizzik a gyűrű."""
+        e = open_k * open_k * (3 - 2 * open_k)
+        self.hinge.rotation_euler = (0, 0, math.radians(-118) * e)
+        on = max(0.0, (open_k - 0.6) / 0.4)
+        self.m_ring.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = \
+            on * (6 + 2.5 * math.sin(t * 4))
+        self.m_text.node_tree.nodes["Principled BSDF"].inputs["Emission Strength"].default_value = on * 3
 
 
 # ----------------------------------------------------------------- figura: nagyi
@@ -107,7 +208,7 @@ class FigGrandma:
         glint = mat("fglint", (1, 1, 1), 0.1, emit=4)
         glass = mat("fgl", hexc("#8A5A34"), 0.3, metal=0.4)
         cheek = mat("fck", hexc("#E58C7E"), 0.6)
-        self.root = empty("FigRoot", (0, 0, 0))
+        self.root = empty("FigRoot", (-0.05, 0, 0))
         self.root.rotation_euler = (0, 0, math.radians(-18))
         R = self.root
         for sd in (-1, 1):
@@ -197,8 +298,8 @@ class FigGrandma:
 
 # kamera-beállítások figura-léptékben: (kamera, cél, lencse, fókusz)
 SHOTS = {
-    "wide":    ((0.0, -0.5, 0.17),   (0.0, 0.1, 0.09),   32, (0.0, -0.01, 0.13)),
-    "close":   ((-0.015, -0.3, 0.165), (-0.025, 0.0, 0.148), 50, (-0.015, -0.03, 0.155)),
-    "product": ((0.16, -0.36, 0.13), (0.09, 0.03, 0.1),  42, (0.11, 0.0, 0.11)),
-    "low":     ((0.12, -0.34, 0.035), (0.0, 0.0, 0.13),  28, (0.0, -0.02, 0.13)),
+    "wide":    ((0.02, -0.5, 0.17),   (0.03, 0.1, 0.09),   32, (0.0, -0.02, 0.13)),
+    "close":   ((-0.065, -0.3, 0.165), (-0.075, 0.0, 0.148), 50, (-0.065, -0.03, 0.155)),
+    "product": ((0.1, -0.4, 0.14),    (0.1, 0.0, 0.09),    40, (0.09, -0.03, 0.1)),
+    "low":     ((0.07, -0.34, 0.035), (-0.05, 0.0, 0.13),  28, (-0.05, -0.02, 0.13)),
 }

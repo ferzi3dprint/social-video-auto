@@ -390,7 +390,8 @@ def main():
     if fig:
         import figurine
         sc.render.use_freestyle = False
-        figurine.build_nagyi_table()
+        rbook = figurine.build_nagyi_table()
+        open_from = next((bb["start"] for bb in plan["beats"] if bb["action"] == "show_product"), None)
         cam, tgt = setup_camera()
         focus = empty("Focus", (0, 0, 0.13))
         cam.data.dof.focus_object = focus
@@ -443,6 +444,8 @@ def main():
         if fig:
             focus.location = Vector(fp)
             g.animate(b["action"], k, t, local, mouth[min(f, len(mouth) - 1)])
+            ok = 0.0 if open_from is None else min(1.0, max(0.0, (t - open_from - 0.1) / 0.9))
+            rbook.animate(ok, t)
 
         if g and not fig:
             mo = mouth[min(f, len(mouth) - 1)]
