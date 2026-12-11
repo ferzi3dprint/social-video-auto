@@ -99,8 +99,17 @@ def synthesize(text, out_wav, cfg, series):
         try:
             words = _elevenlabs(text, out_wav, series["voice_id"], vc["elevenlabs_model"])
         except requests.HTTPError as e:
-            body = e.response.text[:300] if e.response is not None else ""
-            raise VoiceError(f"ElevenLabs hiba ({e.response.status_code if e.response is not None else '?'}): {body}")
+            code = e.response.status_code if e.response is not None else 0
+            body = e.response.text[:400] if e.response is not None else ""
+            if code == 402 or "quota" in body or "credits" in body:
+                why = "elfogyott a keret vagy fizetős csomag kell (elevenlabs.io/app/subscription)"
+            elif code == 401:
+                why = "a kulcs hibás vagy hiányzik a Text to Speech jogosultság (elevenlabs.io/app/settings/api-keys)"
+            elif code == 404:
+                why = "nem található a hang – a Voice ID rossz, vagy a hang nincs hozzáadva a fiókhoz"
+            else:
+                why = f"ismeretlen hiba ({code})"
+            raise VoiceError(f"ElevenLabs: {why}.")
         except Exception as e:
             raise VoiceError(f"ElevenLabs hiba: {e}")
         return words, _wav_duration(out_wav)
