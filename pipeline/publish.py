@@ -16,14 +16,20 @@ def post_video(mp4, script, series, cfg):
     if series.get("satire_label"):
         caption += "\n\n" + series["satire_label"]
     caption += "\n\n" + " ".join(script["hashtags"])
+    platforms = series.get("platforms") or cfg["publish"]["platforms"]
+    first_line = script["caption"].strip().split("\n")[0]
     payload = {
         "user": series.get("upload_post_user", ""),
         "title": caption[:2200],
-        "platform[]": cfg["publish"]["platforms"],
+        "platform[]": platforms,
+        "media_type": "REELS",          # Instagram: Reels
+        "share_to_feed": "true",
+        "youtube_title": (first_line[:95] + " #shorts")[:100],
+        "youtube_description": caption[:4900],
     }
     if cfg["publish"].get("ai_label"):
-        # TikTok: AI-generált tartalom jelölése; Meta oldalon a felirat is jelzi
-        payload["is_aigc"] = "true"  # paraméternév az Upload-Post doksi szerint ellenőrizendő
+        # Upload-Post ezt minden platform saját AI-jelölésére leképezi (TikTok is_aigc, Instagram AI info, YouTube)
+        payload["is_ai_generated"] = "true"
     if cfg.get("dry_run") or not os.getenv("UPLOAD_POST_API_KEY"):
         print("[publish] PRÓBAÜZEM – nem posztolok. Ezt küldeném:")
         print(json.dumps({**payload, "video": os.path.basename(mp4)}, ensure_ascii=False, indent=2))

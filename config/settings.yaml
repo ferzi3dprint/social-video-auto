@@ -4,7 +4,7 @@
 # ---------------------------------------------------------------
 
 # Próbaüzem: true = nem hív fizetős API-t, nem posztol, csak legyártja a videót.
-dry_run: true
+dry_run: false
 
 # Jóváhagyás: true = a kész videó Telegramra megy, és csak "/ok <id>" után posztol.
 require_approval: true

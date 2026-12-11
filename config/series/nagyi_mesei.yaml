@@ -1,6 +1,6 @@
 id: nagyi_mesei
 title: Nagyi meséi
-upload_post_user: nagyimeseihu
+upload_post_user: default
 hashtags_count: 5
 character: grandma
 set: nagyi_table
@@ -35,3 +35,7 @@ used_topics:
 - 'Ebéd: mindenki „itt van”, de senki nem figyel, amikor nagyi mesélne'
 - 'Valentin-nap: papa szerint „Minek az? 52 éve vagyunk együtt.”'
 - 'Szilveszter: fogadalmak helyett idén valami más'
+platforms:
+- instagram
+- facebook
+- tiktok
