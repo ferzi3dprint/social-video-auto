@@ -41,7 +41,6 @@ publish:
   provider: upload-post
   platforms: [instagram, facebook, tiktok, youtube]
   ai_label: true
-  immediate_until: "2026-12-11"   # eddig a napig jóváhagyás után azonnal posztol (első éles videó)        # AI-generált tartalom jelölése (TikTok/Meta szabály)
 
 schedule:
   # Budapesti idő szerint; a GitHub workflow cronja UTC-ben van megadva
