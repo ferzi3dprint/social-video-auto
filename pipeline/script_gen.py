@@ -79,6 +79,11 @@ def generate(brief: dict, series: dict, cfg: dict) -> dict:
         rules = ("\nSZABÁLY: szatíra, csak a megadott kitalált szereplőkkel. Valós, létező személy, párt vagy cég "
                  "nevét ne írd le, és senkinek ne adj a szájába mondatot. A téma lehet közéleti jelenség.\n"
                  "Szereplők: " + "; ".join(c["role"] for c in series.get("cast", {}).values()))
+    if series.get("cast") and not series.get("satire_label"):
+        rules += "\nSzereplők: " + "; ".join(c["role"] for c in series["cast"].values())
+    if series.get("used_topics"):
+        rules += ("\nEzek a témák már futottak (ugyanezt a poént ne ismételd, de a stílusuk a minta):\n- "
+                  + "\n- ".join(series["used_topics"]))
     user = (
         f"Sorozat: {series['title']}\nHangnem: {series.get('tone', '')}{rules}\n"
         f"Felhívás a végén (ha van): {series.get('cta', '')}\n\nBrief:\n{brief['brief']}"

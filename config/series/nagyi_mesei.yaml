@@ -6,8 +6,29 @@ character: grandma
 set: nagyi_table
 palette: warm
 voice_id: ''
-tone: meleg, nosztalgikus, de lendületes; a felnőtt gyerekeknek szól
+tone: meleg, humoros szituációs jelenet; kis csattanó, a végén a könyv a megoldás;
+  a felnőtt gyerekeknek szól
 cta: Rendeld elő a Nagyi meséi dobozt!
 schedule:
 - '18:30'
 character_set: figurine
+cast:
+  nagyi:
+    role: Nagyi – mesélne, de senki nem kérdezi; szerethető, kicsit csípős
+  papa:
+    role: Papa – morcos-vicces, nem kér GPS-t, „minek az?” típus
+  lili:
+    role: Lili, az unoka – kíváncsi, telefonos, riportot készít
+  bodri:
+    role: Bodri, a kutya – mindent hall, de nem adja tovább
+used_topics:
+- 'Messze (levél): nagyi levelet ír, a válasz csak egy 👍'
+- 'GPS: papa nem kér GPS-t, végül a tehéntől kérdez utat'
+- 'Anyák napja: virág helyett maradandó ajándék, a csoki két nap alatt elfogy'
+- 'Bodri: nagyi minden nap mesél, de csak a kutya hallgatja'
+- 'Riport: Lili riportot készít, nagyi csak annyit mond: „Nem is tudom…”'
+- 'Csomag: „Én nem rendeltem semmit!” – nincs jelszó, nincs app, mégis működik'
+- 'Első kérdés: vasárnap 9-kor kérdez a könyv, nagyi elpirul'
+- 'Ebéd: mindenki „itt van”, de senki nem figyel, amikor nagyi mesélne'
+- 'Valentin-nap: papa szerint „Minek az? 52 éve vagyunk együtt.”'
+- 'Szilveszter: fogadalmak helyett idén valami más'
