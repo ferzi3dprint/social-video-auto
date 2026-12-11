@@ -231,9 +231,55 @@ def voice_test(cfg, series_id, text):
     telegram.send_audio(mp3, f"🎙 Hangpróba – {series['title']} ({used})")
 
 
+def revoice(cfg, vid, voice_id):
+    """Gyors hangcsere: a kész videó képe marad, csak a hang lesz új (újrarenderelés nélkül).
+    Az új beszédet az eredeti beszéd időtartamára igazítja, így a felirat és a szájmozgás nagyjából stimmel."""
+    wd = workdir(vid)
+    src = os.path.join(wd, f"{vid}.mp4")
+    if not os.path.exists(src):
+        subprocess.run(["gh", "release", "download", "videos", "-p", f"{vid}.mp4", "-D", wd, "--clobber"], check=True)
+    script = json.load(open(os.path.join(wd, "script.json"), encoding="utf-8"))
+    st0 = json.load(open(os.path.join(wd, "status.json"), encoding="utf-8"))
+    series = dict(cfg["series"][st0["series"]], voice_id=voice_id)
+    # az eredeti beszéd eleje és vége (csendérzékeléssel)
+    det = subprocess.run(["ffmpeg", "-i", src, "-af", "silencedetect=n=-38dB:d=0.25", "-f", "null", "-"],
+                         capture_output=True, text=True).stderr
+    import re
+    dur = float(re.search(r"Duration: (\d+):(\d+):([\d.]+)", det).group(3)) + \
+        60 * float(re.search(r"Duration: (\d+):(\d+):([\d.]+)", det).group(2))
+    ends = [float(x) for x in re.findall(r"silence_end: ([\d.]+)", det)]
+    starts = [float(x) for x in re.findall(r"silence_start: ([\d.]+)", det)]
+    s0 = ends[0] if ends and (not starts or starts[0] < 0.05) else PAD
+    s1 = starts[-1] if starts and starts[-1] > s0 + 1 else dur - TAIL
+    new_raw = os.path.join(wd, "revoice_raw.wav")
+    tts.synthesize(script["voiceover"], new_raw, cfg, series)
+    trimmed = os.path.join(wd, "revoice_trim.wav")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", new_raw, "-af",
+                    "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+                    "silenceremove=start_periods=1:start_threshold=-45dB,areverse", trimmed], check=True)
+    l2 = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", trimmed],
+                              capture_output=True, text=True).stdout)
+    tempo = max(0.8, min(1.25, l2 / max(0.5, s1 - s0)))
+    new_id = f"{vid}-{voice_id[:5].lower()}"
+    nwd = workdir(new_id)
+    out = os.path.join(nwd, f"{new_id}.mp4")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", src, "-i", trimmed, "-filter_complex",
+                    f"[1:a]atempo={tempo:.4f},adelay={int(s0 * 1000)}:all=1,apad,loudnorm=I=-14:TP=-1.5[a]",
+                    "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                    "-t", f"{dur:.3f}", "-movflags", "+faststart", out], check=True)
+    print(f"hangcsere kész: {new_id} (tempó {tempo:.2f}, beszéd {s0:.2f}-{s1:.2f} s)")
+    json.dump(script, open(os.path.join(nwd, "script.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+    st = {"id": new_id, "series": st0["series"], "order": st0.get("order", vid) + "-b",
+          "file": f"{new_id}.mp4", "state": "awaiting_approval", "voice_id": voice_id}
+    json.dump(st, open(os.path.join(nwd, "status.json"), "w"), ensure_ascii=False, indent=2)
+    subprocess.run(["gh", "release", "upload", "videos", out, "--clobber"], check=True)
+    if telegram.enabled():
+        telegram.send_preview(out, new_id, script)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["make", "prepare", "render", "finish", "approve", "publish-next", "voice-test"])
+    ap.add_argument("cmd", choices=["make", "prepare", "render", "finish", "approve", "publish-next", "voice-test", "revoice"])
     ap.add_argument("--brief")
     ap.add_argument("--id")
     ap.add_argument("--start", type=int, default=0)
@@ -241,6 +287,7 @@ def main():
     ap.add_argument("--res")
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--series", default="nagyi_mesei")
+    ap.add_argument("--voice")
     ap.add_argument("--text", default="Hát honnan tudnám, én sosem mértem! Egy kis liszt, amennyit felvesz.")
     a = ap.parse_args()
     cfg = load_cfg()
@@ -263,6 +310,8 @@ def main():
         approve(cfg)
     elif a.cmd == "publish-next":
         publish_next(cfg)
+    elif a.cmd == "revoice":
+        revoice(cfg, a.id, a.voice)
     elif a.cmd == "voice-test":
         voice_test(cfg, a.series, a.text)
 

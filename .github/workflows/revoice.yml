@@ -1,0 +1,31 @@
+# GYORS HANGCSERE: egy kész videó képe marad, csak a hang cserélődik (újrarenderelés nélkül).
+name: revoice
+permissions:
+  contents: write
+on:
+  workflow_dispatch:
+    inputs:
+      id: { description: "Videó azonosító", required: true }
+      voice: { description: "ElevenLabs Voice ID", required: true }
+concurrency:
+  group: state
+  cancel-in-progress: false
+jobs:
+  revoice:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: for i in 1 2 3; do sudo apt-get update -q && sudo apt-get install -y -q --fix-missing ffmpeg && break; sleep 15; done
+      - run: pip install -r requirements.txt
+      - run: python -m pipeline.main revoice --id "${{ github.event.inputs.id }}" --voice "${{ github.event.inputs.voice }}"
+      - run: |
+          git config user.name "video-bot" && git config user.email "bot@users.noreply.github.com"
+          git add -A output/*/status.json output/*/script.json && git commit -m "Hangcsere: ${{ github.event.inputs.id }}" || true
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
