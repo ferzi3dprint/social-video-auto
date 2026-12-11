@@ -395,6 +395,7 @@ def main():
         cam, tgt = setup_camera()
         focus = empty("Focus", (0, 0, 0.13))
         cam.data.dof.focus_object = focus
+        cam.data.dof.aperture_fstop = 5.6   # a figura egésze éles, a háttér finoman mosott
         g = figurine.FigGrandma()
         book = None
         shots = figurine.SHOTS
@@ -442,10 +443,15 @@ def main():
         tgt.location = Vector(ct)
         cam.data.lens = lens
         if fig:
-            focus.location = Vector(fp)
             g.animate(b["action"], k, t, local, mouth[min(f, len(mouth) - 1)])
             ok = 0.0 if open_from is None else min(1.0, max(0.0, (t - open_from - 0.1) / 0.9))
             rbook.animate(ok, t)
+            bpy.context.view_layer.update()
+            # tűéles fókusz: mindig pontosan arra, akiről a kép szól (arc, vagy termék-shotnál a könyv)
+            if b["shot"] == "product":
+                focus.location = rbook.root.matrix_world @ Vector((0.004, -0.04, 0.2))
+            else:
+                focus.location = g.head.matrix_world.translation + Vector((0, -0.03, 0))
 
         if g and not fig:
             mo = mouth[min(f, len(mouth) - 1)]

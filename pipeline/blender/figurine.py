@@ -156,9 +156,13 @@ class RealBook:
         box("bk_coverboard", (W / 2, 0, H / 2), (W, T, H + 0.004), m_cover, 0.004, Hn)
         # belső oldal: csontszín + fotóablak (10×15 arány)
         box("bk_inner", (W / 2, T / 2 + 0.0008, H / 2), (W - 0.016, 0.0016, H - 0.016), m_bone, 0.002, Hn)
-        box("bk_photo", (W / 2, T / 2 + 0.0018, H * 0.55), (0.1, 0.0012, 0.15),
-            _img_mat("bk_photo", __import__("os").path.join(ASSETS, "book_photo.png")), 0, Hn)
-        bpy.context.object.rotation_euler = (0, 0, math.pi)   # a kép a fedél belső oldaláról nézve álljon jól
+        bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0), rotation=(math.pi / 2, 0, math.pi))
+        ph = bpy.context.object
+        ph.name = "bk_photo"
+        ph.scale = (0.1, 0.15, 1)
+        ph.data.materials.append(_img_mat("bk_photo", __import__("os").path.join(ASSETS, "book_photo.png")))
+        ph.parent = Hn
+        ph.location = (W / 2, T / 2 + 0.0019, H * 0.55)   # fotóablak, 10×15 arányban
         # külső oldal: belenyomott cím + népi virágminta
         bpy.ops.object.text_add(location=(0, 0, 0), rotation=(math.pi / 2, 0, 0))
         ct = bpy.context.object
