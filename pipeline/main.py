@@ -133,40 +133,72 @@ def finish(vid, cfg):
                           f"{wd}/{vid}.mp4", size=(w, h), music=music)
     print(f"    {mp4}")
 
-    print("[5/5] Kiadás")
-    status = {"id": vid, "series": plan["series"], "mp4": mp4, "state": "pending"}
-    if cfg.get("require_approval") and telegram.enabled():
+    print("[5/5] Előnézet")
+    brief_file = next((q for q in sorted(glob.glob(os.path.join(ROOT, "briefs/queue/*.yaml")))
+                       if yaml.safe_load(open(q, encoding="utf-8")).get("id") == vid), None)
+    status = {"id": vid, "series": plan["series"], "order": os.path.basename(brief_file or vid),
+              "file": f"{vid}.mp4", "state": "awaiting_approval"}
+    if not cfg.get("require_approval"):
+        status["state"] = "approved"
+    if telegram.enabled():
         telegram.send_preview(mp4, vid, script)
-        status["state"] = "awaiting_approval"
-    else:
-        status["result"] = publish.post_video(mp4, script, series, cfg)
-        status["state"] = "posted" if not cfg.get("dry_run") else "dry_run"
     json.dump(status, open(f"{wd}/status.json", "w"), ensure_ascii=False, indent=2, default=str)
-    for q in glob.glob(os.path.join(ROOT, "briefs/queue/*.yaml")):
-        if yaml.safe_load(open(q, encoding="utf-8")).get("id") == vid:
-            shutil.move(q, os.path.join(ROOT, "briefs/done", os.path.basename(q)))
+    if brief_file:
+        shutil.move(brief_file, os.path.join(ROOT, "briefs/done", os.path.basename(brief_file)))
     return status
 
 
+def _statuses():
+    out = []
+    for p in glob.glob(os.path.join(ROOT, "output/*/status.json")):
+        st = json.load(open(p, encoding="utf-8"))
+        st["_path"] = p
+        out.append(st)
+    return sorted(out, key=lambda s: s.get("order", s["id"]))
+
+
+def _save(st):
+    p = st.pop("_path")
+    json.dump(st, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=2, default=str)
+
+
 def approve(cfg):
+    """Telegram /ok és /no döntések -> approved / rejected (a posztolás a publish-next dolga)."""
     dec = telegram.decisions()
-    for st_path in glob.glob(os.path.join(ROOT, "output/*/status.json")):
-        st = json.load(open(st_path))
-        if st["state"] != "awaiting_approval" or st["id"] not in dec:
-            continue
-        if dec[st["id"]] == "ok":
-            script = json.load(open(os.path.join(os.path.dirname(st_path), "script.json"), encoding="utf-8"))
-            st["result"] = publish.post_video(st["mp4"], script, cfg["series"][st["series"]], cfg)
-            st["state"] = "posted"
-        else:
-            st["state"] = "rejected"
-        json.dump(st, open(st_path, "w"), ensure_ascii=False, indent=2, default=str)
-        print(f"{st['id']}: {st['state']}")
+    for st in _statuses():
+        if st["state"] == "awaiting_approval" and st["id"] in dec:
+            st["state"] = "approved" if dec[st["id"]] == "ok" else "rejected"
+            print(f"{st['id']}: {st['state']}")
+            _save(st)
+
+
+def publish_next(cfg):
+    """A soron következő jóváhagyott videót posztolja (a 'videos' release-ből tölti le)."""
+    ready = [s for s in _statuses() if s["state"] == "approved"]
+    if not ready:
+        print("Nincs jóváhagyott, még ki nem tett videó.")
+        if telegram.enabled():
+            telegram.send_text("⚠️ Most posztolás lett volna, de nincs jóváhagyott videó a sorban. (/ok <id>)")
+        return
+    st = ready[0]
+    wd = os.path.dirname(st["_path"])
+    mp4 = os.path.join(wd, st.get("file", f"{st['id']}.mp4"))
+    if not os.path.exists(mp4):
+        subprocess.run(["gh", "release", "download", "videos", "-p", os.path.basename(mp4), "-D", wd, "--clobber"],
+                       check=True)
+    script = json.load(open(os.path.join(wd, "script.json"), encoding="utf-8"))
+    st["result"] = publish.post_video(mp4, script, cfg["series"][st["series"]], cfg)
+    st["state"] = "posted" if not cfg.get("dry_run") else "posted_dry_run"
+    st["posted_at"] = time.strftime("%Y-%m-%d %H:%M")
+    print(f"{st['id']}: {st['state']}")
+    if telegram.enabled():
+        telegram.send_text(f"✅ Kint van: {st['id']}" + (" (próbaüzem, valójában nem posztolt)" if cfg.get("dry_run") else ""))
+    _save(st)
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["make", "prepare", "render", "finish", "approve"])
+    ap.add_argument("cmd", choices=["make", "prepare", "render", "finish", "approve", "publish-next"])
     ap.add_argument("--brief")
     ap.add_argument("--id")
     ap.add_argument("--start", type=int, default=0)
@@ -192,6 +224,8 @@ def main():
         finish(a.id, cfg)
     elif a.cmd == "approve":
         approve(cfg)
+    elif a.cmd == "publish-next":
+        publish_next(cfg)
 
 
 if __name__ == "__main__":

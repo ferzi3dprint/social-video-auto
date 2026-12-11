@@ -1,0 +1,30 @@
+# 12. TERMÉK – Nem tudod, mit kérdezz? – 36 szó
+id: nm-h1-12-kesz-kerdesek
+series: nagyi_mesei
+brief: TERMÉK – Nem tudod, mit kérdezz?
+script:
+  hook_type: ''
+  hook_text: NEM TUDOD, MIT KÉRDEZZ?
+  beats:
+  - say: 'Sokan mondják: jó ötlet, de mit kérdezzek a nagyitól?'
+    shot: close
+    action: lean_in
+  - say: A könyv már kész kérdésekkel érkezik.
+    shot: wide
+    action: talk
+  - say: Gyerekkor, szerelem, első munkahely, a legnagyobb csínytevés.
+    shot: product
+    action: show_product
+  - say: A családi oldalon kitörölhetitek, és írhattok mellé sajátot.
+    shot: low
+    action: point
+  - say: Az első reggel már kérdez is.
+    shot: close
+    action: wave
+  caption: Nem tudod, mit kérdezz a nagyitól? 🤔 A Nagyi meséi könyv kész kérdésekkel érkezik.
+  hashtags:
+  - '#nagyimesei'
+  - '#nagymama'
+  - '#kerdesek'
+  - '#ajandekotlet'
+  - '#csaladitortenetek'

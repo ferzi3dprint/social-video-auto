@@ -1,0 +1,30 @@
+# 4. Videóhívás – 41 szó
+id: nm-h1-04-videohivas
+series: nagyi_mesei
+brief: Videóhívás
+script:
+  hook_type: ''
+  hook_text: HALLOTOK? HALLOTOK?!
+  beats:
+  - say: Videóhívás. Tíz perce csak a homlokomat látják.
+    shot: close
+    action: lean_in
+  - say: Én meg kiabálok, hogy hallotok-e. Senki nem hall semmit.
+    shot: low
+    action: shrug
+  - say: 'Végül a fiam letette: majd hívlak, Mama.'
+    shot: wide
+    action: laugh
+  - say: A könyvnél nincs ilyen. Megnyomom a gombot, és mesélek.
+    shot: product
+    action: show_product
+  - say: Nincs kamera, nincs jelszó. Csak én és a történetem.
+    shot: close
+    action: talk
+  caption: Tíz perc videóhívás, csak a homlokom látszott. 😂 A könyvnél egy gomb, és mesélek.
+  hashtags:
+  - '#nagyimesei'
+  - '#nagymama'
+  - '#videohivas'
+  - '#nagyiestechnika'
+  - '#csaladitortenetek'

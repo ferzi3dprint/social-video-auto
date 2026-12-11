@@ -1,0 +1,30 @@
+# 5. Papa horgászik – 39 szó
+id: nm-h1-05-horgasz
+series: nagyi_mesei
+brief: Papa horgászik
+script:
+  hook_type: ''
+  hook_text: MINDEN ÉVBEN NAGYOBB LETT
+  beats:
+  - say: Papa harminc éve fogott egy pontyot.
+    shot: low
+    action: lean_in
+  - say: Először akkora volt, mint a tenyere. Tavaly már, mint egy kisbicikli.
+    shot: close
+    action: laugh
+  - say: Mindenki tudta, hogy füllent, de senki nem tudta bizonyítani.
+    shot: wide
+    action: shrug
+  - say: Idén a könyv megkérdezte tőle. Most már fel van véve.
+    shot: product
+    action: show_product
+  - say: Jövőre majd összehasonlítjuk.
+    shot: close
+    action: wave
+  caption: A hal minden évben nagyobb lett… 🎣 Most végre fel van véve, mekkora volt.
+  hashtags:
+  - '#nagyimesei'
+  - '#nagypapa'
+  - '#horgaszat'
+  - '#csaladihumor'
+  - '#csaladitortenetek'

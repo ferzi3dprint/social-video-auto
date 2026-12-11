@@ -1,0 +1,30 @@
+# 2. Fotóalbum – 37 szó
+id: nm-h1-02-fotoalbum
+series: nagyi_mesei
+brief: Fotóalbum
+script:
+  hook_type: ''
+  hook_text: KI EZ A FIÚ, NAGYI?
+  beats:
+  - say: Lili talált egy régi fotót egy ismeretlen fiatalemberrel.
+    shot: close
+    action: lean_in
+  - say: Én csak mosolyogtam. Az egy hosszú történet.
+    shot: low
+    action: shrug
+  - say: És persze pont akkor szóltak, hogy kész az ebéd.
+    shot: wide
+    action: talk
+  - say: Másnap reggel a könyv rákérdezett. Elmeséltem az egészet.
+    shot: product
+    action: show_product
+  - say: Lili azóta háromszor hallgatta vissza.
+    shot: close
+    action: laugh
+  caption: Ki az a fiú a régi fotón? 👀 Nagyi végre elmesélte, és a könyv felvette.
+  hashtags:
+  - '#nagyimesei'
+  - '#nagymama'
+  - '#regifotok'
+  - '#csaladitortenetek'
+  - '#emlekek'

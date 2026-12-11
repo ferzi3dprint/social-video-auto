@@ -1,0 +1,30 @@
+# 13. Első randi – 35 szó
+id: nm-h1-13-elso-randi
+series: nagyi_mesei
+brief: Első randi
+script:
+  hook_type: ''
+  hook_text: MOZI VAGY BÚCSÚ?
+  beats:
+  - say: A könyv megkérdezte papát, hol volt az első randink.
+    shot: close
+    action: lean_in
+  - say: Papa szerint a moziban. Szerintem a búcsúban.
+    shot: low
+    action: talk
+  - say: Fél évszázada vitatkozunk rajta.
+    shot: wide
+    action: shrug
+  - say: Most mindketten felvettük a saját verziónkat.
+    shot: product
+    action: show_product
+  - say: Az unokák majd eldöntik. Persze, hogy nekem van igazam.
+    shot: close
+    action: laugh
+  caption: Mozi vagy búcsú? 💕 Fél évszázada vitatkoznak, most mindkét verzió fel van véve.
+  hashtags:
+  - '#nagyimesei'
+  - '#nagyszulok'
+  - '#elsorandi'
+  - '#szerelem'
+  - '#csaladitortenetek'

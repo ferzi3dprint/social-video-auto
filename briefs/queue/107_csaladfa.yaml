@@ -1,0 +1,30 @@
+# 7. Családfa – 35 szó
+id: nm-h1-07-csaladfa
+series: nagyi_mesei
+brief: Családfa
+script:
+  hook_type: ''
+  hook_text: SENKI NEM TUDTA. ÉN IGEN.
+  beats:
+  - say: Lilinek családfát kellett rajzolnia az iskolába.
+    shot: close
+    action: lean_in
+  - say: Dédpapa testvéreinél elakadtak. Senki nem tudta a nevüket.
+    shot: low
+    action: shrug
+  - say: Felhívták a fél rokonságot. Engem senki.
+    shot: wide
+    action: laugh
+  - say: Aztán a könyv megkérdezte, kik voltak a testvéreid.
+    shot: product
+    action: show_product
+  - say: Hét nevet mondtam el. Lili ötöst kapott.
+    shot: close
+    action: talk
+  caption: A fél rokonságot felhívták, engem senki. 🌳 Pedig nagyi mind a hét testvér nevét tudja.
+  hashtags:
+  - '#nagyimesei'
+  - '#nagymama'
+  - '#csaladfa'
+  - '#iskola'
+  - '#csaladitortenetek'

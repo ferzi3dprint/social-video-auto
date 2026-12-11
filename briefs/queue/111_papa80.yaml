@@ -1,0 +1,30 @@
+# 11. Papa 80 lesz – 38 szó
+id: nm-h1-11-papa80
+series: nagyi_mesei
+brief: Papa 80 lesz
+script:
+  hook_type: ''
+  hook_text: MÁR MEGINT PULÓVER?
+  beats:
+  - say: Papa nyolcvan lett. Kapott négy pulóvert.
+    shot: close
+    action: lean_in
+  - say: Egy kockásat, egy csíkosat, és két ugyanolyan barnát.
+    shot: low
+    action: laugh
+  - say: Lili viszont egy könyvet hozott, ami kérdez.
+    shot: wide
+    action: talk
+  - say: Papa morgott, hogy minek az. Aztán három órán át mesélt.
+    shot: product
+    action: show_product
+  - say: A pulóverek azóta is a szekrényben vannak.
+    shot: close
+    action: wave
+  caption: Négy pulóver és egy könyv, ami kérdez. 🎂 Tippeld meg, melyik lett papa kedvence.
+  hashtags:
+  - '#nagyimesei'
+  - '#nagypapa'
+  - '#szuletesnap'
+  - '#ajandekotlet'
+  - '#csaladitortenetek'
