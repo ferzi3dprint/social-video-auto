@@ -5,7 +5,7 @@ hashtags_count: 5
 character: grandma
 set: nagyi_table
 palette: warm
-voice_id: JgQlYGzpXIS8wtMbmdFv
+voice_id: fNmw8sukfGuvWVOp33Ge
 tone: meleg, humoros szituációs jelenet; kis csattanó, a végén a könyv a megoldás;
   a felnőtt gyerekeknek szól
 cta: Rendeld elő a Nagyi meséi dobozt!
@@ -15,7 +15,7 @@ character_set: figurine
 cast:
   nagyi:
     role: Nagyi – mesélne, de senki nem kérdezi; szerethető, kicsit csípős
-    voice_id: JgQlYGzpXIS8wtMbmdFv
+    voice_id: fNmw8sukfGuvWVOp33Ge
   papa:
     role: Papa – morcos-vicces, nem kér GPS-t, „minek az?” típus
     voice_id: NOpBlnGInO9m6vDvFkFC
