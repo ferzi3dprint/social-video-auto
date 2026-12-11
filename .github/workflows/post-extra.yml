@@ -1,0 +1,30 @@
+# Egy már kint lévő videó kitétele további platformokra (pl. utólag YouTube-ra)
+name: post-extra
+permissions:
+  contents: write
+on:
+  workflow_dispatch:
+    inputs:
+      id: { description: "Videó azonosító", required: true }
+      platforms: { description: "Platformok vesszővel", default: "youtube" }
+concurrency:
+  group: state
+  cancel-in-progress: false
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r requirements.txt
+      - run: python -m pipeline.main post-extra --id "${{ github.event.inputs.id }}" --platforms "${{ github.event.inputs.platforms }}"
+      - run: |
+          git config user.name "video-bot" && git config user.email "bot@users.noreply.github.com"
+          git add -A output/*/status.json && git commit -m "Utólagos kitétel: ${{ github.event.inputs.id }}" || true
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

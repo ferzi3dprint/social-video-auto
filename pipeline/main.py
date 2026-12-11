@@ -345,9 +345,26 @@ def revoice(cfg, vid, voice_id):
         telegram.send_preview(out, new_id, script)
 
 
+def post_extra(cfg, vid, platforms):
+    """Egy már kint lévő videó utólagos kitétele további platformokra (pl. YouTube)."""
+    wd = workdir(vid)
+    st = json.load(open(os.path.join(wd, "status.json"), encoding="utf-8"))
+    mp4 = os.path.join(wd, st.get("file", f"{vid}.mp4"))
+    if not os.path.exists(mp4):
+        subprocess.run(["gh", "release", "download", "videos", "-p", os.path.basename(mp4), "-D", wd, "--clobber"], check=True)
+    script = json.load(open(os.path.join(wd, "script.json"), encoding="utf-8"))
+    series = dict(cfg["series"][st["series"]], platforms=platforms)
+    res = publish.post_video(mp4, script, series, cfg)
+    print(res)
+    st.setdefault("extra_posts", []).append({"platforms": platforms, "result": res})
+    json.dump(st, open(os.path.join(wd, "status.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2, default=str)
+    if telegram.enabled():
+        telegram.send_text(f"✅ {vid} kitéve ide is: {', '.join(platforms)}")
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["make", "prepare", "render", "finish", "approve", "publish-next", "voice-test", "revoice"])
+    ap.add_argument("cmd", choices=["make", "prepare", "render", "finish", "approve", "publish-next", "voice-test", "revoice", "post-extra"])
     ap.add_argument("--brief")
     ap.add_argument("--id")
     ap.add_argument("--start", type=int, default=0)
@@ -356,6 +373,7 @@ def main():
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--series", default="nagyi_mesei")
     ap.add_argument("--voice")
+    ap.add_argument("--platforms", default="youtube")
     ap.add_argument("--text", default="Hát honnan tudnám, én sosem mértem! Egy kis liszt, amennyit felvesz.")
     a = ap.parse_args()
     cfg = load_cfg()
@@ -378,6 +396,8 @@ def main():
         approve(cfg)
     elif a.cmd == "publish-next":
         publish_next(cfg)
+    elif a.cmd == "post-extra":
+        post_extra(cfg, a.id, a.platforms.split(","))
     elif a.cmd == "revoice":
         revoice(cfg, a.id, a.voice)
     elif a.cmd == "voice-test":
