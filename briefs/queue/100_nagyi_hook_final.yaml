@@ -1,0 +1,23 @@
+id: nagyi-hook-final
+series: nagyi_mesei
+brief: >
+  Erős hookkal induló videó: a nagyszülők történetei elvesznek, ha senki nem kérdez.
+  Nagyi felmutatja a Nagyi meséi könyvet, ami naponta kérdez, ő válaszol.
+  A család bármikor visszahallgathatja. Baráti CTA az előrendelésre.
+script:
+  hook_type: fájdalompont
+  hook_text: "EZT MAJD MEGBÁNOD"
+  voiceover: >
+    Egyszer majd megkérdeznéd. De már nem lesz kitől. Ezért mesélek most.
+    Ez a könyv minden nap feltesz egy kérdést, én csak válaszolok.
+    A hangom megmarad, ti bármikor visszahallgathatjátok. Kérdezz, amíg lehet!
+  beats:
+    - {say: "Egyszer majd megkérdeznéd.", shot: close, action: lean_in}
+    - {say: "De már nem lesz kitől.", shot: low, action: shrug}
+    - {say: "Ezért mesélek most.", shot: wide, action: talk}
+    - {say: "Ez a könyv minden nap feltesz egy kérdést, én csak válaszolok.", shot: product, action: show_product}
+    - {say: "A hangom megmarad, ti bármikor visszahallgathatjátok.", shot: close, action: talk}
+    - {say: "Kérdezz, amíg lehet!", shot: wide, action: wave}
+  caption: >
+    Egyszer majd megkérdeznéd… de már nem lesz kitől. 💛 A Nagyi meséi könyv minden nap kérdez, nagyi válaszol, a hangja megmarad.
+  hashtags: ["#nagyimesei", "#nagymama", "#csaladitortenetek", "#emlekek", "#karacsonyiajandek"]

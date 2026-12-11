@@ -67,11 +67,12 @@ def _split_balanced(words, n):
 
 
 def write_ass(chunks, path, w, h, title=None, hook_text=None, hook_end=2.8):
-    safe_l, safe_r = int(w * 0.08), int(w * 0.14)       # jobb oldalt ikonsáv
+    # pontosan középre: azonos bal/jobb margó; a szélesség a jobb oldali ikonsáv miatt szűkebb
+    safe_l = safe_r = int(w * 0.14)
     max_w = w - safe_l - safe_r
-    cap_size = int(h * 0.05)
-    outline = max(3, cap_size // 9)
-    cap_margin_v = int(h * 0.30)                         # alsó 25% + ráhagyás
+    cap_size = int(h * 0.036)                            # kisebb, visszafogott felirat
+    outline = max(2, cap_size // 14)
+    cap_margin_v = int(h * 0.19)                         # alul, de a TikTok/Reels leírás-sáv fölött
     hook_size = int(h * 0.06)
     hook_margin_v = int(h * 0.17)                        # felső 15% alatt
     head = f"""[Script Info]
@@ -83,7 +84,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{FONT_NAME},{cap_size},&H00FFFFFF,&H0000D7FF,&H00201010,&H64000000,-1,0,0,0,100,100,0,0,1,{outline},2,2,{safe_l},{safe_r},{cap_margin_v},1
+Style: Cap,{FONT_NAME},{cap_size},&H00FFFFFF,&H0000D7FF,&H00201010,&H96000000,-1,0,0,0,100,100,0,0,1,{outline},1,2,{safe_l},{safe_r},{cap_margin_v},1
 Style: Hook,{FONT_NAME},{hook_size},&H00FFFFFF,&H00FFFFFF,&H00201010,&H00000000,-1,0,0,0,100,100,0,0,3,{max(10, hook_size // 4)},0,8,{safe_l},{safe_r},{hook_margin_v},1
 Style: Title,{FONT_NAME},{int(cap_size * 0.6)},&H00FFFFFF,&H00FFFFFF,&H00201010,&H64000000,-1,0,0,0,100,100,1,0,1,{max(2, outline // 2)},1,8,{safe_l},{safe_r},{int(h * 0.11)},1
 
@@ -96,9 +97,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
             s = hook_end - 0.2   # a hook alatt a nagy szöveg beszél, ne legyen kettő
             if e <= s + 0.2:
                 continue
-        rows, size = fit_text(text.upper(), max_w, cap_size, int(cap_size * 0.6), outline)
-        rows[-1] = _highlight_last(rows[-1])
-        body = (rf"{{\fs{size}\fscx85\fscy85\t(0,80,\fscx100\fscy100)}}" + r"\N".join(rows))
+        rows, size = fit_text(text, max_w, cap_size, int(cap_size * 0.6), outline)
+        body = rf"{{\fs{size}\fad(60,60)}}" + r"\N".join(rows)
         lines.append(f"Dialogue: 0,{_ass_time(s)},{_ass_time(e)},Cap,,0,0,0,,{body}")
     if hook_text:
         rows, size = fit_text(hook_text.upper(), max_w - hook_size // 2, hook_size, int(hook_size * 0.55),
