@@ -8,9 +8,9 @@ permissions:
 
 on:
   schedule:
-    - cron: "30 9 * * 1-5"    # hétköznap 10:30 Budapest (télen UTC+1) – ~11:00-re kész
-    - cron: "0 16 * * 1-5"    # hétköznap 17:00 Budapest – ~18:00-ra kész
-    # heti 10 videó = a heti 10 egyeztetett téma
+    - cron: "30 9 * * *"      # minden nap 10:30 Budapest (télen UTC+1) – ~11:00-re kész
+    - cron: "0 16 * * *"      # minden nap 17:00 Budapest – ~18:00-ra kész
+    # heti 14 videó = a heti 14 egyeztetett téma
   workflow_dispatch:
     inputs:
       dry_run:
