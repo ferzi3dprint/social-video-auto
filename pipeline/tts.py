@@ -84,7 +84,8 @@ def _espeak(text, out_wav):
 def synthesize(text, out_wav, cfg, series):
     vc = cfg["voice"]
     provider = vc["provider"]
-    if cfg.get("dry_run") and provider == "elevenlabs":
+    # ElevenLabs akkor megy, ha van kulcs és hang-ID; a próbaüzem csak a posztolást tiltja, a hangot nem
+    if provider == "elevenlabs" and not (os.getenv("ELEVENLABS_API_KEY") and series.get("voice_id")):
         provider = vc.get("fallback", "espeak")
     try:
         if provider == "elevenlabs":
