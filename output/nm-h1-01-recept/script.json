@@ -1,0 +1,50 @@
+{
+  "hook_text": "SOHA NEM LESZ UGYANOLYAN",
+  "beats": [
+    {
+      "speaker": "lili",
+      "say": "Mama, mennyi liszt kell a pogácsába?",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Hát, amennyit felvesz, kincsem.",
+      "shot": "close",
+      "action": "shrug"
+    },
+    {
+      "speaker": "lili",
+      "say": "Ezt mondd el a könyvnek is, lépésről lépésre!",
+      "shot": "prop",
+      "action": "point_prop"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Rendben. Holnap reggel megkérdezi, és elmesélem.",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "lili",
+      "say": "Én meg beírom a következőt: mi a mákos kalácsod titka?",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Na, azt már nem adom ilyen könnyen!",
+      "shot": "close",
+      "action": "laugh"
+    }
+  ],
+  "caption": "„Egy kis liszt, amennyit felvesz…” 😅 A pogácsa titka most a könyvbe kerül – és Lili már a következő receptre kíváncsi.",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagymama",
+    "#család",
+    "#pogácsa",
+    "#nagymamareceptje"
+  ],
+  "voiceover": "Mama, mennyi liszt kell a pogácsába? Hát, amennyit felvesz, kincsem. Ezt mondd el a könyvnek is, lépésről lépésre! Rendben. Holnap reggel megkérdezi, és elmesélem. Én meg beírom a következőt: mi a mákos kalácsod titka? Na, azt már nem adom ilyen könnyen!"
+}
