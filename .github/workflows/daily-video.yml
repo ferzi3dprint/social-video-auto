@@ -8,10 +8,9 @@ permissions:
 
 on:
   schedule:
-    - cron: "30 10 * * *"   # 11:30 Budapest (télen UTC+1)
-    - cron: "30 17 * * *"   # 18:30 Budapest
-  push:
-    paths: ["briefs/queue/*.yaml"]   # új brief feltöltése azonnal elindít egy gyártást
+    - cron: "30 9 * * 1-5"    # hétköznap 10:30 Budapest (télen UTC+1) – ~11:00-re kész
+    - cron: "0 16 * * 1-5"    # hétköznap 17:00 Budapest – ~18:00-ra kész
+    # heti 10 videó = a heti 10 egyeztetett téma
   workflow_dispatch:
     inputs:
       dry_run:
