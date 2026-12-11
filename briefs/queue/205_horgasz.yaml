@@ -1,4 +1,4 @@
-# 5. Papa horgászik – szereplők: nagyi, papa – 33 szó
+# 5. Papa horgászik – szereplők: nagyi, papa – 36 szó
 id: nm-h1-05-horgasz
 series: nagyi_mesei
 brief: Papa horgászik
@@ -21,15 +21,15 @@ script:
     shot: close
     action: shrug
   - speaker: papa
-    say: Na de most már fel van véve!
+    say: Akkor mondjuk el a könyvnek, ott majd kiderül!
     shot: close
     action: lean_in
   - speaker: nagyi
-    say: A könyv megkérdezte, és papa mindent elmesélt.
+    say: Felvesszük, és jövőre visszahallgatjuk, mekkora volt.
     shot: product
     action: show_product
   - speaker: nagyi
-    say: Jövőre majd összehasonlítjuk.
+    say: Kíváncsi vagyok, addig mennyit nő még.
     shot: close
     action: laugh
   caption: A hal minden évben nagyobb lett… 🎣 Most végre fel van véve, mekkora volt.

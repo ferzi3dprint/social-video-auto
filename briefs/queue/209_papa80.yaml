@@ -1,4 +1,4 @@
-# 9. Papa 80 lesz – szereplők: nagyi, papa, lili – 26 szó
+# 9. Papa 80 lesz – szereplők: nagyi, papa, lili – 33 szó
 id: nm-h1-09-papa80
 series: nagyi_mesei
 brief: Papa 80 lesz
@@ -17,10 +17,6 @@ script:
     say: Nyolcvan éves lettem, és kaptam négy pulóvert.
     shot: prop
     action: shrug
-  - speaker: nagyi
-    say: Kettő ugyanolyan barna.
-    shot: close
-    action: laugh
   - speaker: lili
     say: Papa, én egy könyvet hoztam, ami kérdez!
     shot: close
@@ -33,7 +29,11 @@ script:
     say: Aztán három órán át mesélt bele.
     shot: product
     action: show_product
-  caption: Négy pulóver és egy könyv, ami kérdez. 🎂 Tippeld meg, melyik lett papa kedvence!
+  - speaker: lili
+    say: 'Holnap jön a következő kérdés: milyen volt az első autód?'
+    shot: close
+    action: laugh
+  caption: 'Négy pulóver és egy könyv, ami kérdez. 🎂 Holnap jön a következő kérdés: milyen volt papa első autója?'
   hashtags:
   - '#nagyimeséi'
   - '#nagypapa'

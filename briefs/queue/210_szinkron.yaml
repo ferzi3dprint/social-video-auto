@@ -1,4 +1,4 @@
-# 10. TERMÉK – vasárnapi szinkron – szereplők: nagyi, anya – 33 szó
+# 10. TERMÉK – szereplők: nagyi, anya – 36 szó
 id: nm-h1-10-szinkron
 series: nagyi_mesei
 brief: TERMÉK – vasárnapi szinkron
@@ -29,7 +29,7 @@ script:
     shot: product
     action: show_product
   - speaker: anya
-    say: Wifi és jelszó nélkül.
+    say: Lili már alig várja, hogy meghallgassa őket.
     shot: close
     action: nod
   - speaker: nagyi

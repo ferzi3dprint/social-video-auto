@@ -1,4 +1,4 @@
-# 8. Altatódal – szereplők: nagyi, lili – 33 szó
+# 8. Altatódal – szereplők: nagyi, lili – 36 szó
 id: nm-h1-08-altatodal
 series: nagyi_mesei
 brief: Altatódal
@@ -24,15 +24,15 @@ script:
     say: De csak halkan, mert a kistestvéred alszik.
     shot: prop
     action: nod
-  - speaker: nagyi
-    say: A könyv most felveszi, így megmarad.
-    shot: product
-    action: show_product
   - speaker: lili
-    say: És egyszer az én babám is hallja majd!
+    say: Énekeld el a könyvnek is, hogy megmaradjon!
     shot: close
     action: talk
-  caption: 'Nagyi altatója megmarad: évek múlva a dédunoka is ezt hallgatja. 🌙'
+  - speaker: nagyi
+    say: Megnyomom a gombot. Így egyszer a te babád is hallja.
+    shot: product
+    action: show_product
+  caption: 'Nagyi altatója a könyvbe került: évek múlva a dédunoka is ezt hallgatja. 🌙'
   hashtags:
   - '#nagyimeséi'
   - '#nagymama'

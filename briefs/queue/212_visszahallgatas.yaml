@@ -1,4 +1,4 @@
-# 12. TERMÉK – esti visszahallgatás – szereplők: nagyi, anya – 29 szó
+# 12. TERMÉK – szereplők: nagyi, anya – 35 szó
 id: nm-h1-12-visszahallgatas
 series: nagyi_mesei
 brief: TERMÉK – esti visszahallgatás
@@ -28,8 +28,12 @@ script:
     say: Mert eddig senki nem kérdezte.
     shot: close
     action: shrug
+  - speaker: anya
+    say: Akkor most beírok még ötven kérdést!
+    shot: close
+    action: talk
   - speaker: nagyi
-    say: A könyv kérdezett. Én csak válaszoltam.
+    say: Jöhetnek. A könyv majd sorban felteszi.
     shot: product
     action: show_product
   caption: Este visszahallgatta anyja meséjét, és ezt még sosem hallotta. 🎧

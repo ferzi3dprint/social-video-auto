@@ -1,4 +1,4 @@
-# 14. Karácsonyi bejgli – szereplők: nagyi, lili – 32 szó
+# 14. Karácsonyi bejgli – szereplők: nagyi, lili – 31 szó
 id: nm-h1-14-bejgli
 series: nagyi_mesei
 brief: Karácsonyi bejgli
@@ -30,14 +30,10 @@ script:
     shot: product
     action: show_product
   - speaker: lili
-    say: És mi az?
+    say: Akkor vasárnap visszahallgatom, és jövőre én sütöm!
     shot: close
     action: laugh
-  - speaker: nagyi
-    say: Kérdezd meg a saját nagyidat!
-    shot: close
-    action: wave
-  caption: Negyven évig titok volt a bejgli titkos összetevője. 🎄 Idén a könyv kérdezte meg.
+  caption: Negyven évig titok volt a bejgli titkos összetevője. 🎄 Idén a könyv kérdezte meg – jövőre már Lili süti.
   hashtags:
   - '#nagyimeséi'
   - '#nagymama'

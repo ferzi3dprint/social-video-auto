@@ -1,4 +1,4 @@
-# 7. Nyaralás – szereplők: nagyi, papa – 35 szó
+# 7. Nyaralás – szereplők: nagyi, papa – 40 szó
 id: nm-h1-07-nyaralas
 series: nagyi_mesei
 brief: Nyaralás
@@ -13,11 +13,11 @@ script:
   hook_text: ŐK GÖRÖGORSZÁGBAN, MI ITTHON
   beats:
   - speaker: nagyi
-    say: Képeslap jött Görögországból. Ők nyaralnak, mi itthon vagyunk.
+    say: Képeslap jött Görögországból. Ők nyaralnak, mi itthon.
     shot: prop
     action: point_prop
   - speaker: nagyi
-    say: 'Reggel a könyv megkérdezte: hova vitt el papa először?'
+    say: 'De a könyv reggel megkérdezte: hova vitt el papa először?'
     shot: product
     action: show_product
   - speaker: papa
@@ -25,11 +25,11 @@ script:
     shot: close
     action: laugh
   - speaker: nagyi
-    say: Mégis az volt a legszebb nyár.
+    say: Mégis az volt a legszebb nyár. Most már fel is van véve.
     shot: close
     action: talk
   - speaker: papa
-    say: Most már a gyerekek is meghallgathatják.
+    say: Vasárnap a gyerekek is meghallgatják.
     shot: close
     action: nod
   caption: Ők Görögországban, nagyiék itthon. ☀️ De a könyv megkérdezte, és jött a beázott sátor története.

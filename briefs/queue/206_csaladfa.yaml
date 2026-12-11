@@ -1,4 +1,4 @@
-# 6. Családfa – szereplők: nagyi, lili – 28 szó
+# 6. Családfa – szereplők: nagyi, lili – 33 szó
 id: nm-h1-06-csaladfa
 series: nagyi_mesei
 brief: Családfa
@@ -21,15 +21,15 @@ script:
     shot: close
     action: think
   - speaker: lili
-    say: Heten?! Senki nem tudta a nevüket!
+    say: Heten?! Mondd el a könyvnek mind a hét nevet!
     shot: close
     action: lean_in
   - speaker: nagyi
-    say: Mert senki nem kérdezte. A könyv viszont megkérdezte.
+    say: Rendben, és mindegyikről egy történetet is.
     shot: product
     action: show_product
   - speaker: lili
-    say: Ötöst fogok kapni!
+    say: Így a jövő évi házim is megvan!
     shot: close
     action: laugh
   caption: A fél rokonságot felhívták, nagyit senki. 🌳 Pedig ő mind a hét testvér nevét tudja.

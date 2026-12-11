@@ -1,4 +1,4 @@
-# 4. Videóhívás – szereplők: nagyi, papa – 30 szó
+# 4. Videóhívás – szereplők: nagyi, papa – 32 szó
 id: nm-h1-04-videohivas
 series: nagyi_mesei
 brief: Videóhívás
@@ -21,15 +21,15 @@ script:
     shot: close
     action: shrug
   - speaker: nagyi
-    say: Na, ezért szeretem a könyvet.
+    say: Na, ezért mesélek inkább a könyvnek.
     shot: close
     action: laugh
   - speaker: nagyi
-    say: Egy gomb, és mesélek. Nincs kamera, nincs jelszó.
+    say: Egy gomb, és mesélek. A gyerekek vasárnap meghallgatják.
     shot: product
     action: show_product
   - speaker: papa
-    say: Erre még én is képes vagyok.
+    say: És még a homlokodat sem kell látniuk.
     shot: close
     action: nod
   caption: Tíz perc videóhívás, csak a homlok látszott. 😂 A könyvnél egy gomb, és nagyi mesél.

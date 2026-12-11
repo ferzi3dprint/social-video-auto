@@ -29,7 +29,7 @@ script:
     shot: prop
     action: point_prop
   - speaker: nagyi
-    say: Most mindketten felvettük. Majd az unokák eldöntik.
+    say: Mindkét verziót felvettük. Majd az unokák eldöntik.
     shot: close
     action: laugh
   caption: Mozi vagy búcsú? 💕 Fél évszázada vitatkoznak, most mindkét verzió fel van véve.

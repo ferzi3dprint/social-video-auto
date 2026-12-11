@@ -1,4 +1,4 @@
-# 13. TERMÉK – kész kérdések – szereplők: nagyi, apa – 33 szó
+# 13. TERMÉK – szereplők: nagyi, apa – 36 szó
 id: nm-h1-13-kesz-kerdesek
 series: nagyi_mesei
 brief: TERMÉK – kész kérdések
@@ -25,11 +25,11 @@ script:
     shot: close
     action: talk
   - speaker: apa
-    say: És én is írhatok hozzá?
+    say: 'Akkor beírom: milyen csínyemről nem tudtok?'
     shot: close
     action: lean_in
   - speaker: nagyi
-    say: Persze. A családi oldalon bármit hozzáírhatsz.
+    say: Na, arra a könyv is nagyon kíváncsi lesz.
     shot: product
     action: show_product
   caption: Nem tudod, mit kérdezz a szüleidtől? 🤔 A Nagyi meséi könyv kész kérdésekkel érkezik.
