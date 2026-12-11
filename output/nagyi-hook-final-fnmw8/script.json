@@ -1,0 +1,45 @@
+{
+  "hook_type": "fájdalompont",
+  "hook_text": "EZT MAJD MEGBÁNOD",
+  "voiceover": "Egyszer majd megkérdeznéd. De már nem lesz kitől. Ezért mesélek most. Ez a könyv minden nap feltesz egy kérdést, én csak válaszolok. A hangom megmarad, ti bármikor visszahallgathatjátok. Kérdezz, amíg lehet!\n",
+  "beats": [
+    {
+      "say": "Egyszer majd megkérdeznéd.",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "say": "De már nem lesz kitől.",
+      "shot": "low",
+      "action": "shrug"
+    },
+    {
+      "say": "Ezért mesélek most.",
+      "shot": "wide",
+      "action": "talk"
+    },
+    {
+      "say": "Ez a könyv minden nap feltesz egy kérdést, én csak válaszolok.",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "say": "A hangom megmarad, ti bármikor visszahallgathatjátok.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "say": "Kérdezz, amíg lehet!",
+      "shot": "wide",
+      "action": "wave"
+    }
+  ],
+  "caption": "Egyszer majd megkérdeznéd… de már nem lesz kitől. 💛 A Nagyi meséi könyv minden nap kérdez, nagyi válaszol, a hangja megmarad.\n",
+  "hashtags": [
+    "#nagyimesei",
+    "#nagymama",
+    "#csaladitortenetek",
+    "#emlekek",
+    "#karacsonyiajandek"
+  ]
+}
