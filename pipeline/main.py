@@ -63,7 +63,15 @@ def prepare(brief_path, cfg):
 
     print("[2/5] Hang")
     raw = f"{wd}/voice_raw.wav"
-    words, dur = tts.synthesize(script["voiceover"], raw, cfg, series)
+    try:
+        words, dur = tts.synthesize(script["voiceover"], raw, cfg, series)
+    except tts.VoiceError as e:
+        msg = (f"⛔️ A gyártás megállt ({vid}): {e}\n\nHa elfogyott az ElevenLabs-keret, töltsd fel. "
+               "Utána a rendszer 3 órán belül magától folytatja (vagy szólj, és azonnal indítom).")
+        print(msg)
+        if telegram.enabled():
+            telegram.send_text(msg)
+        sys.exit(1)
     voice = f"{wd}/voice.wav"
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af",
                     f"adelay={int(PAD * 1000)}:all=1,apad=pad_dur={TAIL}", voice], check=True)
@@ -205,7 +213,11 @@ def voice_test(cfg, series_id, text):
     series = cfg["series"][series_id]
     os.makedirs(os.path.join(ROOT, "output"), exist_ok=True)
     out = os.path.join(ROOT, "output", "hangproba.wav")
-    words, dur = tts.synthesize(text, out, cfg, series)
+    try:
+        words, dur = tts.synthesize(text, out, cfg, series)
+    except tts.VoiceError as e:
+        telegram.send_text(f"⛔️ Hangpróba sikertelen: {e}")
+        raise
     mp3 = out.replace(".wav", ".mp3")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", out, "-b:a", "192k", mp3], check=True)
     used = "ElevenLabs" if os.path.exists(out.replace(".wav", ".mp3")) and tts.LAST_PROVIDER == "elevenlabs" else tts.LAST_PROVIDER

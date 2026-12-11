@@ -83,27 +83,32 @@ def _espeak(text, out_wav):
     return _estimate_timings(text, out_wav)
 
 
+class VoiceError(RuntimeError):
+    """A sorozat profi hangja nem érhető el – nem váltunk gyengébb hangra."""
+
+
 def synthesize(text, out_wav, cfg, series):
+    global LAST_PROVIDER
     vc = cfg["voice"]
     provider = vc["provider"]
-    # ElevenLabs akkor megy, ha van kulcs és hang-ID; a próbaüzem csak a posztolást tiltja, a hangot nem
-    if provider == "elevenlabs" and not (os.getenv("ELEVENLABS_API_KEY") and series.get("voice_id")):
-        provider = vc.get("fallback", "espeak")
-    global LAST_PROVIDER
-    LAST_PROVIDER = provider
-    try:
-        if provider == "elevenlabs":
-            words = _elevenlabs(text, out_wav, series["voice_id"], vc["elevenlabs_model"])
-        elif provider == "piper":
-            words = _piper(text, out_wav, vc["piper_voice"])
-        else:
-            words = _espeak(text, out_wav)
-    except Exception as e:  # ha a fő szolgáltatás hibázik, ne álljon le a napi poszt
-        print(f"[tts] {provider} hiba: {e} -> fallback")
-        fb = vc.get("fallback", "espeak")
-        LAST_PROVIDER = f"{fb} (az {provider} hibázott: {str(e)[:120]})"
+    if provider == "elevenlabs" and series.get("voice_id"):
+        # profi hang beállítva: nincs csendes visszaváltás, hiba esetén szólunk
+        if not os.getenv("ELEVENLABS_API_KEY"):
+            raise VoiceError("Hiányzik az ELEVENLABS_API_KEY secret.")
+        LAST_PROVIDER = "elevenlabs"
         try:
-            words = _piper(text, out_wav, vc["piper_voice"]) if fb == "piper" and provider != "piper" else _espeak(text, out_wav)
-        except Exception:
-            words = _espeak(text, out_wav)
+            words = _elevenlabs(text, out_wav, series["voice_id"], vc["elevenlabs_model"])
+        except requests.HTTPError as e:
+            body = e.response.text[:300] if e.response is not None else ""
+            raise VoiceError(f"ElevenLabs hiba ({e.response.status_code if e.response is not None else '?'}): {body}")
+        except Exception as e:
+            raise VoiceError(f"ElevenLabs hiba: {e}")
+        return words, _wav_duration(out_wav)
+    # nincs profi hang beállítva (pl. teszt-sorozat): ingyenes hang
+    LAST_PROVIDER = "piper"
+    try:
+        words = _piper(text, out_wav, vc["piper_voice"])
+    except Exception:
+        LAST_PROVIDER = "espeak"
+        words = _espeak(text, out_wav)
     return words, _wav_duration(out_wav)
