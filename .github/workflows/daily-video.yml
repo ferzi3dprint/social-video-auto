@@ -1,5 +1,5 @@
 # Napi 2 videó: brief -> forgatókönyv -> hang -> 3D render -> vágás -> Telegram előnézet / posztolás
-# Render: "github" módban a képkockákat 10 párhuzamos gépre osztja (nyilvános repóban ingyenes),
+# Render: "github" módban a képkockákat 20 párhuzamos gépre osztja (nyilvános repóban ingyenes),
 #         "runpod" módban egy bérelt GPU-n fut (privát repóhoz ajánlott).
 name: daily-video
 
@@ -10,6 +10,8 @@ on:
   schedule:
     - cron: "30 10 * * *"   # 11:30 Budapest (télen UTC+1)
     - cron: "30 17 * * *"   # 18:30 Budapest
+  push:
+    paths: ["briefs/queue/*.yaml"]   # új brief feltöltése azonnal elindít egy gyártást
   workflow_dispatch:
     inputs:
       dry_run:
@@ -53,7 +55,7 @@ jobs:
     if: needs.prepare.outputs.id != ''
     runs-on: ubuntu-latest
     strategy:
-      matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] }
+      matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -64,7 +66,7 @@ jobs:
       - name: Képkocka-szelet renderelése
         run: |
           N=${{ needs.prepare.outputs.frames }}; P=${{ matrix.part }}
-          A=$(( P * N / 10 )); B=$(( (P + 1) * N / 10 - 1 ))
+          A=$(( P * N / 20 )); B=$(( (P + 1) * N / 20 - 1 ))
           python -m pipeline.main render --id ${{ needs.prepare.outputs.id }} --start $A --end $B --res 720x1280
       - uses: actions/upload-artifact@v4
         with:

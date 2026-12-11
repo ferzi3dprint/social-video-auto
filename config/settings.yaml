@@ -22,7 +22,7 @@ render:
   backend: local
   engine_gpu: BLENDER_EEVEE
   engine_cpu: CYCLES
-  cpu_samples: 16
+  cpu_samples: 24
   gpu_samples: 64
 
 voice:

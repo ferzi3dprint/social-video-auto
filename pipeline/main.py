@@ -76,6 +76,7 @@ def prepare(brief_path, cfg):
         "id": vid, "series": brief["series"], "fps": fps, "n_frames": n,
         "palette": series.get("palette", "warm"), "set": series.get("set", "cozy_room"),
         "character": series.get("character", "grandma"),
+        "character_set": series.get("character_set", "toon"),
         "beats": timeline.beat_times(script["beats"], words, n / fps),
         "mouth": timeline.mouth_curve(voice, fps, n),
         "words": words,

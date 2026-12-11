@@ -386,11 +386,24 @@ def main():
     sc.render.image_settings.file_format = "PNG"
     sc.render.image_settings.compression = 15
 
-    build_set(plan.get("set", "cozy_room"), P)
-    build_lights(P)
-    cam, tgt = setup_camera()
-    g = Grandma(P) if plan.get("character", "grandma") == "grandma" else None
-    book = build_book(P) if plan.get("series") == "nagyi_mesei" else None
+    fig = plan.get("character_set") == "figurine"
+    if fig:
+        import figurine
+        sc.render.use_freestyle = False
+        figurine.build_nagyi_table()
+        cam, tgt = setup_camera()
+        focus = empty("Focus", (0, 0, 0.13))
+        cam.data.dof.focus_object = focus
+        g = figurine.FigGrandma()
+        book = None
+        shots = figurine.SHOTS
+    else:
+        build_set(plan.get("set", "cozy_room"), P)
+        build_lights(P)
+        cam, tgt = setup_camera()
+        g = Grandma(P) if plan.get("character", "grandma") == "grandma" else None
+        book = build_book(P) if plan.get("series") == "nagyi_mesei" else None
+        shots = {k: v + (None,) for k, v in SHOTS.items()}
 
     beats = plan["beats"]
     mouth = plan["mouth"]
@@ -411,15 +424,19 @@ def main():
         prog = min(1.0, local / dur)
 
         # --- kamera: kemény vágás beatenként + lassú ráközelítés
-        (cp, ct, lens) = SHOTS[b["shot"]]
+        (cp, ct, lens, fp) = shots[b["shot"]]
         push = 0.07 * smoothstep(prog)
         cpos = Vector(cp).lerp(Vector(ct), push)
-        sway = Vector((0.02 * math.sin(t * 0.9), 0, 0.012 * math.sin(t * 1.3)))
+        amp = 0.004 if fig else 0.02
+        sway = Vector((amp * math.sin(t * 0.9), 0, amp * 0.6 * math.sin(t * 1.3)))
         cam.location = cpos + sway
         tgt.location = Vector(ct)
         cam.data.lens = lens
+        if fig:
+            focus.location = Vector(fp)
+            g.animate(b["action"], k, t, local, mouth[min(f, len(mouth) - 1)])
 
-        if g:
+        if g and not fig:
             mo = mouth[min(f, len(mouth) - 1)]
             L, R, lift, brow, lean = g.pose(b["action"], k, t)
             # beat elején kis "pop" (squash & stretch)
