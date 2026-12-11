@@ -1,0 +1,40 @@
+{
+  "hook_type": "",
+  "hook_text": "SOHA NEM LESZ UGYANOLYAN",
+  "beats": [
+    {
+      "say": "A pogácsám receptje? Egy kis liszt, amennyit felvesz.",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "say": "Lili háromszor sütötte meg, egyszer sem lett jó.",
+      "shot": "low",
+      "action": "laugh"
+    },
+    {
+      "say": "Hát honnan tudnám, én sosem mértem.",
+      "shot": "wide",
+      "action": "shrug"
+    },
+    {
+      "say": "Most viszont a könyv megkérdezte, és lépésről lépésre elmeséltem.",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "say": "A pogácsa megmarad. Az én hangomon.",
+      "shot": "close",
+      "action": "wave"
+    }
+  ],
+  "caption": "Egy kis liszt, amennyit felvesz… 😅 Nagyi pogácsareceptje végre megmarad, az ő hangján.",
+  "hashtags": [
+    "#nagyimesei",
+    "#nagymama",
+    "#nagymamareceptje",
+    "#pogacsa",
+    "#csaladitortenetek"
+  ],
+  "voiceover": "A pogácsám receptje? Egy kis liszt, amennyit felvesz. Lili háromszor sütötte meg, egyszer sem lett jó. Hát honnan tudnám, én sosem mértem. Most viszont a könyv megkérdezte, és lépésről lépésre elmeséltem. A pogácsa megmarad. Az én hangomon."
+}
