@@ -307,8 +307,22 @@ def approve(cfg):
         publish_next(cfg)
 
 
-def publish_next(cfg):
+def _near_slot(cfg, tol_min=25):
+    """Igaz, ha most (budapesti idő) valamelyik posztolási időpont ±tol_min percén belül vagyunk."""
+    now = _now_bp()
+    for x in cfg["schedule"]["slots"]:
+        h, m = map(int, x.split(":"))
+        if abs((now.hour * 60 + now.minute) - (h * 60 + m)) <= tol_min:
+            return True
+    return False
+
+
+def publish_next(cfg, force=False):
     """A soron következő jóváhagyott videót posztolja (a 'videos' release-ből tölti le)."""
+    # a GitHub időzítője órákat késhet: időponton kívül csak kifejezett kérésre posztol
+    if not force and not _near_slot(cfg):
+        print(f"Most nincs posztolási időpont ({_now_bp():%H:%M}), kihagyom.")
+        return
     # dupla posztolás ellen: ha az elmúlt 45 percben már ment ki videó, most nem posztol
     from datetime import datetime
     last = max((x.get("posted_at", "") for x in _statuses() if x["state"].startswith("posted")), default="")
@@ -454,7 +468,7 @@ def main():
     elif a.cmd == "approve":
         approve(cfg)
     elif a.cmd == "publish-next":
-        publish_next(cfg)
+        publish_next(cfg, force=os.environ.get("FORCE_POST") == "true")
     elif a.cmd == "post-extra":
         post_extra(cfg, a.id, a.platforms.split(","))
     elif a.cmd == "revoice":
