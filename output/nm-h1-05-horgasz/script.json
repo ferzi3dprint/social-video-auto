@@ -1,0 +1,44 @@
+{
+  "hook_text": "MINDEN ÉVBEN NAGYOBB LETT",
+  "beats": [
+    {
+      "speaker": "papa",
+      "say": "Harminc éve fogtam. Akkora volt, mint egy kisbicikli!",
+      "shot": "prop",
+      "action": "point_prop"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Tavaly még csak akkora volt, mint egy macska.",
+      "shot": "close",
+      "action": "shrug"
+    },
+    {
+      "speaker": "papa",
+      "say": "Akkor mondjuk el a könyvnek, ott majd kiderül!",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Felvesszük, és jövőre visszahallgatjuk, mekkora volt.",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Kíváncsi vagyok, addig mennyit nő még.",
+      "shot": "close",
+      "action": "laugh"
+    }
+  ],
+  "caption": "A hal minden évben nagyobb lett… 🎣 Most végre fel van véve, mekkora volt.",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagypapa",
+    "#család",
+    "#horgászat",
+    "#családihumor"
+  ],
+  "voiceover": "Harminc éve fogtam. Akkora volt, mint egy kisbicikli! Tavaly még csak akkora volt, mint egy macska. Akkor mondjuk el a könyvnek, ott majd kiderül! Felvesszük, és jövőre visszahallgatjuk, mekkora volt. Kíváncsi vagyok, addig mennyit nő még."
+}
