@@ -1,0 +1,423 @@
+{
+ "generated": "2026-12-12T12:05+00:00",
+ "totals": {
+  "views": 4247,
+  "reach": 1488,
+  "likes": 136,
+  "comments": 0,
+  "shares": 1,
+  "saves": 21,
+  "engagement": 158,
+  "videos": 2,
+  "followers": 466,
+  "eng_rate": 0.0372
+ },
+ "by_platform": {
+  "instagram": {
+   "views": 1994,
+   "reach": 1488,
+   "likes": 67,
+   "comments": 0,
+   "shares": 1,
+   "saves": 4,
+   "followers": 445,
+   "videos": 2
+  },
+  "facebook": {
+   "views": 331,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "saves": 0,
+   "followers": 2,
+   "videos": 2
+  },
+  "tiktok": {
+   "views": 1387,
+   "reach": 0,
+   "likes": 59,
+   "comments": 0,
+   "shares": 0,
+   "saves": 17,
+   "followers": 16,
+   "videos": 2
+  },
+  "youtube": {
+   "views": 535,
+   "reach": 0,
+   "likes": 10,
+   "comments": 0,
+   "shares": 0,
+   "saves": 0,
+   "followers": 3,
+   "videos": 2
+  }
+ },
+ "profile": {
+  "instagram": {
+   "followers": 445,
+   "reach": 3919.0,
+   "views": 5772.0,
+   "impressions": 5772.0,
+   "profile_views": 111.0,
+   "watch_minutes": null,
+   "avg_view_sec": null
+  },
+  "facebook": {
+   "followers": 2,
+   "reach": 3616,
+   "views": null,
+   "impressions": 4177,
+   "profile_views": 0,
+   "watch_minutes": null,
+   "avg_view_sec": null
+  },
+  "tiktok": {
+   "followers": 16,
+   "reach": 7720,
+   "views": null,
+   "impressions": 9786,
+   "profile_views": 99,
+   "watch_minutes": null,
+   "avg_view_sec": null
+  },
+  "youtube": {
+   "followers": 3,
+   "reach": 0,
+   "views": null,
+   "impressions": 535,
+   "profile_views": 0,
+   "watch_minutes": 0,
+   "avg_view_sec": 0
+  }
+ },
+ "series": [
+  {
+   "date": "2026-12-12",
+   "instagram": 1994,
+   "facebook": 331,
+   "tiktok": 1387,
+   "youtube": 535,
+   "total": 4247,
+   "new": 4247
+  }
+ ],
+ "followers": [
+  {
+   "date": "2026-12-12",
+   "instagram": 445,
+   "facebook": 2,
+   "tiktok": 16,
+   "youtube": 3
+  }
+ ],
+ "videos": [
+  {
+   "id": "nm-h1-01-recept",
+   "title": "Pogácsarecept",
+   "series": "nagyi_mesei",
+   "posted_local": "2026-12-12 09:55",
+   "slot": "délben",
+   "weekday": "szombat",
+   "cast": [
+    "lili",
+    "nagyi"
+   ],
+   "props": [
+    "pogacsa"
+   ],
+   "mood": "reggel",
+   "decor": null,
+   "hook_text": "SOHA NEM LESZ UGYANOLYAN",
+   "hook_words": 6,
+   "words": 41,
+   "caption": "„Egy kis liszt, amennyit felvesz…” 😅 A pogácsa titka most a könyvbe kerül – és Lili már a következő receptre kíváncsi.",
+   "hashtags": [
+    "#nagyimeséi",
+    "#nagymama",
+    "#család",
+    "#pogácsa",
+    "#nagymamareceptje"
+   ],
+   "platforms": {
+    "youtube": {
+     "url": "https://www.youtube.com/watch?v=n901_xEPP6o",
+     "metrics": {
+      "views": 532,
+      "reach": 0,
+      "likes": 10,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0
+     },
+     "followers": null
+    },
+    "facebook": {
+     "url": "https://www.facebook.com/reel/29263801679958948",
+     "metrics": {
+      "views": 116,
+      "reach": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0
+     },
+     "followers": 2
+    },
+    "instagram": {
+     "url": "https://www.instagram.com/reel/Dg17IS9J290/",
+     "metrics": {
+      "views": 1462,
+      "reach": 1078,
+      "likes": 43,
+      "comments": 0,
+      "shares": 1,
+      "saves": 4
+     },
+     "followers": 443
+    },
+    "tiktok": {
+     "url": "https://www.tiktok.com/@nagyimeseihu/video/7718338580212452647",
+     "metrics": {
+      "views": 705,
+      "reach": 0,
+      "likes": 43,
+      "comments": 0,
+      "shares": 0,
+      "saves": 9
+     },
+     "followers": 16
+    }
+   },
+   "total": {
+    "views": 2815,
+    "reach": 1078,
+    "likes": 96,
+    "comments": 0,
+    "shares": 1,
+    "saves": 13
+   },
+   "engagement": 110,
+   "eng_rate": 0.0391,
+   "age_h": 3.2
+  },
+  {
+   "id": "nagyi-hook-final-fnmw8",
+   "title": "Erős hookkal induló videó: a nagyszülők történetei elvesznek, ha senki nem kérdez. Nagyi felmutatja a Nagyi meséi könyvet, ami naponta kérdez, ő válaszol. A család bármikor visszahallgathatja. Baráti CTA az előrendelésre.\n",
+   "series": "nagyi_mesei",
+   "posted_local": "2026-12-11 19:50",
+   "slot": "este",
+   "weekday": "péntek",
+   "cast": [
+    "nagyi"
+   ],
+   "props": [],
+   "mood": "delutan",
+   "decor": null,
+   "hook_text": "EZT MAJD MEGBÁNOD",
+   "hook_words": 3,
+   "words": 31,
+   "caption": "Egyszer majd megkérdeznéd… de már nem lesz kitől. 💛 A Nagyi meséi könyv minden nap kérdez, nagyi válaszol, a hangja megmarad.\n",
+   "hashtags": [
+    "#nagyimesei",
+    "#nagymama",
+    "#csaladitortenetek",
+    "#emlekek",
+    "#karacsonyiajandek"
+   ],
+   "platforms": {
+    "facebook": {
+     "url": "https://www.facebook.com/reel/1169928275732695",
+     "metrics": {
+      "views": 215,
+      "reach": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0
+     },
+     "followers": 2
+    },
+    "instagram": {
+     "url": "https://www.instagram.com/reel/Dg0aayAtF-X/",
+     "metrics": {
+      "views": 532,
+      "reach": 410,
+      "likes": 24,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0
+     },
+     "followers": 443
+    },
+    "tiktok": {
+     "url": "https://www.tiktok.com/@nagyimeseihu/video/7718120864096537895",
+     "metrics": {
+      "views": 682,
+      "reach": 0,
+      "likes": 16,
+      "comments": 0,
+      "shares": 0,
+      "saves": 8
+     },
+     "followers": 16
+    },
+    "youtube": {
+     "url": "https://www.youtube.com/watch?v=b3KJXhr-xIw",
+     "metrics": {
+      "views": 3,
+      "reach": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0
+     },
+     "followers": null
+    }
+   },
+   "total": {
+    "views": 1432,
+    "reach": 410,
+    "likes": 40,
+    "comments": 0,
+    "shares": 0,
+    "saves": 8
+   },
+   "engagement": 48,
+   "eng_rate": 0.0335,
+   "age_h": 17.3
+  }
+ ],
+ "insights": [
+  {
+   "type": "info",
+   "text": "Még kevés a legalább 1 napos videó (0 db). Megbízható következtetés kb. 8–10 videó után lesz; addig csak a nyers számokat érdemes nézni."
+  },
+  {
+   "type": "good",
+   "text": "Legjobb: „Pogácsarecept” – 2 815 megtekintés (az átlag 1,3-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
+  },
+  {
+   "type": "bad",
+   "text": "Leggyengébb: „Erős hookkal induló videó: a nagyszülők történetei elvesznek  ha senki nem kérdez. Nagyi felmutatja a Nagyi meséi könyvet  ami naponta kérdez  ő válaszol. A család bármikor visszahallgathatja. Baráti CTA az előrendelésre.\n” – 1 432 megtekintés. Hook: „EZT MAJD MEGBÁNOD”. Ilyen nyitást/témát ritkábban."
+  },
+  {
+   "type": "trend",
+   "text": "Legerősebb platform: Instagram – a megtekintések 47%-a innen jön. Az ottani trendekhez (hang, hossz, hook) érdemes igazítani."
+  },
+  {
+   "type": "good",
+   "text": "Legtöbb mentés+megosztás arányosan: „Erős hookkal induló videó: a nagyszülők történetei elvesznek, ha senki nem kérdez. Nagyi felmutatja a Nagyi meséi könyvet, ami naponta kérdez, ő válaszol. A család bármikor visszahallgathatja. Baráti CTA az előrendelésre.\n”. Ez mutatja, mit tartanak a nézők hasznosnak vagy továbbküldésre méltónak – ebből jöhet folytatás."
+  }
+ ],
+ "groups": {
+  "Szereplő": {
+   "csak Nagyi": {
+    "n": 1,
+    "avg": 1432
+   },
+   "Lili": {
+    "n": 1,
+    "avg": 2815
+   }
+  },
+  "Időpont": {
+   "este": {
+    "n": 1,
+    "avg": 1432
+   },
+   "délben": {
+    "n": 1,
+    "avg": 2815
+   }
+  },
+  "Napszak a jelenetben": {
+   "délután": {
+    "n": 1,
+    "avg": 1432
+   },
+   "reggel": {
+    "n": 1,
+    "avg": 2815
+   }
+  },
+  "Nap": {
+   "péntek": {
+    "n": 1,
+    "avg": 1432
+   },
+   "szombat": {
+    "n": 1,
+    "avg": 2815
+   }
+  }
+ },
+ "queue": [
+  {
+   "id": "nm-h1-02-fotoalbum",
+   "state": "approved",
+   "approved_at": "2026-12-11 22:51"
+  },
+  {
+   "id": "nm-h1-03-lili-kerdez",
+   "state": "approved",
+   "approved_at": "2026-12-11 22:51"
+  },
+  {
+   "id": "nm-h1-04-videohivas",
+   "state": "approved",
+   "approved_at": "2026-12-12 10:28"
+  },
+  {
+   "id": "nm-h1-05-horgasz",
+   "state": "approved",
+   "approved_at": "2026-12-12 10:28"
+  },
+  {
+   "id": "nm-h1-06-csaladfa",
+   "state": "approved",
+   "approved_at": "2026-12-12 10:28"
+  },
+  {
+   "id": "nm-h1-07-nyaralas",
+   "state": "approved",
+   "approved_at": "2026-12-12 10:28"
+  },
+  {
+   "id": "nm-h1-08-altatodal",
+   "state": "approved",
+   "approved_at": "2026-12-12 10:28"
+  },
+  {
+   "id": "nm-h1-09-papa80",
+   "state": "approved",
+   "approved_at": "2026-12-12 10:28"
+  },
+  {
+   "id": "nm-h1-10-szinkron",
+   "state": "approved",
+   "approved_at": "2026-12-12 10:28"
+  },
+  {
+   "id": "nm-h1-11-elso-randi",
+   "state": "approved",
+   "approved_at": "2026-12-12 10:28"
+  },
+  {
+   "id": "nm-h1-12-visszahallgatas",
+   "state": "approved",
+   "approved_at": "2026-12-12 10:28"
+  },
+  {
+   "id": "nm-h1-13-kesz-kerdesek",
+   "state": "approved",
+   "approved_at": "2026-12-12 10:43"
+  },
+  {
+   "id": "nm-h1-14-bejgli",
+   "state": "awaiting_approval",
+   "approved_at": null
+  }
+ ]
+}

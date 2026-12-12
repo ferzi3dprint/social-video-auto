@@ -1,0 +1,88 @@
+{
+ "2026-12-12": {
+  "nagyi-hook-final-fnmw8": {
+   "facebook": {
+    "views": 215,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 532,
+    "reach": 410,
+    "likes": 24,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 682,
+    "reach": 0,
+    "likes": 16,
+    "comments": 0,
+    "shares": 0,
+    "saves": 8
+   },
+   "youtube": {
+    "views": 3,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   }
+  },
+  "nm-h1-01-recept": {
+   "youtube": {
+    "views": 532,
+    "reach": 0,
+    "likes": 10,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "facebook": {
+    "views": 116,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 1462,
+    "reach": 1078,
+    "likes": 43,
+    "comments": 0,
+    "shares": 1,
+    "saves": 4
+   },
+   "tiktok": {
+    "views": 705,
+    "reach": 0,
+    "likes": 43,
+    "comments": 0,
+    "shares": 0,
+    "saves": 9
+   }
+  }
+ },
+ "_profile": {
+  "2026-12-12": {
+   "instagram": {
+    "followers": 445
+   },
+   "facebook": {
+    "followers": 2
+   },
+   "tiktok": {
+    "followers": 16
+   },
+   "youtube": {
+    "followers": 3
+   }
+  }
+ }
+}
