@@ -1,0 +1,44 @@
+{
+  "hook_text": "NEM TUDOD, MIT KÉRDEZZ?",
+  "beats": [
+    {
+      "speaker": "apa",
+      "say": "Jó ötlet ez a könyv, de mit kérdezzek anyától?",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Fiam, a könyv kész kérdésekkel érkezik.",
+      "shot": "prop",
+      "action": "point_prop"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Gyerekkor, szerelem, első munkahely, a legnagyobb csínytevés.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "apa",
+      "say": "Akkor beírom: milyen csínyemről nem tudtok?",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Na, arra a könyv is nagyon kíváncsi lesz.",
+      "shot": "product",
+      "action": "show_product"
+    }
+  ],
+  "caption": "Nem tudod, mit kérdezz a szüleidtől? 🤔 A Nagyi meséi könyv kész kérdésekkel érkezik.",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagymama",
+    "#család",
+    "#kérdések",
+    "#ajándékötlet"
+  ],
+  "voiceover": "Jó ötlet ez a könyv, de mit kérdezzek anyától? Fiam, a könyv kész kérdésekkel érkezik. Gyerekkor, szerelem, első munkahely, a legnagyobb csínytevés. Akkor beírom: milyen csínyemről nem tudtok? Na, arra a könyv is nagyon kíváncsi lesz."
+}
