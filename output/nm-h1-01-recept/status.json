@@ -3,6 +3,14 @@
   "series": "nagyi_mesei",
   "order": "201_recept.yaml",
   "file": "nm-h1-01-recept.mp4",
-  "state": "approved",
-  "approved_at": "2026-12-11 22:51"
+  "state": "posted",
+  "approved_at": "2026-12-11 22:51",
+  "result": {
+    "success": true,
+    "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=1cbc22db1db841f78efb8d6fe12cdbd8. Docs: https://docs.upload-post.com/api/upload-status",
+    "request_id": "1cbc22db1db841f78efb8d6fe12cdbd8",
+    "total_platforms": 4,
+    "job_id": "5d2b629eca5d4d3d968064b4b8787d74"
+  },
+  "posted_at": "2026-12-12 08:55"
 }
