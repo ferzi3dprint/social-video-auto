@@ -1,0 +1,44 @@
+{
+  "hook_text": "ŐK GÖRÖGORSZÁGBAN, MI ITTHON",
+  "beats": [
+    {
+      "speaker": "nagyi",
+      "say": "Képeslap jött Görögországból. Ők nyaralnak, mi itthon.",
+      "shot": "prop",
+      "action": "point_prop"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "De a könyv reggel megkérdezte: hova vitt el papa először?",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "papa",
+      "say": "A Balatonra! És beázott a sátor.",
+      "shot": "close",
+      "action": "laugh"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Mégis az volt a legszebb nyár. Most már fel is van véve.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "papa",
+      "say": "Vasárnap a gyerekek is meghallgatják.",
+      "shot": "close",
+      "action": "nod"
+    }
+  ],
+  "caption": "Ők Görögországban, nagyiék itthon. ☀️ De a könyv megkérdezte, és jött a beázott sátor története.",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagyszülők",
+    "#család",
+    "#balaton",
+    "#nyaralás"
+  ],
+  "voiceover": "Képeslap jött Görögországból. Ők nyaralnak, mi itthon. De a könyv reggel megkérdezte: hova vitt el papa először? A Balatonra! És beázott a sátor. Mégis az volt a legszebb nyár. Most már fel is van véve. Vasárnap a gyerekek is meghallgatják."
+}
