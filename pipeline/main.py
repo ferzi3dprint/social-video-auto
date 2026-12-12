@@ -317,6 +317,17 @@ def _near_slot(cfg, tol_min=25):
     return False
 
 
+def queue_report(cfg):
+    """Telegramra küldi a posztolási sort időpontokkal."""
+    q = _approved_queue()
+    slots = next_slots(cfg, len(q)) if q else []
+    lines = [f"{i + 1}. {fmt_slot(t)} – {x['id']}" for i, (x, t) in enumerate(zip(q, slots))]
+    msg = "🗓 Posztolási sor:\n" + ("\n".join(lines) if lines else "üres")
+    print(msg)
+    if telegram.enabled():
+        telegram.send_text(msg)
+
+
 def publish_next(cfg, force=False):
     """A soron következő jóváhagyott videót posztolja (a 'videos' release-ből tölti le)."""
     # a GitHub időzítője órákat késhet: időponton kívül csak kifejezett kérésre posztol
@@ -437,7 +448,7 @@ def post_extra(cfg, vid, platforms):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["make", "prepare", "render", "finish", "approve", "publish-next", "voice-test", "revoice", "post-extra"])
+    ap.add_argument("cmd", choices=["make", "prepare", "render", "finish", "approve", "publish-next", "voice-test", "revoice", "post-extra", "queue"])
     ap.add_argument("--brief")
     ap.add_argument("--id")
     ap.add_argument("--start", type=int, default=0)
@@ -467,6 +478,8 @@ def main():
         finish(a.id, cfg)
     elif a.cmd == "approve":
         approve(cfg)
+    elif a.cmd == "queue":
+        queue_report(cfg)
     elif a.cmd == "publish-next":
         publish_next(cfg, force=os.environ.get("FORCE_POST") == "true")
     elif a.cmd == "post-extra":

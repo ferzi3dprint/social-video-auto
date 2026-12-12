@@ -3,5 +3,6 @@
   "series": "nagyi_mesei",
   "order": "206_csaladfa.yaml",
   "file": "nm-h1-06-csaladfa.mp4",
-  "state": "awaiting_approval"
+  "state": "approved",
+  "approved_at": "2026-12-12 10:28"
 }
