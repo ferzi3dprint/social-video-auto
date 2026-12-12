@@ -67,7 +67,13 @@ def decisions():
         msg = u.get("message") or {}
         if str(msg.get("chat", {}).get("id")) != str(os.environ["TELEGRAM_CHAT_ID"]):
             continue
+        txt = (msg.get("text") or "").strip().lower()
+        if txt in ("/okall", "mind mehet", "mindet mehet", "mind ok", "mehet mind"):
+            out["*"] = "ok"
+            continue
         parts = (msg.get("text") or "").split()
         if len(parts) == 2 and parts[0] in ("/ok", "/no"):
             out[parts[1]] = parts[0][1:]
+    if res:  # nyugtázás: a feldolgozott frissítések ne jöjjenek újra (a "mind mehet" se hasson a későbbi videókra)
+        requests.get(_api("getUpdates"), params={"offset": res[-1]["update_id"] + 1, "timeout": 0}, timeout=60)
     return out

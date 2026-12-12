@@ -283,8 +283,8 @@ def approve(cfg):
     """Telegram /ok és /no döntések -> approved / rejected (a posztolás a publish-next dolga)."""
     dec = telegram.decisions()
     for st in _statuses():
-        if st["state"] == "awaiting_approval" and st["id"] in dec:
-            st["state"] = "approved" if dec[st["id"]] == "ok" else "rejected"
+        if st["state"] == "awaiting_approval" and (st["id"] in dec or "*" in dec):
+            st["state"] = "approved" if dec.get(st["id"], dec.get("*")) == "ok" else "rejected"
             print(f"{st['id']}: {st['state']}")
             if telegram.enabled() and st["state"] == "rejected":
                 telegram.send_text(f"🗑 {st['id']} kimarad, nem kerül ki.")
