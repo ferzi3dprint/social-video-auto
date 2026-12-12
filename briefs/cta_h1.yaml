@@ -1,0 +1,67 @@
+# Kommentre hívó zárás a már elkészült 1. heti videókhoz (újrarenderelés nélkül, a videó végére fűzve).
+# say: a szereplő mondja (ElevenLabs), screen: a sárga dobozban, caption: a poszt szövegének végére kerül.
+nm-h1-02-fotoalbum:
+  speaker: nagyi
+  say: Nálatok ki van a legrégebbi családi fotón?
+  screen: Ki van a legrégebbi fotótokon?
+  caption: "Nálatok ki van a legrégebbi családi fotón? Írd meg kommentben! 👇"
+nm-h1-03-lili-kerdez:
+  speaker: nagyi
+  say: Te mit kérdeznél meg a nagymamádtól?
+  screen: Te mit kérdeznél tőle?
+  caption: "Te mit kérdeznél meg a nagymamádtól? Írd meg kommentben! 👇"
+nm-h1-04-videohivas:
+  speaker: nagyi
+  say: Nálatok is csak a homlok látszik a videóhívásban?
+  screen: Nálatok is csak a homlok látszik?
+  caption: "Nálatok is csak a homlok látszik a videóhívásban? 😄 Írd meg kommentben! 👇"
+nm-h1-05-horgasz:
+  speaker: papa
+  say: Na, a te papád mekkora halat fogott?
+  screen: A te papád mekkorát fogott?
+  caption: "A te papád mekkora halat fogott – és minden évben nagyobb lett? 🎣 Írd meg kommentben! 👇"
+nm-h1-06-csaladfa:
+  speaker: nagyi
+  say: Hány testvére volt a te nagyszülődnek?
+  screen: Hány testvére volt nagyidnak?
+  caption: "Hány testvére volt a te nagyszülődnek? Írd meg kommentben! 👇"
+nm-h1-07-nyaralas:
+  speaker: nagyi
+  say: Mi volt a legemlékezetesebb családi nyaralásotok?
+  screen: Melyik nyaralásra emlékszel?
+  caption: "Mi volt a legemlékezetesebb családi nyaralásotok? ☀️ Írd meg kommentben! 👇"
+nm-h1-08-altatodal:
+  speaker: nagyi
+  say: Neked melyik altatót énekelték kiskorodban?
+  screen: Neked mit énekeltek altatónak?
+  caption: "Neked melyik altatót énekelték kiskorodban? 🌙 Írd meg kommentben! 👇"
+nm-h1-09-papa80:
+  speaker: nagyi
+  say: Mi volt a papád első autója?
+  screen: Mi volt papád első autója?
+  caption: "Mi volt a te papád első autója? 🚗 Írd meg kommentben! 👇"
+nm-h1-10-szinkron:
+  speaker: nagyi
+  say: A te nagyid boldogul a wifivel?
+  screen: A te nagyid bírja a wifit?
+  caption: "A te nagyid boldogul a wifivel? 😄 Írd meg kommentben! 👇"
+nm-h1-11-elso-randi:
+  speaker: nagyi
+  say: Hol ismerkedtek meg a nagyszüleid?
+  screen: Hol ismerkedtek meg nagyiék?
+  caption: "Hol ismerkedtek meg a nagyszüleid? 💕 Írd meg kommentben! 👇"
+nm-h1-12-visszahallgatas:
+  speaker: nagyi
+  say: Melyik történetet hallgatnád meg újra?
+  screen: Melyik mesét hallgatnád újra?
+  caption: "Melyik családi történetet hallgatnád meg újra? 🎧 Írd meg kommentben! 👇"
+nm-h1-13-kesz-kerdesek:
+  speaker: nagyi
+  say: Mit kérdeznél meg elsőként a szüleidtől?
+  screen: Mit kérdeznél meg elsőként?
+  caption: "Mit kérdeznél meg elsőként a szüleidtől? 🤔 Írd meg kommentben! 👇"
+nm-h1-14-bejgli:
+  speaker: nagyi
+  say: Diós vagy mákos bejgli? Na, melyik?
+  screen: Diós vagy mákos?
+  caption: "Diós vagy mákos bejgli? 🎄 Írd meg kommentben! 👇"
