@@ -1,0 +1,50 @@
+{
+  "hook_text": "WIFI NÉLKÜL. JELSZÓ NÉLKÜL.",
+  "beats": [
+    {
+      "speaker": "anya",
+      "say": "Szia, anya! Hoztam az új kérdéseket.",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "És ehhez most mit kell csinálnom?",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "anya",
+      "say": "Semmit. Egy kábel a telefonomra, és kész.",
+      "shot": "prop",
+      "action": "point_prop"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Felmennek a kérdések, lejönnek a meséim.",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "anya",
+      "say": "Lili már alig várja, hogy meghallgassa őket.",
+      "shot": "close",
+      "action": "nod"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Akkor főzök egy kávét.",
+      "shot": "close",
+      "action": "laugh"
+    }
+  ],
+  "caption": "Egy kábel, és a heti mesék már a családnál vannak. ☕ Wifi és jelszó nélkül, nagyi közben kávét főz.",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagymama",
+    "#család",
+    "#egyszerű",
+    "#ajándékötlet"
+  ],
+  "voiceover": "Szia, anya! Hoztam az új kérdéseket. És ehhez most mit kell csinálnom? Semmit. Egy kábel a telefonomra, és kész. Felmennek a kérdések, lejönnek a meséim. Lili már alig várja, hogy meghallgassa őket. Akkor főzök egy kávét."
+}
