@@ -1,0 +1,44 @@
+{
+  "hook_text": "A TITKOS ÖSSZETEVŐ",
+  "beats": [
+    {
+      "speaker": "lili",
+      "say": "Mama, miért a tiéd a legjobb bejgli?",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Negyven éve nem árultam el senkinek.",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "De idén a könyv kérdezte meg.",
+      "shot": "prop",
+      "action": "point_prop"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Neki nem tudtam nemet mondani.",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "lili",
+      "say": "Akkor vasárnap visszahallgatom, és jövőre én sütöm!",
+      "shot": "close",
+      "action": "laugh"
+    }
+  ],
+  "caption": "Negyven évig titok volt a bejgli titkos összetevője. 🎄 Idén a könyv kérdezte meg – jövőre már Lili süti.",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagymama",
+    "#család",
+    "#bejgli",
+    "#karácsony"
+  ],
+  "voiceover": "Mama, miért a tiéd a legjobb bejgli? Negyven éve nem árultam el senkinek. De idén a könyv kérdezte meg. Neki nem tudtam nemet mondani. Akkor vasárnap visszahallgatom, és jövőre én sütöm!"
+}
