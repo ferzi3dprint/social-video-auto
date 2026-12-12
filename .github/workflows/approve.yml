@@ -22,6 +22,11 @@ concurrency:
 jobs:
   approve:
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -30,11 +35,6 @@ jobs:
       - run: python -m pipeline.main approve
       - if: ${{ inputs.report }}
         run: python -m pipeline.main queue
-        env:
-          GH_TOKEN: ${{ github.token }}
-          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       - run: |
           git config user.name "video-bot" && git config user.email "bot@users.noreply.github.com"
           git add -A output/*/status.json && git commit -m "Jóváhagyások" || true
