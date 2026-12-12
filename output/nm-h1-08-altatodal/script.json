@@ -1,0 +1,44 @@
+{
+  "hook_text": "EZT A DÉDUNOKA IS HALLJA",
+  "beats": [
+    {
+      "speaker": "lili",
+      "say": "Mama, énekeld el megint azt a dalt!",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Amit anyukádnak is énekeltem? Rendben.",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "De csak halkan, mert a kistestvéred alszik.",
+      "shot": "prop",
+      "action": "nod"
+    },
+    {
+      "speaker": "lili",
+      "say": "Énekeld el a könyvnek is, hogy megmaradjon!",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Megnyomom a gombot. Így egyszer a te babád is hallja.",
+      "shot": "product",
+      "action": "show_product"
+    }
+  ],
+  "caption": "Nagyi altatója a könyvbe került: évek múlva a dédunoka is ezt hallgatja. 🌙",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagymama",
+    "#család",
+    "#altatódal",
+    "#emlékek"
+  ],
+  "voiceover": "Mama, énekeld el megint azt a dalt! Amit anyukádnak is énekeltem? Rendben. De csak halkan, mert a kistestvéred alszik. Énekeld el a könyvnek is, hogy megmaradjon! Megnyomom a gombot. Így egyszer a te babád is hallja."
+}
