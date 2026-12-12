@@ -3,6 +3,7 @@ name: publish
 
 permissions:
   contents: write
+  actions: write
 
 on:
   schedule:
@@ -40,3 +41,8 @@ jobs:
           git config user.name "video-bot" && git config user.email "bot@users.noreply.github.com"
           git add -A output/*/status.json && git commit -m "Posztolás" || true
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
+      - name: Statisztika indítása (délben napi összesítővel)
+        run: |
+          H=$(TZ=Europe/Budapest date +%H)
+          TG=false; [ "$H" -lt 15 ] && TG=true
+          gh api -X POST repos/${{ github.repository }}/actions/workflows/stats.yml/dispatches -f ref=main -f "inputs[telegram]=$TG" || true
