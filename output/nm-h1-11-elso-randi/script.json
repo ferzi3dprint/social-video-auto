@@ -1,0 +1,44 @@
+{
+  "hook_text": "MOZI VAGY BÚCSÚ?",
+  "beats": [
+    {
+      "speaker": "nagyi",
+      "say": "A könyv megkérdezte, hol volt az első randink.",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "papa",
+      "say": "A moziban, persze!",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Dehogy! A búcsúban voltunk.",
+      "shot": "close",
+      "action": "shrug"
+    },
+    {
+      "speaker": "papa",
+      "say": "Itt a jegy, ezt nézd!",
+      "shot": "prop",
+      "action": "point_prop"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Mindkét verziót felvettük. Majd az unokák eldöntik.",
+      "shot": "close",
+      "action": "laugh"
+    }
+  ],
+  "caption": "Mozi vagy búcsú? 💕 Fél évszázada vitatkoznak, most mindkét verzió fel van véve.",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagyszülők",
+    "#család",
+    "#szerelem",
+    "#elsőrandi"
+  ],
+  "voiceover": "A könyv megkérdezte, hol volt az első randink. A moziban, persze! Dehogy! A búcsúban voltunk. Itt a jegy, ezt nézd! Mindkét verziót felvettük. Majd az unokák eldöntik."
+}
