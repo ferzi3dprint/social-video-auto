@@ -1,40 +1,40 @@
 {
- "generated": "2026-12-12T12:06+00:00",
+ "generated": "2026-12-12T17:32+00:00",
  "totals": {
-  "views": 4247,
-  "reach": 1488,
-  "likes": 136,
+  "views": 5198,
+  "reach": 1664,
+  "likes": 150,
   "comments": 0,
   "shares": 1,
-  "saves": 21,
-  "engagement": 158,
-  "videos": 2,
-  "followers": 466,
-  "eng_rate": 0.0372
+  "saves": 22,
+  "engagement": 173,
+  "videos": 3,
+  "followers": 470,
+  "eng_rate": 0.0333
  },
  "by_platform": {
   "instagram": {
-   "views": 1994,
-   "reach": 1488,
-   "likes": 67,
+   "views": 2213,
+   "reach": 1664,
+   "likes": 74,
    "comments": 0,
    "shares": 1,
-   "saves": 4,
-   "followers": 445,
-   "videos": 2
+   "saves": 5,
+   "followers": 446,
+   "videos": 3
   },
   "facebook": {
-   "views": 331,
+   "views": 344,
    "reach": 0,
    "likes": 0,
    "comments": 0,
    "shares": 0,
    "saves": 0,
    "followers": 2,
-   "videos": 2
+   "videos": 3
   },
   "tiktok": {
-   "views": 1387,
+   "views": 1393,
    "reach": 0,
    "likes": 59,
    "comments": 0,
@@ -44,31 +44,31 @@
    "videos": 2
   },
   "youtube": {
-   "views": 535,
+   "views": 1248,
    "reach": 0,
-   "likes": 10,
+   "likes": 17,
    "comments": 0,
    "shares": 0,
    "saves": 0,
-   "followers": 3,
-   "videos": 2
+   "followers": 6,
+   "videos": 3
   }
  },
  "profile": {
   "instagram": {
-   "followers": 445,
-   "reach": 3919.0,
-   "views": 5772.0,
-   "impressions": 5772.0,
-   "profile_views": 111.0,
+   "followers": 446,
+   "reach": 4081.0,
+   "views": 6024.0,
+   "impressions": 6024.0,
+   "profile_views": 120.0,
    "watch_minutes": null,
    "avg_view_sec": null
   },
   "facebook": {
    "followers": 2,
-   "reach": 3616,
+   "reach": 3628,
    "views": null,
-   "impressions": 4177,
+   "impressions": 4191,
    "profile_views": 0,
    "watch_minutes": null,
    "avg_view_sec": null
@@ -77,16 +77,16 @@
    "followers": 16,
    "reach": 7720,
    "views": null,
-   "impressions": 9786,
-   "profile_views": 99,
+   "impressions": 9796,
+   "profile_views": 104,
    "watch_minutes": null,
    "avg_view_sec": null
   },
   "youtube": {
-   "followers": 3,
+   "followers": 6,
    "reach": 0,
    "views": null,
-   "impressions": 535,
+   "impressions": 1248,
    "profile_views": 0,
    "watch_minutes": 0,
    "avg_view_sec": 0
@@ -95,24 +95,101 @@
  "series": [
   {
    "date": "2026-12-12",
-   "instagram": 1994,
-   "facebook": 331,
-   "tiktok": 1387,
-   "youtube": 535,
-   "total": 4247,
-   "new": 4247
+   "instagram": 2213,
+   "facebook": 344,
+   "tiktok": 1393,
+   "youtube": 1248,
+   "total": 5198,
+   "new": 5198
   }
  ],
  "followers": [
   {
    "date": "2026-12-12",
-   "instagram": 445,
+   "instagram": 446,
    "facebook": 2,
    "tiktok": 16,
-   "youtube": 3
+   "youtube": 6
   }
  ],
  "videos": [
+  {
+   "id": "nm-h1-02-fotoalbum",
+   "title": "Fotóalbum",
+   "series": "nagyi_mesei",
+   "posted_local": "2026-12-12 18:31",
+   "slot": "este",
+   "weekday": "szombat",
+   "cast": [
+    "lili",
+    "nagyi"
+   ],
+   "props": [
+    "fotoalbum"
+   ],
+   "mood": "delutan",
+   "decor": null,
+   "hook_text": "KI EZ A FIÚ, NAGYI?",
+   "hook_words": 8,
+   "words": 37,
+   "caption": "Ki az a fiú a régi fotón? 👀 Lili beírta a kérdést, a könyv majd megkérdezi, nagyi elmeséli.\n\nNálatok ki van a legrégebbi családi fotón? Írd meg kommentben! 👇",
+   "hashtags": [
+    "#nagyimeséi",
+    "#nagymama",
+    "#család",
+    "#régifotók",
+    "#emlékek"
+   ],
+   "platforms": {
+    "youtube": {
+     "url": "https://www.youtube.com/watch?v=zf4BSHa4zck",
+     "metrics": {
+      "views": 0,
+      "reach": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0
+     },
+     "followers": null
+    },
+    "facebook": {
+     "url": "https://www.facebook.com/reel/4678062582452471",
+     "metrics": {
+      "views": 0,
+      "reach": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0
+     },
+     "followers": 2
+    },
+    "instagram": {
+     "url": "https://www.instagram.com/reel/Dg22J3wvl-P/",
+     "metrics": {
+      "views": 0,
+      "reach": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0
+     },
+     "followers": 446
+    }
+   },
+   "total": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "engagement": 0,
+   "eng_rate": null,
+   "age_h": 0.0
+  },
   {
    "id": "nm-h1-01-recept",
    "title": "Pogácsarecept",
@@ -144,9 +221,9 @@
     "youtube": {
      "url": "https://www.youtube.com/watch?v=n901_xEPP6o",
      "metrics": {
-      "views": 532,
+      "views": 1244,
       "reach": 0,
-      "likes": 10,
+      "likes": 17,
       "comments": 0,
       "shares": 0,
       "saves": 0
@@ -156,7 +233,7 @@
     "facebook": {
      "url": "https://www.facebook.com/reel/29263801679958948",
      "metrics": {
-      "views": 116,
+      "views": 125,
       "reach": 0,
       "likes": 0,
       "comments": 0,
@@ -168,19 +245,19 @@
     "instagram": {
      "url": "https://www.instagram.com/reel/Dg17IS9J290/",
      "metrics": {
-      "views": 1462,
-      "reach": 1078,
-      "likes": 43,
+      "views": 1531,
+      "reach": 1144,
+      "likes": 45,
       "comments": 0,
       "shares": 1,
       "saves": 4
      },
-     "followers": 443
+     "followers": 446
     },
     "tiktok": {
      "url": "https://www.tiktok.com/@nagyimeseihu/video/7718338580212452647",
      "metrics": {
-      "views": 705,
+      "views": 711,
       "reach": 0,
       "likes": 43,
       "comments": 0,
@@ -191,16 +268,16 @@
     }
    },
    "total": {
-    "views": 2815,
-    "reach": 1078,
-    "likes": 96,
+    "views": 3611,
+    "reach": 1144,
+    "likes": 105,
     "comments": 0,
     "shares": 1,
     "saves": 13
    },
-   "engagement": 110,
-   "eng_rate": 0.0391,
-   "age_h": 3.2
+   "engagement": 119,
+   "eng_rate": 0.033,
+   "age_h": 8.6
   },
   {
    "id": "nagyi-hook-final-fnmw8",
@@ -230,7 +307,7 @@
     "facebook": {
      "url": "https://www.facebook.com/reel/1169928275732695",
      "metrics": {
-      "views": 215,
+      "views": 219,
       "reach": 0,
       "likes": 0,
       "comments": 0,
@@ -242,14 +319,14 @@
     "instagram": {
      "url": "https://www.instagram.com/reel/Dg0aayAtF-X/",
      "metrics": {
-      "views": 532,
-      "reach": 410,
-      "likes": 24,
+      "views": 682,
+      "reach": 520,
+      "likes": 29,
       "comments": 0,
       "shares": 0,
-      "saves": 0
+      "saves": 1
      },
-     "followers": 443
+     "followers": 446
     },
     "tiktok": {
      "url": "https://www.tiktok.com/@nagyimeseihu/video/7718120864096537895",
@@ -266,7 +343,7 @@
     "youtube": {
      "url": "https://www.youtube.com/watch?v=b3KJXhr-xIw",
      "metrics": {
-      "views": 3,
+      "views": 4,
       "reach": 0,
       "likes": 0,
       "comments": 0,
@@ -277,16 +354,16 @@
     }
    },
    "total": {
-    "views": 1432,
-    "reach": 410,
-    "likes": 40,
+    "views": 1587,
+    "reach": 520,
+    "likes": 45,
     "comments": 0,
     "shares": 0,
-    "saves": 8
+    "saves": 9
    },
-   "engagement": 48,
-   "eng_rate": 0.0335,
-   "age_h": 17.3
+   "engagement": 54,
+   "eng_rate": 0.034,
+   "age_h": 22.7
   }
  ],
  "insights": [
@@ -296,15 +373,15 @@
   },
   {
    "type": "good",
-   "text": "Legjobb: „Pogácsarecept” – 2 815 megtekintés (az átlag 1,3-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
+   "text": "Legjobb: „Pogácsarecept” – 3 611 megtekintés (az átlag 2,1-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
   },
   {
    "type": "bad",
-   "text": "Leggyengébb: „Erős hookkal induló videó: a nagyszülők történetei elvesznek  ha senki nem kérdez. Nagyi felmutatja a Nagyi meséi könyvet  ami naponta kérdez  ő válaszol. A család bármikor visszahallgathatja. Baráti CTA az előrendelésre.\n” – 1 432 megtekintés. Hook: „EZT MAJD MEGBÁNOD”. Ilyen nyitást/témát ritkábban."
+   "text": "Leggyengébb: „Fotóalbum” – 0 megtekintés. Hook: „KI EZ A FIÚ  NAGYI?”. Ilyen nyitást/témát ritkábban."
   },
   {
    "type": "trend",
-   "text": "Legerősebb platform: Instagram – a megtekintések 47%-a innen jön. Az ottani trendekhez (hang, hossz, hook) érdemes igazítani."
+   "text": "Legerősebb platform: Instagram – a megtekintések 43%-a innen jön. Az ottani trendekhez (hang, hossz, hook) érdemes igazítani."
   },
   {
    "type": "good",
@@ -315,50 +392,45 @@
   "Szereplő": {
    "csak Nagyi": {
     "n": 1,
-    "avg": 1432
+    "avg": 1587
    },
    "Lili": {
-    "n": 1,
-    "avg": 2815
+    "n": 2,
+    "avg": 1806
    }
   },
   "Időpont": {
    "este": {
-    "n": 1,
-    "avg": 1432
+    "n": 2,
+    "avg": 794
    },
    "délben": {
     "n": 1,
-    "avg": 2815
+    "avg": 3611
    }
   },
   "Napszak a jelenetben": {
    "délután": {
-    "n": 1,
-    "avg": 1432
+    "n": 2,
+    "avg": 794
    },
    "reggel": {
     "n": 1,
-    "avg": 2815
+    "avg": 3611
    }
   },
   "Nap": {
    "péntek": {
     "n": 1,
-    "avg": 1432
+    "avg": 1587
    },
    "szombat": {
-    "n": 1,
-    "avg": 2815
+    "n": 2,
+    "avg": 1806
    }
   }
  },
  "queue": [
-  {
-   "id": "nm-h1-02-fotoalbum",
-   "state": "approved",
-   "approved_at": "2026-12-11 22:51"
-  },
   {
    "id": "nm-h1-03-lili-kerdez",
    "state": "approved",
@@ -416,8 +488,8 @@
   },
   {
    "id": "nm-h1-14-bejgli",
-   "state": "awaiting_approval",
-   "approved_at": null
+   "state": "approved",
+   "approved_at": "2026-12-12 12:35"
   }
  ]
 }

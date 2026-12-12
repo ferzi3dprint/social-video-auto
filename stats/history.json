@@ -2,7 +2,7 @@
  "2026-12-12": {
   "nagyi-hook-final-fnmw8": {
    "facebook": {
-    "views": 215,
+    "views": 219,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -10,12 +10,12 @@
     "saves": 0
    },
    "instagram": {
-    "views": 532,
-    "reach": 410,
-    "likes": 24,
+    "views": 682,
+    "reach": 520,
+    "likes": 29,
     "comments": 0,
     "shares": 0,
-    "saves": 0
+    "saves": 1
    },
    "tiktok": {
     "views": 682,
@@ -26,7 +26,7 @@
     "saves": 8
    },
    "youtube": {
-    "views": 3,
+    "views": 4,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -36,15 +36,15 @@
   },
   "nm-h1-01-recept": {
    "youtube": {
-    "views": 532,
+    "views": 1244,
     "reach": 0,
-    "likes": 10,
+    "likes": 17,
     "comments": 0,
     "shares": 0,
     "saves": 0
    },
    "facebook": {
-    "views": 116,
+    "views": 125,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -52,27 +52,53 @@
     "saves": 0
    },
    "instagram": {
-    "views": 1462,
-    "reach": 1078,
-    "likes": 43,
+    "views": 1531,
+    "reach": 1144,
+    "likes": 45,
     "comments": 0,
     "shares": 1,
     "saves": 4
    },
    "tiktok": {
-    "views": 705,
+    "views": 711,
     "reach": 0,
     "likes": 43,
     "comments": 0,
     "shares": 0,
     "saves": 9
    }
+  },
+  "nm-h1-02-fotoalbum": {
+   "youtube": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "facebook": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   }
   }
  },
  "_profile": {
   "2026-12-12": {
    "instagram": {
-    "followers": 445
+    "followers": 446
    },
    "facebook": {
     "followers": 2
@@ -81,7 +107,7 @@
     "followers": 16
    },
    "youtube": {
-    "followers": 3
+    "followers": 6
    }
   }
  }
