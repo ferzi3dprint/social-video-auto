@@ -4,5 +4,6 @@
   "order": "210_szinkron.yaml",
   "file": "nm-h1-10-szinkron.mp4",
   "state": "approved",
-  "approved_at": "2026-12-12 10:28"
+  "approved_at": "2026-12-12 10:28",
+  "cta": true
 }
