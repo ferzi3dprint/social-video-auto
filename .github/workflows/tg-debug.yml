@@ -1,0 +1,11 @@
+name: tg-debug
+on: workflow_dispatch
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - env: { T: "${{ secrets.TELEGRAM_BOT_TOKEN }}" }
+        run: |
+          curl -s "https://api.telegram.org/bot$T/getWebhookInfo"; echo
+          curl -s "https://api.telegram.org/bot$T/getMe"; echo
+          curl -s "https://api.telegram.org/bot$T/getUpdates" | python3 -c "import json,sys;d=json.load(sys.stdin);print(len(d.get('result',[])));[print(u['update_id'],list(u)[1],(u.get('callback_query')or{}).get('data'),(u.get('message')or{}).get('date')) for u in d.get('result',[])]"
