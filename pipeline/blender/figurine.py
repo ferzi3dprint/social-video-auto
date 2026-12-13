@@ -115,7 +115,7 @@ class RealBook:
     fotóablakkal, jobb oldalt krém panel kijelzővel, nagy kerek gombbal és világító fénygyűrűvel."""
     W, D, H, T = 0.22, 0.06, 0.30, 0.01   # szélesség, mélység, magasság, fedélvastagság
 
-    def __init__(self, title="Nagyi meséi", cover="#8FA58A", motif="#F1E7D3", accent="#D6A645"):
+    def __init__(self, title="Nagyi meséi", cover="#8FA58A", motif="#F1E7D3", accent="#D6A645", pattern="flower"):
         W, D, H, T = self.W, self.D, self.H, self.T
         m_cover = mat("bk_cover", hexc(cover), 0.8)
         m_motif = mat("bk_motif", hexc(motif), 0.75)
@@ -175,17 +175,43 @@ class RealBook:
         ct.location = (W / 2, -T / 2 - 0.0006, H * 0.8)
         m_acc = mat("bk_acc", hexc(accent), 0.6)
         cx, cz = W / 2, H * 0.45
-        for i in range(8):        # virág szirmai
-            a = i / 8 * 2 * math.pi
-            p = sphere(f"bk_petal{i}", (cx + 0.028 * math.cos(a), -T / 2 - 0.0008, cz + 0.028 * math.sin(a)),
-                       (0.012, 0.0015, 0.02), m_motif, Hn, 16)
-            p.rotation_euler = (0, -a + math.pi / 2, 0)
-        sphere("bk_center", (cx, -T / 2 - 0.001, cz), (0.012, 0.002, 0.012), m_acc, Hn, 16)
-        for sd in (-1, 1):        # levelek
-            lf = sphere(f"bk_leaf{sd}", (cx + 0.05 * sd, -T / 2 - 0.0008, cz - 0.045), (0.018, 0.0015, 0.008), m_acc, Hn, 12)
-            lf.rotation_euler = (0, 0.6 * sd, 0)
-        for i in range(10):       # pöttyös keret
-            sphere(f"bk_dot{i}", (0.03 + i * 0.0178, -T / 2 - 0.0008, H * 0.2), (0.003, 0.001, 0.003), m_motif, Hn, 8)
+        if pattern == "geo":      # férfiasabb, geometrikus embléma: hatszög, rombusz, chevronok, vonalak
+            cz = H * 0.32             # a gomb fölé, hogy a kitöltött hatszög elfedje a gomb domborulatát
+            y0 = -T / 2 - 0.0042
+            fill = cyl("bk_hexfill", (cx, -T / 2 - 0.0022, cz), 0.047, 0.0032, m_cover, (math.pi / 2, 0, 0), Hn, 6)
+            fill.rotation_euler = (math.pi / 2, 0, 0)
+            for poly in fill.data.polygons:   # lapos árnyalás, különben kupolának látszik
+                poly.use_smooth = False
+            R6, th = 0.05, 0.004
+            for i in range(6):
+                a0, a1 = i / 6 * 2 * math.pi + math.pi / 6, (i + 1) / 6 * 2 * math.pi + math.pi / 6
+                x0, z0 = cx + R6 * math.cos(a0), cz + R6 * math.sin(a0)
+                x1, z1 = cx + R6 * math.cos(a1), cz + R6 * math.sin(a1)
+                seg = box(f"bk_hex{i}", ((x0 + x1) / 2, y0, (z0 + z1) / 2), (math.hypot(x1 - x0, z1 - z0) + th, 0.0016, th),
+                          m_motif, 0.0006, Hn)
+                seg.rotation_euler = (0, -math.atan2(z1 - z0, x1 - x0), 0)
+            dm = box("bk_diamond", (cx, y0, cz), (0.034, 0.0018, 0.034), m_acc, 0.001, Hn)
+            dm.rotation_euler = (0, math.pi / 4, 0)
+            box("bk_diamond_in", (cx, y0 - 0.0008, cz), (0.014, 0.0018, 0.014), m_cover, 0.0005, Hn).rotation_euler = (0, math.pi / 4, 0)
+            for k in range(3):    # felfelé mutató chevronok a hatszög fölött
+                zc = cz + 0.064 + k * 0.013
+                for sd in (-1, 1):
+                    c = box(f"bk_chev{k}{sd}", (cx + sd * 0.013, y0, zc), (0.03, 0.0016, 0.004), m_motif, 0.0005, Hn)
+                    c.rotation_euler = (0, -sd * math.radians(28), 0)
+            for zz in (H * 0.71, H * 0.1):   # vékony arany vonalak
+                box(f"bk_line{int(zz * 1000)}", (cx, y0, zz), (W * 0.62, 0.0014, 0.0028), m_acc, 0.0004, Hn)
+        else:
+            for i in range(8):        # virág szirmai
+                a = i / 8 * 2 * math.pi
+                p = sphere(f"bk_petal{i}", (cx + 0.028 * math.cos(a), -T / 2 - 0.0008, cz + 0.028 * math.sin(a)),
+                           (0.012, 0.0015, 0.02), m_motif, Hn, 16)
+                p.rotation_euler = (0, -a + math.pi / 2, 0)
+            sphere("bk_center", (cx, -T / 2 - 0.001, cz), (0.012, 0.002, 0.012), m_acc, Hn, 16)
+            for sd in (-1, 1):        # levelek
+                lf = sphere(f"bk_leaf{sd}", (cx + 0.05 * sd, -T / 2 - 0.0008, cz - 0.045), (0.018, 0.0015, 0.008), m_acc, Hn, 12)
+                lf.rotation_euler = (0, 0.6 * sd, 0)
+            for i in range(10):       # pöttyös keret
+                sphere(f"bk_dot{i}", (0.03 + i * 0.0178, -T / 2 - 0.0008, H * 0.2), (0.003, 0.001, 0.003), m_motif, Hn, 8)
 
     def animate(self, open_k, t):
         """open_k: 0 = csukva, 1 = nyitva. Nyitáskor bekapcsol a kijelző és felizzik a gyűrű."""

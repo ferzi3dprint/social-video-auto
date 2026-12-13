@@ -1,0 +1,117 @@
+# KÖNYV-JAVÍTÁS: egy kész videóban csak azokat a képkockákat rendereli újra, ahol a könyv látszik
+# (pl. új borítóminta), a többit az eredeti gyártás képkockáiból veszi; utána újra összeállít + kommentre hívó zárás.
+name: patch-book
+permissions:
+  contents: write
+  actions: read
+on:
+  workflow_dispatch:
+    inputs:
+      id: { description: "Videó azonosító", required: true }
+      run_id: { description: "Az eredeti daily-video futás azonosítója", required: true }
+      book: { description: "Könyv beállítás (JSON)", required: true }
+      cta: { description: "CTA-lista (üres = nincs)", required: false, default: "briefs/cta_h1.yaml" }
+concurrency:
+  group: patch-${{ inputs.id }}
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      n: ${{ steps.l.outputs.n }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r requirements.txt bpy
+      - uses: actions/download-artifact@v4
+        with: { name: work, path: output/, run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}" }
+      - id: l
+        run: |
+          python - <<'PY'
+          import json
+          p = "output/${{ inputs.id }}/plan.json"; d = json.load(open(p))
+          d.setdefault("scene", {})["book"] = json.loads('${{ inputs.book }}')
+          json.dump(d, open(p, "w"), ensure_ascii=False)
+          PY
+          python pipeline/blender/scene.py --plan output/${{ inputs.id }}/plan.json --out /tmp/x --list-book output/${{ inputs.id }}/book_frames.txt --samples 1 --res 270x480
+          echo "n=$(wc -w < output/${{ inputs.id }}/book_frames.txt)" >> $GITHUB_OUTPUT
+      - uses: actions/upload-artifact@v4
+        with: { name: patchwork, path: output/ }
+  render:
+    needs: list
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: { part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install -r requirements.txt bpy
+      - uses: actions/download-artifact@v4
+        with: { name: patchwork, path: output/ }
+      - run: |
+          W=output/${{ inputs.id }}
+          awk -v p=${{ matrix.part }} 'NR % 16 == p' $W/book_frames.txt > /tmp/mine.txt
+          if [ -s /tmp/mine.txt ]; then
+            python pipeline/blender/scene.py --plan $W/plan.json --out $W/patch --frames-file /tmp/mine.txt \
+              --samples $(python -c "import yaml;print(yaml.safe_load(open('config/settings.yaml'))['render']['cpu_samples'])") --res 1080x1920
+          fi
+          mkdir -p $W/patch
+      - uses: actions/upload-artifact@v4
+        with: { name: "patch-${{ matrix.part }}", path: "output/${{ inputs.id }}/patch/", if-no-files-found: ignore }
+  finish:
+    needs: [list, render]
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: for i in 1 2 3; do sudo apt-get update -q && sudo apt-get install -y -q --fix-missing ffmpeg fonts-dejavu-core && break; sleep 15; done
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: { name: patchwork, path: /tmp/pw/ }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "frames-*", merge-multiple: true, path: "output/${{ inputs.id }}/frames/", run-id: "${{ inputs.run_id }}", github-token: "${{ github.token }}" }
+      - uses: actions/download-artifact@v4
+        with: { pattern: "patch-*", merge-multiple: true, path: "output/${{ inputs.id }}/patchnew/" }
+      - run: |
+          W=output/${{ inputs.id }}
+          cp /tmp/pw/${{ inputs.id }}/plan.json /tmp/pw/${{ inputs.id }}/voice.wav $W/
+          echo "eredeti: $(ls $W/frames | wc -l), új: $(ls $W/patchnew | wc -l)"
+          cp -f $W/patchnew/*.png $W/frames/
+          python - <<'PY'
+          import json, os, sys, yaml
+          from pipeline import compose, telegram
+          from pipeline.main import load_cfg
+          from pipeline import cta
+          vid = "${{ inputs.id }}"; wd = f"output/{vid}"
+          cfg = load_cfg(); plan = json.load(open(f"{wd}/plan.json"))
+          w, h = cfg["video"]["width"], cfg["video"]["height"]
+          from pipeline import timeline
+          chunks = timeline.caption_chunks([tuple(x) for x in plan["words"]])
+          compose.write_ass(chunks, f"{wd}/captions.ass", w, h, title=plan["title"],
+                            hook_text=plan.get("hook_text"), hook_end=min(3.0, plan["beats"][0]["end"] + 0.6))
+          music = os.path.join("assets/music", f"{plan['series']}.mp3")
+          compose.compose(f"{wd}/frames", plan["fps"], f"{wd}/voice.wav", f"{wd}/captions.ass", f"{wd}/{vid}.mp4",
+                          size=(w, h), music=music if os.path.exists(music) else None)
+          lst = "${{ inputs.cta }}"
+          item = (yaml.safe_load(open(lst)) or {}).get(vid) if lst else None
+          if item:
+              cta.add_cta(cfg, vid, item)
+          else:
+              os.system(f"gh release upload videos {wd}/{vid}.mp4 --clobber")
+          if telegram.enabled():
+              import requests
+              with open(f"{wd}/{vid}.mp4", "rb") as fh:
+                  requests.post(telegram._api("sendVideo"), data={"chat_id": os.environ["TELEGRAM_CHAT_ID"],
+                                "caption": f"📘 Javított könyvborító: {vid} (ez a változat megy ki)"}, files={"video": fh}, timeout=300)
+          PY
+      - run: |
+          git config user.name "video-bot" && git config user.email "bot@users.noreply.github.com"
+          git add -A output/${{ inputs.id }}/status.json output/${{ inputs.id }}/script.json && git commit -m "Könyv-javítás: ${{ inputs.id }}" || true
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

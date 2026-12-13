@@ -16,6 +16,7 @@ scene:
     cover: "#1F3A5F"
     motif: "#EFE3C8"
     accent: "#D6A645"
+    pattern: geo
 script:
   hook_text: APA LEGDURVÁBB BULIJA?
   beats:

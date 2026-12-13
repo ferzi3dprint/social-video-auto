@@ -340,6 +340,8 @@ def main():
     ap.add_argument("--res", default="1080x1920")
     ap.add_argument("--freestyle", type=int, default=1)
     ap.add_argument("--threads", type=int, default=0)
+    ap.add_argument("--frames-file", default="")   # csak ezeket a képkockákat rendereli (soronként egy szám)
+    ap.add_argument("--list-book", default="")     # nem renderel: kiírja, mely képkockákon látszik a könyv borítója
     a = ap.parse_args(argv)
 
     plan = json.load(open(a.plan))
@@ -434,7 +436,13 @@ def main():
         return len(beats) - 1, beats[-1]
 
     os.makedirs(a.out, exist_ok=True)
+    only = None
+    if a.frames_file:
+        only = {int(x) for x in open(a.frames_file).read().split()}
+    visible = []
     for f in range(a.start, end + 1):
+        if only is not None and f not in only:
+            continue
         t = f / fps
         bi, b = beat_at(t)
         local = t - b["start"]
@@ -550,9 +558,29 @@ def main():
 
         bpy.context.view_layer.update()
         sc.frame_set(f)
+        if a.list_book:
+            from bpy_extras.object_utils import world_to_camera_view
+            dg = bpy.context.evaluated_depsgraph_get()
+            seen = False
+            for o in bpy.data.objects:
+                if not o.name.startswith(("bk_coverboard", "bk_body")):
+                    continue
+                for c in o.bound_box:
+                    v = world_to_camera_view(sc, sc.camera, o.matrix_world @ Vector(c))
+                    if v.z > 0 and -0.05 <= v.x <= 1.05 and -0.05 <= v.y <= 1.05:
+                        seen = True
+                        break
+                if seen:
+                    break
+            if seen:
+                visible.append(f)
+            continue
         sc.render.filepath = os.path.join(a.out, f"f_{f:05d}.png")
         bpy.ops.render.render(write_still=True)
         print(f"[render] {f}/{end}", flush=True)
+    if a.list_book:
+        open(a.list_book, "w").write("\n".join(map(str, visible)))
+        print(f"[list-book] {len(visible)} képkockán látszik a könyv")
 
 
 if __name__ == "__main__":
