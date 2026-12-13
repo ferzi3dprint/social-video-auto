@@ -284,6 +284,13 @@ def _approved_queue():
 def approve(cfg):
     """Telegram /ok és /no döntések -> approved / rejected (a posztolás a publish-next dolga)."""
     dec = telegram.decisions()
+    web_dec = dec.pop("_web", [])
+    if web_dec:  # weboldal-élesítések (előnézet → 🌐 Élesítés gomb)
+        try:
+            from . import web
+            web.handle(web_dec)
+        except Exception as e:
+            print("[web] hiba:", e)
     for st in _statuses():
         if st["state"] == "awaiting_approval" and (st["id"] in dec or "*" in dec):
             st["state"] = "approved" if dec.get(st["id"], dec.get("*")) == "ok" else "rejected"

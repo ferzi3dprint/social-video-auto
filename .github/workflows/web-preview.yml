@@ -1,0 +1,34 @@
+# WEBOLDAL: módosítás (push a web/<oldal>/ mappába) → előnézet a GitHub Pages-en → Telegram 🌐 Élesítés gomb.
+# Az élesítést a jóváhagyó kör (approve) végzi a Netlifyra.
+name: web-preview
+on:
+  push:
+    branches: [main]
+    paths: ['web/**', '!web/*.state.json', '!web/*.site.json']
+  workflow_dispatch:
+    inputs:
+      site: { description: 'Oldal (web/ alatti mappa)', default: 'nagyimesei', required: true }
+permissions: { contents: write }
+concurrency: { group: state, cancel-in-progress: false }
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install requests
+      - name: előnézet
+        run: |
+          if [ -n "${{ inputs.site }}" ]; then SITES="${{ inputs.site }}"; else
+            SITES=$(git diff --name-only HEAD~1 HEAD -- web | grep -E '^web/[^/]+/' | cut -d/ -f2 | sort -u); fi
+          for s in $SITES; do python -m pipeline.web preview "$s"; done
+      - run: |
+          git config user.name "web-bot" && git config user.email "bot@users.noreply.github.com"
+          git add -A web/*.state.json && git commit -m "Weboldal-előnézet [skip ci]" || true
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

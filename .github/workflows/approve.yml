@@ -27,6 +27,7 @@ jobs:
       UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      NETLIFY_AUTO_TOKEN: ${{ secrets.NETLIFY_AUTO_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -37,5 +38,5 @@ jobs:
         run: python -m pipeline.main queue
       - run: |
           git config user.name "video-bot" && git config user.email "bot@users.noreply.github.com"
-          git add -A output/*/status.json && git commit -m "Jóváhagyások" || true
+          git add -A output/*/status.json web/*.state.json && git commit -m "Jóváhagyások" || true
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done

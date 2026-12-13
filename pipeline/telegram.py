@@ -60,7 +60,11 @@ def decisions():
             print("[telegram] gomb:", u["callback_query"].get("data"), u["callback_query"].get("message", {}).get("chat", {}).get("id"))
         cq = u.get("callback_query")
         if cq and str(cq.get("message", {}).get("chat", {}).get("id")) == str(os.environ["TELEGRAM_CHAT_ID"]):
-            dec, _, vid = (cq.get("data") or "").partition(":")
+            data = cq.get("data") or ""
+            if data.startswith("web:"):  # weboldal-élesítés (pipeline/web.py)
+                out.setdefault("_web", []).append(data)
+                continue
+            dec, _, vid = data.partition(":")
             if dec in ("ok", "no") and vid:
                 out[vid] = dec
             continue

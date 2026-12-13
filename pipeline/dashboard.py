@@ -65,6 +65,16 @@ def build_and_publish(data, cfg):
         r = subprocess.run(["git", "-c", f"http.extraheader=AUTHORIZATION: basic {auth}", *a], cwd=out, capture_output=True, text=True)
         if r.returncode:
             raise RuntimeError((r.stderr or r.stdout).replace(token, "***")[:300])
+    # a gh-pages ág web/ mappáját (weboldal-előnézetek, pipeline/web.py) megtartjuk
+    try:
+        keep = tempfile.mkdtemp(prefix="keep_")
+        subprocess.run(["git", "-c", f"http.extraheader=AUTHORIZATION: basic {auth}", "clone", "-q", "--depth", "1", "-b", "gh-pages",
+                        f"https://github.com/{repo}.git", keep], capture_output=True, text=True, timeout=300)
+        if os.path.isdir(os.path.join(keep, "web")):
+            import shutil
+            shutil.copytree(os.path.join(keep, "web"), os.path.join(out, "web"), dirs_exist_ok=True)
+    except Exception as e:
+        print("[dashboard] web/ megtartása nem sikerült:", e)
     try:
         git("init", "-q", "-b", "gh-pages")
         git("add", "-A")
