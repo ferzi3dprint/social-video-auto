@@ -4,5 +4,6 @@
   "order": "215-apa-buli.yaml",
   "file": "nm-x-215-apa-buli.mp4",
   "state": "awaiting_approval",
-  "priority": true
+  "priority": true,
+  "cta": true
 }
