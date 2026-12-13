@@ -19,6 +19,9 @@ cast:
   papa:
     role: Papa – morcos-vicces, nem kér GPS-t, „minek az?” típus
     voice_id: NOpBlnGInO9m6vDvFkFC
+  bence:
+    role: Bence, Apa kamasz fia (kb. 15 éves) – laza, csipkelődő, házibuliba készül
+    voice_id: So1xYhVoPuU9ivXmy9r8
   lili:
     role: Lili, a kislány unoka (kb. 8 éves) – kíváncsi, sokat kérdez, a családi oldalon
       is ő írja a kérdéseket

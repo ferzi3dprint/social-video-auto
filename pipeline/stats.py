@@ -23,7 +23,7 @@ API = "https://api.upload-post.com/api"
 TZ = ZoneInfo("Europe/Budapest")
 PLATFORMS = ["instagram", "facebook", "tiktok", "youtube"]
 PLAT_HU = {"instagram": "Instagram", "facebook": "Facebook", "tiktok": "TikTok", "youtube": "YouTube"}
-CAST_HU = {"nagyi": "Nagyi", "lili": "Lili", "papa": "Papa", "anya": "Anya", "apa": "Apa"}
+CAST_HU = {"bence": "Bence", "nagyi": "Nagyi", "lili": "Lili", "papa": "Papa", "anya": "Anya", "apa": "Apa"}
 MOOD_HU = {"reggel": "reggel", "delutan": "délután", "este": "este", "ejjel": "éjjel"}
 
 # a platformok eltérő mezőnevei -> egységes kulcsok
