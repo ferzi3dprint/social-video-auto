@@ -23,7 +23,18 @@ bad = 0
 for f in files:
     p = f["path"]
     # a fájl tartalma az adott telepítés állandó címéről (ugyanaz, ami élesben fut)
-    data = get(f"https://{f['deploy_id']}--{site}.netlify.app{urllib.parse.quote(p)}")
+    data = None
+    for url, acc in ((f"https://{f['deploy_id']}--{site}.netlify.app{urllib.parse.quote(p)}", None),
+                     (f"https://api.netlify.com/api/v1/deploys/{f['deploy_id']}/files/{urllib.parse.quote(p.lstrip('/'))}", "application/vnd.bitballoon.v1.raw")):
+        try:
+            data = get(url, acc)
+            if hashlib.sha1(data).hexdigest() == f["sha"]:
+                break
+        except Exception as e:
+            print("   ", p, "nem érhető el itt:", str(e)[:60])
+    if data is None:
+        bad += 1
+        continue
     if hashlib.sha1(data).hexdigest() != f["sha"]:
         bad += 1
         print("  !! SHA eltérés:", p)
