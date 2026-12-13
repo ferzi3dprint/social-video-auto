@@ -192,3 +192,53 @@ Posztolást (force) **csak Csongor kifejezett kérésére** szabad kézzel indí
   fotók a figurához, logó/színek, díszlet, fájlformátumok, valódi nyomatfotók (MakerWorld kéri), licenc/ár, humor szintje, gyakoriság.
 - **Domainek**: minden oldalnak külön domain (nem aldomain), Netlifyon hostolva; Cloudflare Registrar (at-cost, .com ~10 USD/év). Lista egyeztetendő.
 - Egyéb: NER Hősök sorozat, „káromkodós” sorozat (enyhe, pittyegve), háttérzene (`assets/music/<sorozat>.mp3`), a széles csoportkép javítása, saját termékdemó GLB-ből.
+
+---
+
+## 9. Ferzi 3D – Cults3D és MakerWorld modellfeltöltés + bemutatóvideók (TERV, még nincs megépítve)
+
+### A cél
+Csongor (Ferzi 3D) saját 3D-nyomtatható modelljeit (STL/3MF) **ne neki kelljen kézzel feltöltenie és kitöltenie**
+a Cults3D-re és a MakerWorldre (ezt kifejezetten utálja), és minden modellhez készüljön egy vicces bemutatóvideó is.
+Ez **külön projekt**, **külön Telegram-bottal** (nem a Nagyi meséi botja).
+
+### Amit megvizsgáltunk (2026-12-13)
+- **MakerWorld (Bambu Lab):** nincs hivatalos API; a feltöltés a weboldalon történik (fájlok + valódi nyomatfotó borítónak,
+  név, kategória, licenc, leírás, opcionálisan Bambu Studio 3MF nyomtatási profil). Van nem hivatalos, visszafejtett API
+  (Cloudflare-védett) – **nem használjuk**, fióktiltás kockázata miatt.
+- **Cults3D:** van GraphQL API, de elsősorban a katalógus megjelenítésére (a 3D-fájlokhoz nem ad hozzáférést); a „Share on Create”
+  funkcióhoz a Cults ügyfélszolgálatának kézi jóváhagyása kell. Teljes, fájlokkal együtt automatikus feltöltésre nem alkalmas.
+- **Következtetés:** az automatizálás **böngészőn keresztül** megy: Claude a **Claude in Chrome** bővítménnyel Csongor saját
+  Chrome-jában (ahol be van jelentkezve mindkét oldalra) tölti ki az űrlapokat és tölti fel a fájlokat – mintha ő kattintgatna.
+  Feltétel: a gépe be van kapcsolva, Chrome nyitva, a bővítmény fut. Ütemezhető fix időpontra (pl. heti egyszer, vasárnap este),
+  ilyenkor az összegyűlt modellek egyszerre mennek fel. Az első alkalommal együtt kell végigmenni az űrlapokon.
+
+### A tervezett folyamat
+1. Csongor elküldi a modellt (STL/3MF/STEP) + pár szóban, mi az (és lehetőleg 1 telefonos fotót a kinyomtatott darabról – a MakerWorld valódi nyomatfotót kér borítónak).
+2. Claude elkészíti a csomagot: 4–6 termékkép Blenderben + forgó/lebegő termékvideó, angol (és magyar) cím, leírás, címkék, kategória,
+   nyomtatási beállítás-javaslat, licenc/ár-javaslat.
+3. A csomag az új Ferzi 3D Telegram-botra megy jóváhagyásra (Mehet / Nem kell).
+4. Jóváhagyás után Claude in Chrome-mal feltölti a Cults3D-re és a MakerWorldre, majd visszaküldi a linkeket.
+5. Ugyanabból a renderből bemutatóvideó készül, és az Upload-Poston keresztül kimegy a Ferzi 3D social fiókokra.
+
+### A bemutatóvideó koncepciója
+- **Mini-Csongor figura** (a Nagyi meséi figura-stílusában), **Csongor saját, ElevenLabs-szal klónozott hangján** beszél,
+  vicces, laza szöveggel mutatja be a modellt.
+- A **3D modell szépen renderelve** forog és lebeg a jelenetben (nem figura-stílusban, hanem rendes termékrender).
+- Díszlet-ötlet: műhelyasztal 3D nyomtatóval a háttérben (egyeztetendő).
+- **Nyelv:** angol hang + angol felirat a fő (nemzetközi) változat – a 3D nyomtatás nemzetközi rés, a Cults/MakerWorld közönsége is főleg külföldi.
+  Angol hang + magyar felirat keverését elvetettük. Ugyanabból a renderből automatikusan **magyar hangsávos változat** is készül (revoice-szal).
+- **Csatornák:** új, külön **angol Ferzi 3D** fiókok (javasolt név pl. ferzi3d) – külön Upload-Post profil; a meglévő **magyar Ferzi oldal**
+  (eddig magyar videók) marad magyar és a magyar változatot kapja (külön profil, ha még nincs bekötve). Nyelvkeverés egy fiókon nem jó az algoritmusnak.
+
+### Ami még kell Csongortól (nyitott kérdések, mielőtt építünk)
+1. Új Telegram-bot a @BotFather-nél (pl. Ferzi3D_Bot); token a GitHub Secretsbe `FERZI_TELEGRAM_BOT_TOKEN` néven, utána „hello” a botnak (chat ID-hoz).
+2. Saját hang klónozása: ElevenLabs Instant Voice Clone (Starterben benne van), 1–3 perc tiszta, laza beszéd → Voice ID.
+3. 2–3 fotó magáról (szemből, oldalról) vagy leírás a mini-figurához; Ferzi 3D logó és márkaszínek.
+4. Díszlet-elképzelés.
+5. Modellfájlok formátuma; render-kinézet (nyomtatott PLA-hatás vagy szép termékfotós).
+6. Valódi nyomatfotó modellenként (MakerWorld).
+7. Licenc és ár a Cultson (ingyenes/fizetős, modellenként vagy alapszabály).
+8. Humor szintje (belefér-e enyhe káromkodás pittyegve).
+9. Gyakoriság (hány modell/hét) – ettől függ a render-terhelés és az ElevenLabs keret.
+10. Upload-Post: az új angol (és magyar) Ferzi 3D fiókok bekötése (Claude létrehozza a profilt és küldi a bekötő linket).
