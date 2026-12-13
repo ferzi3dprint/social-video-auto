@@ -3,7 +3,15 @@
   "series": "nagyi_mesei",
   "order": "203_lili-kerdez.yaml",
   "file": "nm-h1-03-lili-kerdez.mp4",
-  "state": "approved",
+  "state": "posted",
   "approved_at": "2026-12-11 22:51",
-  "cta": true
+  "cta": true,
+  "result": {
+    "success": true,
+    "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=7f023f8fb63f4dda878c20436e7cb489. Docs: https://docs.upload-post.com/api/upload-status",
+    "request_id": "7f023f8fb63f4dda878c20436e7cb489",
+    "total_platforms": 4,
+    "job_id": "074c4cdbca084f59b0e47ce72994c54e"
+  },
+  "posted_at": "2026-12-13 11:31"
 }
