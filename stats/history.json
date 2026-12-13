@@ -109,6 +109,124 @@
    "youtube": {
     "followers": 6
    }
+  },
+  "2026-12-13": {
+   "instagram": {
+    "followers": 447
+   },
+   "facebook": {
+    "followers": 2
+   },
+   "tiktok": {
+    "followers": 16
+   },
+   "youtube": {
+    "followers": 9
+   }
+  }
+ },
+ "2026-12-13": {
+  "nagyi-hook-final-fnmw8": {
+   "facebook": {
+    "views": 225,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 708,
+    "reach": 535,
+    "likes": 31,
+    "comments": 0,
+    "shares": 0,
+    "saves": 1
+   },
+   "tiktok": {
+    "views": 682,
+    "reach": 617,
+    "likes": 16,
+    "comments": 0,
+    "shares": 0,
+    "saves": 8
+   },
+   "youtube": {
+    "views": 10,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   }
+  },
+  "nm-h1-01-recept": {
+   "youtube": {
+    "views": 2120,
+    "reach": 0,
+    "likes": 19,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "facebook": {
+    "views": 144,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 1569,
+    "reach": 1169,
+    "likes": 48,
+    "comments": 0,
+    "shares": 1,
+    "saves": 4
+   },
+   "tiktok": {
+    "views": 713,
+    "reach": 0,
+    "likes": 43,
+    "comments": 0,
+    "shares": 0,
+    "saves": 9
+   }
+  },
+  "nm-h1-02-fotoalbum": {
+   "youtube": {
+    "views": 1236,
+    "reach": 0,
+    "likes": 17,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "facebook": {
+    "views": 211,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 1366,
+    "reach": 1105,
+    "likes": 49,
+    "comments": 0,
+    "shares": 3,
+    "saves": 1
+   },
+   "tiktok": {
+    "views": 657,
+    "reach": 0,
+    "likes": 5,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   }
   }
  }
 }
