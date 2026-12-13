@@ -1,0 +1,194 @@
+# Social Video Auto – teljes rendszerleírás (átadó dokumentum)
+
+Utolsó frissítés: 2026-12-13. Ez a fájl arra való, hogy egy új beszélgetés (vagy bárki) pontosan értse,
+hogyan működik az automata videógyártás és -posztolás. Repó: **github.com/ferzi3dprint/social-video-auto** (nyilvános).
+
+---
+
+## 1. Mit csinál a rendszer
+
+Hetente egyszer Csongorral egyeztetünk **14 témát** (napi 2 poszt). A forgatókönyveket Claude írja a chatben
+(nincs Claude API – `script.provider: offline`), brief-fájlokként a repóba teszi, és onnan **minden automatikus**:
+
+1. **Gyártás** – Blenderben (pip `bpy`, Cycles CPU) 3D „játékfigura” stílusú, 15–20 mp-es, 1080×1920-as videó,
+   ElevenLabs hangokkal (több szereplő, párbeszéd), feliratokkal, hookkal.
+2. **Jóváhagyás** – a kész videó a **Social_Video_Bot** Telegram-botra megy ✅ Mehet / ❌ Nem kell gombokkal.
+   Mehet után a bot visszaírja, mikor posztolja (pl. „holnap 12:30, 3. a sorban”). Szövegesen is lehet:
+   `mind mehet` (minden várakozót jóváhagy), `/ok <id>`, `/no <id>`.
+3. **Posztolás** – minden nap **12:30 és 18:30** (Budapest) a jóváhagyási sorrendben a következő videó megy ki
+   **Instagram, Facebook, TikTok, YouTube** felületekre az Upload-Poston keresztül, AI-címkével. Utána Telegram: „✅ Kint van”.
+4. **Statisztika** – posztolás után frissül a dashboard (https://ferzi3dprint.github.io/social-video-auto/,
+   gh-pages ág), délben napi összesítő megy Telegramra.
+
+Csongor feladata: hetente témák egyeztetése + a Mehet gomb. Semmi más.
+
+---
+
+## 2. Előfizetések, fiókok, kulcsok
+
+| Szolgáltatás | Csomag | Mire |
+|---|---|---|
+| ElevenLabs | Starter | hangok (`eleven_v3` modell, `/with-timestamps`) – kb. napi 3 videóra elég |
+| Upload-Post | Basic | posztolás 4 platformra; profilok = alfiókok, profilonként platformonként 1 fiók |
+| GitHub | ingyenes (nyilvános repó) | renderelés GitHub Actions gépeken |
+| cron-job.org | ingyenes | időzítés (a GitHub saját `schedule` triggere megbízhatatlan, órákat késik vagy el sem indul) |
+| Telegram | ingyenes | Social_Video_Bot (jóváhagyás, értesítések) |
+
+**Nincs** videó-előfizetés, **nincs** RunPod (Csongor nem akar költeni, minden GitHubon fut).
+
+**GitHub Secrets** (értékek SOHA nem mennek chatbe/kódba): `ELEVENLABS_API_KEY`, `UPLOAD_POST_API_KEY`,
+`TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`, opcionális `DASHBOARD_PASSWORD`. Claude nem tud secretet beállítani,
+azt Csongor teszi meg (Settings → Secrets and variables → Actions).
+
+**Upload-Post bekötött fiókok** (profil: `default`): TikTok „Nagyi Meséi”, Instagram „nagyimesei”,
+Facebook oldal „Nagyi Meséi HU” (page id 1385958401267025), YouTube „Nagyi Meséi HUN”.
+
+**cron-job.org** (Csongor fiókja, fine-grained GitHub PAT-tal, Actions: Read and write, csak erre a repóra):
+- „Timer 5_min” – 5 percenként POST `…/actions/workflows/approve.yml/dispatches`
+- „Timer 12:30” és „Timer 18:30” – POST `…/actions/workflows/publish.yml/dispatches`
+- Fejlécek: `Authorization: Bearer <PAT>`, `Accept: application/vnd.github+json`, `Content-Type: application/json`; body `{"ref":"main"}`; időzóna Europe/Budapest.
+- Fontos: a Telegram gombnyomások rövid idő után elvesznek, ha a bot nem kérdezi le őket → ezért kell az 5 perces lekérdezés.
+
+---
+
+## 3. A heti munkamenet (hogyan dolgozz)
+
+1. Témák egyeztetése Csongorral (14 db). Szempontok: a dashboard számai (mi megy jól), változatosság,
+   **a könyvnek minden sztoriban aktív szerepe van**, erős hook az első 3 mp-ben, kommentre hívó zárás.
+2. Brief-fájlok írása: `briefs/queue/<sorszám>-<rövid>.yaml` (minta: `briefs/MINTA_brief.yaml`, kész példák: `briefs/done/`).
+3. Commit + push a `briefs/queue/` mappába → **automatikusan indul a gyártás** (`daily-video`), egyesével,
+   láncolva (egy videó kb. 75 perc). Ha leáll (pl. ElevenLabs keret), 3 óránként újrapróbálja.
+4. Jóváhagyás Telegramon → sorba áll → posztolás.
+
+Félretett témák: `briefs/BACKLOG.md` (pl. Kézírás, Unokák versenye, Régi pénz, Bodri visszavág).
+Már feldolgozott (régi, kézzel posztolt) témák listája: `config/series/nagyi_mesei.yaml` → `used_topics`.
+
+### Brief felépítése (lényeg)
+```yaml
+id: nm-h2-01-valami          # egyedi azonosító (fájlnév is ez lesz)
+series: nagyi_mesei
+brief: Rövid cím
+priority: true               # opcionális: jóváhagyáskor a sor elejére kerül
+scene:
+  props: [pogacsa]           # témához illő kellékek (lásd 5. pont)
+  mood: delutan              # reggel | delutan | este | ejjel
+  decor: karacsony           # opcionális
+  set: kert                  # opcionális: kerti terasz (alkony, kerítés, égősor); alapból szoba/konyhaasztal
+  cast: [nagyi, lili]        # szereplők
+  book:                      # opcionális: a könyv kinézete
+    title: Apa sztorija
+    cover: "#1F3A5F"
+    motif: "#EFE3C8"
+    accent: "#D6A645"
+    pattern: geo             # flower (alap, népi virág) | geo (férfiasabb geometria)
+script:
+  hook_text: RÖVID HOOK          # ≤6 szó, sárga dobozban az első ~3 mp-ben
+  beats:                         # 5–8 beat, összesen ~15–20 mp
+  - speaker: lili
+    say: Kimondott mondat.       # az első beat = kimondott hook (≤8 szó)
+    shot: close                  # wide | close | product | low | prop
+    action: lean_in              # talk, lean_in, shrug, show_product, wave, laugh, point, point_prop, think, nod
+  caption: Poszt szövege (minden platformon ugyanaz).
+  hashtags: ['#nagyimeséi', '#nagymama', '#család', '#téma1', '#téma2']
+```
+
+### Tartalmi szabályok
+- **Pontosan 5 hashtag**, magyar, **ékezetes** (#nagyimeséi #nagymama #család + 2 témához illő).
+- Poszt szövege **minden platformon azonos**.
+- Felirat alul, kicsi, pontosan középre igazítva, nem lóghat ki; hook felül sárga dobozban.
+- Minden videó végén **kommentre hívó kérdés** (pl. „Te mit kérdeznél a nagymamádtól? Írd meg kommentben! 👇”) –
+  a poszt szövegébe is. Az 1. héten utólag fűztük hozzá (`cta` workflow, `briefs/cta_h1.yaml`); a jövőben a forgatókönyv része legyen.
+- Hangnem: humoros, helyzetkomikum, szerethető család. A videók hasonló stílusúak, de témához illő kellékekkel/hangulattal.
+- **NER Hősök** (későbbre): szatíra, **csak kitalált** archetípus-szereplők, valós politikus/közszereplő neve és kitalált idézet nélkül,
+  „Szatíra – a szereplők kitaláltak” címkével.
+
+---
+
+## 4. A Nagyi meséi termék (a könyv) – amit a sztoriknak tudniuk kell
+Életút-könyv nagyszülőknek, beépített kérdező hangrögzítővel: a könyv kérdez (pl. vasárnap 9-kor jön az első kérdés),
+nagyi elmeséli, a család a családi oldalon hallgatja vissza és ott írhat be új kérdéseket. A videókban a könyv
+mindig aktív: „mondd el a könyvnek is”, Lili beírja a következő kérdést az oldalon, visszahallgatás, kész kérdések stb.
+Lehet más családtagnak is ilyen könyv (pl. sötétkék „Apa sztorija” – nem csak nagyinak lehet adni).
+
+---
+
+## 5. Szereplők, hangok, díszlet
+
+| Szereplő | Leírás | ElevenLabs Voice ID |
+|---|---|---|
+| nagyi | főszereplő nagymama, kontyos, szemüveges | `fNmw8sukfGuvWVOp33Ge` |
+| lili | kislány unoka (~8), sokat kérdez, a családi oldalon ő írja a kérdéseket | `rCmVtv8cYU60uhlsOo1M` |
+| papa | nagypapa, kopasz, bajszos | `NOpBlnGInO9m6vDvFkFC` |
+| anya | nagyi lánya | `zKHQdbB8oaQ7roNTiDTK` |
+| apa | nagyi fia, szakállas | `rlxsbADLInnFyRAXDQLB` |
+| bence | Apa kamasz fia (~15), lila ing | `So1xYhVoPuU9ivXmy9r8` |
+
+Beállítás: `config/series/nagyi_mesei.yaml` → `cast`. Figurák kinézete: `pipeline/blender/figurine.py` → `LOOKS`.
+**Hang szabály:** ha az ElevenLabs hiba van, NEM vált rosszabb hangra – leáll, Telegramon szól (402 = keret elfogyott, 401 = kulcs/jogosultság, 404 = Voice ID), 3 óránként újrapróbál.
+
+**Kellékek** (`pipeline/blender/props.py`, scene.props): pogacsa, fotoalbum, telefon_csaladi_oldal, telefon_lejatszo,
+videohivas, horgasz, szinkron_kabel, csaladfa, kepeslap, altatodal, torta80, kerdeskartyak, mozijegy, bejgli.
+**Hangulat:** reggel / delutan / este / ejjel (hold). **Dekor:** karacsony. **Díszlet:** alap konyhaasztal; `set: kert` = esti kerti terasz.
+**Kamera:** close (beszélő arca, fókusz követi), product (könyv), prop (kellék), low, wide (9:16-ban a figurák kicsik → ritkán).
+**A könyv:** `RealBook` – a fedél kinyílik, kijelző és fénygyűrű világít; zsálya borító népi virágmintával („Nagyi meséi”), paraméterezhető.
+
+---
+
+## 6. Technikai felépítés
+
+### Fő mappák
+- `config/settings.yaml` – központi beállítás (dry_run false, require_approval true, 1080×1920@24, cpu_samples 40, slotok 12:30/18:30)
+- `config/series/*.yaml` – sorozatonként (nagyi_mesei, ner_hosok, karikatura, termekbemutato): szereplők, hangok, Upload-Post profil, platformok, hashtag-szabályok
+- `briefs/queue|done|pending` – témák; `output/<id>/` – állapot (`status.json`), `script.json`, `plan.json`
+- `pipeline/` – Python: `main.py` (parancsok), `tts.py`, `telegram.py`, `compose.py` (ffmpeg, ASS feliratok), `timeline.py`, `script_gen.py`,
+  `cta.py` (kommentre hívó zárás), `stats.py` + `dashboard.py` + `dashboard_tpl/` (statisztika), `blender/scene.py|figurine.py|props.py|banner.py`
+- `docs/STRATEGIA.md` – hook- és tartalomstratégia
+- Kész videók: GitHub release **„videos”** assetjei (innen posztol a publish).
+
+### Videó állapotok (`output/<id>/status.json` → state)
+`awaiting_approval` → `approved` / `rejected` → `posted` (+ `superseded`, `test`). Sorrend: `approved_at`, majd `order`; `priority: true` → a sor elejére.
+
+### Workflow-k (`.github/workflows/`)
+| Workflow | Indítás | Mit csinál |
+|---|---|---|
+| `daily-video` | push a `briefs/queue/`-ba, kézi, 3 óránként | prepare (hang, terv) → **16 párhuzamos render** (4 gép szabadon marad) → finish (vágás, felirat, Telegram előnézet, release). Láncolja magát, amíg van brief. |
+| `approve` | cron-job.org 5 percenként | Telegram gombok/üzenetek feldolgozása, visszaigazolás időponttal; `report` input → sorlista Telegramra |
+| `publish` | cron-job.org 12:30, 18:30 | a sor következő videóját posztolja; csak a slot ±25 percében (a késő GitHub-triggerek ellen); `force` input = azonnal. Utána indítja a `stats`-ot. |
+| `stats` | publish után | Upload-Post analitika → `stats/`, dashboard (gh-pages), délben Telegram-összesítő |
+| `cta` | kézi | kész videó végére kommentre hívó kérdés (utolsó beszélő hangján, sárga doboz) + poszt szövegébe |
+| `patch-book` | kézi | csak a könyvet mutató képkockák újrarenderelése (pl. új borító), az eredeti futás képkockáival összefűzve |
+| `revoice` | kézi | hangcsere újrarenderelés nélkül |
+| `post-extra` | kézi | utólagos posztolás további platformra |
+| `voice-test`, `account-check`, `tg-debug` | kézi | hangpróba, Upload-Post fiókok, Telegram diagnosztika |
+
+Kézi indítás: `gh api -X POST repos/ferzi3dprint/social-video-auto/actions/workflows/<fájl>/dispatches -f ref=main [-f 'inputs[x]=y']`.
+Posztolást (force) **csak Csongor kifejezett kérésére** szabad kézzel indítani.
+
+### Ismert buktatók
+- GitHub `schedule` nem megbízható → cron-job.org.
+- Telegram: `getUpdates` `allowed_updates=["message","callback_query"]` kell; a bot nyugtázza a feldolgozott frissítéseket.
+- 20 párhuzamos GitHub-gép a limit → render 16 szeleten.
+- GitHub ÁSZF: a renderelés „szürke zóna” (nem a szoftverprojekthez kapcsolódó használat) – Csongor tudja, a GitHubon marad.
+- EEVEE GPU nélkül nem megy, ezért Cycles CPU + OIDN denoise, AgX.
+- A Telegram bot tokenje egyszer chatbe került → javasolt `/revoke` a @BotFather-nél és secret frissítés.
+
+---
+
+## 7. Eddigi eredmények (2026-12-12/13)
+- 1. hét: 14 videó legyártva (nm-h1-01…14) + extra „Apa legdurvább bulija” (nm-x-215-apa-buli, Bence + Apa sztorija könyv, kerti díszlet).
+- Pogácsás videó: ~2 800 megtekintés <1 nap alatt; 0 komment → ezért jött a kommentre hívó zárás.
+- Dashboard: https://ferzi3dprint.github.io/social-video-auto/ (GitHub Pages bekapcsolva kell legyen: Settings → Pages → gh-pages /root).
+
+---
+
+## 8. Tervek / nyitott feladatok
+- **Jövő heti 14 téma** a hét közepéig (a sor dec. 19-ig elég); a dashboard számai alapján, karácsonyi ajándék-szál, sorozatérzés, kommentre hívó zárás a forgatókönyvben.
+- **Napi poszt marad 2**; később esetleg 3. poszt csak TikTok/YouTube-ra.
+- **Több sorozat, külön Upload-Post profilokkal** (profilonként 4 platform; a Basic keretébe belefér) – új sorozatnak saját `config/series/*.yaml`, saját `upload_post_user`. Profil létrehozható API-val (`/api/uploadposts/users`), a fiókokat Csongor köti be.
+- **Ferzi 3D** (új, külön projekt – külön Telegram-bot kell): Csongor klónozott hangján beszélő mini-Csongor figura mutatja be a 3D modelljeit
+  (a modell szépen renderelve forog/lebeg), vicces szöveggel. **Angol** fő változat (új angol Ferzi 3D fiókok), a meglévő magyar Ferzi oldalra
+  ugyanabból a renderből magyar hangsávos változat. Cults3D/MakerWorld feltöltés: nincs használható hivatalos feltöltő API →
+  Claude in Chrome-mal Csongor saját böngészőjében, jóváhagyás után (gép bekapcsolva kell). Nyitott kérdések: bot token, Voice ID,
+  fotók a figurához, logó/színek, díszlet, fájlformátumok, valódi nyomatfotók (MakerWorld kéri), licenc/ár, humor szintje, gyakoriság.
+- **Domainek**: minden oldalnak külön domain (nem aldomain), Netlifyon hostolva; Cloudflare Registrar (at-cost, .com ~10 USD/év). Lista egyeztetendő.
+- Egyéb: NER Hősök sorozat, „káromkodós” sorozat (enyhe, pittyegve), háttérzene (`assets/music/<sorozat>.mp3`), a széles csoportkép javítása, saját termékdemó GLB-ből.
