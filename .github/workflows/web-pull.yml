@@ -1,0 +1,21 @@
+# Egyszeri: az élő Netlify-oldal letöltése a repó web/ mappájába
+name: web-pull
+on:
+  workflow_dispatch:
+    inputs:
+      site: { description: 'Netlify oldal neve', default: 'nagyimesei', required: true }
+permissions: { contents: write }
+concurrency: { group: state, cancel-in-progress: false }
+jobs:
+  pull:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - env: { NETLIFY_TOKEN: "${{ secrets.NETLIFY_AUTO_TOKEN }}" }
+        run: python tools/web_pull.py "${{ inputs.site }}" "web/${{ inputs.site }}"
+      - run: |
+          git config user.name "video-bot" && git config user.email "bot@users.noreply.github.com"
+          git add -A web && git commit -m "Weboldal letöltése a Netlifyról: ${{ inputs.site }} [skip ci]" || true
+          for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
