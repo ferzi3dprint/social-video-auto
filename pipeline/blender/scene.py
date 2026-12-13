@@ -391,7 +391,7 @@ def main():
         import figurine
         sc.render.use_freestyle = False
         import props
-        rbook = figurine.build_nagyi_table()
+        rbook = figurine.build_nagyi_table((plan.get("scene") or {}).get("book"))
         scfg = plan.get("scene") or {}
         prop_focus = props.build(scfg.get("props"))
         props.apply_mood(scfg.get("mood"), scfg.get("cloth"), scfg.get("decor"))

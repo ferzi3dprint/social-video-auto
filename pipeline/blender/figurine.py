@@ -19,7 +19,7 @@ def _S(v, s=S_FIG):
 
 # ----------------------------------------------------------------- díszlet: nagyi asztala
 
-def build_nagyi_table():
+def build_nagyi_table(book_cfg=None):
     w = bpy.context.scene.world or bpy.data.worlds.new("World")
     bpy.context.scene.world = w
     w.use_nodes = True
@@ -84,7 +84,7 @@ def build_nagyi_table():
     area("rim2", (-0.4, 0.4, 0.3), (0, 0, 0.12), 25, (1, 0.7, 0.45), 0.2)
     area("fill", (0.6, -0.5, 0.2), (0, 0, 0.1), 3, (0.7, 0.8, 1), 0.6)
 
-    book = RealBook()
+    book = RealBook(**(book_cfg or {}))
     book.root.scale = (0.55, 0.55, 0.55)
     book.root.location = (0.17, 0.03, 0.0)
     book.root.rotation_euler = (0, 0, math.radians(-14))
@@ -210,6 +210,8 @@ LOOKS = {
                   bottom="pants", bottom_col="#3F4F6B", scale=1.0),
     "apa":   dict(skin="#E3AE88", hair="#3B2A22", hair_style="short", top="#3F6E8C", shirt="#F3EBDD",
                   bottom="pants", bottom_col="#4A4A52", beard=True, scale=1.05),
+    "bence": dict(skin="#EDB792", hair="#4A3020", hair_style="short", top="#7A4FB5", shirt="#F3EBDD",
+                  bottom="pants", bottom_col="#2F4A6B", scale=0.9, head=1.05),
 }
 
 

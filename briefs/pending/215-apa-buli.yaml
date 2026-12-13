@@ -1,0 +1,55 @@
+# SOROLÁSON KÍVÜLI – ma 18:30 – szereplők: bence, apa, nagyi – Apa saját, sötétkék könyve
+id: nm-x-215-apa-buli
+series: nagyi_mesei
+brief: Apa legdurvább bulija
+priority: true
+scene:
+  props: []
+  mood: este
+  cast:
+  - nagyi
+  - apa
+  - bence
+  book:
+    title: Apa sztorija
+    cover: "#1F3A5F"
+    motif: "#EFE3C8"
+    accent: "#D6A645"
+script:
+  hook_text: APA LEGDURVÁBB BULIJA?
+  beats:
+  - speaker: bence
+    say: Apa, mi volt a legdurvább bulid?
+    shot: close
+    action: lean_in
+  - speaker: apa
+    say: Hát az a kerti buli kilencvennyolcban…
+    shot: close
+    action: laugh
+  - speaker: nagyi
+    say: Melyik kerti buli, fiam?
+    shot: low
+    action: lean_in
+  - speaker: apa
+    say: Semmilyen. Nem volt buli. Tanultam.
+    shot: close
+    action: shrug
+  - speaker: bence
+    say: Akkor majd a könyv megkérdezi, nagyi!
+    shot: product
+    action: point
+  - speaker: nagyi
+    say: Már be is írtam. Holnap reggel kilenckor kérdezi.
+    shot: product
+    action: show_product
+  - speaker: apa
+    say: Lehet, hogy holnap elutazom.
+    shot: close
+    action: think
+  caption: Apa legdurvább bulija? 🎉 Nagyi előtt hirtelen egész este tanult… de a könyv holnap reggel rákérdez. 😏
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagymama'
+  - '#család'
+  - '#házibuli'
+  - '#családihumor'

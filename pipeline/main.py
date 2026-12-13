@@ -216,6 +216,8 @@ def finish(vid, cfg):
                        if yaml.safe_load(open(q, encoding="utf-8")).get("id") == vid), None)
     status = {"id": vid, "series": plan["series"], "order": os.path.basename(brief_file or vid),
               "file": f"{vid}.mp4", "state": "awaiting_approval"}
+    if brief_file and yaml.safe_load(open(brief_file, encoding="utf-8")).get("priority"):
+        status["priority"] = True
     if not cfg.get("require_approval"):
         status["state"] = "approved"
     if telegram.enabled():
@@ -289,7 +291,8 @@ def approve(cfg):
             if telegram.enabled() and st["state"] == "rejected":
                 telegram.send_text(f"🗑 {st['id']} kimarad, nem kerül ki.")
             if st["state"] == "approved":
-                st["approved_at"] = time.strftime("%Y-%m-%d %H:%M")
+                # elsőbbségi videó a sor elejére kerül (a következő időpontban megy ki)
+                st["approved_at"] = "0000-00-00 00:00" if st.get("priority") else time.strftime("%Y-%m-%d %H:%M")
             _save(st)
             st["_path"] = None
             if st["state"] == "approved" and telegram.enabled():
