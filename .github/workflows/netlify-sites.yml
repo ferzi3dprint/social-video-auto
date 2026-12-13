@@ -1,0 +1,17 @@
+# A Nagyi Netlify-fiók oldalainak listája (név, cím, saját domain, repó-kötés)
+name: netlify-sites
+on: workflow_dispatch
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          T: ${{ secrets.NETLIFY_AUTO_TOKEN }}
+        run: |
+          curl -sf -H "Authorization: Bearer $T" https://api.netlify.com/api/v1/sites?per_page=100 | python3 -c '
+          import json,sys
+          s=json.load(sys.stdin)
+          print("oldalak:", len(s))
+          for x in s:
+              print("-", x.get("name"), "|", x.get("ssl_url") or x.get("url"), "| domain:", x.get("custom_domain") or "-", "| repo:", (x.get("build_settings") or {}).get("repo_url") or "nincs (kézi feltöltés)")
+          '
