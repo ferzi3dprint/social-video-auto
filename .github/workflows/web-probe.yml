@@ -1,9 +1,0 @@
-name: web-probe
-on: workflow_dispatch
-jobs:
-  p:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - env: { NETLIFY_TOKEN: "${{ secrets.NETLIFY_AUTO_TOKEN }}" }
-        run: python3 tools/web_probe.py
