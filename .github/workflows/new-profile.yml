@@ -1,0 +1,22 @@
+# Új Upload-Post profil + bekötő link Telegramra (pl. Ferzi 3D magyar fiókokhoz)
+name: new-profile
+on:
+  workflow_dispatch:
+    inputs:
+      profile: { description: 'Upload-Post profilnév', default: 'ferzi_hu', required: true }
+      title: { description: 'Megjelenő cím', default: 'Ferzi 3D (magyar)', required: true }
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install requests
+      - run: python -m pipeline.new_profile
+        env:
+          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+          PROFILE: ${{ inputs.profile }}
+          TITLE: ${{ inputs.title }}
+          TG_TOKEN: ${{ secrets.FERZI_TELEGRAM_BOT_TOKEN || secrets.TELEGRAM_BOT_TOKEN }}
+          TG_CHAT: ${{ secrets.FERZI_TELEGRAM_BOT_TOKEN && secrets.FERZI_TELEGRAM_CHAT_ID || secrets.TELEGRAM_CHAT_ID }}
