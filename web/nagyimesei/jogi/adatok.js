@@ -1,0 +1,1 @@
+{"id":"/jogi/adatok.js","path":"/jogi/adatok.js","sha":"5d17a1555752180d9aec721c3d22355c052d8e48","mime_type":"application/javascript","size":1115,"site_id":"b670ed08-e17f-45da-afb6-f163d64e674c","deploy_id":"6b1c70460aab104a41e5aca9"}

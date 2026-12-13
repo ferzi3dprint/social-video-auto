@@ -1,0 +1,1 @@
+{"id":"/csalad/supabase.sql","path":"/csalad/supabase.sql","sha":"28ee3b42591693eed9758a18fd8286ad84a9d3b3","mime_type":"application/sql","size":18087,"site_id":"b670ed08-e17f-45da-afb6-f163d64e674c","deploy_id":"6b1c70460aab104a41e5aca9"}
