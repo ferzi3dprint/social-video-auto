@@ -3,7 +3,8 @@
   "series": "nagyi_mesei",
   "order": "215-apa-buli.yaml",
   "file": "nm-x-215-apa-buli.mp4",
-  "state": "awaiting_approval",
+  "state": "approved",
   "priority": true,
-  "cta": true
+  "cta": true,
+  "approved_at": "0000-00-00 00:00"
 }
