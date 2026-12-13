@@ -3,7 +3,15 @@
   "series": "nagyi_mesei",
   "order": "204_videohivas.yaml",
   "file": "nm-h1-04-videohivas.mp4",
-  "state": "approved",
+  "state": "posted",
   "approved_at": "2026-12-12 10:28",
-  "cta": true
+  "cta": true,
+  "result": {
+    "success": true,
+    "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=76e34f70648344a8959627e7661cb0cf. Docs: https://docs.upload-post.com/api/upload-status",
+    "request_id": "76e34f70648344a8959627e7661cb0cf",
+    "total_platforms": 4,
+    "job_id": "4b5b7f88025248cbb455411d906943f9"
+  },
+  "posted_at": "2026-12-13 17:31"
 }
