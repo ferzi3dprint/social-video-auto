@@ -1,1 +1,0 @@
-{"id":"/csalad/supabase/functions/atiras/index.ts","path":"/csalad/supabase/functions/atiras/index.ts","sha":"a3736ecde2e366dd2b23631b1a69162cecfbb4b9","mime_type":"text/vnd.trolltech.linguist","size":2993,"site_id":"b670ed08-e17f-45da-afb6-f163d64e674c","deploy_id":"6b1c70460aab104a41e5aca9"}

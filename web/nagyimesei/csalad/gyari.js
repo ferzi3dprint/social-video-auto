@@ -1,1 +1,0 @@
-{"id":"/csalad/gyari.js","path":"/csalad/gyari.js","sha":"ba8532e1bc403cfd317b06b2089749603c51a416","mime_type":"application/javascript","size":7071,"site_id":"b670ed08-e17f-45da-afb6-f163d64e674c","deploy_id":"6b1c70460aab104a41e5aca9"}

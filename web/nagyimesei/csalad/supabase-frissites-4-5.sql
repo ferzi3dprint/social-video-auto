@@ -1,1 +1,0 @@
-{"id":"/csalad/supabase-frissites-4-5.sql","path":"/csalad/supabase-frissites-4-5.sql","sha":"7827cc6d6e477bf730ab788f9e1d7d33117eca91","mime_type":"application/sql","size":4721,"site_id":"b670ed08-e17f-45da-afb6-f163d64e674c","deploy_id":"6b1c70460aab104a41e5aca9"}

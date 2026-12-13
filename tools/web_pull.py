@@ -18,11 +18,18 @@ s = next(x for x in sites if x["name"] == site)
 print("site_id:", s["id"])
 files = json.loads(get(f"https://api.netlify.com/api/v1/sites/{s['id']}/files"))
 print("fájlok:", len(files))
+import hashlib
+bad = 0
 for f in files:
     p = f["path"]
-    data = get(f"https://api.netlify.com/api/v1/sites/{s['id']}/files/{urllib.parse.quote(p.lstrip('/'))}", "application/vnd.bitballoon.v1.raw")
+    # a fájl tartalma az adott telepítés állandó címéről (ugyanaz, ami élesben fut)
+    data = get(f"https://{f['deploy_id']}--{site}.netlify.app{urllib.parse.quote(p)}")
+    if hashlib.sha1(data).hexdigest() != f["sha"]:
+        bad += 1
+        print("  !! SHA eltérés:", p)
     dst = out / p.lstrip("/")
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_bytes(data)
     print(" ", p, len(data))
+print("SHA-eltérés:", bad)
 (out.parent / f"{site}.site.json").write_text(json.dumps({"name": site, "site_id": s["id"], "url": s.get("ssl_url")}, indent=1) + "\n")
