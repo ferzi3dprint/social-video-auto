@@ -6,6 +6,7 @@ priority: true
 scene:
   props: []
   mood: este
+  set: kert
   cast:
   - nagyi
   - apa

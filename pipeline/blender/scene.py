@@ -395,6 +395,8 @@ def main():
         scfg = plan.get("scene") or {}
         prop_focus = props.build(scfg.get("props"))
         props.apply_mood(scfg.get("mood"), scfg.get("cloth"), scfg.get("decor"))
+        if scfg.get("set") == "kert":
+            props.build_garden()
         open_from = next((bb["start"] for bb in plan["beats"] if bb["action"] == "show_product"), None)
         cam, tgt = setup_camera()
         focus = empty("Focus", (0, 0, 0.13))

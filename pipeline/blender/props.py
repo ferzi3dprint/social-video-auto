@@ -464,3 +464,82 @@ def apply_mood(mood=None, cloth=None, decor=None):
             bpy.ops.mesh.primitive_cone_add(radius1=r, depth=0.22, location=(0.75, 0.9, z))
             bpy.context.object.data.materials.append(tree)
         sphere("xstar", (0.75, 0.9, 0.58), (0.03, 0.03, 0.03), mat("xstar", hexc("#FFD24D"), 0.2, emit=10), None, 12)
+
+
+# ----------------------------------------------------------------- kerti terasz (esti kerti buli)
+def tex_dusk_sky():
+    """Alkonyi égbolt: mélykékből narancsba, halvány csillagokkal."""
+    w, h = 512, 512
+    im = Image.new("RGB", (w, h))
+    top, mid, low = (22, 30, 62), (70, 62, 110), (232, 132, 84)
+    px = im.load()
+    for y in range(h):
+        t = y / (h - 1)
+        a, b, k = (top, mid, t / 0.55) if t < 0.55 else (mid, low, (t - 0.55) / 0.45)
+        c = tuple(int(a[i] + (b[i] - a[i]) * k) for i in range(3))
+        for x in range(w):
+            px[x, y] = c
+    d = ImageDraw.Draw(im)
+    import random
+    rnd = random.Random(7)
+    for _ in range(60):
+        x, y = rnd.randrange(w), rnd.randrange(int(h * 0.45))
+        d.ellipse((x, y, x + 1.5, y + 1.5), fill=(240, 236, 220))
+    os.makedirs(TEX, exist_ok=True)
+    p = os.path.join(TEX, "dusk_sky.png")
+    im.save(p)
+    return p
+
+
+def build_garden():
+    """A szobát kerti teraszra cseréli: alkonyi ég, fakerítés, bokrok, fák, színes égősor."""
+    for o in list(bpy.data.objects):
+        if o.name in ("wall", "win", "curt-1", "curt1", "photoframe", "photo") or o.name.startswith("bok"):
+            bpy.data.objects.remove(o, do_unlink=True)
+    sky = _plane("sky", (9, 4.2), (0, 2.6, 1.6), (math.pi / 2, 0, math.pi), _img_mat("sky", tex_dusk_sky(), emit=1.4), None)
+    wood = mat("fence", hexc("#C9A27A"), 0.8)
+    for i in range(29):     # léckerítés
+        x = -2.1 + i * 0.15
+        box(f"pick{i}", (x, 1.15, 0.24), (0.09, 0.025, 0.48), wood, 0.012)
+        bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=0.064, depth=0.06, location=(x, 1.15, 0.51), rotation=(0, 0, math.pi / 4))
+        bpy.context.object.data.materials.append(wood)
+    for z in (0.12, 0.36):
+        box(f"rail{z}", (0, 1.17, z), (4.4, 0.02, 0.05), wood, 0.005)
+    greens = [mat(f"bush{i}", hexc(c), 0.85) for i, c in enumerate(["#2F5A34", "#3B6B3A", "#26492C"])]
+    import random
+    rnd = random.Random(3)
+    for i in range(22):     # bokrok a kerítés előtt és mögött
+        x = -2.0 + i * 0.19 + rnd.uniform(-0.05, 0.05)
+        r = rnd.uniform(0.09, 0.16)
+        y = 1.05 if i % 3 else 1.3
+        sphere(f"bush{i}", (x, y, r * 0.7), (r, r * 0.8, r * 0.9), greens[i % 3], None, 16)
+    trunk = mat("trunk", hexc("#4A3426"), 0.9)
+    for i, (x, s) in enumerate(((-1.5, 1.0), (-0.75, 0.8), (0.9, 1.1), (1.6, 0.9))):
+        cyl(f"trunk{i}", (x, 1.9, 0.5 * s), 0.04 * s, 1.0 * s, trunk, verts=10)
+        sphere(f"crown{i}", (x, 1.9, 1.05 * s), (0.38 * s, 0.3 * s, 0.34 * s), greens[(i + 1) % 3], None, 20)
+    # égősor: két oszlop között belógó füzér, váltakozó meleg színek
+    pole = mat("pole", hexc("#3E2C20"), 0.7)
+    for x in (-1.05, 1.05):
+        cyl(f"pole{x}", (x, 0.85, 0.5), 0.012, 1.0, pole, verts=10)
+    cols = ["#FFC86B", "#FF8A5B", "#FFE6A8", "#9FD6FF", "#FF7AA8"]
+    n = 30
+    for i in range(n + 1):
+        t = i / n
+        x = -1.05 + 2.1 * t
+        z = 0.98 - 0.22 * math.sin(math.pi * t)
+        if i < n:
+            x2 = -1.05 + 2.1 * (i + 1) / n
+            z2 = 0.98 - 0.22 * math.sin(math.pi * (i + 1) / n)
+            L = math.hypot(x2 - x, z2 - z)
+            cyl(f"wire{i}", ((x + x2) / 2, 0.85, (z + z2) / 2), 0.0018, L, pole,
+                rot=(0, math.atan2(x2 - x, z2 - z), 0), verts=6)
+        if 0 < i < n:
+            sphere(f"bulb{i}", (x, 0.85, z - 0.025), (0.014, 0.014, 0.02),
+                   mat(f"bulb{i}", hexc(cols[i % len(cols)]), 0.3, emit=5), None, 10)
+    # meleg fény az égősorból
+    bpy.ops.object.light_add(type="AREA", location=(0, 0.75, 0.9))
+    l = bpy.context.object
+    l.data.energy, l.data.color, l.data.size = 22, (1, 0.75, 0.5), 1.6
+    l.rotation_euler = (math.radians(35), 0, 0)
+    w = bpy.context.scene.world
+    w.node_tree.nodes["Background"].inputs[0].default_value = (*hexc("#1A1E33"), 1)
