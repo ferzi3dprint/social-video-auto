@@ -121,7 +121,7 @@
     "followers": 16
    },
    "youtube": {
-    "followers": 8
+    "followers": 11
    }
   }
  },
@@ -144,7 +144,7 @@
     "saves": 1
    },
    "tiktok": {
-    "views": 682,
+    "views": 683,
     "reach": 617,
     "likes": 16,
     "comments": 0,
@@ -152,7 +152,7 @@
     "saves": 8
    },
    "youtube": {
-    "views": 12,
+    "views": 16,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -162,15 +162,15 @@
   },
   "nm-h1-01-recept": {
    "youtube": {
-    "views": 2392,
+    "views": 2740,
     "reach": 0,
-    "likes": 23,
+    "likes": 24,
     "comments": 0,
     "shares": 0,
     "saves": 0
    },
    "facebook": {
-    "views": 148,
+    "views": 149,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -186,7 +186,7 @@
     "saves": 4
    },
    "tiktok": {
-    "views": 713,
+    "views": 714,
     "reach": 0,
     "likes": 43,
     "comments": 0,
@@ -196,15 +196,15 @@
   },
   "nm-h1-02-fotoalbum": {
    "youtube": {
-    "views": 1370,
+    "views": 1559,
     "reach": 0,
-    "likes": 18,
+    "likes": 19,
     "comments": 0,
     "shares": 0,
     "saves": 0
    },
    "facebook": {
-    "views": 223,
+    "views": 228,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -212,9 +212,9 @@
     "saves": 0
    },
    "instagram": {
-    "views": 1371,
-    "reach": 1110,
-    "likes": 49,
+    "views": 1379,
+    "reach": 1117,
+    "likes": 50,
     "comments": 0,
     "shares": 3,
     "saves": 1
@@ -229,6 +229,40 @@
    }
   },
   "nm-h1-03-lili-kerdez": {
+   "youtube": {
+    "views": 690,
+    "reach": 0,
+    "likes": 17,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "facebook": {
+    "views": 132,
+    "reach": 0,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 1170,
+    "reach": 993,
+    "likes": 52,
+    "comments": 2,
+    "shares": 1,
+    "saves": 5
+   },
+   "tiktok": {
+    "views": 641,
+    "reach": 0,
+    "likes": 4,
+    "comments": 0,
+    "shares": 0,
+    "saves": 1
+   }
+  },
+  "nm-h1-04-videohivas": {
    "youtube": {
     "views": 0,
     "reach": 0,
