@@ -308,6 +308,38 @@ def telegram_summary(data, url):
     telegram.send_text("\n".join(lines))
 
 
+def weekly_summary(data, url):
+    """Hétfőnként: a hét egy üzenetben – videók, weboldal (7 nap), honnan jöttek, hol estek ki, javaslatok."""
+    from . import telegram
+    fmt = lambda x: f"{x:,}".replace(",", " ") if isinstance(x, (int, float)) else "–"
+    S = data.get("series") or []
+    wk = sum(max(0, r.get("new", 0)) for r in S[-7:])
+    lines = ["🗓 Nagyi meséi – heti összefoglaló", f"🎬 Videók: +{fmt(wk)} megtekintés a héten, összesen {fmt(data['totals']['views'])}; {data['totals']['videos']} videó kint"]
+    if data["videos"]:
+        week_vids = data["videos"][:14]
+        top = max(week_vids, key=lambda v: v["total"]["views"])
+        lines.append(f"🏆 A hét legjobbja: {top['title']} – {fmt(top['total']['views'])}")
+    for w in data.get("web") or []:
+        k = w.get("week")
+        if not k:
+            continue
+        f = {x["key"]: x["n"] for x in k["funnel"]}
+        lines.append(f"🌐 Weboldal (7 nap): {fmt(k['visits'])} látogatás → {fmt(f.get('scrolled', 0))} görgetett → {fmt(f.get('offer', 0))} ajánlatig → "
+                     f"{fmt(f.get('form', 0))} űrlap → {fmt(k['orders'])} előrendelés; 50 kérdés: {fmt(k.get('leads', 0))} e-mail")
+        src = ", ".join(f"{s['src']} {s['n']}" for s in k["sources"][:5])
+        if src:
+            lines.append(f"📍 Honnan: {src}")
+        worst = max(k["funnel"][1:], key=lambda x: x["lost"]) if k["funnel"] else None
+        if worst and worst["lost"]:
+            lines.append(f"🔎 Legnagyobb kiesés: „{worst['label']}” ({worst['lost']} fő)")
+        for t in [t for t in k["insights"] if t["type"] in ("bad", "good")][:2]:
+            lines.append("💡 " + t["text"])
+    lines.append("➡️ Következő hét: a legnagyobb kiesés javítása, és több abból a témából, ami a legtöbb látogatót hozta.")
+    if url:
+        lines.append(f"🔗 Dashboard: {url}")
+    telegram.send_text("\n".join(lines))
+
+
 def main():
     sys.path.insert(0, ROOT)
     from .main import load_cfg
@@ -315,11 +347,19 @@ def main():
     data = collect(cfg)
     # weboldal-statisztika: csak a titkosított dashboardba megy, a nyilvános stats/latest.json-ba nem
     from . import webstats
-    data["web"] = [w for w in (webstats.collect(s) for s in webstats.sites()) if w]
+    monday = dt.datetime.now(dt.timezone(dt.timedelta(hours=1))).weekday() == 0
+    data["web"] = [w for w in (webstats.collect(s, week=monday) for s in webstats.sites()) if w]
+    try:
+        from . import health
+        health.run(alert=True)
+    except Exception as e:
+        print("[health] hiba:", e)
     from . import dashboard
     url = dashboard.build_and_publish(data, cfg)
     if "--telegram" in sys.argv:
         telegram_summary(data, url)
+        if monday:
+            weekly_summary(data, url)
     print(f"[stats] {data['totals']['videos']} videó, {data['totals']['views']} megtekintés")
 
 

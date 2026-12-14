@@ -627,6 +627,7 @@ html,body{overflow-x:clip}
 .hero-price s{color:var(--muted);font-weight:400}
 .hero-price b{font-weight:600}
 .hero-price span{font-size:.88rem;color:var(--muted)}
+.hero-price .xmas-last{display:inline-block;margin-top:6px;color:var(--accent);font-weight:500}
 @media (max-width:640px){ .hero2 .cap[data-cap="0"]{gap:14px} .hero2 .cap[data-cap="0"] p{margin:0} .hero2 .cap .sub{font-size:1rem;line-height:1.5} .hero-price{font-size:.95rem} .hero-cta{margin-top:0} .scrollcue{display:none!important} }
 .hero-cta{margin-top:18px}
 .hero-note{margin:10px 0 0;font-size:.9rem;color:var(--muted)}
@@ -1079,7 +1080,9 @@ body.has-consent .sticky-cta{transform:translateY(110%)}
               const live=G.on&&(!G.until||new Date()<new Date(G.until)), pct=G.percent||20;
               const disc=Math.round((Number(String(base).replace(/\D/g,''))||0)*(100-pct)/100/10)*10, ds=String(disc).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0')+'\u00a0Ft';
               e.innerHTML= live ? `<s>${nb(base)}</s> <b>${ds}</b> a −${pct}% ajándékkal, dec.\u00a024\u2011ig<br><span>Most nem kell fizetni, csak induláskor (2027 tavasza).</span>`
-                                : `<b>${nb(base)}</b> · most nem kell fizetni, csak induláskor (2027 tavasza)`; });</script>
+                                : `<b>${nb(base)}</b> · most nem kell fizetni, csak induláskor (2027 tavasza)`;
+              const n=new Date(), lm=n.getMonth()===11&&n.getDate()>=18&&n.getDate()<=24;   /* karácsony előtti utolsó napok */
+              if(lm) e.insertAdjacentHTML('beforeend',`<br><span class="xmas-last">🎄 Még nem késő: az ajándékkártya azonnal letölthető, ma kinyomtathatod és a fa alá teheted.</span>`); });</script>
             </div>
           <div class="cap off" data-cap="1">
             <p class="h">A kérdést felolvassa, és nagy betűkkel ki is írja.</p>

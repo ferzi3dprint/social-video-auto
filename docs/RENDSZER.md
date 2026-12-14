@@ -291,3 +291,14 @@ Cél: hirdetés nélkül, ingyenes keresési forgalom (Google, Bing és a többi
   (`utm_source=pinterest`). Feltétel: Pinterest-fiók bekötve az Upload-Post `default` profiljába.
 - **Bio-linkek UTM-mel** és **PR-csomag** (célpontok + levélminták): Drive, „Nagyi meséi – PR és hivatkozás-szerzési csomag”.
 - Források a dashboardon: Meta-hirdetés, Instagram/TikTok/YouTube/Facebook (bio/oldal), Pinterest, Google-keresés, Bing…, Ajánlás, Sajtó / cikk, Közvetlen.
+
+### Folyamatok (2026-12-14)
+- **Hibafigyelés** (`pipeline/health.py`): minden statisztika-futáskor (naponta 2×, posztolás után) ellenőrzi a főoldalt, 3 aloldalt és az előrendelő
+  Apps Script végpontot (`?count=1`); hiba esetén 🚨 Telegram-üzenet.
+- **Heti összefoglaló**: hétfőn a déli statisztika-futás egy üzenetben küldi a hetet (videók, weboldal 7 nap tölcsérrel, források, legnagyobb kiesés, javaslat).
+  A Meta-költés nincs benne (az Adspirer csak a Claude-munkamenetből érhető el).
+- **Hírlevél**: a `tools/apps_script/weboldal_statisztika.gs` része (ugyanaz a projekt, mint a statisztika-végpont). Címzettek: 50 kérdés + „értesítést kérek”,
+  és az előrendelők hírlevél-pipával; leiratkozók kizárva. Tartalom: `hirlevel/nagyimesei/aktualis.json` (id, subject, html, kuldheto).
+  **Csak `"kuldheto": true` esetén megy ki, és ezt Claude csak Csongor jóváhagyása után állítja át.** Napi 10 órás időzítő (`beallitas()`), egy címzett egy levelet egyszer kap.
+  Új levél = új `id`. Gyakoriság: havonta 1–2, ünnepek előtt.
+- **Karácsonyi utolsó napok**: dec. 18–24. között a lap tetején automatikus „Még nem késő: ma kinyomtathatod” sor.

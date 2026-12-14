@@ -103,7 +103,8 @@ def _source(evs, own=""):
     return host.replace("www.", "")[:40], ""
 
 
-def analyse(raw, now=None, own=""):
+def analyse(raw, now=None, own="", days=None):
+    DAYS = days or globals()["DAYS"]
     now = now or dt.datetime.now(dt.timezone.utc)
     start = now - dt.timedelta(days=DAYS)
     E, O = raw.get("events") or {}, raw.get("orders") or {}
@@ -301,14 +302,19 @@ def fetch(site):
     return d
 
 
-def collect(site):
-    """A dashboardnak: {'site':…, 'url':…, ...elemzés} vagy None, ha nincs beállítva / hiba van."""
+def collect(site, week=False):
+    """A dashboardnak: {'site':…, 'url':…, ...elemzés (30 nap), 'week': 7 napos elemzés} vagy None, ha nincs beállítva / hiba van."""
     try:
         raw = fetch(site)
         if raw is None:
             return None
         meta = json.load(open(os.path.join(WEB, f"{site}.site.json"), encoding="utf-8"))
-        return {"site": site, "url": meta.get("url"), **analyse(raw, own=urlparse(meta.get("url") or "").netloc)}
+        own = urlparse(meta.get("url") or "").netloc
+        out = {"site": site, "url": meta.get("url"), **analyse(raw, own=own)}
+        if week:
+            w = analyse(raw, own=own, days=7)
+            out["week"] = {k: w[k] for k in ("visits", "orders", "conv", "bounce", "funnel", "sources", "landings", "insights", "leads")}
+        return out
     except Exception as e:
         print(f"[webstats] {site}: hiba: {str(e)[:200]}")
         return {"site": site, "error": "Az oldal adatai most nem érhetők el."}

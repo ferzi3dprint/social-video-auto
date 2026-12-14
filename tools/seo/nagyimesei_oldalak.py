@@ -104,7 +104,7 @@ def load_articles():
 
 def tudastar(items):
     lis = "".join(f'<li><a href="../{q["slug"]}/"><b>{E(q["h1"])}</b></a><br><span class="muted">{E(q["desc"])}</span></li>' for q in items)
-    p = {"slug": "tudastar", "title": "Tudástár: ajándékötletek és tanácsok a nagyszülők történeteihez | Nagyi meséi",
+    p = {"slug": "tudastar", "title": "Tudástár: ajándékötletek nagyszülőknek és szülőknek | Nagyi meséi",
          "desc": "Ajándékötletek nagymamának, nagypapának és szülőknek, kérdések nagyszülőknek és tanácsok a családi történetek megőrzéséhez.",
          "h1": "Tudástár", "lead": "Ajándékötletek, kérdések és tanácsok ahhoz, hogy a nagyszülők és a szülők történetei megmaradjanak."}
     return p, page(p, f'<ul class="list">{lis}<li><a href="../kerdesek-nagyszuloknek/"><b>50 kérdés nagyszülőknek</b></a></li></ul>')
@@ -238,8 +238,14 @@ def main():
     ih = re.sub(r'<nav class="small seo-links"[^>]*>.*?</nav>', nav, ih, count=1, flags=re.S)
     open(ip, "w", encoding="utf-8").write(ih)
     urls += [(f"{BASE}/jogi/{x}", "0.2", "yearly") for x in ("impresszum.html", "aszf.html", "adatvedelem.html")]
-    sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    sm += [f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>" for u, pr, c in urls]
+    imgs = {f"{BASE}/{q['slug']}/": q["img"] for q in PAGES if q.get("img")}
+    imgs[BASE + "/"] = ("01-zsalya", "A Nagyi meséi könyv zsályazöld borítóval", "")
+    sm = ['<?xml version="1.0" encoding="UTF-8"?>',
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
+    for u, pr, c in urls:
+        im = imgs.get(u)
+        img = (f"<image:image><image:loc>{BASE}/album/{im[0]}-1080.webp</image:loc></image:image>") if im else ""
+        sm.append(f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority>{img}</url>")
     sm.append("</urlset>")
     open(os.path.join(SITE, "sitemap.xml"), "w", encoding="utf-8").write("\n".join(sm) + "\n")
     open(os.path.join(SITE, "robots.txt"), "w", encoding="utf-8").write(
