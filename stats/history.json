@@ -126,7 +126,7 @@
   },
   "2026-12-14": {
    "instagram": {
-    "followers": 448
+    "followers": 447
    },
    "facebook": {
     "followers": 2
@@ -135,7 +135,7 @@
     "followers": 16
    },
    "youtube": {
-    "followers": 12
+    "followers": 17
    }
   }
  },
@@ -306,7 +306,7 @@
  "2026-12-14": {
   "nagyi-hook-final-fnmw8": {
    "facebook": {
-    "views": 227,
+    "views": 228,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -314,8 +314,8 @@
     "saves": 0
    },
    "instagram": {
-    "views": 710,
-    "reach": 535,
+    "views": 715,
+    "reach": 537,
     "likes": 31,
     "comments": 0,
     "shares": 0,
@@ -342,7 +342,7 @@
    "youtube": {
     "views": 2839,
     "reach": 0,
-    "likes": 26,
+    "likes": 25,
     "comments": 0,
     "shares": 0,
     "saves": 0
@@ -356,8 +356,8 @@
     "saves": 0
    },
    "instagram": {
-    "views": 1576,
-    "reach": 1172,
+    "views": 1579,
+    "reach": 1175,
     "likes": 48,
     "comments": 0,
     "shares": 1,
@@ -374,15 +374,15 @@
   },
   "nm-h1-02-fotoalbum": {
    "youtube": {
-    "views": 1683,
+    "views": 1788,
     "reach": 0,
-    "likes": 22,
+    "likes": 27,
     "comments": 0,
     "shares": 0,
     "saves": 0
    },
    "facebook": {
-    "views": 234,
+    "views": 235,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -390,7 +390,7 @@
     "saves": 0
    },
    "instagram": {
-    "views": 1380,
+    "views": 1382,
     "reach": 1119,
     "likes": 50,
     "comments": 0,
@@ -408,15 +408,15 @@
   },
   "nm-h1-03-lili-kerdez": {
    "youtube": {
-    "views": 1149,
+    "views": 1164,
     "reach": 0,
-    "likes": 18,
+    "likes": 19,
     "comments": 0,
     "shares": 0,
     "saves": 0
    },
    "facebook": {
-    "views": 207,
+    "views": 221,
     "reach": 0,
     "likes": 1,
     "comments": 0,
@@ -424,9 +424,9 @@
     "saves": 0
    },
    "instagram": {
-    "views": 1187,
-    "reach": 1031,
-    "likes": 52,
+    "views": 1200,
+    "reach": 1041,
+    "likes": 54,
     "comments": 2,
     "shares": 1,
     "saves": 5
@@ -442,15 +442,15 @@
   },
   "nm-h1-04-videohivas": {
    "youtube": {
-    "views": 667,
+    "views": 1097,
     "reach": 0,
-    "likes": 9,
+    "likes": 14,
     "comments": 0,
     "shares": 0,
     "saves": 0
    },
    "facebook": {
-    "views": 173,
+    "views": 181,
     "reach": 0,
     "likes": 1,
     "comments": 0,
@@ -458,12 +458,12 @@
     "saves": 0
    },
    "instagram": {
-    "views": 445,
-    "reach": 391,
-    "likes": 19,
+    "views": 1241,
+    "reach": 1019,
+    "likes": 41,
     "comments": 0,
     "shares": 0,
-    "saves": 0
+    "saves": 2
    },
    "tiktok": {
     "views": 653,
@@ -472,6 +472,66 @@
     "comments": 0,
     "shares": 1,
     "saves": 0
+   }
+  },
+  "nm-h1-05-horgasz": {
+   "youtube": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "facebook": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   }
+  },
+  "nm-x-215-apa-buli": {
+   "youtube": {
+    "views": 682,
+    "reach": 0,
+    "likes": 18,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "facebook": {
+    "views": 148,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 209,
+    "reach": 153,
+    "likes": 10,
+    "comments": 0,
+    "shares": 0,
+    "saves": 1
+   },
+   "tiktok": {
+    "views": 704,
+    "reach": 0,
+    "likes": 45,
+    "comments": 0,
+    "shares": 1,
+    "saves": 1
    }
   }
  }
