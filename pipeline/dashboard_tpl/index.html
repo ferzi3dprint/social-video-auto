@@ -356,6 +356,7 @@ function renderWeb() {
       </div>
       <div class="card" style="margin-top:12px"><h3>Látogatók és előrendelések naponta</h3><div class="chart-box"><canvas id="wDay${wi}"></canvas></div></div>
       <div class="card" style="margin-top:12px"><h3>Honnan jönnek, és mennyire jók?</h3><div class="table-wrap"><table id="wSrc${wi}"></table></div></div>
+      <div class="card" style="margin-top:12px"><h3>Melyik oldalra érkeznek? (főoldal és a keresőknek írt aloldalak)</h3><div class="table-wrap"><table id="wLand${wi}"></table></div></div>
       <div class="grid cards" style="margin-top:12px">
         <div class="card"><h3>Mennyi időt töltenek az oldalon?</h3><div class="chart-box"><canvas id="wDur${wi}"></canvas></div></div>
         <div class="card"><h3>Mit csinálnak az oldalon?</h3><div class="table-wrap"><table id="wAct${wi}"></table></div>
@@ -380,6 +381,8 @@ function renderWeb() {
     table($("wSrc" + wi), [{ t: "Forrás", k: "src" }, { t: "Látogatás", num: 1, f: (r) => nf(r.n) }, { t: "Maradt 10 mp+", num: 1, f: (r) => pc(r.stayed, 0) },
       { t: "Görgetett", num: 1, f: (r) => pc(r.scrolled, 0) }, { t: "Ajánlatig", num: 1, f: (r) => pc(r.offer, 0) },
       { t: "Űrlap", num: 1, f: (r) => nf(r.form) }, { t: "Rendelés", num: 1, f: (r) => nf(r.orders) }, { t: "Medián idő", num: 1, f: (r) => r.med_dur != null ? nf(r.med_dur) + " mp" : "–" }], w.sources);
+    table($("wLand" + wi), [{ t: "Belépő oldal", f: (r) => esc(r.page === "/" ? "Főoldal" : r.page) }, { t: "Látogatás", num: 1, f: (r) => nf(r.n) },
+      { t: "ebből keresőből", num: 1, f: (r) => nf(r.search) }, { t: "Ajánlatig", num: 1, f: (r) => pc(r.offer, 0) }, { t: "Rendelés", num: 1, f: (r) => nf(r.orders) }], w.landings || []);
     table($("wAct" + wi), [{ t: "Művelet", k: "label" }, { t: "Látogató", num: 1, f: (r) => nf(r.n) }, { t: "Arány", num: 1, f: (r) => pc(r.pct, 0) }], w.actions);
   });
 }

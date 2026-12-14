@@ -90,9 +90,11 @@ def publish_preview(site):
     shutil.copytree(WEB / site, dst)
     for p in dst.rglob("*.html"):  # az előnézet ne kerüljön be a keresőkbe
         t = p.read_text(encoding="utf-8", errors="ignore")
-        if 'name="robots"' not in t:
+        if 'name="robots"' in t:   # az éles oldal index,follow-ját az előnézetben noindexre cseréljük
+            t = re.sub(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="noindex, nofollow">', t, flags=re.I)
+        else:
             t = re.sub(r"(<head[^>]*>)", r'\1<meta name="robots" content="noindex, nofollow">', t, count=1, flags=re.I)
-            p.write_text(t, encoding="utf-8")
+        p.write_text(t, encoding="utf-8")
     _git(["add", "-A"], work, token)
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=work).returncode == 0:
         print("[web] előnézet változatlan")
@@ -159,9 +161,30 @@ def deploy(site, ver):
     st = _state(site)
     st.update(live=ver, pending=None, deployed_at=time.strftime("%Y-%m-%d %H:%M"))
     _save_state(site, st)
-    _tg(f"✅ {site} élesítve: {live.get('ssl_url') or live.get('url')}\n(verzió {ver})")
+    n = indexnow(site, meta)
+    _tg(f"✅ {site} élesítve: {live.get('ssl_url') or live.get('url')}\n(verzió {ver})" + (f"\n🔎 {n} oldal beküldve a keresőknek (IndexNow)" if n else ""))
     print("[web] élesítve", site, ver)
     return True
+
+
+def indexnow(site, meta):
+    """Élesítés után szól a keresőknek (Bing, Yandex, Seznam, Naver… – IndexNow), hogy friss tartalom van.
+    Kell hozzá: web/<site>.site.json → "indexnow_key", és web/<site>/<kulcs>.txt (a kulcs maga). A Google a sitemap.xml-ből és a Search Console-ból dolgozik."""
+    key, url = meta.get("indexnow_key"), (meta.get("url") or "").rstrip("/")
+    sm = WEB / site / "sitemap.xml"
+    if not key or not url or not sm.exists() or not (WEB / site / f"{key}.txt").exists():
+        return 0
+    import re as _re
+    urls = _re.findall(r"<loc>([^<]+)</loc>", sm.read_text(encoding="utf-8"))
+    host = url.split("//", 1)[-1]
+    try:
+        r = requests.post("https://api.indexnow.org/indexnow", json={"host": host, "key": key, "keyLocation": f"{url}/{key}.txt",
+                                                                     "urlList": urls[:10000]}, timeout=60)
+        print("[web] IndexNow:", r.status_code, len(urls))
+        return len(urls) if r.status_code in (200, 202) else 0
+    except Exception as e:
+        print("[web] IndexNow hiba:", e)
+        return 0
 
 
 def handle(decisions):

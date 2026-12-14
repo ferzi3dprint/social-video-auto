@@ -265,3 +265,18 @@ Időpont, Munkamenet, Esemény, Részlet, Oldal); a rendelések a saját fülük
 4. Az eredmény **csak a titkosított dashboardba** kerül (nyilvános repóba, `stats/latest.json`-ba nem), plusz egy sor a napi Telegram-összesítőbe.
 
 Nagyi meséi: `NAGYIMESEI_STATS_URL` / `NAGYIMESEI_STATS_KEY` (stats.yml). Ferzi 3D: ugyanígy a saját dashboardjába, amikor a webshop élesedik.
+
+### Keresőoptimalizálás (SEO) – MINDEN weboldalra érvényes szabály
+Cél: hirdetés nélkül, ingyenes keresési forgalom (Google, Bing és a többi kereső). Minden oldalnál:
+- **Technikai alapok:** kulcsszavas `<title>` (≤ 70 karakter) és `description` (≤ 160), `canonical`, `robots: index,follow`, OG-címkék,
+  JSON-LD (Organization, WebSite, Product/Offer – előrendelésnél `PreOrder`, FAQPage a GYIK-ből; aloldalakon Article + BreadcrumbList).
+  Kitalált vélemény/értékelés (aggregateRating) TILOS. `sitemap.xml` + `robots.txt` (a családi/belső részek tiltva), `logo.png`.
+- **Kereshető aloldalak** a valós keresésekre (pl. „ajándék nagymamának”, „kérdések nagyszülőknek”), egyedi, őszinte tartalommal,
+  belső linkekkel a főoldalra és egymásra; a főoldal láblécéből is linkelve. Generátor: `tools/seo/<oldal>_oldalak.py` (a tartalmat ott kell szerkeszteni).
+- **Mérés az aloldalakon is** (ugyanaz az Apps Script végpont; munkamenet `sessionStorage`-ban, így az aloldal → főoldal út egy látogatás);
+  `seo_cta` = aloldalról tovább a termékhez. A dashboard „Melyik oldalra érkeznek?” táblája mutatja, mennyit hoznak a keresők.
+- **Bejelentés a keresőknek:** élesítéskor a `pipeline/web.py` automatikusan küldi a sitemap URL-jeit az IndexNow-nak (Bing, Yandex, Seznam, Naver…)
+  – kell: `web/<oldal>.site.json` → `indexnow_key` + `web/<oldal>/<kulcs>.txt`. Google: Search Console (Csongor egyszer hitelesít, sitemap beküldve);
+  Bing Webmaster Tools a Search Console-ból importálható.
+- Az előnézet (GitHub Pages) mindig `noindex` (a `publish_preview` átírja), a canonical az éles címre mutat.
+- Domain-csere esetén: Netlify 301-es átirányítás a régi címről, canonical/sitemap/site.json url frissítése, Search Console-ban címváltozás.

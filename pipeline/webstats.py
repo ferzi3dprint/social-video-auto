@@ -23,7 +23,7 @@ DAYS = 30
 
 # A tölcsér lépései: (kulcs, felirat, feltétel a munkamenet eseményeire)
 PRODUCT_EV = re.compile(r"^(section_(demo|mesedoboz|tervezd)|lid_open|question_read|recording_|cfg_|book_flip|preset|playback|hero_audio|story_play)")
-OFFER_EV = re.compile(r"^(section_(elorendeles|ajandek)|hero_order|sticky_cta|gift_cta|cta_try|giftbox_open)")
+OFFER_EV = re.compile(r"^(section_(elorendeles|ajandek)|hero_order|sticky_cta|gift_cta|cta_try|giftbox_open|seo_cta)")
 STEPS = [
     ("arrived", "Megérkezett", lambda e: True),
     ("stayed", "10 mp-nél tovább maradt", lambda e: any(x.startswith(("time_", "scroll_")) for x in e) or len(e) > 3),
@@ -40,7 +40,7 @@ ACTIONS = {"lid_open": "Kinyitotta a könyvet (demó)", "question_read": "Meghal
            "cfg_go": "Tervezőből tovább", "hero_order": "Felső Előrendelem gomb", "sticky_cta": "Lebegő gomb", "giftbox_show": "Ajándékdoboz feljött",
            "giftbox_open": "Ajándékdobozt kinyitotta", "gift_pdf": "Ajándékkártya PDF", "kerdeslista": "50 kérdés: e-mailt adott",
            "share": "Megosztás", "form_start": "Űrlapot kezdett", "video_tesztlap": "Videó: tesztlap", "video_kulisszak": "Videó: kulisszák",
-           "family_open": "Családi oldal"}
+           "family_open": "Családi oldal", "seo_cta": "Aloldalról tovább a termékhez"}
 
 
 def _ts(x):
@@ -65,31 +65,42 @@ def _col(header, *pats):
     return None
 
 
-def _source(evs):
-    """Forrás a munkamenet 'source' (UTM) és 'page_view' (hivatkozó) eseményéből."""
-    det = {e: d for e, d in evs if e in ("source", "page_view")}
-    q = parse_qs(det.get("source", "") or "")
-    src, med, camp = (q.get("source") or [""])[0].lower(), (q.get("medium") or [""])[0].lower(), (q.get("campaign") or [""])[0]
+def _source(evs, own=""):
+    """Forrás a munkamenet ELSŐ külső 'source' (UTM) és 'page_view' (hivatkozó) eseményéből.
+    A saját oldalon belüli lépések (aloldal → főoldal, utm_source=seo) nem írják felül az eredeti forrást."""
+    src = med = camp = ""
+    for e, d in evs:
+        if e == "source":
+            q = parse_qs(d or "")
+            s_ = (q.get("source") or [""])[0].lower()
+            if s_ and s_ != "seo":
+                src, med, camp = s_, (q.get("medium") or [""])[0].lower(), (q.get("campaign") or [""])[0]
+                break
     if src:
         if src in ("meta", "facebook", "instagram", "fb", "ig"):
             return ("Meta-hirdetés" if med in ("paid", "cpc", "ads", "") else "Meta (" + med + ")"), camp
         return src.capitalize(), camp
-    ref = (det.get("page_view") or "").lower()
+    ref = ""
+    for e, d in evs:
+        if e == "page_view":
+            h = urlparse(d or "").netloc
+            if d and not (own and own in h):
+                ref = d.lower()
+                break
     if not ref:
         return "Közvetlen / ismeretlen", ""
     host = urlparse(ref).netloc or ref
     if "facebook" in host or "instagram" in host or "fb." in host:
         return "Facebook/Instagram (nem hirdetés)", ""
-    if "google" in host:
-        return "Google", ""
-    if "tiktok" in host:
-        return "TikTok", ""
-    if "youtube" in host:
-        return "YouTube", ""
+    for k, lbl in (("google", "Google-keresés"), ("bing", "Bing"), ("duckduckgo", "DuckDuckGo"), ("yahoo", "Yahoo"),
+                   ("yandex", "Yandex"), ("ecosia", "Ecosia"), ("tiktok", "TikTok"), ("youtube", "YouTube"), ("chatgpt", "ChatGPT"),
+                   ("perplexity", "Perplexity")):
+        if k in host:
+            return lbl, ""
     return host.replace("www.", "")[:40], ""
 
 
-def analyse(raw, now=None):
+def analyse(raw, now=None, own=""):
     now = now or dt.datetime.now(dt.timezone.utc)
     start = now - dt.timedelta(days=DAYS)
     E, O = raw.get("events") or {}, raw.get("orders") or {}
@@ -99,7 +110,7 @@ def analyse(raw, now=None):
     if ci["t"] is None:
         ci.update(t=0, s=1, e=2, d=3, p=4)
     sess = {}
-    for r in E.get("rows") or []:
+    for r in sorted(E.get("rows") or [], key=lambda r: str(r[ci["t"]]) if ci["t"] is not None and ci["t"] < len(r) else ""):
         g = lambda k: (r[ci[k]] if ci[k] is not None and ci[k] < len(r) else "") or ""
         t = _ts(g("t"))
         if not t or t < start:
@@ -108,7 +119,9 @@ def analyse(raw, now=None):
         if re.search(r"social-video-auto|localhost|127\.0\.0\.1", page):   # előnézet / teszt
             continue
         sid = str(g("s")) or ("?" + str(t))
-        s = sess.setdefault(sid, {"t0": t, "t1": t, "ev": [], "set": set()})
+        s = sess.setdefault(sid, {"t0": t, "t1": t, "ev": [], "set": set(), "pages": []})
+        if page and page not in s["pages"]:
+            s["pages"].append(page)
         s["t0"], s["t1"] = min(s["t0"], t), max(s["t1"], t)
         ev, det = str(g("e")), str(g("d"))
         s["ev"].append((ev, det))
@@ -132,7 +145,7 @@ def analyse(raw, now=None):
     rows = []
     for sid, s in sess.items():
         e = s["set"]
-        src, camp = _source(s["ev"])
+        src, camp = _source(s["ev"], own)
         tm = max([int(x[5:-1]) for x in e if re.fullmatch(r"time_\d+s", x)] or [0])
         lv = next((d for ev, d in s["ev"] if ev == "leave"), "")
         m = re.match(r"(\d+)s\s*/\s*(\d+)%", lv or "")
@@ -146,7 +159,8 @@ def analyse(raw, now=None):
         st = {k: f(e) for k, _, f in STEPS}
         st["order"] = sid in order_sids
         rows.append({"sid": sid, "day": s["t0"].astimezone(TZ).date().isoformat(), "src": src, "camp": camp, "steps": st,
-                     "dur": round(dur), "scroll": sc, "sections": [x[8:] for x in e if x.startswith("section_")], "ev": e})
+                     "dur": round(dur), "scroll": sc, "sections": [x[8:] for x in e if x.startswith("section_")], "ev": e,
+                     "landing": (s["pages"] or ["/"])[0]})
     n = len(rows)
     n_orders = len(orders)
     # tölcsér
@@ -170,6 +184,13 @@ def analyse(raw, now=None):
                         "offer": _p(rs, "offer"), "form": sum(1 for r in rs if r["steps"]["form"]),
                         "orders": sum(1 for r in rs if r["steps"]["order"]), "med_dur": _med([r["dur"] for r in rs])})
     camps = collections.Counter(r["camp"] for r in rows if r["camp"])
+    # belépő oldalak (melyik oldalra érkeznek: főoldal vagy a kereshető aloldalak)
+    by_land = collections.defaultdict(list)
+    for r in rows:
+        by_land[r["landing"]].append(r)
+    landings = [{"page": k, "n": len(v), "offer": _p(v, "offer"), "orders": sum(1 for r in v if r["steps"]["order"]),
+                 "search": sum(1 for r in v if r["src"] in ("Google-keresés", "Bing", "DuckDuckGo", "Yahoo", "Yandex", "Ecosia"))}
+                for k, v in sorted(by_land.items(), key=lambda kv: -len(kv[1]))][:15]
     # szakaszok elérése (oldal-sorrendben)
     sec = [{"id": s, "label": SECTION_HU.get(s, s), "n": sum(1 for r in rows if s in r["sections"])} for s in SECTIONS]
     for s in sec:
@@ -201,7 +222,7 @@ def analyse(raw, now=None):
         "days": DAYS, "visits": n, "orders": n_orders, "conv": round(n_orders / n, 4) if n else None,
         "bounce": round(1 - funnel[1]["n"] / n, 4) if n else None, "engaged": engaged,
         "med_dur": _med([r["dur"] for r in rows]), "leads": cnt["kerdeslista"],
-        "funnel": funnel, "sources": sources, "campaigns": camps.most_common(8), "sections": sec, "depth": depth,
+        "funnel": funnel, "sources": sources, "campaigns": camps.most_common(8), "landings": landings, "sections": sec, "depth": depth,
         "durations": durs, "actions": actions, "giftbox": dict(gb), "daily": daily,
     }
     out["insights"] = _insights(out)
@@ -241,6 +262,8 @@ def _insights(w):
         tips.append({"type": "bad", "text": f"Az ajánlatig {offer} fő jutott el, de csak {form} kezdte el az űrlapot: az ár, az ajánlat vagy a bizalom (garancia, szállítás, visszavonhatóság) a gyenge pont."})
     if form >= 3 and f[6]["n"] / form < 0.5:
         tips.append({"type": "bad", "text": f"{form} fő elkezdte az űrlapot, de csak {f[6]['n']} küldte el: az űrlap túl hosszú vagy valami elakasztja."})
+    se = sum(s_["n"] for s_ in w["sources"] if s_["src"] in ("Google-keresés", "Bing", "DuckDuckGo", "Yahoo", "Yandex", "Ecosia"))
+    tips.append({"type": "trend", "text": f"Keresőből (Google, Bing stb.) {se} látogatás jött ({round(100 * se / n)}%). Ez az ingyenes forgalom; a keresőknek írt aloldalak 1–3 hónap alatt kezdenek hozni."})
     if w["orders"]:
         tips.append({"type": "good", "text": f"{w['orders']} előrendelés az elmúlt {w['days']} napban, konverzió: {str(round(w['conv'] * 100, 1)).replace('.', ',')}%."})
     return tips
@@ -282,7 +305,7 @@ def collect(site):
         if raw is None:
             return None
         meta = json.load(open(os.path.join(WEB, f"{site}.site.json"), encoding="utf-8"))
-        return {"site": site, "url": meta.get("url"), **analyse(raw)}
+        return {"site": site, "url": meta.get("url"), **analyse(raw, own=urlparse(meta.get("url") or "").netloc)}
     except Exception as e:
         print(f"[webstats] {site}: hiba: {str(e)[:200]}")
         return {"site": site, "error": "Az oldal adatai most nem érhetők el."}

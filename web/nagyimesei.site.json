@@ -3,5 +3,6 @@
  "site_id": "b670ed08-e17f-45da-afb6-f163d64e674c",
  "url": "https://nagyimesei.netlify.app",
  "deploy": "6b1c70460aab104a41e5aca9",
- "stats_env": "NAGYIMESEI"
+ "stats_env": "NAGYIMESEI",
+ "indexnow_key": "fbe5151292fb3e01ebe4d34d4cddc937"
 }
