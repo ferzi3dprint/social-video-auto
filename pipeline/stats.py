@@ -356,6 +356,11 @@ def main():
         print("[health] hiba:", e)
     from . import dashboard
     url = dashboard.build_and_publish(data, cfg)
+    try:
+        from . import crm
+        crm.from_stats(data)
+    except Exception as e:
+        print("[crm] hiba:", e)
     if "--telegram" in sys.argv:
         telegram_summary(data, url)
         if monday:

@@ -302,3 +302,8 @@ Cél: hirdetés nélkül, ingyenes keresési forgalom (Google, Bing és a többi
   **Csak `"kuldheto": true` esetén megy ki, és ezt Claude csak Csongor jóváhagyása után állítja át.** Napi 10 órás időzítő (`beallitas()`), egy címzett egy levelet egyszer kap.
   Új levél = új `id`. Gyakoriság: havonta 1–2, ünnepek előtt.
 - **Karácsonyi utolsó napok**: dec. 18–24. között a lap tetején automatikus „Még nem késő: ma kinyomtathatod” sor.
+
+## 11. Házi CRM (központi rendszer minden vállalkozáshoz)
+Webapp: https://ferzi3dprint.github.io/crm/ · forrás: `ferzi3dprint/ferzi3dprint.github.io` repó `crm/` mappa (leírás: `crm/README.md`).
+Motor: Google Apps Script + „Házi CRM” Google Sheet Csongor fiókjában. Ez a repó a `pipeline/crm.py`-val küldi a Nagyi meséi napi mutatóit
+(secretek: `CRM_URL`, `CRM_KEY`). Új vállalkozás/projekt mindig a CRM-be is kerüljön (Vállalkozások), fontos dátum a Naptárba, teendő a Feladatokba.

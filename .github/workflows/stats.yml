@@ -28,6 +28,8 @@ jobs:
       DASHBOARD_PASSWORD: ${{ secrets.DASHBOARD_PASSWORD }}
       NAGYIMESEI_STATS_URL: ${{ secrets.NAGYIMESEI_STATS_URL }}
       NAGYIMESEI_STATS_KEY: ${{ secrets.NAGYIMESEI_STATS_KEY }}
+      CRM_URL: ${{ secrets.CRM_URL }}
+      CRM_KEY: ${{ secrets.CRM_KEY }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
