@@ -1,0 +1,7 @@
+# Rövid, begépelhető címek a bióba / videókba – mérhető forrással (Netlify átirányítás)
+/tiktok      /?utm_source=tiktok&utm_medium=bio        302
+/insta       /?utm_source=instagram&utm_medium=bio     302
+/yt          /?utm_source=youtube&utm_medium=csatorna  302
+/fb          /?utm_source=facebook&utm_medium=oldal    302
+/pin         /?utm_source=pinterest&utm_medium=profil  302
+/kerdesek    /kerdesek-nagyszuloknek/                  301
