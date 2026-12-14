@@ -3,8 +3,16 @@
   "series": "nagyi_mesei",
   "order": "215-apa-buli.yaml",
   "file": "nm-x-215-apa-buli.mp4",
-  "state": "approved",
+  "state": "posted",
   "priority": true,
   "cta": true,
-  "approved_at": "0000-00-00 00:00"
+  "approved_at": "0000-00-00 00:00",
+  "result": {
+    "success": true,
+    "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=4dbf6b4799cc4d36812c318b921fa0e3. Docs: https://docs.upload-post.com/api/upload-status",
+    "request_id": "4dbf6b4799cc4d36812c318b921fa0e3",
+    "total_platforms": 4,
+    "job_id": "550cde7289234fdf9f63992e8817845c"
+  },
+  "posted_at": "2026-12-14 11:31"
 }
