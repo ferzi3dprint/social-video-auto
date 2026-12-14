@@ -280,3 +280,14 @@ Cél: hirdetés nélkül, ingyenes keresési forgalom (Google, Bing és a többi
   Bing Webmaster Tools a Search Console-ból importálható.
 - Az előnézet (GitHub Pages) mindig `noindex` (a `publish_preview` átírja), a canonical az éles címre mutat.
 - Domain-csere esetén: Netlify 301-es átirányítás a régi címről, canonical/sitemap/site.json url frissítése, Search Console-ban címváltozás.
+
+### Organikus elérés – teljes csomag (2026-12-14)
+- **Heti cikkek:** ütemezett Claude-feladat „Nagyi meséi – heti SEO-cikkek” (kedd 10:13, Budapest): 2 új cikk JSON-ban a `tools/seo/cikkek/`-be,
+  generátor futtatása, push → Telegram-előnézet → Csongor élesít. Ünnepi oldalak 6–8 héttel előre (nőnap, húsvét, anyák napja, apák napja, karácsony).
+- **Tudástár:** `/tudastar/` minden cikkel; a főoldal lábléce a fő aloldalakra és a tudástárra linkel (a generátor írja).
+- **AI-keresők:** `llms.txt` a gyökérben (tények, árak, linkek) – frissítsd, ha az ár/szállítás változik.
+- **Megosztás:** előrendelés után „Elküldöm a testvéremnek” (`utm_source=ajanlas&utm_medium=koszono`), a meglévő megosztó gombok `utm_medium=megosztas`.
+- **Pinterest:** `pipeline/publish.py` – ha a sorozat yaml-jében van `pinterest_board_id`, a videó Pinterestre is kimegy, a pin a `site_url`-re mutat
+  (`utm_source=pinterest`). Feltétel: Pinterest-fiók bekötve az Upload-Post `default` profiljába.
+- **Bio-linkek UTM-mel** és **PR-csomag** (célpontok + levélminták): Drive, „Nagyi meséi – PR és hivatkozás-szerzési csomag”.
+- Források a dashboardon: Meta-hirdetés, Instagram/TikTok/YouTube/Facebook (bio/oldal), Pinterest, Google-keresés, Bing…, Ajánlás, Sajtó / cikk, Közvetlen.

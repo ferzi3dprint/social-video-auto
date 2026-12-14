@@ -35,7 +35,7 @@ CTA = (f'<aside class="cta-box"><h2>Nagyi meséi: a könyv, ami kérdez</h2>'
        f'<a class="btn ghost" data-cta href="../kerdesek-nagyszuloknek/">50 kérdés nagyszülőknek</a></p></aside>')
 
 PAGES = [
- {"slug": "ajandek-nagymamanak", "title": "Ajándék nagymamának, ami nem kerül a fiókba | Nagyi meséi",
+ {"slug": "ajandek-nagymamanak", "short": "Ajándék nagymamának", "title": "Ajándék nagymamának, ami nem kerül a fiókba | Nagyi meséi",
   "desc": "Személyes ajándék nagymamának: egy könyv formájú doboz, ami hetente kérdez, és megőrzi a meséit az ő hangján. Karácsonyra nyomtatható ajándékkártyával.",
   "h1": "Ajándék nagymamának, ami nem kerül a fiókba",
   "lead": "A legtöbb nagymama azt mondja, neki nem kell semmi. Amire mégis vágyik: hogy figyeljenek rá, és hogy a története ne vesszen el.",
@@ -45,7 +45,7 @@ PAGES = [
    ("Nagymamának nem kell hozzá okostelefon", "Nincs jelszó, nincs alkalmazás, nincs frissítés. A doboz konnektorról működik, internet nélkül. A kérdéseket a család írja egy közös weboldalon, és amikor meglátogatjátok, egy USB-C-kábellel átkerülnek a dobozra, a mesék pedig hozzátok."),
    ("Ha karácsonyra szánod", "A doboz 2027 tavaszán érkezik. Az előrendelés ingyenes, és mellé egy nyomtatható ajándékkártyát tervezhetsz a nagymama nevével és a ti üzenetetekkel. Ezt teheted a fa alá, a dobozt pedig az elsők között kapjátok meg."),
   ], "img": ("01-zsalya", "A Nagyi meséi könyv zsályazöld borítóval a konyhaasztalon", "Zsályazöld borító")},
- {"slug": "ajandek-nagypapanak", "title": "Ajándék nagypapának: a történetei az ő hangján | Nagyi meséi",
+ {"slug": "ajandek-nagypapanak", "short": "Ajándék nagypapának", "title": "Ajándék nagypapának: a történetei az ő hangján | Nagyi meséi",
   "desc": "Ajándék nagypapának, aki mindent elmesél, csak senki nem jegyzi le. Kérdező doboz, ami megőrzi a meséit a hangjával, internet nélkül.",
   "h1": "Ajándék nagypapának: a történetei az ő hangján",
   "lead": "Nagypapa a katonaságról, az első autójáról és a régi műhelyről mesél. Ezek a történetek egyszer csak elfogynak, ha senki nem rögzíti őket.",
@@ -55,7 +55,7 @@ PAGES = [
    ("Nem kell hozzá technikai tudás", "Nincs benne internet, nem kell beállítani, nem kell jelszó. Egy gomb van rajta, a kérdést felolvassa és nagy betűkkel ki is írja."),
    ("Előrendelés", "A doboz 2027 tavaszán érkezik. Most ingyenesen előrendelheted, és karácsonyra nyomtatható ajándékkártyát adhatsz át helyette."),
   ], "img": ("05-ejkek-geometria", "Éjkék borító mustárszínű geometrikus mintával, Papa meséi felirattal", "Éjkék borító, Papa meséi felirattal")},
- {"slug": "emlekkonyv-nagyszuloknek", "title": "Emlékkönyv nagyszülőknek, amit ők maguk mondanak el | Nagyi meséi",
+ {"slug": "emlekkonyv-nagyszuloknek", "short": "Emlékkönyv nagyszülőknek", "title": "Emlékkönyv nagyszülőknek, amit ők maguk mondanak el | Nagyi meséi",
   "desc": "Hangos emlékkönyv nagyszülőknek: a kérdező doboz összegyűjti a meséiket, a család leírja és fotókat tesz mellé, a végén nyomtatott könyv is készülhet.",
   "h1": "Emlékkönyv nagyszülőknek, amit ők maguk mondanak el",
   "lead": "Egy kitöltős emlékkönyv sokszor félig üresen marad, mert leírni nehéz. Elmesélni sokkal könnyebb.",
@@ -64,7 +64,7 @@ PAGES = [
    ("Hangból könyv", "A felvételeket automatikusan leírjuk, a család átnézi és kijavítja, fotókat tesz mellé. Ebből egy nyomtatott könyv készíthető, amikor szeretnétek, akár évek múlva is. A hangfelvételek közben megmaradnak, így a könyv mellett a hangja is a családé marad."),
    ("Mit kérdez?", "Gyerekkorról, iskoláról, szerelemről, munkáról, ünnepekről és receptekről. Az alapkérdések mellé a család bármikor írhat sajátot is. Ötven gyári kérdést itt meg is nézhetsz: <a href=\"../kerdesek-nagyszuloknek/\">50 kérdés nagyszülőknek</a>."),
   ], "img": ("02-zsalya-nyitva", "A Nagyi meséi kinyitva: a borító belsején családi fotó, a lapon kijelző és nagy gomb", "Kinyitva: fotó, kijelző, nagy gomb")},
- {"slug": "karacsonyi-ajandek-szuloknek", "title": "Karácsonyi ajándék szülőknek: anyának és apának | Nagyi meséi",
+ {"slug": "karacsonyi-ajandek-szuloknek", "short": "Karácsonyi ajándék szülőknek", "title": "Karácsonyi ajándék szülőknek: anyának és apának | Nagyi meséi",
   "desc": "Karácsonyi ajándék anyának vagy apának, ami évek múlva is érték: kérdező doboz, ami megőrzi a történeteiket. Ingyenes előrendelés, nyomtatható ajándékkártya.",
   "h1": "Karácsonyi ajándék szülőknek: anyának és apának",
   "lead": "A szüleinkről is kevesebbet tudunk, mint gondolnánk. Hogyan ismerkedtek meg? Mi volt az első munkájuk? Mire büszkék igazán?",
@@ -73,7 +73,7 @@ PAGES = [
    ("Mit kap, aki kibontja?", "Karácsonyra egy nyomtatható ajándékkártyát, amit az oldalon tervezhetsz meg, a nevével és a ti üzenetetekkel. A doboz 2027 tavaszán érkezik, előrendelési sorrendben."),
    ("Mennyibe kerül?", f"A doboz ára {PRICE}. Az előrendelés ingyenes, és nem kötelez vásárlásra: amikor elindul a gyártás, értesítünk, és akkor döntesz."),
   ], "img": ("04-terrakotta", "Terrakotta borító népi virág mintával, Anya meséi felirattal", "Terrakotta borító, Anya meséi felirattal")},
- {"slug": "nagyszulok-tortenetei-megorzese", "title": "Hogyan őrizzük meg a nagyszülők történeteit és hangját? | Nagyi meséi",
+ {"slug": "nagyszulok-tortenetei-megorzese", "short": "A nagyszülők történeteinek megőrzése", "title": "Hogyan őrizzük meg a nagyszülők történeteit és hangját? | Nagyi meséi",
   "desc": "Gyakorlati útmutató: hogyan gyűjtsük össze a nagyszülők történeteit, milyen kérdésekkel kezdjünk, és hogyan őrizzük meg a hangjukat a családnak.",
   "h1": "Hogyan őrizzük meg a nagyszülők történeteit és hangját?",
   "lead": "Sokan akkor kezdenek el gondolkodni rajta, amikor már késő. Pedig néhány kérdés és egy kis rendszeresség elég hozzá.",
@@ -85,6 +85,29 @@ PAGES = [
    ("Ha egyszerűbben szeretnéd", "Erre készült a Nagyi meséi: egy könyv formájú doboz, ami hetente magától kérdez, egy gombbal rögzíti a választ, és internet nélkül működik. A család egy közös weboldalon írja a kérdéseket és hallgatja vissza a meséket."),
   ], "img": ("03-zsalya-nyitva-2", "A kinyitott Nagyi meséi könyv oldalról, világító gombbal", "Egy gomb: megnyomja, és mesél")},
 ]
+
+
+CIKKEK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "cikkek")
+
+
+def load_articles():
+    """tools/seo/cikkek/*.json – a heti cikkek (slug, title, desc, h1, lead, body: [[cím, szöveg]], img: [kép, alt, felirat])."""
+    out = []
+    for f in sorted(os.listdir(CIKKEK)) if os.path.isdir(CIKKEK) else []:
+        if f.endswith(".json"):
+            a = json.load(open(os.path.join(CIKKEK, f), encoding="utf-8"))
+            if a.get("img"):
+                a["img"] = tuple(a["img"])
+            out.append(a)
+    return out
+
+
+def tudastar(items):
+    lis = "".join(f'<li><a href="../{q["slug"]}/"><b>{E(q["h1"])}</b></a><br><span class="muted">{E(q["desc"])}</span></li>' for q in items)
+    p = {"slug": "tudastar", "title": "Tudástár: ajándékötletek és tanácsok a nagyszülők történeteihez | Nagyi meséi",
+         "desc": "Ajándékötletek nagymamának, nagypapának és szülőknek, kérdések nagyszülőknek és tanácsok a családi történetek megőrzéséhez.",
+         "h1": "Tudástár", "lead": "Ajándékötletek, kérdések és tanácsok ahhoz, hogy a nagyszülők és a szülők történetei megmaradjanak."}
+    return p, page(p, f'<ul class="list">{lis}<li><a href="../kerdesek-nagyszuloknek/"><b>50 kérdés nagyszülőknek</b></a></li></ul>')
 
 
 def faq_from_index():
@@ -111,7 +134,7 @@ def page(p, extra_html="", extra_ld=None):
     body = "".join(f"<h2>{E(h)}</h2><p>{t}</p>" if "<a " in t else f"<h2>{E(h)}</h2><p>{E(t)}</p>" for h, t in p.get("body", []))
     if p.get("img"):
         body = body.replace("</p>", "</p>" + fig(*p["img"]), 1)
-    others = "".join(f'<li><a href="../{q["slug"]}/">{E(q["h1"])}</a></li>' for q in PAGES if q["slug"] != p["slug"])
+    others = "".join(f'<li><a href="../{q["slug"]}/">{E(q["h1"])}</a></li>' for q in PAGES if q["slug"] not in (p["slug"], "tudastar"))
     others += '<li><a href="../kerdesek-nagyszuloknek/">50 kérdés nagyszülőknek</a></li>' if p["slug"] != "kerdesek-nagyszuloknek" else ""
     ld = [{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Nagyi meséi", "item": BASE + "/"},
@@ -144,7 +167,7 @@ def page(p, extra_html="", extra_ld=None):
 {body}
 {extra_html}
 {CTA}
-<section class="more"><h2>Ezek is érdekelhetnek</h2><ul>{others}</ul></section>
+<section class="more"><h2>Ezek is érdekelhetnek</h2><ul>{others}<li><a href="../tudastar/">Tudástár: minden cikk</a></li></ul></section>
 </main>
 <footer class="foot"><a href="../">Nagyi meséi – a könyv, ami kérdez</a> · <a href="../jogi/impresszum.html">Impresszum</a> · <a href="../jogi/adatvedelem.html">Adatvédelem</a></footer>
 {TRACK % json.dumps(ENDPOINT)}
@@ -187,11 +210,12 @@ ol{padding-left:1.4em}li{margin:.25em 0}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.sm{padding:8px 16px;font-size:15px}
 .cta-box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin:36px 0}.cta-box h2{margin-top:0}
 .cta-box .price{color:var(--muted)}.cta-box .price b{color:var(--ink)}
-.more ul{padding-left:1.2em}.foot{text-align:center;font-size:14px;color:var(--muted);padding:30px 20px 50px}.foot a{color:var(--muted)}
+.more ul{padding-left:1.2em}.list{list-style:none;padding:0}.list li{padding:12px 0;border-bottom:1px solid var(--line)}.muted{color:var(--muted);font-size:15px}.foot{text-align:center;font-size:14px;color:var(--muted);padding:30px 20px 50px}.foot a{color:var(--muted)}
 """
 
 
 def main():
+    PAGES.extend(a for a in load_articles() if a["slug"] not in {q["slug"] for q in PAGES})
     open(os.path.join(SITE, "oldal.css"), "w", encoding="utf-8").write(CSS)
     urls = [(BASE + "/", "1.0", "weekly")]
     for p in PAGES:
@@ -202,6 +226,17 @@ def main():
     os.makedirs(os.path.join(SITE, p["slug"]), exist_ok=True)
     open(os.path.join(SITE, p["slug"], "index.html"), "w", encoding="utf-8").write(h)
     urls.insert(1, (f"{BASE}/{p['slug']}/", "0.9", "monthly"))
+    tp, th = tudastar(PAGES)
+    os.makedirs(os.path.join(SITE, "tudastar"), exist_ok=True)
+    open(os.path.join(SITE, "tudastar", "index.html"), "w", encoding="utf-8").write(th)
+    urls.insert(2, (f"{BASE}/tudastar/", "0.7", "weekly"))
+    # a főoldal láblécének linklistája mindig a tudástárra és a fő aloldalakra mutat
+    ip = os.path.join(SITE, "index.html"); ih = open(ip, encoding="utf-8").read()
+    nav = ('<nav class="small seo-links" aria-label="Hasznos oldalak">' + " · ".join(
+        f'<a href="{q["slug"]}/">{E(q.get("short") or q["h1"])}</a>' for q in PAGES[:5]) +
+        ' · <a href="kerdesek-nagyszuloknek/">50 kérdés nagyszülőknek</a> · <a href="tudastar/">Tudástár</a></nav>')
+    ih = re.sub(r'<nav class="small seo-links"[^>]*>.*?</nav>', nav, ih, count=1, flags=re.S)
+    open(ip, "w", encoding="utf-8").write(ih)
     urls += [(f"{BASE}/jogi/{x}", "0.2", "yearly") for x in ("impresszum.html", "aszf.html", "adatvedelem.html")]
     sm = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     sm += [f"<url><loc>{u}</loc><lastmod>{TODAY}</lastmod><changefreq>{c}</changefreq><priority>{pr}</priority></url>" for u, pr, c in urls]

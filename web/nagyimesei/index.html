@@ -1618,7 +1618,7 @@ body.has-consent .sticky-cta{transform:translateY(110%)}
     <p id="impresszum" class="small"></p>
     <p id="privacy"></p>
     <p class="small"><a href="csalad/">Családi oldal – belépés</a> · ide kerülnek a kérdések és a nagyi meséi</p>
-    <nav class="small seo-links" aria-label="Hasznos oldalak"><a href="ajandek-nagymamanak/">Ajándék nagymamának</a> · <a href="ajandek-nagypapanak/">Ajándék nagypapának</a> · <a href="karacsonyi-ajandek-szuloknek/">Karácsonyi ajándék szülőknek</a> · <a href="emlekkonyv-nagyszuloknek/">Emlékkönyv nagyszülőknek</a> · <a href="kerdesek-nagyszuloknek/">50 kérdés nagyszülőknek</a> · <a href="nagyszulok-tortenetei-megorzese/">Hogyan őrizzük meg a nagyszülők történeteit?</a></nav>
+    <nav class="small seo-links" aria-label="Hasznos oldalak"><a href="ajandek-nagymamanak/">Ajándék nagymamának</a> · <a href="ajandek-nagypapanak/">Ajándék nagypapának</a> · <a href="emlekkonyv-nagyszuloknek/">Emlékkönyv nagyszülőknek</a> · <a href="karacsonyi-ajandek-szuloknek/">Karácsonyi ajándék szülőknek</a> · <a href="nagyszulok-tortenetei-megorzese/">A nagyszülők történeteinek megőrzése</a> · <a href="kerdesek-nagyszuloknek/">50 kérdés nagyszülőknek</a> · <a href="tudastar/">Tudástár</a></nav>
   </div>
 </footer>
 
@@ -2285,9 +2285,13 @@ $('orderForm').addEventListener('submit',async e=>{
       <h3 id="okT">Sikeres előrendelés!</h3>
       <p>Köszönjük, ${first}! ${live?`Visszaigazolást küldtünk a ${esc(email)} címre, és ugyanide írunk, amikor elindul a gyártás.`:`A ${esc(email)} címre írunk, amikor elindul a gyártás.`} Most fizetni nem kell.</p>
       ${gift?`<p>Az ajándékkártyád elkészült: letöltheted PDF-ben, és kinyomtathatod.${live&&payload.pdf?' A visszaigazoló levélhez is csatoltuk.':''}</p>`:''}
-      <div class="acts">${gift?'<button type="button" class="btn btn-primary btn-sm" data-ok="pdf">Kártya letöltése PDF-ben</button>':''}<button type="button" class="btn btn-sm ${gift?'btn-line':'btn-primary'}" data-ok="close">Rendben</button></div></div>`;
+      <p class="share-ask"><b>Adjátok össze a testvéreiddel?</b> Küldd el nekik egy koppintással, ők is előrendelhetik vagy beszállhatnak.</p>
+      <div class="acts">${gift?'<button type="button" class="btn btn-primary btn-sm" data-ok="pdf">Kártya letöltése PDF-ben</button>':''}<button type="button" class="btn btn-sm btn-line" data-ok="share">Elküldöm a testvéremnek</button><button type="button" class="btn btn-sm ${gift?'btn-line':'btn-primary'}" data-ok="close">Rendben</button></div><p class="small" data-share-msg></p></div>`;
     document.body.appendChild(dlg);
-    dlg.addEventListener('click',e=>{ const k=e.target.closest('[data-ok]')?.dataset.ok; if(e.target===dlg||k==='close'){ dlg.close(); } else if(k==='pdf'){ document.getElementById('gcPdf')?.click(); dlg.close(); } });
+    dlg.addEventListener('click',async e=>{ const k=e.target.closest('[data-ok]')?.dataset.ok; if(e.target===dlg||k==='close'){ dlg.close(); } else if(k==='pdf'){ document.getElementById('gcPdf')?.click(); dlg.close(); }
+      else if(k==='share'){ track('share','koszono',false); const u=location.origin+location.pathname+'?utm_source=ajanlas&utm_medium=koszono', w={'Nagymamának':'nagyinak','Nagypapának':'papának','Édesanyámnak':'anyának','Édesapámnak':'apának'}[payload.for]||'', t='Előrendeltem ezt ajándékba'+(w?' '+w:'')+': egy könyv, ami hetente kérdez, és megőrzi a meséit a hangjával együtt. Nézd meg, beszállsz? ';
+        if(navigator.share){ try{ await navigator.share({title:'Nagyi meséi',text:t,url:u}); return; }catch(x){ if(x&&x.name==='AbortError') return; } }
+        try{ await navigator.clipboard.writeText(t+u); dlg.querySelector('[data-share-msg]').textContent='A link és az üzenet a vágólapon van, beillesztheted Messengerbe vagy WhatsAppba.'; }catch(x){ dlg.querySelector('[data-share-msg]').textContent=u; } } });
     dlg.addEventListener('close',()=>{ dlg.remove(); document.getElementById('gcPdf')?.focus({preventScroll:true}); });
     try{ dlg.showModal(); }catch(e){ dlg.setAttribute('open',''); } }
   if(payUrl && window.top===window && !(window.claude&&window.claude.use)) setTimeout(()=>{ location.href=payUrl; },1800);
@@ -2842,7 +2846,7 @@ function pixel(...a){ try{ window.fbq && window.fbq(...a); }catch(e){} }
   if(CONFIG.endpoint){ fetch(CONFIG.endpoint+'?count=1').then(r=>r.json()).then(d=>{ if(typeof d.count==='number') paintPrices(d.count); }).catch(()=>{}); }
 
   /* share with siblings */
-  const shareUrl=location.href.split('#')[0], shareText=()=>`Nézd, ezt adhatnánk közösen anyának vagy a nagyinak: egy könyv, ami hetente kérdez, és megőrzi a meséit a hangjával együtt. ${$('shareSplit').textContent} `;
+  const shareUrl=location.origin+location.pathname+'?utm_source=ajanlas&utm_medium=megosztas', shareText=()=>`Nézd, ezt adhatnánk közösen anyának vagy a nagyinak: egy könyv, ami hetente kérdez, és megőrzi a meséit a hangjával együtt. ${$('shareSplit').textContent} `;
   $('shareWa').href='https://wa.me/?text='+encodeURIComponent(shareText()+shareUrl);
   $('shareWa').addEventListener('click',()=>{ $('shareWa').href='https://wa.me/?text='+encodeURIComponent(shareText()+shareUrl); track('share','whatsapp',false); });
   $('shareBtn').addEventListener('click',async()=>{ track('share','native',false);

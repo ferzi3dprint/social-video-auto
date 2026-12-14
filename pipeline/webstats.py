@@ -78,8 +78,11 @@ def _source(evs, own=""):
                 break
     if src:
         if src in ("meta", "facebook", "instagram", "fb", "ig"):
-            return ("Meta-hirdetés" if med in ("paid", "cpc", "ads", "") else "Meta (" + med + ")"), camp
-        return src.capitalize(), camp
+            if med in ("paid", "cpc", "ads", ""):
+                return "Meta-hirdetés", camp
+            return {"facebook": "Facebook", "fb": "Facebook", "instagram": "Instagram", "ig": "Instagram"}.get(src, "Meta") + f" ({med})", camp
+        return {"ajanlas": "Ajánlás (megosztott link)", "youtube": "YouTube", "tiktok": "TikTok", "pinterest": "Pinterest",
+                "hirlevel": "Hírlevél", "sajto": "Sajtó / cikk", "linkedin": "LinkedIn", "facebook": "Facebook"}.get(src, src.capitalize()) + (f" ({med})" if med and src in ("youtube", "tiktok", "pinterest") else ""), camp
     ref = ""
     for e, d in evs:
         if e == "page_view":

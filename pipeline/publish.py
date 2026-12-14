@@ -27,6 +27,18 @@ def post_video(mp4, script, series, cfg):
         "youtube_title": (first_line[:95] + " #shorts")[:100],
         "youtube_description": caption[:4900],
     }
+    if series.get("pinterest_board_id"):
+        # Pinterest: a pin a weboldalra mutat (UTM-mel), így a pinek hónapokig hoznak látogatót.
+        # Feltétel: Pinterest-fiók bekötve az Upload-Post profilba + tábla-azonosító a sorozat yaml-jében.
+        platforms = list(platforms) + (["pinterest"] if "pinterest" not in platforms else [])
+        payload["platform[]"] = platforms
+        payload["pinterest_board_id"] = str(series["pinterest_board_id"])
+        payload["pinterest_title"] = first_line[:100]
+        payload["pinterest_description"] = caption[:500]
+        if series.get("site_url"):
+            payload["pinterest_link"] = series["site_url"].rstrip("/") + "/?utm_source=pinterest&utm_medium=pin&utm_campaign=" + str(script.get("id") or "video")
+        if cfg["publish"].get("ai_label"):
+            payload["pinterest_ai_disclosures"] = "AI_MODIFIED"
     if series.get("facebook_page_id"):
         payload["facebook_page_id"] = series["facebook_page_id"]   # a Nagyi Meséi HU oldalra, ne a személyes profilra
     if cfg["publish"].get("ai_label"):
