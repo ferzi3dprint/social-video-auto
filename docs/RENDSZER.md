@@ -242,3 +242,26 @@ Ez **külön projekt**, **külön Telegram-bottal** (nem a Nagyi meséi botja).
 8. Humor szintje (belefér-e enyhe káromkodás pittyegve).
 9. Gyakoriság (hány modell/hét) – ettől függ a render-terhelés és az ElevenLabs keret.
 10. Upload-Post: az új angol (és magyar) Ferzi 3D fiókok bekötése (Claude létrehozza a profilt és küldi a bekötő linket).
+
+---
+
+## 10. Weboldalak: mérés és statisztika (MINDEN weboldalra érvényes szabály)
+
+**Szabály:** minden weboldalunk (Nagyi meséi, Ferzi 3D, a később jövők is) ugyanazt a mérést kapja, és az adatai bekerülnek
+a vállalkozás dashboardjába. A cél: lássuk, hány látogató jön, honnan, hol esnek ki, és mennyi rendelés lesz – ebből döntjük el, min kell optimalizálni.
+
+**Mérés az oldalon** (a Nagyi meséi `web/nagyimesei/index.html` `track()` függvénye a minta):
+`page_view` (hivatkozóval), `source` (UTM), `time_10s/30s/60s/180s` (csak látható lapnál), `scroll_25/50/75/100`,
+`section_<id>` (szakasz látszott; hosszú szakasznál `rootMargin: 0px 0px -45% 0px`), `hero_order`, `form_start`, `leave` („mp / max görgetés %”),
+plusz oldal-specifikus műveletek (demó, tervező, ajándékdoboz stb.). Az események az oldal Google Sheetjébe mennek (Apps Script, `Események` fül:
+Időpont, Munkamenet, Esemény, Részlet, Oldal); a rendelések a saját fülükre, a munkamenet-azonosítóval együtt.
+
+**Bekötés a dashboardba:**
+1. Önálló Apps Script: `tools/apps_script/weboldal_statisztika.gs` (szkripttulajdonságok: `SHEET_ID`, `KEY`; webalkalmazás, Végrehajtás: Én, Hozzáférés: Bárki).
+   Személyes adatot nem ad ki (név, e-mail, telefon, cím, üzenet, ajándék-címzett kiszűrve; az e-mail címeket a részletből is kitörli).
+2. GitHub Secret (Csongor állítja be): `<OLDAL>_STATS_URL`, `<OLDAL>_STATS_KEY`; `web/<oldal>.site.json` → `"stats_env": "<OLDAL>"`; a workflow env-be felvenni.
+3. `pipeline/webstats.py` számol: látogatás, visszafordulás, tölcsér (megérkezett → 10 mp+ → görgetett → terméket nézte → ajánlatig → űrlap → rendelés),
+   források (UTM / hivatkozó) minőséggel, szakaszok elérése, időtartam, műveletek, napi bontás, javaslatok. Az előnézet (`social-video-auto` az útvonalban) és a localhost ki van szűrve.
+4. Az eredmény **csak a titkosított dashboardba** kerül (nyilvános repóba, `stats/latest.json`-ba nem), plusz egy sor a napi Telegram-összesítőbe.
+
+Nagyi meséi: `NAGYIMESEI_STATS_URL` / `NAGYIMESEI_STATS_KEY` (stats.yml). Ferzi 3D: ugyanígy a saját dashboardjába, amikor a webshop élesedik.

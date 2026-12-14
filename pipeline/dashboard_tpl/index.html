@@ -123,6 +123,12 @@ td a { color: var(--s1); text-decoration: none; }
 .pcell { border: 1px solid var(--grid); border-radius: 8px; padding: 6px 8px; font-size: 13px; }
 .pcell b { display: block; font-size: 16px; }
 .pcell a { color: var(--s1); text-decoration: none; font-size: 12px; }
+.funnel-row { display: grid; grid-template-columns: minmax(130px, 220px) 1fr auto; gap: 10px; align-items: center; margin: 7px 0; font-size: 14px; }
+.funnel-row .bar { height: 22px; background: var(--surface-2); border-radius: 6px; overflow: hidden; }
+.funnel-row .bar > span { display: block; height: 100%; background: var(--s1); border-radius: 6px; }
+.funnel-row .drop { font-size: 12px; color: var(--critical); }
+.funnel-row.worst .bar > span { background: var(--critical); }
+.web-site + .web-site { margin-top: 22px; }
 .tip { border-left: 4px solid var(--axis); }
 .tip.good { border-left-color: var(--good); } .tip.bad { border-left-color: var(--critical); }
 .tip.trend { border-left-color: var(--s1); } .tip.info { border-left-color: var(--warning); }
@@ -151,12 +157,15 @@ td a { color: var(--s1); text-decoration: none; }
       </div>
     </header>
     <nav class="quicknav">
-      <a href="#s-sum">Összesítő</a><a href="#s-tips">Értékelés</a><a href="#s-plat">Platformok</a>
+      <a href="#s-sum">Összesítő</a><a href="#s-web">Weboldal</a><a href="#s-tips">Értékelés</a><a href="#s-plat">Platformok</a>
       <a href="#s-trend">Trend</a><a href="#s-vids">Videók</a><a href="#s-groups">Mi működik</a><a href="#s-queue">Sor</a>
     </nav>
 
     <h2 id="s-sum">Összesítő</h2>
     <div class="grid tiles" id="tiles"></div>
+
+    <h2 id="s-web">Weboldal: látogatók és előrendelések</h2>
+    <div id="web"></div>
 
     <h2 id="s-tips">Értékelés és javaslatok</h2>
     <div class="grid" id="tips"></div>
@@ -187,7 +196,7 @@ td a { color: var(--s1); text-decoration: none; }
     <h2 id="s-queue">Posztolási sor</h2>
     <div class="card"><div class="table-wrap"><table id="queueTbl"></table></div></div>
 
-    <footer>Adatforrás: Upload-Post analitika (platformok API-ja), naponta frissítve. A TikTok/Instagram számai néhány órás késéssel
+    <footer>Weboldal: az oldal saját mérése (Google Sheet, Események és Előrendelések), az előnézet és a tesztek nélkül; egy látogatás = egy böngésző-munkamenet. Videók: Upload-Post analitika (platformok API-ja), naponta frissítve. A TikTok/Instagram számai néhány órás késéssel
       frissülhetnek. Megtekintés = a platform által „views”-ként adott érték; az „elérés” csak ott, ahol a platform adja.</footer>
   </main>
 </div>
@@ -304,6 +313,7 @@ function show() {
     options: { maintainAspectRatio: false, scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true } } } }));
 
   renderVids();
+  renderWeb();
 
   $("groups").innerHTML = Object.entries(DATA.groups || {}).map(([name, g]) => {
     const rows = Object.entries(g).sort((a, b) => b[1].avg - a[1].avg), mx = Math.max(1, ...rows.map((r) => r[1].avg));
@@ -312,6 +322,66 @@ function show() {
 
   table($("queueTbl"), [{ t: "#", f: (r) => r.i }, { t: "Videó", k: "id" }, { t: "Állapot", f: (r) => r.state === "approved" ? "✅ jóváhagyva" : "⏳ jóváhagyásra vár" }],
     (DATA.queue || []).map((r, i) => ({ ...r, i: i + 1 })));
+}
+
+function renderWeb() {
+  const box = $("web"), W = DATA.web || [];
+  if (!W.length) { box.innerHTML = '<div class="card muted">A weboldal-adatok még nincsenek bekötve (NAGYIMESEI_STATS_URL / _KEY secret).</div>'; return; }
+  box.innerHTML = W.map((w, wi) => {
+    if (w.error) return `<div class="card muted">${esc(w.site)}: ${esc(w.error)}</div>`;
+    const F = w.funnel, worst = F.slice(1).reduce((a, b) => (b.lost > a.lost ? b : a), F[1]);
+    const f = Object.fromEntries(F.map((x) => [x.key, x.n]));
+    const tiles = [
+      tile("👀 Látogatás", nf(w.visits), `elmúlt ${w.days} nap`),
+      tile("🧾 Előrendelés", nf(w.orders), w.conv != null ? `konverzió ${pc(w.conv, 1)}` : ""),
+      tile("🏃 10 mp-en belül elment", pc(w.bounce, 0), "visszafordulási arány"),
+      tile("📜 Görgetett", nf(f.scrolled), w.visits ? pc(f.scrolled / w.visits, 0) + " a látogatókból" : ""),
+      tile("🎯 Ajánlatig jutott", nf(f.offer), w.visits ? pc(f.offer / w.visits, 0) : ""),
+      tile("✍️ Űrlapot kezdett", nf(f.form)),
+      tile("⏱ Medián idő az oldalon", w.med_dur != null ? nf(w.med_dur) + " mp" : "–"),
+      tile("📩 50 kérdés (e-mail)", nf(w.leads), "feliratkozás"),
+    ].join("");
+    const funnel = F.map((x, i) => `<div class="funnel-row ${x === worst && x.lost ? "worst" : ""}"><div>${esc(x.label)}</div>
+      <div class="bar"><span style="width:${Math.max(1, 100 * x.pct_all)}%"></span></div>
+      <div style="text-align:right">${nf(x.n)} <span class="muted">(${pc(x.pct_all, 0)})</span>${i && x.lost ? `<div class="drop">−${nf(x.lost)} · ${pc(1 - x.pct_prev, 0)} kiesett</div>` : ""}</div></div>`).join("");
+    const tips = (w.insights || []).map((t) => `<div class="card tip ${t.type}">${esc(t.text)}</div>`).join("");
+    return `<div class="web-site">
+      <div class="muted" style="margin-bottom:8px">${esc(w.url || w.site)}</div>
+      <div class="grid tiles">${tiles}</div>
+      <div class="grid" style="margin-top:12px">${tips}</div>
+      <div class="grid cards" style="margin-top:12px">
+        <div class="card"><h3>Hol esnek ki? (tölcsér)</h3>${funnel}
+          <div class="muted" style="font-size:12px;margin-top:8px">A piros sáv a legnagyobb veszteség. „Megnézte a terméket” = demó, mesedoboz vagy tervező; „ajánlat” = előrendelő/ajándék rész vagy bármelyik Előrendelem gomb.</div></div>
+        <div class="card"><h3>Meddig jutnak le az oldalon?</h3><div class="chart-box tall"><canvas id="wSec${wi}"></canvas></div></div>
+      </div>
+      <div class="card" style="margin-top:12px"><h3>Látogatók és előrendelések naponta</h3><div class="chart-box"><canvas id="wDay${wi}"></canvas></div></div>
+      <div class="card" style="margin-top:12px"><h3>Honnan jönnek, és mennyire jók?</h3><div class="table-wrap"><table id="wSrc${wi}"></table></div></div>
+      <div class="grid cards" style="margin-top:12px">
+        <div class="card"><h3>Mennyi időt töltenek az oldalon?</h3><div class="chart-box"><canvas id="wDur${wi}"></canvas></div></div>
+        <div class="card"><h3>Mit csinálnak az oldalon?</h3><div class="table-wrap"><table id="wAct${wi}"></table></div>
+          ${Object.keys(w.giftbox || {}).length ? `<div class="muted" style="font-size:12px;margin-top:8px">Ajándékdoboz feljött: ${Object.entries(w.giftbox).map(([k, v]) => esc(k) + " " + v).join(", ")}</div>` : ""}</div>
+      </div></div>`;
+  }).join("");
+  W.forEach((w, wi) => {
+    if (w.error) return;
+    charts.push(new Chart($("wSec" + wi), { type: "bar", data: { labels: w.sections.map((s) => s.label),
+      datasets: [{ label: "A látogatók hány %-a látta", data: w.sections.map((s) => Math.round(s.pct * 100)), backgroundColor: css("--s3") }] },
+      options: { indexAxis: "y", maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, max: 100, ticks: { callback: (v) => v + "%" } } } } }));
+    const D = w.daily;
+    charts.push(new Chart($("wDay" + wi), { data: { labels: D.map((d) => d.date.slice(5).replace("-", ".")), datasets: [
+      { type: "bar", label: "Látogatás", data: D.map((d) => d.visits), backgroundColor: css("--s1"), stack: "v" },
+      { type: "line", label: "ebből Meta-hirdetés", data: D.map((d) => d.meta), borderColor: css("--s5"), backgroundColor: css("--s5"), pointRadius: 2, tension: 0.25 },
+      { type: "line", label: "Ajánlatig jutott", data: D.map((d) => d.offer), borderColor: css("--s3"), backgroundColor: css("--s3"), pointRadius: 2, tension: 0.25 },
+      { type: "line", label: "Előrendelés", data: D.map((d) => d.orders), borderColor: css("--s2"), backgroundColor: css("--s2"), pointRadius: 3, tension: 0.25 },
+    ] }, options: { maintainAspectRatio: false, interaction: { mode: "index", intersect: false }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } }));
+    charts.push(new Chart($("wDur" + wi), { type: "bar", data: { labels: w.durations.map((d) => d.label),
+      datasets: [{ label: "Látogatás", data: w.durations.map((d) => d.n), backgroundColor: css("--s4") }] },
+      options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } }));
+    table($("wSrc" + wi), [{ t: "Forrás", k: "src" }, { t: "Látogatás", num: 1, f: (r) => nf(r.n) }, { t: "Maradt 10 mp+", num: 1, f: (r) => pc(r.stayed, 0) },
+      { t: "Görgetett", num: 1, f: (r) => pc(r.scrolled, 0) }, { t: "Ajánlatig", num: 1, f: (r) => pc(r.offer, 0) },
+      { t: "Űrlap", num: 1, f: (r) => nf(r.form) }, { t: "Rendelés", num: 1, f: (r) => nf(r.orders) }, { t: "Medián idő", num: 1, f: (r) => r.med_dur != null ? nf(r.med_dur) + " mp" : "–" }], w.sources);
+    table($("wAct" + wi), [{ t: "Művelet", k: "label" }, { t: "Látogató", num: 1, f: (r) => nf(r.n) }, { t: "Arány", num: 1, f: (r) => pc(r.pct, 0) }], w.actions);
+  });
 }
 
 function renderVids() {

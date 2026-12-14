@@ -295,6 +295,14 @@ def telegram_summary(data, url):
         lines.append(f"🏆 Top: {top['title']} – {fmt(top['total']['views'])}")
     for tip in data["insights"][:2]:
         lines.append("💡 " + tip["text"])
+    for w in data.get("web") or []:
+        if w.get("visits") is not None:
+            f = {x["key"]: x["n"] for x in w["funnel"]}
+            lines.append(f"🌐 Weboldal ({w['days']} nap): {fmt(w['visits'])} látogatás → {fmt(f['scrolled'])} görgetett → "
+                         f"{fmt(f['offer'])} ajánlatig → {fmt(f['form'])} űrlap → {fmt(w['orders'])} előrendelés")
+            bad = next((t for t in w["insights"] if t["type"] == "bad"), None)
+            if bad:
+                lines.append("🔎 " + bad["text"])
     if url:
         lines.append(f"🔗 Dashboard: {url}")
     telegram.send_text("\n".join(lines))
@@ -305,6 +313,9 @@ def main():
     from .main import load_cfg
     cfg = load_cfg()
     data = collect(cfg)
+    # weboldal-statisztika: csak a titkosított dashboardba megy, a nyilvános stats/latest.json-ba nem
+    from . import webstats
+    data["web"] = [w for w in (webstats.collect(s) for s in webstats.sites()) if w]
     from . import dashboard
     url = dashboard.build_and_publish(data, cfg)
     if "--telegram" in sys.argv:
