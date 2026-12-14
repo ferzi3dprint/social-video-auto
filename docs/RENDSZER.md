@@ -307,3 +307,11 @@ Cél: hirdetés nélkül, ingyenes keresési forgalom (Google, Bing és a többi
 Webapp: https://ferzi3dprint.github.io/crm/ · forrás: `ferzi3dprint/ferzi3dprint.github.io` repó `crm/` mappa (leírás: `crm/README.md`).
 Motor: Google Apps Script + „Házi CRM” Google Sheet Csongor fiókjában. Ez a repó a `pipeline/crm.py`-val küldi a Nagyi meséi napi mutatóit
 (secretek: `CRM_URL`, `CRM_KEY`). Új vállalkozás/projekt mindig a CRM-be is kerüljön (Vállalkozások), fontos dátum a Naptárba, teendő a Feladatokba.
+
+**Hogyan kerül be teendő/időpont bármelyik beszélgetésből (MINDEN beszélgetés így csinálja):**
+1. **CRM-postaláda (elsődleges):** privát repó `ferzi3dprint/crm-inbox`. Tegyél egy `inbox/<ÉÉÉÉ-HH-NN>-<téma>.json` fájlt (formátum: a repó `README.md`-je),
+   pushold a main ágra → a GitHub Action pár percen belül betölti a CRM-be, a @ferencziCrm_bot jelzi. Ha a beszélgetésnek nincs hozzáférése, csatolja a repót (add_repo, push).
+2. **Tartalék:** ugyanezt a JSON-t (a `forras` mező nélkül is jó) Csongor beilleszti a CRM-ben: Több → Beállítások → „Csomag betöltése”.
+A CRM motorját (script.google.com) a beszélgetések nem érik el, és a KEY-t nem kapják meg – ez szándékos. Ügyfél személyes adata nem mehet a postaládába.
+CRM Sheet: „Ferenczi CRM” a Ferzi 3D Google-fiókban; Telegram-bot: @ferencziCrm_bot. Rendszeres naptár: hétfő 19:00 heti áttekintés, 19:30 Nagyi videótémák,
+20:15 Ferzi ötletelés; kedd 19:00–20:00 heti SEO (Nagyi, Ferzi, Smart Drobe); havonta 1-jén pénzügyi zárás.
