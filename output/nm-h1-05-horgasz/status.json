@@ -3,7 +3,15 @@
   "series": "nagyi_mesei",
   "order": "205_horgasz.yaml",
   "file": "nm-h1-05-horgasz.mp4",
-  "state": "approved",
+  "state": "posted",
   "approved_at": "2026-12-12 10:28",
-  "cta": true
+  "cta": true,
+  "result": {
+    "success": true,
+    "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=250d86d5a5434a27851e42b3d49f248b. Docs: https://docs.upload-post.com/api/upload-status",
+    "request_id": "250d86d5a5434a27851e42b3d49f248b",
+    "total_platforms": 4,
+    "job_id": "856ec1b2148649f1ba0c83fad8894797"
+  },
+  "posted_at": "2026-12-14 17:31"
 }
