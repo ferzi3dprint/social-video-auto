@@ -123,6 +123,20 @@
    "youtube": {
     "followers": 11
    }
+  },
+  "2026-12-14": {
+   "instagram": {
+    "followers": 447
+   },
+   "facebook": {
+    "followers": 2
+   },
+   "tiktok": {
+    "followers": 16
+   },
+   "youtube": {
+    "followers": 12
+   }
   }
  },
  "2026-12-13": {
@@ -285,6 +299,178 @@
     "likes": 0,
     "comments": 0,
     "shares": 0,
+    "saves": 0
+   }
+  }
+ },
+ "2026-12-14": {
+  "nagyi-hook-final-fnmw8": {
+   "facebook": {
+    "views": 227,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 709,
+    "reach": 535,
+    "likes": 31,
+    "comments": 0,
+    "shares": 0,
+    "saves": 1
+   },
+   "tiktok": {
+    "views": 689,
+    "reach": 627,
+    "likes": 16,
+    "comments": 0,
+    "shares": 0,
+    "saves": 8
+   },
+   "youtube": {
+    "views": 18,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   }
+  },
+  "nm-h1-01-recept": {
+   "youtube": {
+    "views": 2828,
+    "reach": 0,
+    "likes": 26,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "facebook": {
+    "views": 153,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 1576,
+    "reach": 1172,
+    "likes": 48,
+    "comments": 0,
+    "shares": 1,
+    "saves": 4
+   },
+   "tiktok": {
+    "views": 717,
+    "reach": 663,
+    "likes": 43,
+    "comments": 0,
+    "shares": 0,
+    "saves": 9
+   }
+  },
+  "nm-h1-02-fotoalbum": {
+   "youtube": {
+    "views": 1682,
+    "reach": 0,
+    "likes": 22,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "facebook": {
+    "views": 234,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 1380,
+    "reach": 1119,
+    "likes": 50,
+    "comments": 0,
+    "shares": 3,
+    "saves": 1
+   },
+   "tiktok": {
+    "views": 662,
+    "reach": 627,
+    "likes": 5,
+    "comments": 0,
+    "shares": 1,
+    "saves": 0
+   }
+  },
+  "nm-h1-03-lili-kerdez": {
+   "youtube": {
+    "views": 1148,
+    "reach": 0,
+    "likes": 18,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "facebook": {
+    "views": 205,
+    "reach": 0,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 1187,
+    "reach": 1031,
+    "likes": 52,
+    "comments": 2,
+    "shares": 1,
+    "saves": 5
+   },
+   "tiktok": {
+    "views": 645,
+    "reach": 0,
+    "likes": 4,
+    "comments": 0,
+    "shares": 1,
+    "saves": 1
+   }
+  },
+  "nm-h1-04-videohivas": {
+   "youtube": {
+    "views": 656,
+    "reach": 0,
+    "likes": 9,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "facebook": {
+    "views": 172,
+    "reach": 0,
+    "likes": 1,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 444,
+    "reach": 390,
+    "likes": 17,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 653,
+    "reach": 0,
+    "likes": 4,
+    "comments": 0,
+    "shares": 1,
     "saves": 0
    }
   }
