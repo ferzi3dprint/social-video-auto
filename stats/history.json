@@ -586,9 +586,9 @@
   },
   "nm-h1-01-recept": {
    "youtube": {
-    "views": 2844,
+    "views": 2846,
     "reach": 0,
-    "likes": 25,
+    "likes": 26,
     "comments": 0,
     "shares": 0,
     "saves": 0
@@ -620,7 +620,7 @@
   },
   "nm-h1-02-fotoalbum": {
    "youtube": {
-    "views": 1913,
+    "views": 1919,
     "reach": 0,
     "likes": 28,
     "comments": 0,
@@ -628,7 +628,7 @@
     "saves": 0
    },
    "facebook": {
-    "views": 235,
+    "views": 236,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -654,7 +654,7 @@
   },
   "nm-h1-03-lili-kerdez": {
    "youtube": {
-    "views": 1163,
+    "views": 1209,
     "reach": 0,
     "likes": 20,
     "comments": 0,
@@ -688,7 +688,7 @@
   },
   "nm-h1-04-videohivas": {
    "youtube": {
-    "views": 1105,
+    "views": 1126,
     "reach": 0,
     "likes": 14,
     "comments": 0,
@@ -722,7 +722,7 @@
   },
   "nm-h1-05-horgasz": {
    "youtube": {
-    "views": 652,
+    "views": 780,
     "reach": 0,
     "likes": 10,
     "comments": 2,
@@ -730,7 +730,7 @@
     "saves": 0
    },
    "facebook": {
-    "views": 219,
+    "views": 220,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -738,8 +738,8 @@
     "saves": 0
    },
    "instagram": {
-    "views": 284,
-    "reach": 224,
+    "views": 288,
+    "reach": 226,
     "likes": 14,
     "comments": 0,
     "shares": 0,
@@ -750,15 +750,15 @@
     "reach": 0,
     "likes": 7,
     "comments": 0,
-    "shares": 0,
+    "shares": 1,
     "saves": 1
    }
   },
   "nm-x-215-apa-buli": {
    "youtube": {
-    "views": 1278,
+    "views": 1288,
     "reach": 0,
-    "likes": 19,
+    "likes": 20,
     "comments": 1,
     "shares": 0,
     "saves": 0
@@ -772,20 +772,46 @@
     "saves": 0
    },
    "instagram": {
-    "views": 932,
-    "reach": 733,
-    "likes": 43,
+    "views": 1069,
+    "reach": 841,
+    "likes": 47,
     "comments": 0,
     "shares": 2,
     "saves": 1
    },
    "tiktok": {
-    "views": 719,
+    "views": 720,
     "reach": 0,
     "likes": 46,
     "comments": 0,
     "shares": 1,
     "saves": 1
+   }
+  },
+  "nm-h1-06-csaladfa": {
+   "youtube": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "facebook": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
    }
   }
  }
