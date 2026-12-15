@@ -3,7 +3,15 @@
   "series": "nagyi_mesei",
   "order": "206_csaladfa.yaml",
   "file": "nm-h1-06-csaladfa.mp4",
-  "state": "approved",
+  "state": "posted",
   "approved_at": "2026-12-12 10:28",
-  "cta": true
+  "cta": true,
+  "result": {
+    "success": true,
+    "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=4b6efc5daec54d7783c8ee335cba1ec9. Docs: https://docs.upload-post.com/api/upload-status",
+    "request_id": "4b6efc5daec54d7783c8ee335cba1ec9",
+    "total_platforms": 4,
+    "job_id": "126033b4869047c994d0799c5264a948"
+  },
+  "posted_at": "2026-12-15 11:31"
 }
