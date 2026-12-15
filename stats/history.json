@@ -140,7 +140,7 @@
   },
   "2026-12-15": {
    "instagram": {
-    "followers": 446
+    "followers": 445
    },
    "facebook": {
     "followers": 3
@@ -586,7 +586,7 @@
   },
   "nm-h1-01-recept": {
    "youtube": {
-    "views": 2846,
+    "views": 2847,
     "reach": 0,
     "likes": 26,
     "comments": 0,
@@ -620,7 +620,7 @@
   },
   "nm-h1-02-fotoalbum": {
    "youtube": {
-    "views": 1919,
+    "views": 1933,
     "reach": 0,
     "likes": 28,
     "comments": 0,
@@ -654,7 +654,7 @@
   },
   "nm-h1-03-lili-kerdez": {
    "youtube": {
-    "views": 1209,
+    "views": 1210,
     "reach": 0,
     "likes": 20,
     "comments": 0,
@@ -688,9 +688,9 @@
   },
   "nm-h1-04-videohivas": {
    "youtube": {
-    "views": 1126,
+    "views": 1154,
     "reach": 0,
-    "likes": 14,
+    "likes": 16,
     "comments": 0,
     "shares": 0,
     "saves": 0
@@ -722,9 +722,9 @@
   },
   "nm-h1-05-horgasz": {
    "youtube": {
-    "views": 780,
+    "views": 907,
     "reach": 0,
-    "likes": 10,
+    "likes": 14,
     "comments": 2,
     "shares": 0,
     "saves": 0
@@ -738,8 +738,8 @@
     "saves": 0
    },
    "instagram": {
-    "views": 288,
-    "reach": 226,
+    "views": 295,
+    "reach": 232,
     "likes": 14,
     "comments": 0,
     "shares": 0,
@@ -756,7 +756,7 @@
   },
   "nm-x-215-apa-buli": {
    "youtube": {
-    "views": 1288,
+    "views": 1293,
     "reach": 0,
     "likes": 20,
     "comments": 1,
@@ -772,8 +772,8 @@
     "saves": 0
    },
    "instagram": {
-    "views": 1069,
-    "reach": 841,
+    "views": 1076,
+    "reach": 862,
     "likes": 47,
     "comments": 0,
     "shares": 2,
@@ -790,15 +790,15 @@
   },
   "nm-h1-06-csaladfa": {
    "youtube": {
-    "views": 0,
+    "views": 119,
     "reach": 0,
-    "likes": 0,
+    "likes": 1,
     "comments": 0,
     "shares": 0,
     "saves": 0
    },
    "facebook": {
-    "views": 0,
+    "views": 16,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -806,12 +806,20 @@
     "saves": 0
    },
    "tiktok": {
-    "views": 0,
+    "views": 114,
     "reach": 0,
-    "likes": 0,
+    "likes": 3,
     "comments": 0,
     "shares": 0,
-    "saves": 0
+    "saves": 1
+   },
+   "instagram": {
+    "views": 219,
+    "reach": 166,
+    "likes": 2,
+    "comments": 0,
+    "shares": 0,
+    "saves": 1
    }
   }
  }
