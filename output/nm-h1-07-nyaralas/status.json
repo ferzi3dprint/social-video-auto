@@ -3,7 +3,15 @@
   "series": "nagyi_mesei",
   "order": "207_nyaralas.yaml",
   "file": "nm-h1-07-nyaralas.mp4",
-  "state": "approved",
+  "state": "posted",
   "approved_at": "2026-12-12 10:28",
-  "cta": true
+  "cta": true,
+  "result": {
+    "success": true,
+    "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=00d0ab0bb9c747fc8b2abaece4776efd. Docs: https://docs.upload-post.com/api/upload-status",
+    "request_id": "00d0ab0bb9c747fc8b2abaece4776efd",
+    "total_platforms": 4,
+    "job_id": "b7fddbb5a7cf4fe98af250a66ec2bb2a"
+  },
+  "posted_at": "2026-12-16 11:31"
 }
