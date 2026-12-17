@@ -15,7 +15,7 @@ Hetente egyszer Csongorral egyeztetünk **14 témát** (napi 2 poszt). A forgat�
 2. **Jóváhagyás** – a kész videó a **Social_Video_Bot** Telegram-botra megy ✅ Mehet / ❌ Nem kell gombokkal.
    Mehet után a bot visszaírja, mikor posztolja (pl. „holnap 12:30, 3. a sorban”). Szövegesen is lehet:
    `mind mehet` (minden várakozót jóváhagy), `/ok <id>`, `/no <id>`.
-3. **Posztolás** – minden nap **12:30 és 18:30** (Budapest) a jóváhagyási sorrendben a következő videó megy ki
+3. **Posztolás** – minden nap **12:30 és 17:30** (Budapest) a jóváhagyási sorrendben a következő videó megy ki
    **Instagram, Facebook, TikTok, YouTube** felületekre az Upload-Poston keresztül, AI-címkével. Utána Telegram: „✅ Kint van”.
 4. **Statisztika** – posztolás után frissül a dashboard (https://ferzi3dprint.github.io/social-video-auto/,
    gh-pages ág), délben napi összesítő megy Telegramra.
@@ -45,7 +45,7 @@ Facebook oldal „Nagyi Meséi HU” (page id 1385958401267025), YouTube „Nagy
 
 **cron-job.org** (Csongor fiókja, fine-grained GitHub PAT-tal, Actions: Read and write, csak erre a repóra):
 - „Timer 5_min” – 5 percenként POST `…/actions/workflows/approve.yml/dispatches`
-- „Timer 12:30” és „Timer 18:30” – POST `…/actions/workflows/publish.yml/dispatches`
+- „Timer 12:30” és „Timer 17:30” – POST `…/actions/workflows/publish.yml/dispatches`
 - Fejlécek: `Authorization: Bearer <PAT>`, `Accept: application/vnd.github+json`, `Content-Type: application/json`; body `{"ref":"main"}`; időzóna Europe/Budapest.
 - Fontos: a Telegram gombnyomások rövid idő után elvesznek, ha a bot nem kérdezi le őket → ezért kell az 5 perces lekérdezés.
 
@@ -137,7 +137,7 @@ videohivas, horgasz, szinkron_kabel, csaladfa, kepeslap, altatodal, torta80, ker
 ## 6. Technikai felépítés
 
 ### Fő mappák
-- `config/settings.yaml` – központi beállítás (dry_run false, require_approval true, 1080×1920@24, cpu_samples 40, slotok 12:30/18:30)
+- `config/settings.yaml` – központi beállítás (dry_run false, require_approval true, 1080×1920@24, cpu_samples 40, slotok 12:30/17:30)
 - `config/series/*.yaml` – sorozatonként (nagyi_mesei, ner_hosok, karikatura, termekbemutato): szereplők, hangok, Upload-Post profil, platformok, hashtag-szabályok
 - `briefs/queue|done|pending` – témák; `output/<id>/` – állapot (`status.json`), `script.json`, `plan.json`
 - `pipeline/` – Python: `main.py` (parancsok), `tts.py`, `telegram.py`, `compose.py` (ffmpeg, ASS feliratok), `timeline.py`, `script_gen.py`,
@@ -153,7 +153,7 @@ videohivas, horgasz, szinkron_kabel, csaladfa, kepeslap, altatodal, torta80, ker
 |---|---|---|
 | `daily-video` | push a `briefs/queue/`-ba, kézi, 3 óránként | prepare (hang, terv) → **16 párhuzamos render** (4 gép szabadon marad) → finish (vágás, felirat, Telegram előnézet, release). Láncolja magát, amíg van brief. |
 | `approve` | cron-job.org 5 percenként | Telegram gombok/üzenetek feldolgozása, visszaigazolás időponttal; `report` input → sorlista Telegramra |
-| `publish` | cron-job.org 12:30, 18:30 | a sor következő videóját posztolja; csak a slot ±25 percében (a késő GitHub-triggerek ellen); `force` input = azonnal. Utána indítja a `stats`-ot. |
+| `publish` | cron-job.org 12:30, 17:30 | a sor következő videóját posztolja; csak a slot ±25 percében (a késő GitHub-triggerek ellen); `force` input = azonnal. Utána indítja a `stats`-ot. |
 | `stats` | publish után | Upload-Post analitika → `stats/`, dashboard (gh-pages), délben Telegram-összesítő |
 | `cta` | kézi | kész videó végére kommentre hívó kérdés (utolsó beszélő hangján, sárga doboz) + poszt szövegébe |
 | `patch-book` | kézi | csak a könyvet mutató képkockák újrarenderelése (pl. új borító), az eredeti futás képkockáival összefűzve |

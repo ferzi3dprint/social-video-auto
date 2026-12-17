@@ -22,7 +22,7 @@ briefs/queue/*.yaml ──► script_gen (Claude API) ──► tts (ElevenLabs 
 
 1. Írj egy briefet a `briefs/queue/` mappába (minta: `briefs/MINTA_brief.yaml`), kb. 5 mondat.
    Elég a `series` és a `brief` mező, a többit a Claude API írja meg.
-2. A GitHub Action naponta kétszer (11:30, 18:30) legyártja a soron következőt.
+2. A GitHub Action naponta kétszer (11:30, 17:30) legyártja a soron következőt.
 3. Telegramon megkapod a videót → `/ok <id>` posztol, `/no <id>` elvet.
    (`require_approval: false` esetén azonnal posztol.)
 
