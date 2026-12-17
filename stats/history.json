@@ -168,16 +168,16 @@
   },
   "2026-12-17": {
    "instagram": {
-    "followers": 446
+    "followers": 445
    },
    "facebook": {
     "followers": 3
    },
    "tiktok": {
-    "followers": 16
+    "followers": 17
    },
    "youtube": {
-    "followers": 17
+    "followers": 21
    }
   }
  },
@@ -1212,8 +1212,8 @@
     "saves": 0
    },
    "instagram": {
-    "views": 1590,
-    "reach": 1184,
+    "views": 1593,
+    "reach": 1186,
     "likes": 48,
     "comments": 0,
     "shares": 1,
@@ -1246,19 +1246,19 @@
     "saves": 0
    },
    "instagram": {
-    "views": 1393,
-    "reach": 1127,
+    "views": 1395,
+    "reach": 1129,
     "likes": 51,
     "comments": 0,
     "shares": 3,
     "saves": 1
    },
    "tiktok": {
-    "views": 662,
+    "views": 0,
     "reach": 632,
-    "likes": 5,
+    "likes": 0,
     "comments": 0,
-    "shares": 1,
+    "shares": 0,
     "saves": 0
    }
   },
@@ -1280,8 +1280,8 @@
     "saves": 0
    },
    "instagram": {
-    "views": 1223,
-    "reach": 1058,
+    "views": 1224,
+    "reach": 1061,
     "likes": 55,
     "comments": 2,
     "shares": 1,
@@ -1332,7 +1332,7 @@
   },
   "nm-h1-05-horgasz": {
    "youtube": {
-    "views": 1203,
+    "views": 1209,
     "reach": 0,
     "likes": 14,
     "comments": 4,
@@ -1366,7 +1366,7 @@
   },
   "nm-h1-06-csaladfa": {
    "youtube": {
-    "views": 1713,
+    "views": 1769,
     "reach": 0,
     "likes": 16,
     "comments": 0,
@@ -1390,7 +1390,7 @@
     "saves": 1
    },
    "instagram": {
-    "views": 1318,
+    "views": 1319,
     "reach": 1013,
     "likes": 52,
     "comments": 5,
@@ -1468,15 +1468,15 @@
   },
   "nm-h1-08-altatodal": {
    "youtube": {
-    "views": 841,
+    "views": 1241,
     "reach": 0,
-    "likes": 17,
+    "likes": 20,
     "comments": 1,
     "shares": 0,
     "saves": 0
    },
    "facebook": {
-    "views": 228,
+    "views": 233,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -1484,9 +1484,9 @@
     "saves": 0
    },
    "instagram": {
-    "views": 170,
-    "reach": 145,
-    "likes": 3,
+    "views": 188,
+    "reach": 164,
+    "likes": 6,
     "comments": 0,
     "shares": 0,
     "saves": 0
@@ -1502,15 +1502,15 @@
   },
   "nm-h1-09-papa80": {
    "youtube": {
-    "views": 4,
+    "views": 793,
     "reach": 0,
-    "likes": 0,
-    "comments": 0,
+    "likes": 18,
+    "comments": 2,
     "shares": 0,
     "saves": 0
    },
    "facebook": {
-    "views": 4,
+    "views": 208,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -1518,20 +1518,20 @@
     "saves": 0
    },
    "instagram": {
-    "views": 96,
-    "reach": 11,
+    "views": 138,
+    "reach": 111,
     "likes": 2,
     "comments": 0,
     "shares": 0,
     "saves": 0
    },
    "tiktok": {
-    "views": 134,
+    "views": 252,
     "reach": 0,
-    "likes": 11,
+    "likes": 25,
     "comments": 0,
     "shares": 0,
-    "saves": 0
+    "saves": 1
    }
   }
  }

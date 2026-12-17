@@ -1,30 +1,30 @@
 {
- "generated": "2026-12-17T17:18+00:00",
+ "generated": "2026-12-17T20:41+00:00",
  "totals": {
-  "views": 28836,
-  "reach": 11958,
-  "likes": 676,
-  "comments": 14,
-  "shares": 13,
-  "saves": 40,
-  "engagement": 743,
+  "views": 29819,
+  "reach": 12084,
+  "likes": 709,
+  "comments": 16,
+  "shares": 12,
+  "saves": 41,
+  "engagement": 778,
   "videos": 11,
-  "followers": 482,
-  "eng_rate": 0.0258
+  "followers": 486,
+  "eng_rate": 0.0261
  },
  "by_platform": {
   "instagram": {
-   "views": 9239,
-   "reach": 7273,
-   "likes": 353,
+   "views": 9306,
+   "reach": 7399,
+   "likes": 356,
    "comments": 7,
    "shares": 7,
    "saves": 18,
-   "followers": 446,
+   "followers": 445,
    "videos": 11
   },
   "facebook": {
-   "views": 1819,
+   "views": 2028,
    "reach": 0,
    "likes": 2,
    "comments": 0,
@@ -34,59 +34,59 @@
    "videos": 11
   },
   "tiktok": {
-   "views": 5360,
+   "views": 4816,
    "reach": 4685,
-   "likes": 163,
+   "likes": 172,
    "comments": 0,
-   "shares": 6,
-   "saves": 22,
-   "followers": 16,
+   "shares": 5,
+   "saves": 23,
+   "followers": 17,
    "videos": 11
   },
   "youtube": {
-   "views": 12418,
+   "views": 13669,
    "reach": 0,
-   "likes": 158,
-   "comments": 7,
+   "likes": 179,
+   "comments": 9,
    "shares": 0,
    "saves": 0,
-   "followers": 17,
+   "followers": 21,
    "videos": 11
   }
  },
  "profile": {
   "instagram": {
-   "followers": 446,
-   "reach": 9565.0,
-   "views": 12818.0,
-   "impressions": 12818.0,
-   "profile_views": 357.0,
+   "followers": 445,
+   "reach": 9680.0,
+   "views": 12971.0,
+   "impressions": 12971.0,
+   "profile_views": 359.0,
    "watch_minutes": null,
    "avg_view_sec": null
   },
   "facebook": {
    "followers": 3,
-   "reach": 4641,
+   "reach": 4837,
    "views": null,
-   "impressions": 5260,
+   "impressions": 5469,
    "profile_views": 0,
    "watch_minutes": null,
    "avg_view_sec": null
   },
   "tiktok": {
-   "followers": 16,
+   "followers": 17,
    "reach": 10247,
    "views": null,
-   "impressions": 11439,
+   "impressions": 11557,
    "profile_views": 115,
    "watch_minutes": null,
    "avg_view_sec": null
   },
   "youtube": {
-   "followers": 17,
+   "followers": 21,
    "reach": 0,
    "views": null,
-   "impressions": 13520,
+   "impressions": 14771,
    "profile_views": 0,
    "watch_minutes": 0,
    "avg_view_sec": 0
@@ -140,12 +140,12 @@
   },
   {
    "date": "2026-12-17",
-   "instagram": 9239,
-   "facebook": 1819,
-   "tiktok": 5360,
-   "youtube": 12418,
-   "total": 28836,
-   "new": 2058
+   "instagram": 9306,
+   "facebook": 2028,
+   "tiktok": 4816,
+   "youtube": 13669,
+   "total": 29819,
+   "new": 3041
   }
  ],
  "followers": [
@@ -186,10 +186,10 @@
   },
   {
    "date": "2026-12-17",
-   "instagram": 446,
+   "instagram": 445,
    "facebook": 3,
-   "tiktok": 16,
-   "youtube": 17
+   "tiktok": 17,
+   "youtube": 21
   }
  ],
  "videos": [
@@ -225,10 +225,10 @@
     "youtube": {
      "url": "https://www.youtube.com/watch?v=Bj0JsTQFSis",
      "metrics": {
-      "views": 4,
+      "views": 793,
       "reach": 0,
-      "likes": 0,
-      "comments": 0,
+      "likes": 18,
+      "comments": 2,
       "shares": 0,
       "saves": 0
      },
@@ -237,7 +237,7 @@
     "facebook": {
      "url": "https://www.facebook.com/reel/1317840380527665",
      "metrics": {
-      "views": 4,
+      "views": 208,
       "reach": 0,
       "likes": 0,
       "comments": 0,
@@ -249,8 +249,8 @@
     "instagram": {
      "url": "https://www.instagram.com/reel/DhDnOK4TiaT/",
      "metrics": {
-      "views": 96,
-      "reach": 11,
+      "views": 138,
+      "reach": 111,
       "likes": 2,
       "comments": 0,
       "shares": 0,
@@ -261,27 +261,27 @@
     "tiktok": {
      "url": "https://www.tiktok.com/@nagyimeseihu/video/7720311412710477095",
      "metrics": {
-      "views": 134,
+      "views": 252,
       "reach": 0,
-      "likes": 11,
+      "likes": 25,
       "comments": 0,
       "shares": 0,
-      "saves": 0
+      "saves": 1
      },
      "followers": 16
     }
    },
    "total": {
-    "views": 238,
-    "reach": 11,
-    "likes": 13,
-    "comments": 0,
+    "views": 1391,
+    "reach": 111,
+    "likes": 45,
+    "comments": 2,
     "shares": 0,
-    "saves": 0
+    "saves": 1
    },
-   "engagement": 13,
-   "eng_rate": 0.0546,
-   "age_h": 0.8
+   "engagement": 48,
+   "eng_rate": 0.0345,
+   "age_h": 4.2
   },
   {
    "id": "nm-h1-08-altatodal",
@@ -314,9 +314,9 @@
     "youtube": {
      "url": "https://www.youtube.com/watch?v=bXfcibCQUyI",
      "metrics": {
-      "views": 841,
+      "views": 1241,
       "reach": 0,
-      "likes": 17,
+      "likes": 20,
       "comments": 1,
       "shares": 0,
       "saves": 0
@@ -326,7 +326,7 @@
     "facebook": {
      "url": "https://www.facebook.com/reel/1692770859190182",
      "metrics": {
-      "views": 228,
+      "views": 233,
       "reach": 0,
       "likes": 0,
       "comments": 0,
@@ -338,9 +338,9 @@
     "instagram": {
      "url": "https://www.instagram.com/reel/DhDE8ErhGOe/",
      "metrics": {
-      "views": 170,
-      "reach": 145,
-      "likes": 3,
+      "views": 188,
+      "reach": 164,
+      "likes": 6,
       "comments": 0,
       "shares": 0,
       "saves": 0
@@ -361,16 +361,16 @@
     }
    },
    "total": {
-    "views": 1486,
-    "reach": 145,
-    "likes": 35,
+    "views": 1909,
+    "reach": 164,
+    "likes": 41,
     "comments": 1,
     "shares": 1,
     "saves": 1
    },
-   "engagement": 38,
-   "eng_rate": 0.0256,
-   "age_h": 5.8
+   "engagement": 44,
+   "eng_rate": 0.023,
+   "age_h": 9.2
   },
   {
    "id": "nm-h1-07-nyaralas",
@@ -459,7 +459,7 @@
    },
    "engagement": 0,
    "eng_rate": null,
-   "age_h": 29.8
+   "age_h": 33.2
   },
   {
    "id": "nm-h1-06-csaladfa",
@@ -492,7 +492,7 @@
     "youtube": {
      "url": "https://www.youtube.com/watch?v=PjVgvog4BAM",
      "metrics": {
-      "views": 1713,
+      "views": 1769,
       "reach": 0,
       "likes": 16,
       "comments": 0,
@@ -528,7 +528,7 @@
     "instagram": {
      "url": "https://www.instagram.com/reel/Dg97XlohQ8f/",
      "metrics": {
-      "views": 1318,
+      "views": 1319,
       "reach": 1013,
       "likes": 52,
       "comments": 5,
@@ -539,7 +539,7 @@
     }
    },
    "total": {
-    "views": 3408,
+    "views": 3465,
     "reach": 1216,
     "likes": 80,
     "comments": 5,
@@ -547,8 +547,8 @@
     "saves": 5
    },
    "engagement": 90,
-   "eng_rate": 0.0264,
-   "age_h": 53.8
+   "eng_rate": 0.026,
+   "age_h": 57.2
   },
   {
    "id": "nm-h1-05-horgasz",
@@ -581,7 +581,7 @@
     "youtube": {
      "url": "https://www.youtube.com/watch?v=VMq-C-XvB8s",
      "metrics": {
-      "views": 1203,
+      "views": 1209,
       "reach": 0,
       "likes": 14,
       "comments": 4,
@@ -628,7 +628,7 @@
     }
    },
    "total": {
-    "views": 2486,
+    "views": 2492,
     "reach": 949,
     "likes": 38,
     "comments": 4,
@@ -637,7 +637,7 @@
    },
    "engagement": 44,
    "eng_rate": 0.0177,
-   "age_h": 71.8
+   "age_h": 75.2
   },
   {
    "id": "nm-x-215-apa-buli",
@@ -725,7 +725,7 @@
    },
    "engagement": 122,
    "eng_rate": 0.0368,
-   "age_h": 77.8
+   "age_h": 81.2
   },
   {
    "id": "nm-h1-04-videohivas",
@@ -814,7 +814,7 @@
    },
    "engagement": 67,
    "eng_rate": 0.0206,
-   "age_h": 95.8
+   "age_h": 99.2
   },
   {
    "id": "nm-h1-03-lili-kerdez",
@@ -871,8 +871,8 @@
     "instagram": {
      "url": "https://www.instagram.com/reel/Dg4xuwKMROs/",
      "metrics": {
-      "views": 1223,
-      "reach": 1058,
+      "views": 1224,
+      "reach": 1061,
       "likes": 55,
       "comments": 2,
       "shares": 1,
@@ -894,8 +894,8 @@
     }
    },
    "total": {
-    "views": 3309,
-    "reach": 1680,
+    "views": 3310,
+    "reach": 1683,
     "likes": 81,
     "comments": 2,
     "shares": 2,
@@ -903,7 +903,7 @@
    },
    "engagement": 91,
    "eng_rate": 0.0275,
-   "age_h": 101.8
+   "age_h": 105.2
   },
   {
    "id": "nm-h1-02-fotoalbum",
@@ -960,8 +960,8 @@
     "instagram": {
      "url": "https://www.instagram.com/reel/Dg22J3wvl-P/",
      "metrics": {
-      "views": 1393,
-      "reach": 1127,
+      "views": 1395,
+      "reach": 1129,
       "likes": 51,
       "comments": 0,
       "shares": 3,
@@ -972,27 +972,27 @@
     "tiktok": {
      "url": "https://www.tiktok.com/@nagyimeseihu/video/7718471531378052385",
      "metrics": {
-      "views": 662,
+      "views": 0,
       "reach": 632,
-      "likes": 5,
+      "likes": 0,
       "comments": 0,
-      "shares": 1,
+      "shares": 0,
       "saves": 0
      },
      "followers": 16
     }
    },
    "total": {
-    "views": 4359,
-    "reach": 1759,
-    "likes": 84,
+    "views": 3699,
+    "reach": 1761,
+    "likes": 79,
     "comments": 0,
-    "shares": 4,
+    "shares": 3,
     "saves": 1
    },
-   "engagement": 89,
-   "eng_rate": 0.0204,
-   "age_h": 119.8
+   "engagement": 83,
+   "eng_rate": 0.0224,
+   "age_h": 123.2
   },
   {
    "id": "nm-h1-01-recept",
@@ -1049,8 +1049,8 @@
     "instagram": {
      "url": "https://www.instagram.com/reel/Dg17IS9J290/",
      "metrics": {
-      "views": 1590,
-      "reach": 1184,
+      "views": 1593,
+      "reach": 1186,
       "likes": 48,
       "comments": 0,
       "shares": 1,
@@ -1072,8 +1072,8 @@
     }
    },
    "total": {
-    "views": 5323,
-    "reach": 1850,
+    "views": 5326,
+    "reach": 1852,
     "likes": 117,
     "comments": 0,
     "shares": 1,
@@ -1081,7 +1081,7 @@
    },
    "engagement": 131,
    "eng_rate": 0.0246,
-   "age_h": 128.4
+   "age_h": 131.8
   },
   {
    "id": "nagyi-hook-final-fnmw8",
@@ -1167,13 +1167,13 @@
    },
    "engagement": 58,
    "eng_rate": 0.035,
-   "age_h": 142.5
+   "age_h": 145.8
   }
  ],
  "insights": [
   {
    "type": "good",
-   "text": "Legjobb: „Pogácsarecept” – 5 323 megtekintés (az átlag 1,8-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
+   "text": "Legjobb: „Pogácsarecept” – 5 326 megtekintés (az átlag 1,8-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
   },
   {
    "type": "bad",
@@ -1181,15 +1181,15 @@
   },
   {
    "type": "trend",
-   "text": "Szereplő: „Lili” átlag 4 100 vs. „Papa” 1 914 megtekintés → több „Lili” legyen."
+   "text": "Szereplő: „Lili” átlag 3 950 vs. „Papa” 1 916 megtekintés → több „Lili” legyen."
   },
   {
    "type": "trend",
-   "text": "Nap: „szombat” átlag 4 841 vs. „hétfő” 2 900 megtekintés → több „szombat” legyen."
+   "text": "Nap: „szombat” átlag 4 512 vs. „hétfő” 2 903 megtekintés → több „szombat” legyen."
   },
   {
    "type": "trend",
-   "text": "Legerősebb platform: YouTube – a megtekintések 43%-a innen jön. Az ottani trendekhez (hang, hossz, hook) érdemes igazítani."
+   "text": "Legerősebb platform: YouTube – a megtekintések 44%-a innen jön. Az ottani trendekhez (hang, hossz, hook) érdemes igazítani."
   },
   {
    "type": "good",
@@ -1204,11 +1204,11 @@
    },
    "Lili": {
     "n": 4,
-    "avg": 4100
+    "avg": 3950
    },
    "Papa": {
     "n": 3,
-    "avg": 1914
+    "avg": 1916
    },
    "Apa": {
     "n": 1,
@@ -1222,21 +1222,21 @@
   "Időpont": {
    "este": {
     "n": 4,
-    "avg": 2940
+    "avg": 2776
    },
    "délben": {
     "n": 5,
-    "avg": 3071
+    "avg": 3083
    }
   },
   "Napszak a jelenetben": {
    "délután": {
     "n": 5,
-    "avg": 3198
+    "avg": 3077
    },
    "reggel": {
     "n": 3,
-    "avg": 2603
+    "avg": 2606
    },
    "este": {
     "n": 1,
@@ -1250,19 +1250,19 @@
    },
    "szombat": {
     "n": 2,
-    "avg": 4841
+    "avg": 4512
    },
    "vasárnap": {
     "n": 2,
-    "avg": 3283
+    "avg": 3284
    },
    "hétfő": {
     "n": 2,
-    "avg": 2900
+    "avg": 2903
    },
    "kedd": {
     "n": 1,
-    "avg": 3408
+    "avg": 3465
    },
    "szerda": {
     "n": 1,
@@ -1313,6 +1313,21 @@
   },
   {
    "id": "nm-h2-04-titkos-doboz",
+   "state": "awaiting_approval",
+   "approved_at": null
+  },
+  {
+   "id": "nm-h2-05-meg-nem-keso",
+   "state": "awaiting_approval",
+   "approved_at": null
+  },
+  {
+   "id": "nm-h2-06-karacsonyfa-disz",
+   "state": "awaiting_approval",
+   "approved_at": null
+  },
+  {
+   "id": "nm-h2-07-bodri-visszavag",
    "state": "awaiting_approval",
    "approved_at": null
   }
