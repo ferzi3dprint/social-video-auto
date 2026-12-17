@@ -236,6 +236,11 @@ LOOKS = {
                   bottom="pants", bottom_col="#3F4F6B", scale=1.0),
     "apa":   dict(skin="#E3AE88", hair="#3B2A22", hair_style="short", top="#3F6E8C", shirt="#F3EBDD",
                   bottom="pants", bottom_col="#4A4A52", beard=True, scale=1.05),
+    # mini-Csongor (Ferzi 3D bemutató): felnyírt oldal, felfelé fésült barna haj, vékony bajusz,
+    # krémszínű, bundagalléros dzseki, rozsdabarna pulóver, sötét nadrág
+    "csongor": dict(skin="#E9B793", hair="#5B3A24", hair_style="quiff", top="#D8CFC1", shirt="#7A3B2C", brow=1.5,
+                    bottom="pants", bottom_col="#2E3138", thin_mustache=True, collar="#FBF8F2", zip=True,
+                    scale=1.04, head=1.06),
     "bence": dict(skin="#EDB792", hair="#4A3020", hair_style="short", top="#7A4FB5", shirt="#F3EBDD",
                   bottom="pants", bottom_col="#2F4A6B", scale=0.9, head=1.05),
 }
@@ -275,10 +280,22 @@ class Figure:
         self.torso = empty(n + "Torso", S((0, 0, 0.6)), R)
         T = self.torso
         box(n + "torso", S((0, 0, 0.15)), S((0.5, 0.34, 0.4)), top, 0.06 * s, T)
-        box(n + "shirt", S((0, -0.172, 0.17)), S((0.1, 0.02, 0.36)), shirt, 0.01 * s, T)
+        if L.get("zip"):         # nyitott dzseki: a pulóver csak a nyaknál látszik
+            box(n + "shirt", S((0, -0.172, 0.3)), S((0.2, 0.02, 0.12)), shirt, 0.02 * s, T)
+        else:
+            box(n + "shirt", S((0, -0.172, 0.17)), S((0.1, 0.02, 0.36)), shirt, 0.01 * s, T)
         if L.get("buttons"):
             for i, z in enumerate((0.25, 0.15, 0.05)):
                 sphere(f"{n}btn{i}", S((0.08, -0.175, z)), S((0.018, 0.01, 0.018)), mat(f"{n}bt{i}", hexc("#E8A33D"), 0.3), T, 12)
+        if L.get("collar"):      # bundagallér a dzseki nyakánál
+            fur = mat(n + "fur", hexc(L["collar"]), 1.0)
+            for i in range(14):
+                a_ = math.pi * (0.1 + 0.8 * i / 13)
+                sphere(f"{n}fur{i}", S((0.21 * math.cos(a_) * -1, -0.03 - 0.14 * math.sin(a_), 0.37)), S((0.085, 0.075, 0.065)), fur, T, 12)
+            for sd in (-1, 1):
+                sphere(f"{n}lap{sd}", S((0.1 * sd, -0.16, 0.3)), S((0.09, 0.03, 0.08)), fur, T, 16)
+        if L.get("zip"):
+            box(n + "zip", S((0.055, -0.173, 0.12)), S((0.012, 0.01, 0.32)), mat(n + "zipm", hexc("#B9B2A6"), 0.3, metal=0.6), 0.002 * s, T)
         self.shoulders = {}
         for side, sd in (("L", -1), ("R", 1)):
             a_ = empty(f"{n}sh{side}", S((0.27 * sd, 0, 0.3)), T)
@@ -303,6 +320,11 @@ class Figure:
         elif st == "bob":
             sphere(n + "hairc", S2((0, 0.06, 0.04)), S2((0.39, 0.37, 0.37)), hair, H, 48)
             box(n + "fringe", S2((0, -0.27, 0.2)), S2((0.5, 0.12, 0.12)), hair, 0.05 * s, H)
+        elif st == "quiff":      # felnyírt oldal + dús, felfelé fésült tető
+            sphere(n + "hairs", S2((0, 0.06, 0.07)), S2((0.364, 0.345, 0.3)), mat(n + "fade", hexc(L.get("fade", "#8C6B55")), 0.85), H, 48)
+            sphere(n + "hairt", S2((0, 0.0, 0.29)), S2((0.28, 0.3, 0.17)), hair, H, 40)
+            q = sphere(n + "quiff", S2((0, -0.16, 0.37)), S2((0.25, 0.15, 0.15)), hair, H, 32)
+            q.rotation_euler = (math.radians(-20), 0, 0)
         else:                    # rövid férfihaj
             sphere(n + "hairc", S2((0, 0.06, 0.11)), S2((0.375, 0.35, 0.3)), hair, H, 48)
         self.eyes, self.brows = [], []
@@ -320,13 +342,16 @@ class Figure:
                 bpy.ops.object.shade_smooth()
                 g.parent = H
                 g.location = S2((0.12 * sd, -0.345, 0.02))
-            b = sphere(f"{n}brow{sd}", S2((0.12 * sd, -0.315, 0.15)), S2((0.05, 0.012, 0.01)),
+            bw = L.get("brow", 1.0)
+            b = sphere(f"{n}brow{sd}", S2((0.12 * sd, -0.315, 0.15)), S2((0.05 * bw, 0.012, 0.01 * bw)),
                        mat(f"{n}br{sd}", hexc(L["hair"]) if st != "bald" else hexc("#9A928A"), 0.7), H, 12)
             self.brows.append(b)
             sphere(f"{n}cheek{sd}", S2((0.2 * sd, -0.27, -0.09)), S2((0.05, 0.02, 0.03)), cheek, H, 16)
         sphere(n + "nose", S2((0, -0.355, -0.06)), S2((0.04, 0.035, 0.035)), skin, H, 24)
         if L.get("mustache"):
             sphere(n + "must", S2((0, -0.345, -0.11)), S2((0.1, 0.03, 0.028)), hair, H, 24)
+        if L.get("thin_mustache"):
+            sphere(n + "must", S2((0, -0.35, -0.105)), S2((0.085, 0.016, 0.014)), hair, H, 24)
         if L.get("beard"):
             sphere(n + "beard", S2((0, -0.2, -0.2)), S2((0.3, 0.2, 0.18)), mat(n + "bd", hexc(L["hair"]), 0.8), H, 32)
         self.mouth = sphere(n + "mouth", S2((0, -0.325, -0.155)), S2((0.06, 0.02, 0.01)),
