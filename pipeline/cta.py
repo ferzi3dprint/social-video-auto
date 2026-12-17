@@ -105,7 +105,7 @@ def add_cta(cfg, vid, item, src=None, dst=None, voice_wav=None):
     # 4) poszt szövege
     sp = os.path.join(wd, "script.json")
     script = json.load(open(sp, encoding="utf-8"))
-    if item["caption"] not in script["caption"]:
+    if item.get("caption") and item["caption"] not in script["caption"]:
         script["caption"] = script["caption"].rstrip() + "\n\n" + item["caption"]
     json.dump(script, open(sp, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     st["cta"] = True

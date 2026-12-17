@@ -220,6 +220,24 @@ def finish(vid, cfg):
         status["priority"] = True
     if not cfg.get("require_approval"):
         status["state"] = "approved"
+    json.dump(status, open(f"{wd}/status.json", "w"), ensure_ascii=False, indent=2, default=str)
+    # kommentre hívó zárás: ha a videó szerepel valamelyik briefs/cta_*.yaml-ban, a jóváhagyás előtt hozzáfűzzük
+    for cf in sorted(glob.glob(os.path.join(ROOT, "briefs/cta_*.yaml"))):
+        item = (yaml.safe_load(open(cf, encoding="utf-8")) or {}).get(vid)
+        if not item:
+            continue
+        try:
+            from . import cta
+            tmp = cta.add_cta(cfg, vid, item, src=mp4, dst=f"{wd}/cta_out.mp4")
+            os.replace(tmp, mp4)
+            status["cta"] = True
+            if item.get("caption") and item["caption"] not in script["caption"]:
+                script["caption"] = script["caption"].rstrip() + "\n\n" + item["caption"]
+                json.dump(script, open(f"{wd}/script.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
+            print(f"    kommentre hívó zárás hozzáadva ({os.path.basename(cf)})")
+        except Exception as e:
+            print(f"    ⚠️ CTA-zárás kimaradt: {e}")
+        break
     if telegram.enabled():
         telegram.send_preview(mp4, vid, script)
     json.dump(status, open(f"{wd}/status.json", "w"), ensure_ascii=False, indent=2, default=str)

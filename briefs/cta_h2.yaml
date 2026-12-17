@@ -1,0 +1,58 @@
+# Kommentre hívó zárás a 2. heti (dec. 20–27.) videókhoz. A kérdés a poszt szövegében már benne van, ezért caption üres.
+# A gyártás (finish) magától hozzáfűzi, ha a videó azonosítója itt szerepel; a már kész videókhoz: cta workflow (file: briefs/cta_h2.yaml).
+nm-h2-01-receptfuzet:
+  say: Nálatok van régi receptfüzet?
+  screen: Nálatok van régi receptfüzet?
+  caption: ""
+nm-h2-02-regi-penz:
+  say: Emlékszel, mennyibe került régen a kenyér?
+  screen: Mennyibe került régen a kenyér?
+  caption: ""
+nm-h2-03-apa-elso-autoja:
+  say: Milyen volt a családotok első autója?
+  screen: Milyen volt az első autótok?
+  caption: ""
+nm-h2-04-titkos-doboz:
+  say: Van a családotokban titkos doboz?
+  screen: Van nálatok titkos doboz?
+  caption: ""
+nm-h2-05-meg-nem-keso:
+  say: Te kinek adnád?
+  screen: Te kinek adnád?
+  caption: ""
+nm-h2-06-karacsonyfa-disz:
+  say: Nálatok melyik dísznek van története?
+  screen: Melyik dísznek van története?
+  caption: ""
+nm-h2-07-bodri-visszavag:
+  say: Nálatok ki a legjobb hallgató?
+  screen: Ki nálatok a legjobb hallgató?
+  caption: ""
+nm-h2-08-szenteste-regen:
+  say: Te mit kérdeznél ma a nagyszüleidtől?
+  screen: Te mit kérdeznél tőlük?
+  caption: ""
+nm-h2-09-ne-vegyel-semmit:
+  say: Nálatok ki mondja ezt minden évben?
+  screen: Nálatok ki mondja ezt?
+  caption: ""
+nm-h2-10-ulesrend:
+  say: Nálatok ki hol ül karácsonykor?
+  screen: Ki hol ül nálatok karácsonykor?
+  caption: ""
+nm-h2-11-unokak-versenye:
+  say: Te mit kérdeznél tőle elsőként?
+  screen: Te mit kérdeznél elsőként?
+  caption: ""
+nm-h2-12-a-dal:
+  say: Nálatok van ilyen családi dal?
+  screen: Van nálatok családi dal?
+  caption: ""
+nm-h2-13-maradek:
+  say: Nálatok mi marad meg mindig?
+  screen: Nálatok mi marad meg mindig?
+  caption: ""
+nm-h2-14-egy-gomb:
+  say: Te kinek adnád?
+  screen: Te kinek adnád?
+  caption: ""
