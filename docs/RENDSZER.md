@@ -1,5 +1,9 @@
 # Social Video Auto – teljes rendszerleírás (átadó dokumentum)
 
+> **KÖZPONTI ÁLLAPOT:** minden beszélgetés munka előtt olvassa el a privát `ferzi3dprint/crm-inbox` repó `ALLAPOT.md` fájlját
+> (összes vállalkozás: hol mi van, mi nyitott, melyik beszélgetés viszi), munka végén frissítse, és írjon egy sort a `NAPLO.md`-be.
+
+
 Utolsó frissítés: 2026-12-13. Ez a fájl arra való, hogy egy új beszélgetés (vagy bárki) pontosan értse,
 hogyan működik az automata videógyártás és -posztolás. Repó: **github.com/ferzi3dprint/social-video-auto** (nyilvános).
 
