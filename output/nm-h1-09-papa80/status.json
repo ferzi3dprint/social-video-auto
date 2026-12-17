@@ -3,7 +3,15 @@
   "series": "nagyi_mesei",
   "order": "209_papa80.yaml",
   "file": "nm-h1-09-papa80.mp4",
-  "state": "approved",
+  "state": "posted",
   "approved_at": "2026-12-12 10:28",
-  "cta": true
+  "cta": true,
+  "result": {
+    "success": true,
+    "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=dd410fec7e5542389187e4cdfe84590a. Docs: https://docs.upload-post.com/api/upload-status",
+    "request_id": "dd410fec7e5542389187e4cdfe84590a",
+    "total_platforms": 4,
+    "job_id": "5bfc60ad23454ac8898c90d56e73641d"
+  },
+  "posted_at": "2026-12-17 16:31"
 }
