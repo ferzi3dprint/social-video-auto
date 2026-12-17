@@ -1,0 +1,44 @@
+{
+  "hook_text": "ENNYIÉRT EGY HÉTIG ETTÜNK",
+  "beats": [
+    {
+      "speaker": "lili",
+      "say": "Mama, ez a papírpénz tényleg igazi volt?",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Ennyiért egy hétig ettünk, kislányom.",
+      "shot": "close",
+      "action": "nod"
+    },
+    {
+      "speaker": "lili",
+      "say": "Egy hétig? Ebből most egy fagyi sem jön ki!",
+      "shot": "close",
+      "action": "laugh"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Kérdezd meg a könyvvel, mit vettünk belőle.",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "lili",
+      "say": "Már írom is: mennyibe került régen a kenyér?",
+      "shot": "product",
+      "action": "point"
+    }
+  ],
+  "caption": "„Ennyiért egy hétig ettünk!” 💰 Lili nem hiszi el – de nagyi elmeséli, mit lehetett venni belőle.\n\nEmlékszel, mennyibe került régen a kenyér? Írd meg! 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagymama",
+    "#család",
+    "#régipénz",
+    "#emlékek"
+  ],
+  "voiceover": "Mama, ez a papírpénz tényleg igazi volt? Ennyiért egy hétig ettünk, kislányom. Egy hétig? Ebből most egy fagyi sem jön ki! Kérdezd meg a könyvvel, mit vettünk belőle. Már írom is: mennyibe került régen a kenyér?"
+}
