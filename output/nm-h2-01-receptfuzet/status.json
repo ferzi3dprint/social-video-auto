@@ -3,5 +3,6 @@
   "series": "nagyi_mesei",
   "order": "301_receptfuzet.yaml",
   "file": "nm-h2-01-receptfuzet.mp4",
-  "state": "awaiting_approval"
+  "state": "awaiting_approval",
+  "cta": true
 }
