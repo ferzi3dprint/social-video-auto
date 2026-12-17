@@ -1,0 +1,41 @@
+name: webstats-export
+# Egyszeri, titkosított export a weboldal-statisztikából (elemzéshez). A kimenet RSA+AES-sel titkosított,
+# csak a kérő fél privát kulcsával nyitható; ideiglenes ágra kerül, amit elemzés után törlünk.
+on:
+  workflow_dispatch:
+    inputs:
+      pubkey: {description: "base64 PEM public key", required: true}
+      site: {description: "oldal", default: "nagyimesei"}
+permissions: {contents: write}
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q requests
+      - env:
+          NAGYIMESEI_STATS_URL: ${{ secrets.NAGYIMESEI_STATS_URL }}
+          NAGYIMESEI_STATS_KEY: ${{ secrets.NAGYIMESEI_STATS_KEY }}
+          SITE: ${{ inputs.site }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pipeline import webstats
+          s = os.environ["SITE"]
+          out = {"m30": webstats.collect(s, week=True)}
+          for d in (14, 3):
+              try:
+                  raw = webstats.fetch(s); out[f"d{d}"] = webstats.analyse(raw, days=d)
+              except Exception as e: out[f"d{d}"] = str(e)
+          json.dump(out, open("/tmp/ws.json", "w"), ensure_ascii=False, default=str)
+          PY
+          echo "${{ inputs.pubkey }}" | base64 -d > /tmp/pub.pem
+          openssl rand -out /tmp/k.bin 32
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/ws.json -out ws.enc -pass file:/tmp/k.bin
+          openssl pkeyutl -encrypt -pubin -inkey /tmp/pub.pem -in /tmp/k.bin -out ws.key.enc
+          rm /tmp/ws.json /tmp/k.bin
+          git config user.name bot; git config user.email bot@users.noreply.github.com
+          git checkout --orphan tmp-webstats-export; git rm -rfq --cached . ; git add -f ws.enc ws.key.enc
+          git commit -qm export; git push -f origin tmp-webstats-export
