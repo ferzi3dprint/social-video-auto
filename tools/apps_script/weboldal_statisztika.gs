@@ -13,6 +13,7 @@
  *  2. Projektbeállítások → Szkripttulajdonságok:
  *       SHEET_ID = a Google Sheet azonosítója (az URL-ben a /d/ és /edit közötti rész)
  *       KEY      = egy hosszú, véletlen jelszó (ugyanez kerül GitHub Secretbe)
+ *       TESZT_CIMZETTEK = (nem kötelező) vesszővel elválasztott saját címek, amelyek minden hírlevelet megkapnak
  *  3. Telepítés → Új telepítés → Webalkalmazás; Végrehajtás: Én; Hozzáférés: Bárki → Telepítés, engedélyezés.
  *  4. GitHub Secretek (social-video-auto): <OLDAL>_STATS_URL = a /exec URL, <OLDAL>_STATS_KEY = a KEY.
  */
@@ -81,6 +82,7 @@ function cimzettek_(ss) {
   if (or) { const v = or.getDataRange().getValues(), h = v[0].map(String);
     const im = h.findIndex(x => /mail/i.test(x)), inw = h.findIndex(x => /news|hírlevél|hirlevel/i.test(x));
     if (im >= 0 && inw >= 0) for (let r = 1; r < v.length; r++) if (/^(true|igen|1|yes)$/i.test(String(v[r][inw]))) add(v[r][im]); }
+  String(PropertiesService.getScriptProperties().getProperty('TESZT_CIMZETTEK') || '').split(/[,;\s]+/).forEach(add);  // saját tesztcímek
   const lk = ss.getSheetByName(LEIRATKOZOTT);
   if (lk) lk.getDataRange().getValues().slice(1).forEach(r => delete set[String(r[1]).toLowerCase()]);
   return Object.keys(set);
