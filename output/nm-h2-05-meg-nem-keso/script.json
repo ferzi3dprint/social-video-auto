@@ -1,0 +1,44 @@
+{
+  "hook_text": "MÉG NEM KÉSŐ",
+  "beats": [
+    {
+      "speaker": "anya",
+      "say": "Holnapután szenteste, és még nincs ajándékom mamának.",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "lili",
+      "say": "Csak ne zokni legyen megint!",
+      "shot": "close",
+      "action": "laugh"
+    },
+    {
+      "speaker": "anya",
+      "say": "A Nagyi meséi ajándékkártyáját ma kinyomtatom.",
+      "shot": "prop",
+      "action": "point_prop"
+    },
+    {
+      "speaker": "anya",
+      "say": "A könyv tavasszal érkezik, és onnantól kérdez.",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "lili",
+      "say": "És én írom bele az első kérdést!",
+      "shot": "close",
+      "action": "lean_in"
+    }
+  ],
+  "caption": "Még nem késő! 🎁 A Nagyi meséi ajándékkártyája ma kinyomtatható és a fa alá tehető – a könyv 2027 tavaszán érkezik, az előrendelés ingyenes.\n\nKinek adnád? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagyszülők",
+    "#család",
+    "#karácsonyiajándék",
+    "#ajándékötlet"
+  ],
+  "voiceover": "Holnapután szenteste, és még nincs ajándékom mamának. Csak ne zokni legyen megint! A Nagyi meséi ajándékkártyáját ma kinyomtatom. A könyv tavasszal érkezik, és onnantól kérdez. És én írom bele az első kérdést!"
+}
