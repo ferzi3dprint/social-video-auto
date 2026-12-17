@@ -327,6 +327,25 @@ def _near_slot(cfg, tol_min=25):
     return False
 
 
+def _due_slot(cfg, before_min=25, after_min=240):
+    """Esedékes-e most posztolás: van-e mai időpont, amelynek ablakában (−25 perc … +4 óra) vagyunk,
+    és az ablak kezdete óta még nem ment ki videó. Így a késő/korán induló időzítő sem ejt ki posztot."""
+    from datetime import datetime, timedelta, timezone
+    now = _now_bp()
+    last = max((x.get("posted_at", "") for x in _statuses() if x["state"].startswith("posted")), default="")
+    try:
+        last_dt = datetime.strptime(last, "%Y-%m-%d %H:%M").replace(tzinfo=timezone.utc) if last else None
+    except ValueError:
+        last_dt = None
+    for x in cfg["schedule"]["slots"]:
+        h, m = map(int, x.split(":"))
+        slot = now.replace(hour=h, minute=m, second=0, microsecond=0)
+        start, end = slot - timedelta(minutes=before_min), slot + timedelta(minutes=after_min)
+        if start <= now <= end and (last_dt is None or last_dt < start):
+            return True
+    return False
+
+
 def queue_report(cfg):
     """Telegramra küldi a posztolási sort időpontokkal."""
     q = _approved_queue()
@@ -341,8 +360,8 @@ def queue_report(cfg):
 def publish_next(cfg, force=False):
     """A soron következő jóváhagyott videót posztolja (a 'videos' release-ből tölti le)."""
     # a GitHub időzítője órákat késhet: időponton kívül csak kifejezett kérésre posztol
-    if not force and not _near_slot(cfg):
-        print(f"Most nincs posztolási időpont ({_now_bp():%H:%M}), kihagyom.")
+    if not force and not _due_slot(cfg):
+        print(f"Most nincs esedékes posztolási időpont ({_now_bp():%H:%M}), kihagyom.")
         return
     # dupla posztolás ellen: ha az elmúlt 45 percben már ment ki videó, most nem posztol
     from datetime import datetime
