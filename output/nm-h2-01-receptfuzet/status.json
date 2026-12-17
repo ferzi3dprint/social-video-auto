@@ -1,7 +1,7 @@
 {
   "id": "nm-h2-01-receptfuzet",
   "series": "nagyi_mesei",
-  "order": "301_receptfuzet.yaml",
+  "order": "300_receptfuzet.yaml",
   "file": "nm-h2-01-receptfuzet.mp4",
   "state": "awaiting_approval",
   "cta": true
