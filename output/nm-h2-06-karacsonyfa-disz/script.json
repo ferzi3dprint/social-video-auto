@@ -1,0 +1,44 @@
+{
+  "hook_text": "EZT A DÍSZT 1972-BEN KAPTAM",
+  "beats": [
+    {
+      "speaker": "lili",
+      "say": "Mama, miért ez a csorba dísz kerül mindig a fa tetejére?",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Ezt hetvenkettőben kaptam a papádtól.",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Az első közös karácsonyunkon.",
+      "shot": "wide",
+      "action": "nod"
+    },
+    {
+      "speaker": "lili",
+      "say": "Minden dísznek van története?",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Mindnek. Kérdezd meg a könyvvel, egyenként.",
+      "shot": "product",
+      "action": "show_product"
+    }
+  ],
+  "caption": "Minden karácsonyfa-dísznek története van. 🎄 Ezt nagyi 1972-ben kapta, az első közös karácsonyukon.\n\nNálatok melyik dísznek van története? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagymama",
+    "#család",
+    "#karácsonyfa",
+    "#karácsony"
+  ],
+  "voiceover": "Mama, miért ez a csorba dísz kerül mindig a fa tetejére? Ezt hetvenkettőben kaptam a papádtól. Az első közös karácsonyunkon. Minden dísznek van története? Mindnek. Kérdezd meg a könyvvel, egyenként."
+}
