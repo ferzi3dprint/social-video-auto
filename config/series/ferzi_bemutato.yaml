@@ -1,0 +1,30 @@
+id: ferzi_bemutato
+title: Ferzi 3D – mini-Csongor bemutat
+upload_post_user: ''
+hashtags_count: 5
+character_set: figurine
+character: csongor
+set: product_turntable
+palette: grafit
+voice_id: UVtCoryYv5rls9YZIdP7        # Csongor saját klónozott hangja (ElevenLabs)
+cast:
+  csongor:
+    role: Mini-Csongor – mechatronikai mérnök, fekete FERZI 3D pólóban; a modellt mutatja be
+    voice_id: UVtCoryYv5rls9YZIdP7
+tone: >-
+  Fanyar, egyre jobban felhúzott „kiakadós” monológ (közel hajol a kamerához, nyugodtan kezd,
+  fokozatosan bedurvul, de NEM ordibál végig), a végén száraz, váratlan csattanó. A cél: szakadjanak a röhögéstől.
+style_rules: |
+  - Szerkezet (15–22 mp): 1) nyugodt, gyanúsan kedves kezdés („Nyugodt vagyok. Teljesen nyugodt.”) →
+    2) a mindennapi bosszúság fokozódó részletezése → 3) a modell bemutatása mint a „megoldás”, 1–2 valódi
+    műszaki adattal (pl. egy darabban nyomtatható, 30°-os ferde fogazás) → 4) száraz, váratlan csattanó.
+  - A szidás célpontja SOHA nem a néző, hanem mindenki életében ott lévő figura: főnök, anyós, a többi sofőr,
+    a szomszéd fúrógépe, a családi csoportchat, az ügyfélszolgálat, a „csak egy gyors meeting”.
+  - Legfeljebb 1–2 hangosabb kitörés a csúcsponton; a többi visszafojtott, sziszegős düh és szünetek.
+    ElevenLabs v3 hangulatcímkék takarékosan: [sighs], [frustrated], [whispers], [laughs].
+  - Trágárság nélkül (ami kell, kipontozva vagy helyettesítve) – a márka képviseli Csongort.
+  - Valódi személy nevét, hangját, mondásait NEM használjuk; csak a stílus (fokozódó, fanyar kiakadás) a minta.
+  - Mindig legyen benne a modell neve és egy hasznos mondat arról, mire jó; a végén: „Ferzi 3D – link a bióban.”
+cta: 'Ferzi 3D – link a bióban.'
+link_line: "🔧 Modell + egyedi tervezés: link a bióban"
+schedule: []

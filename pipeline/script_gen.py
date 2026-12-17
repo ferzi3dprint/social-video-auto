@@ -87,6 +87,8 @@ def generate(brief: dict, series: dict, cfg: dict) -> dict:
                  "Szereplők: " + "; ".join(c["role"] for c in series.get("cast", {}).values()))
     if series.get("cast") and not series.get("satire_label"):
         rules += "\nSzereplők: " + "; ".join(c["role"] for c in series["cast"].values())
+    if series.get("style_rules"):
+        rules += "\nStílusszabályok:\n" + series["style_rules"]
     if series.get("used_topics"):
         rules += ("\nEzek a témák már futottak (ugyanezt a poént ne ismételd, de a stílusuk a minta):\n- "
                   + "\n- ".join(series["used_topics"]))
