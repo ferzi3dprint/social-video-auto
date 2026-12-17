@@ -16,7 +16,7 @@ from . import compose, telegram, tts
 from .main import ROOT, load_cfg, workdir
 
 FPS = 24
-LEAD, AFTER = 0.25, 0.75   # csend a mondat előtt / után (s)
+LEAD, AFTER = 0.1, 0.4   # csend a mondat előtt / után (s) – rövid zárás: a hosszú, álló vég rontja a végignézési arányt
 
 
 def _dur(path):
@@ -78,7 +78,7 @@ def add_cta(cfg, vid, item, src=None, dst=None, voice_wav=None):
                     "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
                     f"adelay={int(LEAD * 1000)}:all=1,apad=pad_dur={AFTER},aresample=48000,aformat=channel_layouts=stereo",
                     clean], check=True)
-    tail = max(2.6, _dur(clean))
+    tail = max(2.0, _dur(clean))
     # 2) utolsó képkocka -> lassú ráközelítés + sötétítés + szöveg
     last = os.path.join(wd, "cta_last.png")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-sseof", "-0.1", "-i", src, "-frames:v", "1", "-update", "1", last], check=True)
