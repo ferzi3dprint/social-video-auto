@@ -238,8 +238,8 @@ LOOKS = {
                   bottom="pants", bottom_col="#4A4A52", beard=True, scale=1.05),
     # mini-Csongor (Ferzi 3D bemutató): felnyírt oldal, felfelé fésült barna haj, vékony bajusz,
     # krémszínű, bundagalléros dzseki, rozsdabarna pulóver, sötét nadrág
-    "csongor": dict(skin="#E9B793", hair="#5B3A24", hair_style="quiff", top="#D8CFC1", shirt="#7A3B2C", brow=1.5,
-                    bottom="pants", bottom_col="#2E3138", thin_mustache=True, collar="#FBF8F2", zip=True,
+    "csongor": dict(skin="#E9B793", hair="#5B3A24", hair_style="quiff", top="#141416", shirt="#141416", brow=1.5,
+                    bottom="pants", bottom_col="#2E3138", thin_mustache=True, tee=True, logo="FERZI 3D",
                     scale=1.04, head=1.06),
     "bence": dict(skin="#EDB792", hair="#4A3020", hair_style="short", top="#7A4FB5", shirt="#F3EBDD",
                   bottom="pants", bottom_col="#2F4A6B", scale=0.9, head=1.05),
@@ -280,7 +280,9 @@ class Figure:
         self.torso = empty(n + "Torso", S((0, 0, 0.6)), R)
         T = self.torso
         box(n + "torso", S((0, 0, 0.15)), S((0.5, 0.34, 0.4)), top, 0.06 * s, T)
-        if L.get("zip"):         # nyitott dzseki: a pulóver csak a nyaknál látszik
+        if L.get("tee"):         # póló: nincs gombsor/csík, a mellkason logó
+            pass
+        elif L.get("zip"):       # nyitott dzseki: a pulóver csak a nyaknál látszik
             box(n + "shirt", S((0, -0.172, 0.3)), S((0.2, 0.02, 0.12)), shirt, 0.02 * s, T)
         else:
             box(n + "shirt", S((0, -0.172, 0.17)), S((0.1, 0.02, 0.36)), shirt, 0.01 * s, T)
@@ -294,12 +296,26 @@ class Figure:
                 sphere(f"{n}fur{i}", S((0.21 * math.cos(a_) * -1, -0.03 - 0.14 * math.sin(a_), 0.37)), S((0.085, 0.075, 0.065)), fur, T, 12)
             for sd in (-1, 1):
                 sphere(f"{n}lap{sd}", S((0.1 * sd, -0.16, 0.3)), S((0.09, 0.03, 0.08)), fur, T, 16)
+        if L.get("logo"):
+            bpy.ops.object.text_add(location=(0, 0, 0))
+            tx = bpy.context.object; tx.data.body = L["logo"]; tx.data.align_x = "CENTER"; tx.data.align_y = "CENTER"
+            tx.data.size = 0.075 * s; tx.data.extrude = 0.004 * s
+            try:
+                tx.data.font = bpy.data.fonts.load("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
+            except Exception:
+                pass
+            tx.data.materials.append(mat(n + "logo", hexc("#F2F2EE"), 0.5))
+            tx.parent = T; tx.location = S((0, -0.172, 0.22)); tx.rotation_euler = (math.pi / 2, 0, 0)
         if L.get("zip"):
             box(n + "zip", S((0.055, -0.173, 0.12)), S((0.012, 0.01, 0.32)), mat(n + "zipm", hexc("#B9B2A6"), 0.3, metal=0.6), 0.002 * s, T)
         self.shoulders = {}
         for side, sd in (("L", -1), ("R", 1)):
             a_ = empty(f"{n}sh{side}", S((0.27 * sd, 0, 0.3)), T)
-            cyl(f"{n}arm{side}", S((0, 0, -0.14)), 0.06 * s, 0.28 * s, top, parent=a_)
+            if L.get("tee"):     # rövid ujj + csupasz kar
+                cyl(f"{n}slv{side}", S((0, 0, -0.06)), 0.068 * s, 0.13 * s, top, parent=a_)
+                cyl(f"{n}arm{side}", S((0, 0, -0.18)), 0.052 * s, 0.22 * s, skin, parent=a_)
+            else:
+                cyl(f"{n}arm{side}", S((0, 0, -0.14)), 0.06 * s, 0.28 * s, top, parent=a_)
             sphere(f"{n}hand{side}", S((0, 0, -0.31)), S((0.075, 0.075, 0.075)), skin, a_, 24)
             self.shoulders[side] = a_
         self.head = empty(n + "Head", S((0, 0, 0.62 + 0.36 * (hs - 1))), T)
