@@ -11,6 +11,10 @@ cast:
   csongor:
     role: Mini-Csongor – mechatronikai mérnök, fekete FERZI 3D pólóban; a modellt mutatja be
     voice_id: UVtCoryYv5rls9YZIdP7
+  fonok:
+    role: A főnök – idegesítően nyugodt, „csak egy gyors meeting” típus (hang: később választjuk)
+  anyos:
+    role: Az anyós – mindent jobban tud, „mire jó ez, fiam?” (hang: később választjuk)
 tone: >-
   Fanyar, egyre jobban felhúzott „kiakadós” monológ (közel hajol a kamerához, nyugodtan kezd,
   fokozatosan bedurvul, de NEM ordibál végig), a végén száraz, váratlan csattanó. A cél: szakadjanak a röhögéstől.
@@ -22,7 +26,10 @@ style_rules: |
     a szomszéd fúrógépe, a családi csoportchat, az ügyfélszolgálat, a „csak egy gyors meeting”.
   - Legfeljebb 1–2 hangosabb kitörés a csúcsponton; a többi visszafojtott, sziszegős düh és szünetek.
     ElevenLabs v3 hangulatcímkék takarékosan: [sighs], [frustrated], [whispers], [laughs].
-  - Trágárság nélkül (ami kell, kipontozva vagy helyettesítve) – a márka képviseli Csongort.
+  - A káromkodás KELL – ez a műfaj lényege (Csongor kérése): ízes, magyaros, poénra időzített káromkodás, főleg a
+    csúcsponton és a csattanóban. Nem öncélú halmozás, és soha nem gyűlöletkeltő / csoportot sértő szó.
+  - Párbeszéd is lehet (főnök, anyós, ügyfél, sofőr mint második figura): ilyenkor mini-Csongor az idegbeteg,
+    egyre jobban felhúzott fél, a másik szereplő idegesítően nyugodt / értetlen – ebből jön a robbanás.
   - Valódi személy nevét, hangját, mondásait NEM használjuk; csak a stílus (fokozódó, fanyar kiakadás) a minta.
   - Mindig legyen benne a modell neve és egy hasznos mondat arról, mire jó; a végén: „Ferzi 3D – link a bióban.”
 cta: 'Ferzi 3D – link a bióban.'
