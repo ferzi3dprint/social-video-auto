@@ -1,0 +1,44 @@
+{
+  "hook_text": "NE VEGYÉL NEKEM SEMMIT!",
+  "beats": [
+    {
+      "speaker": "nagyi",
+      "say": "Megmondtam, ne vegyetek nekem semmit!",
+      "shot": "close",
+      "action": "shrug"
+    },
+    {
+      "speaker": "anya",
+      "say": "Nem is vettünk. Ez egy ajándékkártya, anya.",
+      "shot": "prop",
+      "action": "point_prop"
+    },
+    {
+      "speaker": "lili",
+      "say": "Tavasszal jön a könyv, ami kérdez téged!",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "anya",
+      "say": "Mi kérdezünk, te mesélsz, és megmarad minden.",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Hát… ezt az egyet elfogadom.",
+      "shot": "close",
+      "action": "laugh"
+    }
+  ],
+  "caption": "„Ne vegyél nekem semmit!” 🎁 Ezt minden nagyi elmondja. Ezt az egyet mégis elfogadta – a könyv 2027 tavaszán érkezik, a kártya ma kinyomtatható.\n\nNálatok ki mondja ezt? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagymama",
+    "#család",
+    "#karácsonyiajándék",
+    "#ajándékötlet"
+  ],
+  "voiceover": "Megmondtam, ne vegyetek nekem semmit! Nem is vettünk. Ez egy ajándékkártya, anya. Tavasszal jön a könyv, ami kérdez téged! Mi kérdezünk, te mesélsz, és megmarad minden. Hát… ezt az egyet elfogadom."
+}
