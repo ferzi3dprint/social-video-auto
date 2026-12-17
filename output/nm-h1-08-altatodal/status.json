@@ -3,7 +3,15 @@
   "series": "nagyi_mesei",
   "order": "208_altatodal.yaml",
   "file": "nm-h1-08-altatodal.mp4",
-  "state": "approved",
+  "state": "posted",
   "approved_at": "2026-12-12 10:28",
-  "cta": true
+  "cta": true,
+  "result": {
+    "success": true,
+    "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=802513d45fcb453687d111332a943d33. Docs: https://docs.upload-post.com/api/upload-status",
+    "request_id": "802513d45fcb453687d111332a943d33",
+    "total_platforms": 4,
+    "job_id": "dd7ed43c408d4a2c9d48481dd24ab782"
+  },
+  "posted_at": "2026-12-17 11:31"
 }
