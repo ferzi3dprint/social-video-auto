@@ -1,0 +1,43 @@
+# 1. A régi receptfüzet – dec. 20 este – szereplők: lili, nagyi – 36 szó
+id: nm-h2-01-receptfuzet
+series: nagyi_mesei
+brief: A régi receptfüzet
+scene:
+  props: []
+  mood: este
+  cast:
+  - lili
+  - nagyi
+script:
+  hook_text: EZT MÁR SENKI NEM TUDJA ELOLVASNI
+  beats:
+  - speaker: lili
+    say: Mama, itt az áll, két deka cukor vagy húsz?
+    shot: close
+    action: lean_in
+  - speaker: nagyi
+    say: Azt a füzetet még az anyám írta.
+    shot: close
+    action: think
+  - speaker: nagyi
+    say: Ő mindig szemre mérte a cukrot.
+    shot: close
+    action: laugh
+  - speaker: lili
+    say: 'Akkor beírom a könyvbe: mesélj a dédi konyhájáról!'
+    shot: product
+    action: point
+  - speaker: nagyi
+    say: Abból lesz ám egy hosszú történet.
+    shot: product
+    action: show_product
+  caption: 'Két deka vagy húsz? 📖 A dédi receptfüzetét már senki nem tudja elolvasni – de nagyi még emlékszik, hogyan sütött.
+
+
+    Nálatok van régi receptfüzet? Írd meg kommentben! 👇'
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagymama'
+  - '#család'
+  - '#receptfüzet'
+  - '#családirecept'

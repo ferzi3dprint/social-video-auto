@@ -1,0 +1,44 @@
+# 5. TERMÉK – utolsó pillanatos ajándék – dec. 22 este – szereplők: anya, lili – 32 szó
+id: nm-h2-05-meg-nem-keso
+series: nagyi_mesei
+brief: TERMÉK – utolsó pillanatos ajándék
+scene:
+  props:
+  - telefon_csaladi_oldal
+  mood: este
+  cast:
+  - anya
+  - lili
+script:
+  hook_text: MÉG NEM KÉSŐ
+  beats:
+  - speaker: anya
+    say: Holnapután szenteste, és még nincs ajándékom mamának.
+    shot: close
+    action: think
+  - speaker: lili
+    say: Csak ne zokni legyen megint!
+    shot: close
+    action: laugh
+  - speaker: anya
+    say: A Nagyi meséi ajándékkártyáját ma kinyomtatom.
+    shot: prop
+    action: point_prop
+  - speaker: anya
+    say: A könyv tavasszal érkezik, és onnantól kérdez.
+    shot: product
+    action: show_product
+  - speaker: lili
+    say: És én írom bele az első kérdést!
+    shot: close
+    action: lean_in
+  caption: 'Még nem késő! 🎁 A Nagyi meséi ajándékkártyája ma kinyomtatható és a fa alá tehető – a könyv 2027 tavaszán érkezik, az előrendelés ingyenes.
+
+
+    Kinek adnád? 👇'
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagyszülők'
+  - '#család'
+  - '#karácsonyiajándék'
+  - '#ajándékötlet'

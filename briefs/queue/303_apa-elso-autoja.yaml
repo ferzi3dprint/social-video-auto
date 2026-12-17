@@ -1,0 +1,48 @@
+# 3. Apa első autója – dec. 21 este – szereplők: nagyi, apa, bence – 37 szó
+id: nm-h2-03-apa-elso-autoja
+series: nagyi_mesei
+brief: Apa első autója
+scene:
+  props: []
+  mood: este
+  cast:
+  - nagyi
+  - apa
+  - bence
+script:
+  hook_text: APA ELSŐ AUTÓJA?
+  beats:
+  - speaker: bence
+    say: Apa, milyen volt az első autód?
+    shot: close
+    action: lean_in
+  - speaker: apa
+    say: Gyönyörű, piros, és mindig elindult.
+    shot: close
+    action: laugh
+  - speaker: nagyi
+    say: Fiam, azt hárman toltátok a dombra.
+    shot: low
+    action: shrug
+  - speaker: apa
+    say: Csak télen. Meg nyáron. Meg esőben.
+    shot: close
+    action: think
+  - speaker: bence
+    say: Ezt a könyvnek is el kell mesélned, mama!
+    shot: product
+    action: point
+  - speaker: nagyi
+    say: Fényképem is van róla. Tolás közben.
+    shot: product
+    action: show_product
+  caption: 'Apa szerint az első autója mindig elindult. 🚗 Nagyi szerint hárman tolták a dombra. A könyv majd eldönti. 😏
+
+
+    Milyen volt a családotok első autója? 👇'
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagymama'
+  - '#család'
+  - '#elsőautó'
+  - '#családihumor'

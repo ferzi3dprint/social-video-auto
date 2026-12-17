@@ -1,0 +1,49 @@
+# 10. A karácsonyi asztal ülésrendje – dec. 25 dél – szereplők: nagyi, apa, bence – 35 szó
+id: nm-h2-10-ulesrend
+series: nagyi_mesei
+brief: A karácsonyi asztal ülésrendje
+scene:
+  props: []
+  mood: reggel
+  decor: karacsony
+  cast:
+  - nagyi
+  - apa
+  - bence
+script:
+  hook_text: MINDEN ÉVBEN UGYANAZ A VITA
+  beats:
+  - speaker: bence
+    say: Mama, idén is apa ül a sarokban?
+    shot: close
+    action: laugh
+  - speaker: nagyi
+    say: Ott ül negyven éve. Megérdemli.
+    shot: close
+    action: nod
+  - speaker: apa
+    say: Egyszer törtem el egy tányért, nyolcvanhétben!
+    shot: close
+    action: shrug
+  - speaker: nagyi
+    say: Kettőt. És a levest is.
+    shot: low
+    action: laugh
+  - speaker: bence
+    say: Ezt a könyvnek részletesen elmeséled, ugye?
+    shot: product
+    action: point
+  - speaker: nagyi
+    say: Már be is írtam a kérdést.
+    shot: product
+    action: show_product
+  caption: 'Minden évben ugyanaz a vita az ülésrenden. 🍽️ Apa negyven éve a sarokban ül – nagyi szerint megvan rá az oka. 😏
+
+
+    Nálatok ki hol ül karácsonykor? 👇'
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagymama'
+  - '#család'
+  - '#karácsonyiebéd'
+  - '#családihumor'

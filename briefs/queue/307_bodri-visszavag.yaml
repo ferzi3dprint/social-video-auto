@@ -1,0 +1,43 @@
+# 7. Bodri visszavág – dec. 23 este – szereplők: nagyi, lili – 32 szó
+id: nm-h2-07-bodri-visszavag
+series: nagyi_mesei
+brief: Bodri visszavág
+scene:
+  props: []
+  mood: este
+  cast:
+  - nagyi
+  - lili
+script:
+  hook_text: BODRI NEM HAGYJA ANNYIBAN
+  beats:
+  - speaker: lili
+    say: Mama, Bodri megint morog a könyvre!
+    shot: close
+    action: laugh
+  - speaker: nagyi
+    say: Féltékeny. Eddig csak neki meséltem.
+    shot: close
+    action: shrug
+  - speaker: nagyi
+    say: Most meg a könyv kérdez, és mindenki visszahallgatja.
+    shot: product
+    action: show_product
+  - speaker: lili
+    say: Akkor Bodriról is meséljél neki!
+    shot: close
+    action: lean_in
+  - speaker: nagyi
+    say: Jó ötlet. A legjobb hallgató díját ő kapja.
+    shot: close
+    action: laugh
+  caption: 'Bodri eddig az egyetlen hallgatója volt nagyinak. 🐶 Most a könyv is kérdez… és Bodri féltékeny.
+
+
+    Nálatok ki a legjobb hallgató? 👇'
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagymama'
+  - '#család'
+  - '#kutya'
+  - '#családihumor'

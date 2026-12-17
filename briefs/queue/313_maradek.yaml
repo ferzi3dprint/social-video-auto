@@ -1,0 +1,45 @@
+# 13. Két ünnep között – dec. 26 este – szereplők: nagyi, apa – 32 szó
+id: nm-h2-13-maradek
+series: nagyi_mesei
+brief: Két ünnep között
+scene:
+  props:
+  - bejgli
+  mood: este
+  decor: karacsony
+  cast:
+  - nagyi
+  - apa
+script:
+  hook_text: MÉG HÁROM NAPIG EZT ESSZÜK
+  beats:
+  - speaker: apa
+    say: Anya, ugye ma már nem töltött káposzta?
+    shot: close
+    action: think
+  - speaker: nagyi
+    say: Még három napig ezt esszük, fiam.
+    shot: close
+    action: nod
+  - speaker: nagyi
+    say: Régen egy hétig. Akkor is jó volt.
+    shot: close
+    action: laugh
+  - speaker: apa
+    say: Akkor mesélj a régi karácsonyi maradékokról.
+    shot: prop
+    action: point_prop
+  - speaker: nagyi
+    say: Kérdezze meg a könyv. Addig egyél.
+    shot: product
+    action: show_product
+  caption: 'Két ünnep között: még három napig töltött káposzta. 🍲 Nagyi szerint régen egy hétig ettek belőle – és az is jó volt.
+
+
+    Nálatok mi marad meg mindig? 👇'
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagymama'
+  - '#család'
+  - '#maradék'
+  - '#karácsony'

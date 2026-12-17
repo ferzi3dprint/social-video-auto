@@ -1,0 +1,44 @@
+# 4. A titkos doboz – dec. 22 dél – szereplők: lili, nagyi – 26 szó
+id: nm-h2-04-titkos-doboz
+series: nagyi_mesei
+brief: A titkos doboz
+scene:
+  props:
+  - fotoalbum
+  mood: delutan
+  cast:
+  - lili
+  - nagyi
+script:
+  hook_text: EZT SOHA NEM MUTATTAM MEG
+  beats:
+  - speaker: lili
+    say: Mama, mi van ebben a régi dobozban?
+    shot: close
+    action: lean_in
+  - speaker: nagyi
+    say: Ezt még senkinek nem mutattam meg.
+    shot: close
+    action: think
+  - speaker: nagyi
+    say: Levelek. Egy fiútól, ötvenkilencből.
+    shot: prop
+    action: point_prop
+  - speaker: lili
+    say: Nem papától?!
+    shot: close
+    action: laugh
+  - speaker: nagyi
+    say: Ezt majd a könyvnek mesélem el. Négyszemközt.
+    shot: product
+    action: show_product
+  caption: 'Egy régi doboz, benne levelek egy fiútól… és nem papától. 💌 Ezt a történetet nagyi csak a könyvnek meséli el.
+
+
+    Van a családotokban titkos doboz? 👇'
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagymama'
+  - '#család'
+  - '#családititok'
+  - '#régilevelek'

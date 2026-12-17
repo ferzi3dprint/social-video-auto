@@ -1,0 +1,46 @@
+# 9. TERMÉK – Ne vegyél nekem semmit! – dec. 24 este – szereplők: nagyi, anya, lili – 31 szó
+id: nm-h2-09-ne-vegyel-semmit
+series: nagyi_mesei
+brief: TERMÉK – Ne vegyél nekem semmit!
+scene:
+  props:
+  - telefon_csaladi_oldal
+  mood: este
+  decor: karacsony
+  cast:
+  - nagyi
+  - anya
+  - lili
+script:
+  hook_text: NE VEGYÉL NEKEM SEMMIT!
+  beats:
+  - speaker: nagyi
+    say: Megmondtam, ne vegyetek nekem semmit!
+    shot: close
+    action: shrug
+  - speaker: anya
+    say: Nem is vettünk. Ez egy ajándékkártya, anya.
+    shot: prop
+    action: point_prop
+  - speaker: lili
+    say: Tavasszal jön a könyv, ami kérdez téged!
+    shot: close
+    action: lean_in
+  - speaker: anya
+    say: Mi kérdezünk, te mesélsz, és megmarad minden.
+    shot: product
+    action: show_product
+  - speaker: nagyi
+    say: Hát… ezt az egyet elfogadom.
+    shot: close
+    action: laugh
+  caption: '„Ne vegyél nekem semmit!” 🎁 Ezt minden nagyi elmondja. Ezt az egyet mégis elfogadta – a könyv 2027 tavaszán érkezik, a kártya ma kinyomtatható.
+
+
+    Nálatok ki mondja ezt? 👇'
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagymama'
+  - '#család'
+  - '#karácsonyiajándék'
+  - '#ajándékötlet'

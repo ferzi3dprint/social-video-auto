@@ -1,0 +1,46 @@
+# 11. Unokák versenye – dec. 25 este – szereplők: nagyi, lili, bence – 30 szó
+id: nm-h2-11-unokak-versenye
+series: nagyi_mesei
+brief: Unokák versenye
+scene:
+  props:
+  - telefon_csaladi_oldal
+  mood: este
+  decor: karacsony
+  cast:
+  - nagyi
+  - lili
+  - bence
+script:
+  hook_text: HOLNAP A TIÉD JÖN
+  beats:
+  - speaker: lili
+    say: Mama, ma az én kérdésemre válaszolsz!
+    shot: close
+    action: lean_in
+  - speaker: bence
+    say: Nem, az enyém volt előbb a családi oldalon!
+    shot: close
+    action: shrug
+  - speaker: nagyi
+    say: Nyugalom. A könyv sorban kérdez.
+    shot: product
+    action: show_product
+  - speaker: nagyi
+    say: Ma Lilié, holnap a tiéd jön, Bence.
+    shot: close
+    action: nod
+  - speaker: bence
+    say: Akkor beírok még hármat.
+    shot: prop
+    action: point_prop
+  caption: 'Ki kérdezhet ma nagyitól? 🙋‍♀️🙋‍♂️ Az unokák versenyeznek – a könyv sorban kérdez, holnap a tiéd jön.
+
+
+    Te mit kérdeznél elsőként? 👇'
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagymama'
+  - '#család'
+  - '#unokák'
+  - '#kérdések'

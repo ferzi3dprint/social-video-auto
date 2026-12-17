@@ -1,0 +1,44 @@
+# 6. A karácsonyfa-díszek története – dec. 23 dél – szereplők: lili, nagyi – 30 szó
+id: nm-h2-06-karacsonyfa-disz
+series: nagyi_mesei
+brief: A karácsonyfa-díszek története
+scene:
+  props: []
+  mood: delutan
+  decor: karacsony
+  cast:
+  - lili
+  - nagyi
+script:
+  hook_text: EZT A DÍSZT 1972-BEN KAPTAM
+  beats:
+  - speaker: lili
+    say: Mama, miért ez a csorba dísz kerül mindig a fa tetejére?
+    shot: close
+    action: lean_in
+  - speaker: nagyi
+    say: Ezt hetvenkettőben kaptam a papádtól.
+    shot: close
+    action: think
+  - speaker: nagyi
+    say: Az első közös karácsonyunkon.
+    shot: close
+    action: nod
+  - speaker: lili
+    say: Minden dísznek van története?
+    shot: close
+    action: lean_in
+  - speaker: nagyi
+    say: Mindnek. Kérdezd meg a könyvvel, egyenként.
+    shot: product
+    action: show_product
+  caption: 'Minden karácsonyfa-dísznek története van. 🎄 Ezt nagyi 1972-ben kapta, az első közös karácsonyukon.
+
+
+    Nálatok melyik dísznek van története? 👇'
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagymama'
+  - '#család'
+  - '#karácsonyfa'
+  - '#karácsony'
