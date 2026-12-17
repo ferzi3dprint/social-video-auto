@@ -5,7 +5,7 @@ brief: Unokák versenye
 scene:
   props:
   - telefon_csaladi_oldal
-  mood: este
+  mood: delutan
   decor: karacsony
   cast:
   - nagyi

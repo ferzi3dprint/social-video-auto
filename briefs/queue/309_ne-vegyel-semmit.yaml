@@ -5,7 +5,7 @@ brief: TERMÉK – Ne vegyél nekem semmit!
 scene:
   props:
   - telefon_csaladi_oldal
-  mood: este
+  mood: delutan
   decor: karacsony
   cast:
   - nagyi

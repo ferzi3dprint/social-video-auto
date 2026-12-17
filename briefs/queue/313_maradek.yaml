@@ -5,7 +5,7 @@ brief: Két ünnep között
 scene:
   props:
   - bejgli
-  mood: este
+  mood: delutan
   decor: karacsony
   cast:
   - nagyi
