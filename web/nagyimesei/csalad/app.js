@@ -1456,7 +1456,7 @@ async function memoir(bookId){
   }).join('');
   w.document.open();
   w.document.write(`<!doctype html><html lang="hu"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(fam)} – Nagyi meséi</title>
-  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&display=swap" rel="stylesheet">
+  <link href="${location.origin}/fonts/fonts.css" rel="stylesheet">
   <style>
   *{box-sizing:border-box}
   html{-webkit-print-color-adjust:exact;print-color-adjust:exact}

@@ -154,8 +154,7 @@ def page(p, extra_html="", extra_ld=None):
 <meta property="og:title" content="{E(p['h1'])}"><meta property="og:description" content="{E(p['desc'])}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{BASE}/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../logo.png"><link rel="apple-touch-icon" href="../logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@300;400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;1,7..72,400&display=swap">
+<link rel="preload" href="../fonts/albert-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="../oldal.css">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head><body>
