@@ -241,6 +241,9 @@ LOOKS = {
     "csongor": dict(skin="#E9B793", hair="#5B3A24", hair_style="quiff", top="#141416", shirt="#141416", brow=1.5,
                     bottom="pants", bottom_col="#2E3138", thin_mustache=True, tee=True, logo="FERZI 3D",
                     scale=1.04, head=1.06),
+    # a főnök: kopaszodó, ősz oldalt, szemüveg, bajusz, sötét öltöny, piros nyakkendő (a mellkas-csík)
+    "fonok": dict(skin="#E6AC86", hair="#BDB6AE", hair_style="bald", top="#3A3F4A", shirt="#B8323A",
+                  bottom="pants", bottom_col="#2C3038", glasses=True, mustache=True, scale=1.1),
     "bence": dict(skin="#EDB792", hair="#4A3020", hair_style="short", top="#7A4FB5", shirt="#F3EBDD",
                   bottom="pants", bottom_col="#2F4A6B", scale=0.9, head=1.05),
 }
@@ -446,3 +449,130 @@ def FigGrandma():
 # szereplőhelyek az asztalon: (hely, elforgatás fokban – a középső nagyi felé fordulnak)
 SLOTS = {"nagyi": ((-0.05, 0.0, 0.0), -18), "right": ((0.33, -0.07, 0.0), -38),
          "left": ((-0.25, 0.13, 0.0), 30), "back": ((0.2, 0.2, 0.0), -10)}
+
+
+# ----------------------------------------------------------------- díszlet: iroda (Ferzi bemutató)
+
+def _slide_png(path):
+    from PIL import Image, ImageDraw, ImageFont
+    W, H = 1280, 720
+    im = Image.new("RGB", (W, H), (245, 247, 250)); d = ImageDraw.Draw(im)
+    f = lambda s: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", s)
+    d.rectangle((0, 0, W, 110), fill=(32, 70, 150))
+    d.text((40, 28), "Q3 SZINERGIA-STRATÉGIA 2.0", font=f(54), fill="white")
+    d.text((40, 150), "• Proaktív paradigmaváltás", font=f(40), fill=(40, 40, 50))
+    d.text((40, 215), "• Szinergiák szinergiája", font=f(40), fill=(40, 40, 50))
+    d.text((40, 280), "• Még több meeting a meetingekről", font=f(40), fill=(40, 40, 50))
+    for i, h in enumerate((120, 180, 90, 260, 140)):
+        x = 760 + i * 95
+        d.rectangle((x, 620 - h, x + 60, 620), fill=[(232, 92, 60), (60, 140, 220), (250, 190, 40), (90, 180, 90), (170, 90, 200)][i])
+    d.text((40, 640), "dia 3 / 87", font=f(30), fill=(120, 120, 130))
+    im.save(path)
+
+
+class Product:
+    """A valódi Ferzi-modell (látvány-háló) az asztalon; a nap forog, a bolygók keringenek és forognak."""
+    focus_local = (0.0, 0.0, 0.01)
+
+    def __init__(self, folder, loc, size=0.06, spin_from=None):
+        import os
+        self.root = empty("product", loc)
+        self.spin_from = spin_from
+        cols = {"ring": (hexc("#1A1B1E"), 0.5), "sun": (hexc("#E9E7E1"), 0.4), "planet": (hexc("#E8642A"), 0.38)}
+        self.parts = {}
+        files = sorted(f for f in os.listdir(folder) if f.endswith(".obj"))
+        objs = []
+        for f in files:
+            bpy.ops.object.select_all(action="DESELECT")
+            bpy.ops.wm.obj_import(filepath=os.path.join(folder, f), forward_axis="Y", up_axis="Z")
+            o = bpy.context.selected_objects[0]
+            kind = "ring" if "ring" in f else "sun" if "sun" in f else "planet"
+            c, r = cols[kind]
+            o.data.materials.clear(); o.data.materials.append(mat("prod_" + kind, c, r))
+            bpy.ops.object.shade_smooth()
+            objs.append((kind, o))
+        # mm → jelenet: a gyűrű átmérője = size
+        import mathutils
+        ring = next(o for k, o in objs if k == "ring")
+        span = max(ring.dimensions.x, ring.dimensions.y) or 55.0
+        k = size / span
+        cen = sum((o.matrix_world @ mathutils.Vector(o.location) for _, o in objs), mathutils.Vector()) / len(objs) * 0
+        rc = ring.matrix_world.translation
+        for kind, o in objs:
+            bpy.context.view_layer.objects.active = o
+            o.select_set(True)
+            bpy.ops.object.origin_set(type="ORIGIN_GEOMETRY", center="BOUNDS")
+            o.select_set(False)
+        rcen = [o for kk, o in objs if kk == "sun"][0].location.copy()
+        for kind, o in objs:
+            p = (o.location - rcen) * k
+            o.location = (p.x, p.y, p.z)
+            o.scale = (k, k, k)
+            o.parent = self.root
+        self.objs = objs
+        self.home = {o.name: o.location.copy() for _, o in objs}
+
+    def animate(self, ok, t):
+        w = 0.6 + 5.0 * (0 if self.spin_from is None else smoothstep(min(1.0, max(0.0, (t - self.spin_from) / 0.6))))
+        a = w * t
+        wc = a * 11 / 40                       # bolygótartó (álló gyűrű): Zs/(Zs+Zr)
+        wp = wc * (1 - 29 / 9)                  # bolygók saját forgása
+        for kind, o in self.objs:
+            if kind == "sun":
+                o.rotation_euler.z = a
+            elif kind == "planet":
+                h = self.home[o.name]
+                c, s_ = math.cos(wc), math.sin(wc)
+                o.location = (h.x * c - h.y * s_, h.x * s_ + h.y * c, h.z)
+                o.rotation_euler.z = wp
+
+
+def build_office(scfg=None, spin_from=None):
+    import os
+    w = bpy.context.scene.world or bpy.data.worlds.new("World")
+    bpy.context.scene.world = w
+    w.use_nodes = True
+    w.node_tree.nodes["Background"].inputs[0].default_value = (*hexc("#2A2F38"), 1)
+    w.node_tree.nodes["Background"].inputs[1].default_value = 0.3
+    # padló (szőnyegpadló) és hátfal
+    bpy.ops.mesh.primitive_plane_add(size=6, location=(0, 0, 0))
+    bpy.context.object.data.materials.append(mat("carpet", hexc("#5C6470"), 0.95))
+    box("wall", (0, 0.62, 1), (8, 0.1, 3), mat("owall", hexc("#C9CED6"), 0.9), 0)
+    # vetítővászon a diával
+    png = "/tmp/ferzi_slide.png"; _slide_png(png)
+    box("screenframe", (0.12, 0.565, 0.3), (0.5, 0.01, 0.3), mat("sfr", hexc("#2B2E34"), 0.4), 0.004)
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(0.12, 0.558, 0.3), rotation=(math.pi / 2, 0, 0))
+    sl = bpy.context.object; sl.scale = (0.48, 0.27, 1); sl.data.materials.append(_img_mat("slide", png, emit=0.9))
+    # tárgyalóasztal (magas asztal a figurák között)
+    wood = mat("otable", hexc("#E9E4DA"), 0.45)
+    box("tabletop", (0.14, 0.03, 0.068), (0.26, 0.16, 0.008), wood, 0.004)
+    leg = mat("oleg", hexc("#3A3D44"), 0.3, metal=0.6)
+    cyl("tleg", (0.14, 0.03, 0.034), 0.006, 0.064, leg, verts=16)
+    cyl("tfoot", (0.14, 0.03, 0.002), 0.035, 0.004, leg, verts=24)
+    # laptop + bögrék
+    box("lapbase", (0.21, 0.06, 0.074), (0.06, 0.04, 0.003), mat("lap", hexc("#8E939B"), 0.3, metal=0.5), 0.001)
+    box("lapscr", (0.21, 0.081, 0.093), (0.06, 0.003, 0.038), mat("lapscr", hexc("#4E7FD6"), 0.3, emit=0.6), 0.001)
+    for i, (x, y, c) in enumerate([(0.05, 0.08, "#F2F0EA"), (0.26, -0.01, "#C8442F")]):
+        cyl(f"mug{i}", (x, y, 0.082), 0.009, 0.019, mat(f"mug{i}", hexc(c), 0.35), verts=24)
+    # növény, óra, ablakfény
+    cyl("opot", (-0.32, 0.4, 0.05), 0.05, 0.1, mat("opot", hexc("#F2F0EA"), 0.5), verts=32)
+    for i, (x, y, z, r) in enumerate([(0, 0, 0.14, 0.06), (0.04, 0.02, 0.19, 0.045), (-0.03, -0.01, 0.2, 0.04)]):
+        sphere(f"oleaf{i}", (-0.32 + x, 0.4 + y, z), (r, r, r * 1.3), mat("oleaf", hexc("#3E7A46"), 0.6), None, 16)
+    cyl("clock", (-0.18, 0.566, 0.42), 0.04, 0.006, mat("clock", hexc("#F5F5F2"), 0.4), rot=(math.pi / 2, 0, 0), verts=32)
+    box("hand1", (-0.18, 0.561, 0.43), (0.003, 0.002, 0.025), mat("hand", hexc("#1C1C1E"), 0.3), 0)
+    box("win", (0.62, 0.56, 0.35), (0.3, 0.02, 0.4), mat("winl", hexc("#DDEBFF"), 0.2, emit=1.6), 0)
+
+    def area(name, loc, target, power, color, size):
+        bpy.ops.object.light_add(type="AREA", location=loc)
+        l = bpy.context.object
+        l.name = name
+        l.data.energy, l.data.color, l.data.size = power, color, size
+        l.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+
+    area("key", (-0.4, -0.6, 0.6), (0.05, 0, 0.12), 16, (1, 0.95, 0.9), 0.5)
+    area("rim", (0.45, 0.45, 0.4), (0.1, 0, 0.14), 30, (0.8, 0.88, 1), 0.25)
+    area("rim2", (-0.4, 0.4, 0.3), (0, 0, 0.12), 18, (0.85, 0.9, 1), 0.2)
+    area("fill", (0.6, -0.5, 0.2), (0.1, 0, 0.1), 4, (1, 0.95, 0.9), 0.6)
+    area("prodkey", (0.12, -0.12, 0.25), (0.12, -0.01, 0.075), 3, (1, 1, 1), 0.12)
+    folder = os.path.join(ASSETS, "products", (scfg or {}).get("product", "fidget"))
+    return Product(folder, (0.12, -0.005, 0.0725), size=0.07, spin_from=spin_from)

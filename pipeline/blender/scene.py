@@ -393,10 +393,16 @@ def main():
         import figurine
         sc.render.use_freestyle = False
         import props
-        rbook = figurine.build_nagyi_table((plan.get("scene") or {}).get("book"))
         scfg = plan.get("scene") or {}
-        prop_focus = props.build(scfg.get("props"))
-        props.apply_mood(scfg.get("mood"), scfg.get("cloth"), scfg.get("decor"))
+        office = scfg.get("set") == "iroda"
+        if office:
+            spin_from = next((bb["start"] for bb in plan["beats"] if bb["action"] == "show_product"), None)
+            rbook = figurine.build_office(scfg, spin_from)
+            prop_focus = rbook.root.location + Vector((0, 0, 0.012))
+        else:
+            rbook = figurine.build_nagyi_table(scfg.get("book"))
+            prop_focus = props.build(scfg.get("props"))
+            props.apply_mood(scfg.get("mood"), scfg.get("cloth"), scfg.get("decor"))
         if scfg.get("set") == "kert":
             props.build_garden()
         open_from = next((bb["start"] for bb in plan["beats"] if bb["action"] == "show_product"), None)
@@ -408,7 +414,7 @@ def main():
         free = ["right", "left", "back"]
         figs = {}
         for name in cast:
-            slot = "nagyi" if name == "nagyi" else free.pop(0)
+            slot = "nagyi" if name == cast[0] else free.pop(0)
             loc, rot = figurine.SLOTS[slot]
             figs[name] = figurine.Figure(name, loc, rot)
         g = figs.get("nagyi") or next(iter(figs.values()))
@@ -418,6 +424,9 @@ def main():
         shots = dict(figurine.SHOTS)
         pf = tuple(prop_focus)
         shots["prop"] = ((pf[0] + 0.1, pf[1] - 0.27, pf[2] + 0.09), pf, 42, pf)
+        if office:   # termék-közeli: a forgó modell kitölti a képet
+            shots["product"] = ((pf[0] + 0.03, pf[1] - 0.17, pf[2] + 0.1), pf, 55, pf)
+            shots["prop"] = ((pf[0] - 0.02, pf[1] - 0.06, pf[2] + 0.16), pf, 50, pf)
     else:
         build_set(plan.get("set", "cozy_room"), P)
         build_lights(P)
@@ -486,7 +495,7 @@ def main():
                 cx = (min(xs) + max(xs)) / 2
                 span = max(xs) - min(xs)
                 # álló (9:16) képen a vízszintes látószög kicsi: a távolság a csoport szélességéből jön
-                d = (span / 2 + 0.07) / math.tan(math.atan(10.125 / 30))
+                d = (span / 2 + (0.13 if office else 0.07)) / math.tan(math.atan(10.125 / 30))
                 cp = (cx + 0.01, 0.04 - d, 0.07 + 0.03 * d)
                 ct = (cx, 0.04, 0.115)
                 lens = 30
@@ -513,7 +522,7 @@ def main():
         if fig:
             # tűéles fókusz: mindig pontosan arra, akiről a kép szól (arc, vagy termék-shotnál a könyv)
             if b["shot"] == "product":
-                focus.location = rbook.root.matrix_world @ Vector((0.004, -0.04, 0.2))
+                focus.location = rbook.root.matrix_world @ Vector(getattr(rbook, "focus_local", (0.004, -0.04, 0.2)))
             elif b["shot"] == "prop" or (multi and b["shot"] in ("close", "low", "wide")):
                 focus.location = Vector(fp)
             else:

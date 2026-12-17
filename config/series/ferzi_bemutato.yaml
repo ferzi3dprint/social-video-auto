@@ -4,6 +4,7 @@ upload_post_user: ''
 hashtags_count: 5
 character_set: figurine
 character: csongor
+lead: csongor
 set: product_turntable
 palette: grafit
 voice_id: UVtCoryYv5rls9YZIdP7        # Csongor saját klónozott hangja (ElevenLabs)
@@ -12,7 +13,8 @@ cast:
     role: Mini-Csongor – mechatronikai mérnök, fekete FERZI 3D pólóban; a modellt mutatja be
     voice_id: UVtCoryYv5rls9YZIdP7
   fonok:
-    role: A főnök – idegesítően nyugodt, „csak egy gyors meeting” típus (hang: később választjuk)
+    role: A főnök – idegesítően nyugodt, „csak egy gyors meeting” típus
+    voice_id: rlxsbADLInnFyRAXDQLB
   anyos:
     role: Az anyós – mindent jobban tud, „mire jó ez, fiam?” (hang: később választjuk)
 tone: >-
@@ -35,3 +37,5 @@ style_rules: |
 cta: 'Ferzi 3D – link a bióban.'
 link_line: "🔧 Modell + egyedi tervezés: link a bióban"
 schedule: []
+preview_only: true   # amíg Csongor nem hagyja jóvá a formátumot és nincs Ferzi Upload-Post profil
+no_cta: true

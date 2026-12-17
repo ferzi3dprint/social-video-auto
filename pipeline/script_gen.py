@@ -72,6 +72,12 @@ def _validate(script: dict, n_tags: int) -> dict:
 
 
 def generate(brief: dict, series: dict, cfg: dict) -> dict:
+    if brief.get("script"):            # kész, jóváhagyott forgatókönyv: nincs MI-generálás
+        return _validate(dict(brief["script"]), int(series.get("hashtags_count", 5)))
+    return _generate(brief, series, cfg)
+
+
+def _generate(brief: dict, series: dict, cfg: dict) -> dict:
     n_tags = int(series.get("hashtags_count", 5))
     provider = cfg["script"]["provider"]
 

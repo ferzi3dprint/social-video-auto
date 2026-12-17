@@ -65,7 +65,8 @@ def prepare(brief_path, cfg):
 
     print("[2/5] Hang")
     fps = cfg["video"]["fps"]
-    multi = any(bt.get("speaker") and bt["speaker"] != "nagyi" for bt in script["beats"])
+    lead = series.get("lead", "nagyi")
+    multi = any(bt.get("speaker") and bt["speaker"] != lead for bt in script["beats"])
     try:
         if multi:
             voice, words, beats, mouths, total = dialogue_audio(script, series, cfg, wd, fps)
@@ -88,8 +89,8 @@ def prepare(brief_path, cfg):
     n = math.ceil(min(total, cfg["video"]["max_seconds"] + 1) * fps)
     if not multi:
         beats = timeline.beat_times(script["beats"], words, n / fps)
-        mouths = {"nagyi": timeline.mouth_curve(voice, fps, n)}
-    cast = list(dict.fromkeys(["nagyi"] + [bt.get("speaker", "nagyi") for bt in script["beats"]]
+        mouths = {lead: timeline.mouth_curve(voice, fps, n)}
+    cast = list(dict.fromkeys([lead] + [bt.get("speaker", lead) for bt in script["beats"]]
                               + list((brief.get("scene") or {}).get("cast", []))))
 
     plan = {
@@ -98,7 +99,7 @@ def prepare(brief_path, cfg):
         "character": series.get("character", "grandma"),
         "character_set": series.get("character_set", "toon"),
         "beats": beats,
-        "mouth": mouths.get("nagyi", [0.0] * n),
+        "mouth": mouths.get(lead, [0.0] * n),
         "mouths": mouths,
         "cast": cast,
         "words": words,
@@ -220,11 +221,16 @@ def finish(vid, cfg):
         status["priority"] = True
     if not cfg.get("require_approval"):
         status["state"] = "approved"
+    ser_cfg = cfg["series"].get(plan["series"], {})
+    if ser_cfg.get("preview_only"):     # próbavideó: csak előnézet, soha nem kerül posztolási sorba
+        status["state"] = "preview"
     json.dump(status, open(f"{wd}/status.json", "w"), ensure_ascii=False, indent=2, default=str)
     # kommentre hívó zárás: ha a videó szerepel valamelyik briefs/cta_*.yaml-ban, a jóváhagyás előtt hozzáfűzzük
     items = [((yaml.safe_load(open(cf, encoding="utf-8")) or {}).get(vid), os.path.basename(cf))
              for cf in sorted(glob.glob(os.path.join(ROOT, "briefs/cta_*.yaml")))]
     items = [x for x in items if x[0]]
+    if ser_cfg.get("no_cta"):
+        items = [None]
     if not items:
         # ALAPSZABÁLY: minden videó kommentre hívó zárással megy ki. Ha nincs külön megírva,
         # a poszt szövegének kérdéséből készül (az utolsó „?”-re végződő mondat).
@@ -233,7 +239,7 @@ def finish(vid, cfg):
         q = (qs[-1].strip() if qs else "Nálatok ki mesélne erről? ")
         q = re.sub(r"[^\w\s?,.!'’„”-]", "", q).strip()
         items = [({"say": q, "screen": q if len(q) <= 40 else q[:38].rsplit(" ", 1)[0] + "?", "caption": ""}, "poszt kérdéséből")]
-    for item, cf in items[:1]:
+    for item, cf in ([] if ser_cfg.get("no_cta") else items[:1]):
         try:
             from . import cta
             tmp = cta.add_cta(cfg, vid, item, src=mp4, dst=f"{wd}/cta_out.mp4")
