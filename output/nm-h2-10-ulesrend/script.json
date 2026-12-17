@@ -1,0 +1,50 @@
+{
+  "hook_text": "MINDEN ÉVBEN UGYANAZ A VITA",
+  "beats": [
+    {
+      "speaker": "bence",
+      "say": "Mama, idén is apa ül a sarokban?",
+      "shot": "close",
+      "action": "laugh"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Ott ül negyven éve. Megérdemli.",
+      "shot": "close",
+      "action": "nod"
+    },
+    {
+      "speaker": "apa",
+      "say": "Egyszer törtem el egy tányért, nyolcvanhétben!",
+      "shot": "close",
+      "action": "shrug"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Kettőt. És a levest is.",
+      "shot": "low",
+      "action": "laugh"
+    },
+    {
+      "speaker": "bence",
+      "say": "Ezt a könyvnek részletesen elmeséled, ugye?",
+      "shot": "product",
+      "action": "point"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Már be is írtam a kérdést.",
+      "shot": "product",
+      "action": "show_product"
+    }
+  ],
+  "caption": "Minden évben ugyanaz a vita az ülésrenden. 🍽️ Apa negyven éve a sarokban ül – nagyi szerint megvan rá az oka. 😏\n\nNálatok ki hol ül karácsonykor? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagymama",
+    "#család",
+    "#karácsonyiebéd",
+    "#családihumor"
+  ],
+  "voiceover": "Mama, idén is apa ül a sarokban? Ott ül negyven éve. Megérdemli. Egyszer törtem el egy tányért, nyolcvanhétben! Kettőt. És a levest is. Ezt a könyvnek részletesen elmeséled, ugye? Már be is írtam a kérdést."
+}
