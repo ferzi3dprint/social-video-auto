@@ -1,0 +1,44 @@
+{
+  "hook_text": "BODRI NEM HAGYJA ANNYIBAN",
+  "beats": [
+    {
+      "speaker": "lili",
+      "say": "Mama, Bodri megint morog a könyvre!",
+      "shot": "close",
+      "action": "laugh"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Féltékeny. Eddig csak neki meséltem.",
+      "shot": "close",
+      "action": "shrug"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Most meg a könyv kérdez, és mindenki visszahallgatja.",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "lili",
+      "say": "Akkor Bodriról is meséljél neki!",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Jó ötlet. A legjobb hallgató díját ő kapja.",
+      "shot": "close",
+      "action": "laugh"
+    }
+  ],
+  "caption": "Bodri eddig az egyetlen hallgatója volt nagyinak. 🐶 Most a könyv is kérdez… és Bodri féltékeny.\n\nNálatok ki a legjobb hallgató? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagymama",
+    "#család",
+    "#kutya",
+    "#családihumor"
+  ],
+  "voiceover": "Mama, Bodri megint morog a könyvre! Féltékeny. Eddig csak neki meséltem. Most meg a könyv kérdez, és mindenki visszahallgatja. Akkor Bodriról is meséljél neki! Jó ötlet. A legjobb hallgató díját ő kapja."
+}
