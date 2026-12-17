@@ -24,7 +24,7 @@ def _dur(path):
                                 capture_output=True, text=True, check=True).stdout)
 
 
-def _ass(path, text, dur, w=1080, h=1920):
+def _ass(path, text, dur, w=1080, h=1920, link=None):
     max_w = w - 2 * int(w * 0.12)
     size = int(h * 0.058)
     rows, size = compose.fit_text(text.upper(), max_w - size // 2, size, int(size * 0.55), size // 4, max_lines=2)
@@ -49,6 +49,8 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
          + r"\N".join(rows))
     lines = [f"Dialogue: 2,{t(0.05)},{t(dur)},Q,,0,0,0,,{q}",
              f"Dialogue: 1,{t(0.45)},{t(dur)},S,,0,0,0,,{{\\fad(200,0)}}Írd meg kommentben!"]
+    if link:
+        lines.append(f"Dialogue: 1,{t(0.9)},{t(dur)},S,,0,0,0,,{{\\fad(250,0)\\pos({w // 2},{int(h * 0.335)})\\fs{int(sub * 0.82)}}}{link}")
     open(path, "w", encoding="utf-8").write(head + "\n".join(lines) + "\n")
 
 
@@ -81,7 +83,7 @@ def add_cta(cfg, vid, item, src=None, dst=None, voice_wav=None):
     last = os.path.join(wd, "cta_last.png")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-sseof", "-0.1", "-i", src, "-frames:v", "1", "-update", "1", last], check=True)
     ass = os.path.join(wd, "cta.ass")
-    _ass(ass, item["screen"], tail)
+    _ass(ass, item["screen"], tail, link=series.get("cta_link_screen"))
     n = int(round(tail * FPS))
     tail_mp4 = os.path.join(wd, "cta_tail.mp4")
     vf = (f"scale=2160:3840:flags=lanczos,zoompan=z='1+0.06*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"

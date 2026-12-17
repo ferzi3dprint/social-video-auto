@@ -15,6 +15,8 @@ def post_video(mp4, script, series, cfg):
     caption = script["caption"].strip()
     if series.get("satire_label"):
         caption += "\n\n" + series["satire_label"]
+    if series.get("link_line") and series["link_line"] not in caption:
+        caption += "\n\n" + series["link_line"]
     caption += "\n\n" + " ".join(script["hashtags"])
     platforms = series.get("platforms") or cfg["publish"]["platforms"]
     first_line = script["caption"].strip().split("\n")[0]

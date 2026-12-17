@@ -1,6 +1,10 @@
 id: nagyi_mesei
 title: Nagyi meséi
 upload_post_user: default
+# minden poszt végére (a hashtagek elé): a videót nézőket a weboldalra tereli
+link_line: "📖 A könyvről bővebben: link a bióban – nagyimesei.netlify.app"
+# a záróképen is megjelenik (kis betűvel a kommentkérdés alatt)
+cta_link_screen: "A könyvről: link a bióban"
 hashtags_count: 5
 character: grandma
 set: nagyi_table
