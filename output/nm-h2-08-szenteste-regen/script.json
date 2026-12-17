@@ -1,0 +1,44 @@
+{
+  "hook_text": "NÁLUNK NEM VOLT KARÁCSONYFA",
+  "beats": [
+    {
+      "speaker": "lili",
+      "say": "Mama, milyen volt a karácsony, amikor kicsi voltál?",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Nálunk nem volt karácsonyfa. Egy fenyőág volt az asztalon.",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Rajta három alma és egy szaloncukor.",
+      "shot": "wide",
+      "action": "nod"
+    },
+    {
+      "speaker": "lili",
+      "say": "Csak egy? És ki kapta meg?",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Ezt majd a könyv kérdezi meg. Hosszú történet.",
+      "shot": "product",
+      "action": "show_product"
+    }
+  ],
+  "caption": "„Nálunk nem volt karácsonyfa.” 🎄 Egy fenyőág, három alma és egy szaloncukor – nagyi így emlékszik a gyerekkori szentestére.\n\nTe mit kérdeznél ma a nagyszüleidtől? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagymama",
+    "#család",
+    "#szenteste",
+    "#karácsony"
+  ],
+  "voiceover": "Mama, milyen volt a karácsony, amikor kicsi voltál? Nálunk nem volt karácsonyfa. Egy fenyőág volt az asztalon. Rajta három alma és egy szaloncukor. Csak egy? És ki kapta meg? Ezt majd a könyv kérdezi meg. Hosszú történet."
+}
