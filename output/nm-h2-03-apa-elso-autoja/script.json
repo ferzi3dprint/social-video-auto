@@ -1,0 +1,50 @@
+{
+  "hook_text": "APA ELSŐ AUTÓJA?",
+  "beats": [
+    {
+      "speaker": "bence",
+      "say": "Apa, milyen volt az első autód?",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "apa",
+      "say": "Gyönyörű, piros, és mindig elindult.",
+      "shot": "close",
+      "action": "laugh"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Fiam, azt hárman toltátok a dombra.",
+      "shot": "low",
+      "action": "shrug"
+    },
+    {
+      "speaker": "apa",
+      "say": "Csak télen. Meg nyáron. Meg esőben.",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "bence",
+      "say": "Ezt a könyvnek is el kell mesélned, mama!",
+      "shot": "product",
+      "action": "point"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Fényképem is van róla. Tolás közben.",
+      "shot": "product",
+      "action": "show_product"
+    }
+  ],
+  "caption": "Apa szerint az első autója mindig elindult. 🚗 Nagyi szerint hárman tolták a dombra. A könyv majd eldönti. 😏\n\nMilyen volt a családotok első autója? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagymama",
+    "#család",
+    "#elsőautó",
+    "#családihumor"
+  ],
+  "voiceover": "Apa, milyen volt az első autód? Gyönyörű, piros, és mindig elindult. Fiam, azt hárman toltátok a dombra. Csak télen. Meg nyáron. Meg esőben. Ezt a könyvnek is el kell mesélned, mama! Fényképem is van róla. Tolás közben."
+}
