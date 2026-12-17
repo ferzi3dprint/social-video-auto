@@ -1,37 +1,37 @@
 {
- "generated": "2026-12-17T10:34+00:00",
+ "generated": "2026-12-17T11:32+00:00",
  "totals": {
-  "views": 27046,
+  "views": 27049,
   "reach": 11793,
   "likes": 627,
   "comments": 13,
   "shares": 12,
   "saves": 39,
   "engagement": 691,
-  "videos": 9,
+  "videos": 10,
   "followers": 480,
   "eng_rate": 0.0255
  },
  "by_platform": {
   "instagram": {
-   "views": 8963,
+   "views": 8965,
    "reach": 7108,
    "likes": 348,
    "comments": 7,
    "shares": 7,
    "saves": 18,
    "followers": 445,
-   "videos": 9
+   "videos": 10
   },
   "facebook": {
-   "views": 1584,
+   "views": 1585,
    "reach": 0,
    "likes": 2,
    "comments": 0,
    "shares": 0,
    "saves": 0,
    "followers": 3,
-   "videos": 9
+   "videos": 10
   },
   "tiktok": {
    "views": 4978,
@@ -51,7 +51,7 @@
    "shares": 0,
    "saves": 0,
    "followers": 16,
-   "videos": 9
+   "videos": 10
   }
  },
  "profile": {
@@ -66,18 +66,18 @@
   },
   "facebook": {
    "followers": 3,
-   "reach": 4419,
+   "reach": 4420,
    "views": null,
-   "impressions": 5025,
+   "impressions": 5026,
    "profile_views": 0,
    "watch_minutes": null,
    "avg_view_sec": null
   },
   "tiktok": {
    "followers": 16,
-   "reach": 10923,
+   "reach": 10465,
    "views": null,
-   "impressions": 11769,
+   "impressions": 11287,
    "profile_views": 115,
    "watch_minutes": null,
    "avg_view_sec": null
@@ -140,12 +140,12 @@
   },
   {
    "date": "2026-12-17",
-   "instagram": 8963,
-   "facebook": 1584,
+   "instagram": 8965,
+   "facebook": 1585,
    "tiktok": 4978,
    "youtube": 11521,
-   "total": 27046,
-   "new": 268
+   "total": 27049,
+   "new": 271
   }
  ],
  "followers": [
@@ -193,6 +193,83 @@
   }
  ],
  "videos": [
+  {
+   "id": "nm-h1-08-altatodal",
+   "title": "Altatódal",
+   "series": "nagyi_mesei",
+   "posted_local": "2026-12-17 12:31",
+   "slot": "délben",
+   "weekday": "csütörtök",
+   "cast": [
+    "lili",
+    "nagyi"
+   ],
+   "props": [
+    "altatodal"
+   ],
+   "mood": "ejjel",
+   "decor": null,
+   "hook_text": "EZT A DÉDUNOKA IS HALLJA",
+   "hook_words": 7,
+   "words": 36,
+   "caption": "Nagyi altatója a könyvbe került: évek múlva a dédunoka is ezt hallgatja. 🌙\n\nNeked melyik altatót énekelték kiskorodban? 🌙 Írd meg kommentben! 👇",
+   "hashtags": [
+    "#nagyimeséi",
+    "#nagymama",
+    "#család",
+    "#altatódal",
+    "#emlékek"
+   ],
+   "platforms": {
+    "youtube": {
+     "url": "https://www.youtube.com/watch?v=bXfcibCQUyI",
+     "metrics": {
+      "views": 0,
+      "reach": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0
+     },
+     "followers": null
+    },
+    "facebook": {
+     "url": "https://www.facebook.com/reel/1692770859190182",
+     "metrics": {
+      "views": 0,
+      "reach": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0
+     },
+     "followers": 3
+    },
+    "instagram": {
+     "url": "https://www.instagram.com/reel/DhDE8ErhGOe/",
+     "metrics": {
+      "views": 0,
+      "reach": 0,
+      "likes": 0,
+      "comments": 0,
+      "shares": 0,
+      "saves": 0
+     },
+     "followers": 445
+    }
+   },
+   "total": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "engagement": 0,
+   "eng_rate": null,
+   "age_h": 0.0
+  },
   {
    "id": "nm-h1-07-nyaralas",
    "title": "Nyaralás",
@@ -280,7 +357,7 @@
    },
    "engagement": 0,
    "eng_rate": null,
-   "age_h": 23.1
+   "age_h": 24.0
   },
   {
    "id": "nm-h1-06-csaladfa",
@@ -369,7 +446,7 @@
    },
    "engagement": 90,
    "eng_rate": 0.0267,
-   "age_h": 47.1
+   "age_h": 48.0
   },
   {
    "id": "nm-h1-05-horgasz",
@@ -458,7 +535,7 @@
    },
    "engagement": 44,
    "eng_rate": 0.0177,
-   "age_h": 65.1
+   "age_h": 66.0
   },
   {
    "id": "nm-x-215-apa-buli",
@@ -502,7 +579,7 @@
     "facebook": {
      "url": "https://www.facebook.com/reel/1949807246390055",
      "metrics": {
-      "views": 174,
+      "views": 175,
       "reach": 0,
       "likes": 0,
       "comments": 0,
@@ -537,7 +614,7 @@
     }
    },
    "total": {
-    "views": 3307,
+    "views": 3308,
     "reach": 1544,
     "likes": 115,
     "comments": 2,
@@ -546,7 +623,7 @@
    },
    "engagement": 122,
    "eng_rate": 0.0369,
-   "age_h": 71.1
+   "age_h": 72.0
   },
   {
    "id": "nm-h1-04-videohivas",
@@ -635,7 +712,7 @@
    },
    "engagement": 67,
    "eng_rate": 0.0206,
-   "age_h": 89.1
+   "age_h": 90.0
   },
   {
    "id": "nm-h1-03-lili-kerdez",
@@ -692,7 +769,7 @@
     "instagram": {
      "url": "https://www.instagram.com/reel/Dg4xuwKMROs/",
      "metrics": {
-      "views": 1218,
+      "views": 1220,
       "reach": 1054,
       "likes": 55,
       "comments": 2,
@@ -715,7 +792,7 @@
     }
    },
    "total": {
-    "views": 3304,
+    "views": 3306,
     "reach": 1676,
     "likes": 81,
     "comments": 2,
@@ -724,7 +801,7 @@
    },
    "engagement": 91,
    "eng_rate": 0.0275,
-   "age_h": 95.1
+   "age_h": 96.0
   },
   {
    "id": "nm-h1-02-fotoalbum",
@@ -813,7 +890,7 @@
    },
    "engagement": 89,
    "eng_rate": 0.0204,
-   "age_h": 113.1
+   "age_h": 114.0
   },
   {
    "id": "nm-h1-01-recept",
@@ -902,7 +979,7 @@
    },
    "engagement": 131,
    "eng_rate": 0.0246,
-   "age_h": 121.7
+   "age_h": 122.6
   },
   {
    "id": "nagyi-hook-final-fnmw8",
@@ -988,29 +1065,25 @@
    },
    "engagement": 57,
    "eng_rate": 0.0344,
-   "age_h": 135.7
+   "age_h": 136.7
   }
  ],
  "insights": [
   {
    "type": "good",
-   "text": "Legjobb: „Pogácsarecept” – 5 316 megtekintés (az átlag 1,6-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
+   "text": "Legjobb: „Pogácsarecept” – 5 316 megtekintés (az átlag 1,8-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
   },
   {
    "type": "bad",
-   "text": "Leggyengébb: „Erős hookkal induló videó: a nagyszülők történetei elvesznek  ha senki nem kérdez. Nagyi felmutatja a Nagyi meséi könyvet  ami naponta kérdez  ő válaszol. A család bármikor visszahallgathatja. Baráti CTA az előrendelésre.\n” – 1 655 megtekintés. Hook: „EZT MAJD MEGBÁNOD”. Ilyen nyitást/témát ritkábban."
+   "text": "Leggyengébb: „Nyaralás” – 0 megtekintés. Hook: „ŐK GÖRÖGORSZÁGBAN  MI ITTHON”. Ilyen nyitást/témát ritkábban."
   },
   {
    "type": "trend",
-   "text": "Szereplő: „Lili” átlag 4 086 vs. „Papa” 2 870 megtekintés → több „Lili” legyen."
+   "text": "Szereplő: „Lili” átlag 4 087 vs. „Papa” 1 913 megtekintés → több „Lili” legyen."
   },
   {
    "type": "trend",
-   "text": "Időpont: „délben” átlag 3 824 vs. „este” 2 938 megtekintés → több „délben” legyen."
-  },
-  {
-   "type": "trend",
-   "text": "Nap: „szombat” átlag 4 837 vs. „hétfő” 2 895 megtekintés → több „szombat” legyen."
+   "text": "Nap: „szombat” átlag 4 837 vs. „hétfő” 2 896 megtekintés → több „szombat” legyen."
   },
   {
    "type": "trend",
@@ -1029,19 +1102,19 @@
    },
    "Lili": {
     "n": 4,
-    "avg": 4086
+    "avg": 4087
    },
    "Papa": {
-    "n": 2,
-    "avg": 2870
+    "n": 3,
+    "avg": 1913
    },
    "Apa": {
     "n": 1,
-    "avg": 3307
+    "avg": 3308
    },
    "Bence": {
     "n": 1,
-    "avg": 3307
+    "avg": 3308
    }
   },
   "Időpont": {
@@ -1050,8 +1123,8 @@
     "avg": 2938
    },
    "délben": {
-    "n": 4,
-    "avg": 3824
+    "n": 5,
+    "avg": 3059
    }
   },
   "Napszak a jelenetben": {
@@ -1060,12 +1133,12 @@
     "avg": 3188
    },
    "reggel": {
-    "n": 2,
-    "avg": 3900
+    "n": 3,
+    "avg": 2600
    },
    "este": {
     "n": 1,
-    "avg": 3307
+    "avg": 3308
    }
   },
   "Nap": {
@@ -1079,24 +1152,23 @@
    },
    "vasárnap": {
     "n": 2,
-    "avg": 3280
+    "avg": 3281
    },
    "hétfő": {
     "n": 2,
-    "avg": 2895
+    "avg": 2896
    },
    "kedd": {
     "n": 1,
     "avg": 3367
+   },
+   "szerda": {
+    "n": 1,
+    "avg": 0
    }
   }
  },
  "queue": [
-  {
-   "id": "nm-h1-08-altatodal",
-   "state": "approved",
-   "approved_at": "2026-12-12 10:28"
-  },
   {
    "id": "nm-h1-09-papa80",
    "state": "approved",
