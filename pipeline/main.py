@@ -222,10 +222,18 @@ def finish(vid, cfg):
         status["state"] = "approved"
     json.dump(status, open(f"{wd}/status.json", "w"), ensure_ascii=False, indent=2, default=str)
     # kommentre hívó zárás: ha a videó szerepel valamelyik briefs/cta_*.yaml-ban, a jóváhagyás előtt hozzáfűzzük
-    for cf in sorted(glob.glob(os.path.join(ROOT, "briefs/cta_*.yaml"))):
-        item = (yaml.safe_load(open(cf, encoding="utf-8")) or {}).get(vid)
-        if not item:
-            continue
+    items = [((yaml.safe_load(open(cf, encoding="utf-8")) or {}).get(vid), os.path.basename(cf))
+             for cf in sorted(glob.glob(os.path.join(ROOT, "briefs/cta_*.yaml")))]
+    items = [x for x in items if x[0]]
+    if not items:
+        # ALAPSZABÁLY: minden videó kommentre hívó zárással megy ki. Ha nincs külön megírva,
+        # a poszt szövegének kérdéséből készül (az utolsó „?”-re végződő mondat).
+        import re
+        qs = re.findall(r"([^.!?\n]*\?)", script.get("caption", ""))
+        q = (qs[-1].strip() if qs else "Nálatok ki mesélne erről? ")
+        q = re.sub(r"[^\w\s?,.!'’„”-]", "", q).strip()
+        items = [({"say": q, "screen": q if len(q) <= 40 else q[:38].rsplit(" ", 1)[0] + "?", "caption": ""}, "poszt kérdéséből")]
+    for item, cf in items[:1]:
         try:
             from . import cta
             tmp = cta.add_cta(cfg, vid, item, src=mp4, dst=f"{wd}/cta_out.mp4")
@@ -234,7 +242,7 @@ def finish(vid, cfg):
             if item.get("caption") and item["caption"] not in script["caption"]:
                 script["caption"] = script["caption"].rstrip() + "\n\n" + item["caption"]
                 json.dump(script, open(f"{wd}/script.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-            print(f"    kommentre hívó zárás hozzáadva ({os.path.basename(cf)})")
+            print(f"    kommentre hívó zárás hozzáadva ({cf})")
         except Exception as e:
             print(f"    ⚠️ CTA-zárás kimaradt: {e}")
         break
