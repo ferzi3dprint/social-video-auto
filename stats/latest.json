@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T09:32+00:00",
+ "generated": "2026-12-17T10:31+00:00",
  "totals": {
   "views": 27046,
   "reach": 11793,
@@ -66,9 +66,9 @@
   },
   "facebook": {
    "followers": 3,
-   "reach": 4417,
+   "reach": 4419,
    "views": null,
-   "impressions": 5023,
+   "impressions": 5025,
    "profile_views": 0,
    "watch_minutes": null,
    "avg_view_sec": null
@@ -86,10 +86,10 @@
    "followers": 16,
    "reach": 0,
    "views": null,
-   "impressions": 9209,
+   "impressions": 12579,
    "profile_views": 0,
-   "watch_minutes": 1392,
-   "avg_view_sec": 9
+   "watch_minutes": 0,
+   "avg_view_sec": 0
   }
  },
  "series": [
@@ -280,7 +280,7 @@
    },
    "engagement": 0,
    "eng_rate": null,
-   "age_h": 22.0
+   "age_h": 23.0
   },
   {
    "id": "nm-h1-06-csaladfa",
@@ -369,7 +369,7 @@
    },
    "engagement": 90,
    "eng_rate": 0.0267,
-   "age_h": 46.0
+   "age_h": 47.0
   },
   {
    "id": "nm-h1-05-horgasz",
@@ -458,7 +458,7 @@
    },
    "engagement": 44,
    "eng_rate": 0.0177,
-   "age_h": 64.0
+   "age_h": 65.0
   },
   {
    "id": "nm-x-215-apa-buli",
@@ -546,7 +546,7 @@
    },
    "engagement": 122,
    "eng_rate": 0.0369,
-   "age_h": 70.0
+   "age_h": 71.0
   },
   {
    "id": "nm-h1-04-videohivas",
@@ -635,7 +635,7 @@
    },
    "engagement": 67,
    "eng_rate": 0.0206,
-   "age_h": 88.0
+   "age_h": 89.0
   },
   {
    "id": "nm-h1-03-lili-kerdez",
@@ -724,7 +724,7 @@
    },
    "engagement": 91,
    "eng_rate": 0.0275,
-   "age_h": 94.0
+   "age_h": 95.0
   },
   {
    "id": "nm-h1-02-fotoalbum",
@@ -813,7 +813,7 @@
    },
    "engagement": 89,
    "eng_rate": 0.0204,
-   "age_h": 112.0
+   "age_h": 113.0
   },
   {
    "id": "nm-h1-01-recept",
@@ -902,7 +902,7 @@
    },
    "engagement": 131,
    "eng_rate": 0.0246,
-   "age_h": 120.6
+   "age_h": 121.6
   },
   {
    "id": "nagyi-hook-final-fnmw8",
@@ -988,7 +988,7 @@
    },
    "engagement": 57,
    "eng_rate": 0.0344,
-   "age_h": 134.7
+   "age_h": 135.7
   }
  ],
  "insights": [
