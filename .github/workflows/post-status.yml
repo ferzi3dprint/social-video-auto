@@ -1,0 +1,22 @@
+# Upload-Post feltöltés állapota request_id alapján (csak olvas, a logba írja platformonként)
+name: post-status
+on:
+  workflow_dispatch:
+    inputs:
+      request_id: { description: "Upload-Post request_id", required: true }
+jobs:
+  status:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+          rid = os.environ["RID"]
+          req = urllib.request.Request(f"https://api.upload-post.com/api/uploadposts/status?request_id={rid}",
+                                       headers={"Authorization": "Apikey " + os.environ["UPLOAD_POST_API_KEY"]})
+          d = json.load(urllib.request.urlopen(req, timeout=30))
+          print(json.dumps(d, ensure_ascii=False, indent=1)[:6000])
+          PY
+        env:
+          RID: ${{ inputs.request_id }}
+          UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
