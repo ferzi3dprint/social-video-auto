@@ -8,11 +8,13 @@ on:
       series: { description: "sorozat (a link-sorhoz)", default: "ferzi_bemutato" }
       profile: { description: "Upload-Post profil", default: "ferzi_hu" }
       platforms: { description: "vesszővel", default: "instagram,tiktok,facebook" }
+      at: { description: "Posztolás időpontja HH:MM (budapesti idő, ma); üres = azonnal", default: "" }
 permissions:
   contents: write
 jobs:
   post:
     runs-on: ubuntu-latest
+    timeout-minutes: 350
     env:
       UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
     steps:
@@ -20,6 +22,11 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
       - run: pip install requests pyyaml
+      - name: Várakozás a megadott időpontig
+        if: inputs.at != ''
+        run: |
+          now=$(date +%s); tgt=$(TZ=Europe/Budapest date -d "today ${{ inputs.at }}" +%s)
+          wait=$(( tgt - now )); echo "várakozás: $wait mp"; if [ $wait -gt 0 ]; then sleep $wait; fi
       - name: Posztolás
         run: |
           python - <<'PY'
@@ -33,7 +40,7 @@ jobs:
           print(json.dumps(publish.post_video("tmp_post/${{ inputs.name }}.mp4", script, series, cfg), ensure_ascii=False, indent=1)[:3000])
           PY
       - name: Átmeneti fájlok törlése
-        if: always()
+        if: success()
         run: |
           git config user.name "video-bot" && git config user.email "bot@users.noreply.github.com"
           git rm -q tmp_post/${{ inputs.name }}.* && git commit -q -m "Posztolva: ${{ inputs.name }}" && git pull -q --rebase && git push -q || true
