@@ -3,7 +3,15 @@
   "series": "nagyi_mesei",
   "order": "210_szinkron.yaml",
   "file": "nm-h1-10-szinkron.mp4",
-  "state": "approved",
+  "state": "posted",
   "approved_at": "2026-12-12 10:28",
-  "cta": true
+  "cta": true,
+  "result": {
+    "success": true,
+    "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=dae82a613a0649de82cf1caa8e3e440a. Docs: https://docs.upload-post.com/api/upload-status",
+    "request_id": "dae82a613a0649de82cf1caa8e3e440a",
+    "total_platforms": 4,
+    "job_id": "5458ba025c7646a8a182b69e03602e8b"
+  },
+  "posted_at": "2026-12-18 11:32"
 }
