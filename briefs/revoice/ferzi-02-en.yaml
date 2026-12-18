@@ -1,0 +1,15 @@
+# Angol változat a ferzi-02-gyors-meeting képkockáira (Csongor saját hangja angolul)
+src_id: ferzi-02-gyors-meeting
+new_id: ferzi-02-en-quick-meeting
+series: ferzi_bemutato
+beats:
+  - {speaker: fonok, say: "[calm] Just a quick meeting."}
+  - {speaker: csongor, say: "[sarcastic] Quick. [frustrated] Two hours of PowerPoint… [shouting] ARE YOU FUCKING KIDDING ME?!"}
+  - {speaker: fonok, say: "[calm] Any questions?"}
+  - {speaker: csongor, say: "[shouting] WHEN DOES IT END?!"}
+  - {speaker: csongor, say: "[whispers] That's why I 3D printed this stress relief fidget."}
+  - {speaker: fonok, say: "[calm] Is that part of the Q3 strategy?"}
+  - {speaker: csongor, say: "[angry] At least this thing spins. Unlike this [shouting] SHITTY MEETING!"}
+  - {speaker: csongor, say: "[calm] Want one? Print it yourself. Link in bio."}
+caption: "Just a quick meeting… 🙃 So I 3D printed myself a stress relief fidget – prints in one piece, no assembly. Want one? Print it yourself: link in bio. How long is a \"quick\" meeting where you work?"
+hashtags: ["#3dprinting", "#fidget", "#officehumor", "#stressrelief", "#ferzi3d"]
