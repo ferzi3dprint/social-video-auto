@@ -16,7 +16,7 @@ from . import compose, telegram, tts
 from .main import ROOT, load_cfg, workdir
 
 FPS = 24
-LEAD, AFTER = 0.1, 0.4   # csend a mondat előtt / után (s) – rövid zárás: a hosszú, álló vég rontja a végignézési arányt
+LEAD, AFTER = 0.1, 0.7   # csend a mondat előtt / után (s) – rövid zárás: a hosszú, álló vég rontja a végignézési arányt
 
 
 def _dur(path):
@@ -75,7 +75,7 @@ def add_cta(cfg, vid, item, src=None, dst=None, voice_wav=None):
     clean = os.path.join(wd, "cta_voice.wav")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af",
                     "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
-                    "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+                    "silenceremove=start_periods=1:start_threshold=-60dB,areverse,afade=t=in:d=0.01,"
                     f"adelay={int(LEAD * 1000)}:all=1,apad=pad_dur={AFTER},aresample=48000,aformat=channel_layouts=stereo",
                     clean], check=True)
     tail = max(2.0, _dur(clean))

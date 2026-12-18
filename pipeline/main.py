@@ -52,6 +52,14 @@ def workdir(vid):
     return d
 
 
+def _frames(total, series, cfg, fps):
+    """Képkockák száma. A beszédet SOHA nem vágjuk félbe: ha a hang hosszabb a célnál, figyelmeztetünk, de a teljes hang kimegy."""
+    cap = series.get("max_seconds", cfg["video"]["max_seconds"]) + 1
+    if total > cap:
+        print(f"[figyelem] a hang {total:.1f} s, a cél max. {cap - 1} s – a teljes hangot megtartjuk (nincs félbevágott mondat)")
+    return math.ceil(total * fps)
+
+
 def prepare(brief_path, cfg):
     brief = yaml.safe_load(open(brief_path, encoding="utf-8"))
     series = dict(cfg["series"][brief["series"]])
@@ -87,7 +95,7 @@ def prepare(brief_path, cfg):
                         f"adelay={int(PAD * 1000)}:all=1,apad=pad_dur={TAIL}", voice], check=True)
         words = [(w, s + PAD, e + PAD) for w, s, e in words]
         total = dur + PAD + TAIL
-    n = math.ceil(min(total, series.get("max_seconds", cfg["video"]["max_seconds"]) + 1) * fps)
+    n = _frames(total, series, cfg, fps)
     if not multi:
         beats = timeline.beat_times(script["beats"], words, n / fps)
         mouths = {lead: timeline.mouth_curve(voice, fps, n)}
@@ -133,7 +141,11 @@ def dialogue_audio(script, series, cfg, wd, fps, gap=0.22):
         idx = np.where(env)[0]
         s0, s1 = (idx[0], idx[-1] + 1) if len(idx) else (0, len(a))
         s0 = max(0, s0 - int(0.03 * sr))
-        a = a[s0:s1]
+        s1 = min(len(a), s1 + int(0.18 * sr))   # a halk szóvégek (pl. „-ra?”) ne vágódjanak le
+        a = a[s0:s1].copy()
+        fo = min(len(a), int(0.04 * sr))
+        if fo:
+            a[-fo:] *= np.linspace(1, 0, fo)
         off = s0 / sr
         words += [(x, ws - off + t, we - off + t) for x, ws, we in wds]
         segs.append((who, t, t + len(a) / sr))
@@ -154,7 +166,7 @@ def dialogue_audio(script, series, cfg, wd, fps, gap=0.22):
             w.setframerate(sr)
             w.writeframes(np.clip(arr, -32768, 32767).astype(np.int16).tobytes())
     _write(voice, mix)
-    n = math.ceil(min(total, series.get("max_seconds", cfg["video"]["max_seconds"]) + 1) * fps)
+    n = _frames(total, series, cfg, fps)
     mouths = {}
     for who, arr in per.items():
         pth = f"{wd}/mouth_{who}.wav"
