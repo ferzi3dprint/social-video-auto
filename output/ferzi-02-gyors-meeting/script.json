@@ -1,0 +1,62 @@
+{
+  "hook_text": "Csak egy gyors meeting…",
+  "beats": [
+    {
+      "speaker": "fonok",
+      "say": "[calm] Csak egy gyors meeting.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[sarcastic] Gyors. [frustrated] Két óra, PowerPointtal… [shouting] A KURVA ÉLETBE!",
+      "shot": "low",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "fonok",
+      "say": "[calm] Kérdés?",
+      "shot": "wide",
+      "action": "nod"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[shouting] MIKOR LESZ VÉGE?!",
+      "shot": "close",
+      "action": "shrug"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[whispers] Ezért nyomtattam ki háromdé nyomtatón ezt a stresszlevezető fidgetet.",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "fonok",
+      "say": "[calm] Ez a Q3 stratégia része?",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[angry] Ez legalább forog. Nem úgy, mint ez a [shouting] SZAROS MEETING!",
+      "shot": "low",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[calm] Ha akarod, nyomtasd ki te is. Link a bióban.",
+      "shot": "wide",
+      "action": "wave"
+    }
+  ],
+  "caption": "Csak egy gyors meeting… 🙃 Ezért nyomtattam magamnak egy stresszlevezető fidgetet 3D-nyomtatóval – egy darabban jön ki, nem kell szerelni. Ha akarod, nyomtasd ki te is: link a bióban. Nálatok mennyi a „gyors” meeting?",
+  "hashtags": [
+    "#3dnyomtatás",
+    "#fidget",
+    "#irodaihumor",
+    "#stresszlevezetés",
+    "#ferzi3d"
+  ],
+  "voiceover": "[calm] Csak egy gyors meeting. [sarcastic] Gyors. [frustrated] Két óra, PowerPointtal… [shouting] A KURVA ÉLETBE! [calm] Kérdés? [shouting] MIKOR LESZ VÉGE?! [whispers] Ezért nyomtattam ki háromdé nyomtatón ezt a stresszlevezető fidgetet. [calm] Ez a Q3 stratégia része? [angry] Ez legalább forog. Nem úgy, mint ez a [shouting] SZAROS MEETING! [calm] Ha akarod, nyomtasd ki te is. Link a bióban."
+}
