@@ -1,0 +1,44 @@
+{
+  "hook_text": "EZT CSAK Ő TUDJA",
+  "beats": [
+    {
+      "speaker": "lili",
+      "say": "Mama, dúdold el azt a dalt, amit dédi énekelt!",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Ó, azt már senki nem tudja rajtam kívül.",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "lili",
+      "say": "Épp ezért! A könyv felveszi.",
+      "shot": "product",
+      "action": "point"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Hm-hm-hmm… na, ennyi maradt meg belőle.",
+      "shot": "close",
+      "action": "laugh"
+    },
+    {
+      "speaker": "lili",
+      "say": "Pont ez kell. Ezt soha nem törlöm ki.",
+      "shot": "prop",
+      "action": "point_prop"
+    }
+  ],
+  "caption": "Van egy dal, amit már csak nagyi tud. 🎶 Lili megkérte, hogy dúdolja el – a könyv felvette, így megmarad.\n\nNálatok van ilyen családi dal? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagymama",
+    "#család",
+    "#családidal",
+    "#emlékek"
+  ],
+  "voiceover": "Mama, dúdold el azt a dalt, amit dédi énekelt! Ó, azt már senki nem tudja rajtam kívül. Épp ezért! A könyv felveszi. Hm-hm-hmm… na, ennyi maradt meg belőle. Pont ez kell. Ezt soha nem törlöm ki."
+}
