@@ -78,4 +78,24 @@ def post_video(mp4, script, series, cfg):
         r = requests.post(API, headers={"Authorization": f"Apikey {os.environ['UPLOAD_POST_API_KEY']}"},
                           data=payload, files={"video": fh}, timeout=600)
     r.raise_for_status()
-    return r.json()
+    res = r.json()
+    # sztori is (Csongor kérése, 2026-12-18): ahol az API engedi – Instagram és Facebook –, a videó azonnal sztoriba is kimegy.
+    # Külön kérés kell (egy platformra egy hívásban csak egy formátum mehet); hiba esetén a fő poszt ettől még rendben van.
+    st_plats = [p for p in ("instagram", "facebook") if p in platforms]
+    if series.get("stories", cfg["publish"].get("stories", True)) and st_plats:
+        try:
+            sp = {"user": payload["user"], "title": first_line[:200], "platform[]": st_plats,
+                  "media_type": "STORIES", "facebook_media_type": "STORIES"}
+            if series.get("facebook_page_id"):
+                sp["facebook_page_id"] = series["facebook_page_id"]
+            if cfg["publish"].get("ai_label"):
+                sp["is_ai_generated"] = "true"
+            with open(mp4, "rb") as fh:
+                r2 = requests.post(API, headers={"Authorization": f"Apikey {os.environ['UPLOAD_POST_API_KEY']}"},
+                                   data=sp, files={"video": fh}, timeout=600)
+            res["stories"] = r2.json() if r2.ok else {"error": r2.status_code, "text": r2.text[:300]}
+            print("[publish] sztori:", json.dumps(res["stories"], ensure_ascii=False)[:400])
+        except Exception as e:
+            res["stories"] = {"error": str(e)[:300]}
+            print("[publish] sztori hiba:", e)
+    return res

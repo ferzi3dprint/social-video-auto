@@ -75,8 +75,17 @@ def decisions():
     """Visszaadja a {vid: 'ok'|'no'} döntéseket az utolsó üzenetekből."""
     if not enabled():
         return {}
-    r = requests.get(_api("getUpdates"), params={"timeout": 0, "allowed_updates": json.dumps(["message", "callback_query"])},
-                     timeout=60)
+    r = None
+    for _ in range(3):   # a Telegram néha bontja a kapcsolatot – újrapróbálás, és ha akkor sem megy, most kihagyjuk
+        try:
+            r = requests.get(_api("getUpdates"), params={"timeout": 0, "allowed_updates": json.dumps(["message", "callback_query"])},
+                             timeout=60)
+            break
+        except requests.exceptions.RequestException as e:
+            print("[telegram] getUpdates hiba, újrapróbálom:", e)
+            import time; time.sleep(5)
+    if r is None:
+        return {}
     out = {}
     res = r.json().get("result", [])
     print(f"[telegram] {len(res)} frissítés:", [(list(u.keys())[1], (u.get("message") or {}).get("text"),
