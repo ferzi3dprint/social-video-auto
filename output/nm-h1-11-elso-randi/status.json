@@ -3,7 +3,22 @@
   "series": "nagyi_mesei",
   "order": "211_elso-randi.yaml",
   "file": "nm-h1-11-elso-randi.mp4",
-  "state": "approved",
+  "state": "posted",
   "approved_at": "2026-12-12 10:28",
-  "cta": true
+  "cta": true,
+  "result": {
+    "success": true,
+    "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=ac776d960b3d47baabf3fb189d920c5c. Docs: https://docs.upload-post.com/api/upload-status",
+    "request_id": "ac776d960b3d47baabf3fb189d920c5c",
+    "total_platforms": 4,
+    "job_id": "26d98d1532944b08bd0b8d6b333aa011",
+    "stories": {
+      "success": true,
+      "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=c37a4f81a33a4d3d855eb1c1b2fc1ee2. Docs: https://docs.upload-post.com/api/upload-status",
+      "request_id": "c37a4f81a33a4d3d855eb1c1b2fc1ee2",
+      "total_platforms": 2,
+      "job_id": "9cf2073b61b241fb86bef23b0a490189"
+    }
+  },
+  "posted_at": "2026-12-18 16:32"
 }
