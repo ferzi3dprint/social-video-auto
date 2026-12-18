@@ -1,30 +1,30 @@
 {
- "generated": "2026-12-18T11:33+00:00",
+ "generated": "2026-12-18T14:20+00:00",
  "totals": {
-  "views": 31384,
-  "reach": 12195,
-  "likes": 725,
-  "comments": 17,
+  "views": 32420,
+  "reach": 12336,
+  "likes": 757,
+  "comments": 19,
   "shares": 13,
-  "saves": 49,
-  "engagement": 804,
+  "saves": 50,
+  "engagement": 839,
   "videos": 12,
-  "followers": 487,
-  "eng_rate": 0.0256
+  "followers": 488,
+  "eng_rate": 0.0259
  },
  "by_platform": {
   "instagram": {
-   "views": 9426,
-   "reach": 7507,
-   "likes": 364,
+   "views": 9593,
+   "reach": 7648,
+   "likes": 368,
    "comments": 7,
    "shares": 7,
-   "saves": 18,
-   "followers": 446,
+   "saves": 19,
+   "followers": 444,
    "videos": 12
   },
   "facebook": {
-   "views": 2039,
+   "views": 2092,
    "reach": 0,
    "likes": 2,
    "comments": 0,
@@ -34,9 +34,9 @@
    "videos": 12
   },
   "tiktok": {
-   "views": 5492,
+   "views": 5681,
    "reach": 4688,
-   "likes": 185,
+   "likes": 200,
    "comments": 0,
    "shares": 6,
    "saves": 31,
@@ -44,31 +44,31 @@
    "videos": 12
   },
   "youtube": {
-   "views": 14427,
+   "views": 15054,
    "reach": 0,
-   "likes": 174,
-   "comments": 10,
+   "likes": 187,
+   "comments": 12,
    "shares": 0,
    "saves": 0,
-   "followers": 21,
+   "followers": 24,
    "videos": 12
   }
  },
  "profile": {
   "instagram": {
-   "followers": 446,
-   "reach": 9641.0,
-   "views": 12773.0,
-   "impressions": 12773.0,
-   "profile_views": 360.0,
+   "followers": 444,
+   "reach": 9782.0,
+   "views": 12946.0,
+   "impressions": 12946.0,
+   "profile_views": 365.0,
    "watch_minutes": null,
    "avg_view_sec": null
   },
   "facebook": {
    "followers": 3,
-   "reach": 4679,
+   "reach": 4710,
    "views": null,
-   "impressions": 5303,
+   "impressions": 5337,
    "profile_views": 0,
    "watch_minutes": null,
    "avg_view_sec": null
@@ -77,16 +77,16 @@
    "followers": 17,
    "reach": 10062,
    "views": null,
-   "impressions": 11323,
+   "impressions": 11512,
    "profile_views": 108,
    "watch_minutes": null,
    "avg_view_sec": null
   },
   "youtube": {
-   "followers": 21,
+   "followers": 24,
    "reach": 0,
    "views": null,
-   "impressions": 15588,
+   "impressions": 16158,
    "profile_views": 0,
    "watch_minutes": 0,
    "avg_view_sec": 0
@@ -149,12 +149,12 @@
   },
   {
    "date": "2026-12-18",
-   "instagram": 9426,
-   "facebook": 2039,
-   "tiktok": 5492,
-   "youtube": 14427,
-   "total": 31384,
-   "new": 1565
+   "instagram": 9593,
+   "facebook": 2092,
+   "tiktok": 5681,
+   "youtube": 15054,
+   "total": 32420,
+   "new": 2601
   }
  ],
  "followers": [
@@ -202,10 +202,10 @@
   },
   {
    "date": "2026-12-18",
-   "instagram": 446,
+   "instagram": 444,
    "facebook": 3,
    "tiktok": 17,
-   "youtube": 21
+   "youtube": 24
   }
  ],
  "videos": [
@@ -236,13 +236,14 @@
     "#egyszerű",
     "#ajándékötlet"
    ],
+   "product": "",
    "platforms": {
     "youtube": {
      "url": "https://www.youtube.com/watch?v=qXUPyrNB7s0",
      "metrics": {
-      "views": 0,
+      "views": 330,
       "reach": 0,
-      "likes": 0,
+      "likes": 4,
       "comments": 0,
       "shares": 0,
       "saves": 0
@@ -252,7 +253,7 @@
     "facebook": {
      "url": "https://www.facebook.com/reel/1193569809835065",
      "metrics": {
-      "views": 0,
+      "views": 52,
       "reach": 0,
       "likes": 0,
       "comments": 0,
@@ -264,9 +265,9 @@
     "instagram": {
      "url": "https://www.instagram.com/reel/DhFpxUVBtaR/",
      "metrics": {
-      "views": 0,
-      "reach": 0,
-      "likes": 0,
+      "views": 144,
+      "reach": 121,
+      "likes": 2,
       "comments": 0,
       "shares": 0,
       "saves": 0
@@ -276,9 +277,9 @@
     "tiktok": {
      "url": "https://www.tiktok.com/@nagyimeseihu/video/7720605373303901473",
      "metrics": {
-      "views": 0,
+      "views": 189,
       "reach": 0,
-      "likes": 0,
+      "likes": 15,
       "comments": 0,
       "shares": 0,
       "saves": 0
@@ -287,16 +288,16 @@
     }
    },
    "total": {
-    "views": 0,
-    "reach": 0,
-    "likes": 0,
+    "views": 715,
+    "reach": 121,
+    "likes": 21,
     "comments": 0,
     "shares": 0,
     "saves": 0
    },
-   "engagement": 0,
-   "eng_rate": null,
-   "age_h": 0.0
+   "engagement": 21,
+   "eng_rate": 0.0294,
+   "age_h": 2.8
   },
   {
    "id": "nm-h1-09-papa80",
@@ -326,13 +327,14 @@
     "#születésnap",
     "#ajándékötlet"
    ],
+   "product": "",
    "platforms": {
     "youtube": {
      "url": "https://www.youtube.com/watch?v=Bj0JsTQFSis",
      "metrics": {
-      "views": 1154,
+      "views": 1195,
       "reach": 0,
-      "likes": 14,
+      "likes": 17,
       "comments": 2,
       "shares": 0,
       "saves": 0
@@ -354,9 +356,9 @@
     "instagram": {
      "url": "https://www.instagram.com/reel/DhDnOK4TiaT/",
      "metrics": {
-      "views": 156,
-      "reach": 123,
-      "likes": 5,
+      "views": 168,
+      "reach": 130,
+      "likes": 7,
       "comments": 0,
       "shares": 0,
       "saves": 0
@@ -377,16 +379,16 @@
     }
    },
    "total": {
-    "views": 1776,
-    "reach": 123,
-    "likes": 45,
+    "views": 1829,
+    "reach": 130,
+    "likes": 50,
     "comments": 2,
     "shares": 0,
     "saves": 2
    },
-   "engagement": 49,
-   "eng_rate": 0.0276,
-   "age_h": 19.0
+   "engagement": 54,
+   "eng_rate": 0.0295,
+   "age_h": 21.8
   },
   {
    "id": "nm-h1-08-altatodal",
@@ -415,14 +417,15 @@
     "#altatódal",
     "#emlékek"
    ],
+   "product": "",
    "platforms": {
     "youtube": {
      "url": "https://www.youtube.com/watch?v=bXfcibCQUyI",
      "metrics": {
-      "views": 1550,
+      "views": 1783,
       "reach": 0,
-      "likes": 19,
-      "comments": 2,
+      "likes": 25,
+      "comments": 4,
       "shares": 0,
       "saves": 0
      },
@@ -431,7 +434,7 @@
     "facebook": {
      "url": "https://www.facebook.com/reel/1692770859190182",
      "metrics": {
-      "views": 239,
+      "views": 240,
       "reach": 0,
       "likes": 0,
       "comments": 0,
@@ -443,8 +446,8 @@
     "instagram": {
      "url": "https://www.instagram.com/reel/DhDE8ErhGOe/",
      "metrics": {
-      "views": 287,
-      "reach": 255,
+      "views": 290,
+      "reach": 262,
       "likes": 11,
       "comments": 0,
       "shares": 0,
@@ -466,16 +469,16 @@
     }
    },
    "total": {
-    "views": 2326,
-    "reach": 255,
-    "likes": 46,
-    "comments": 2,
+    "views": 2563,
+    "reach": 262,
+    "likes": 52,
+    "comments": 4,
     "shares": 1,
     "saves": 2
    },
-   "engagement": 51,
-   "eng_rate": 0.0219,
-   "age_h": 24.0
+   "engagement": 59,
+   "eng_rate": 0.023,
+   "age_h": 26.8
   },
   {
    "id": "nm-h1-07-nyaralas",
@@ -504,6 +507,7 @@
     "#balaton",
     "#nyaralás"
    ],
+   "product": "",
    "platforms": {
     "youtube": {
      "url": "https://www.youtube.com/watch?v=PCwgGsTusEo",
@@ -564,7 +568,7 @@
    },
    "engagement": 0,
    "eng_rate": null,
-   "age_h": 48.0
+   "age_h": 50.8
   },
   {
    "id": "nm-h1-06-csaladfa",
@@ -593,11 +597,12 @@
     "#családfa",
     "#iskola"
    ],
+   "product": "",
    "platforms": {
     "youtube": {
      "url": "https://www.youtube.com/watch?v=PjVgvog4BAM",
      "metrics": {
-      "views": 1855,
+      "views": 1875,
       "reach": 0,
       "likes": 16,
       "comments": 0,
@@ -644,7 +649,7 @@
     }
    },
    "total": {
-    "views": 3554,
+    "views": 3574,
     "reach": 1218,
     "likes": 81,
     "comments": 5,
@@ -652,8 +657,8 @@
     "saves": 6
    },
    "engagement": 92,
-   "eng_rate": 0.0259,
-   "age_h": 72.0
+   "eng_rate": 0.0257,
+   "age_h": 74.8
   },
   {
    "id": "nm-h1-05-horgasz",
@@ -682,6 +687,7 @@
     "#horgászat",
     "#családihumor"
    ],
+   "product": "",
    "platforms": {
     "youtube": {
      "url": "https://www.youtube.com/watch?v=VMq-C-XvB8s",
@@ -742,7 +748,7 @@
    },
    "engagement": 46,
    "eng_rate": 0.0184,
-   "age_h": 90.0
+   "age_h": 92.8
   },
   {
    "id": "nm-x-215-apa-buli",
@@ -770,6 +776,7 @@
     "#házibuli",
     "#családihumor"
    ],
+   "product": "",
    "platforms": {
     "youtube": {
      "url": "https://www.youtube.com/watch?v=EGuTgwtkWjQ",
@@ -830,7 +837,7 @@
    },
    "engagement": 124,
    "eng_rate": 0.0374,
-   "age_h": 96.0
+   "age_h": 98.8
   },
   {
    "id": "nm-h1-04-videohivas",
@@ -859,11 +866,12 @@
     "#videóhívás",
     "#nagyiéstechnika"
    ],
+   "product": "",
    "platforms": {
     "youtube": {
      "url": "https://www.youtube.com/watch?v=Kt_LVeyKIoY",
      "metrics": {
-      "views": 1167,
+      "views": 1169,
       "reach": 0,
       "likes": 15,
       "comments": 0,
@@ -910,7 +918,7 @@
     }
    },
    "total": {
-    "views": 3258,
+    "views": 3260,
     "reach": 1636,
     "likes": 65,
     "comments": 0,
@@ -919,7 +927,7 @@
    },
    "engagement": 69,
    "eng_rate": 0.0212,
-   "age_h": 114.0
+   "age_h": 116.8
   },
   {
    "id": "nm-h1-03-lili-kerdez",
@@ -948,6 +956,7 @@
     "#kérdések",
     "#ajándékötlet"
    ],
+   "product": "",
    "platforms": {
     "youtube": {
      "url": "https://www.youtube.com/watch?v=_0pFrXJT3JI",
@@ -976,8 +985,8 @@
     "instagram": {
      "url": "https://www.instagram.com/reel/Dg4xuwKMROs/",
      "metrics": {
-      "views": 1225,
-      "reach": 1064,
+      "views": 1228,
+      "reach": 1067,
       "likes": 55,
       "comments": 2,
       "shares": 1,
@@ -999,8 +1008,8 @@
     }
    },
    "total": {
-    "views": 3312,
-    "reach": 1686,
+    "views": 3315,
+    "reach": 1689,
     "likes": 82,
     "comments": 2,
     "shares": 2,
@@ -1008,7 +1017,7 @@
    },
    "engagement": 93,
    "eng_rate": 0.0281,
-   "age_h": 120.0
+   "age_h": 122.8
   },
   {
    "id": "nm-h1-02-fotoalbum",
@@ -1037,6 +1046,7 @@
     "#régifotók",
     "#emlékek"
    ],
+   "product": "",
    "platforms": {
     "youtube": {
      "url": "https://www.youtube.com/watch?v=zf4BSHa4zck",
@@ -1097,7 +1107,7 @@
    },
    "engagement": 91,
    "eng_rate": 0.0209,
-   "age_h": 138.0
+   "age_h": 140.8
   },
   {
    "id": "nm-h1-01-recept",
@@ -1126,11 +1136,12 @@
     "#pogácsa",
     "#nagymamareceptje"
    ],
+   "product": "",
    "platforms": {
     "youtube": {
      "url": "https://www.youtube.com/watch?v=n901_xEPP6o",
      "metrics": {
-      "views": 2860,
+      "views": 2861,
       "reach": 0,
       "likes": 26,
       "comments": 0,
@@ -1154,12 +1165,12 @@
     "instagram": {
      "url": "https://www.instagram.com/reel/Dg17IS9J290/",
      "metrics": {
-      "views": 1593,
-      "reach": 1186,
+      "views": 1598,
+      "reach": 1189,
       "likes": 48,
       "comments": 0,
       "shares": 1,
-      "saves": 4
+      "saves": 5
      },
      "followers": 445
     },
@@ -1177,16 +1188,16 @@
     }
    },
    "total": {
-    "views": 5327,
-    "reach": 1853,
+    "views": 5333,
+    "reach": 1856,
     "likes": 117,
     "comments": 0,
     "shares": 1,
-    "saves": 13
+    "saves": 14
    },
-   "engagement": 131,
-   "eng_rate": 0.0246,
-   "age_h": 146.6
+   "engagement": 132,
+   "eng_rate": 0.0248,
+   "age_h": 149.4
   },
   {
    "id": "nagyi-hook-final-fnmw8",
@@ -1212,6 +1223,7 @@
     "#emlekek",
     "#karacsonyiajandek"
    ],
+   "product": "",
    "platforms": {
     "facebook": {
      "url": "https://www.facebook.com/reel/1169928275732695",
@@ -1272,13 +1284,13 @@
    },
    "engagement": 58,
    "eng_rate": 0.035,
-   "age_h": 160.7
+   "age_h": 163.5
   }
  ],
  "insights": [
   {
    "type": "good",
-   "text": "Legjobb: „Pogácsarecept” – 5 327 megtekintés (az átlag 1,8-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
+   "text": "Legjobb: „Pogácsarecept” – 5 333 megtekintés (az átlag 1,8-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
   },
   {
    "type": "bad",
@@ -1286,11 +1298,11 @@
   },
   {
    "type": "trend",
-   "text": "Szereplő: „Lili” átlag 3 777 vs. „Papa” 1 917 megtekintés → több „Lili” legyen."
+   "text": "Szereplő: „Lili” átlag 3 830 vs. „Papa” 1 918 megtekintés → több „Lili” legyen."
   },
   {
    "type": "trend",
-   "text": "Nap: „szombat” átlag 4 846 vs. „hétfő” 2 905 megtekintés → több „szombat” legyen."
+   "text": "Nap: „szombat” átlag 4 848 vs. „hétfő” 2 905 megtekintés → több „szombat” legyen."
   },
   {
    "type": "trend",
@@ -1309,11 +1321,11 @@
    },
    "Lili": {
     "n": 5,
-    "avg": 3777
+    "avg": 3830
    },
    "Papa": {
     "n": 3,
-    "avg": 1917
+    "avg": 1918
    },
    "Apa": {
     "n": 1,
@@ -1327,25 +1339,25 @@
   "Időpont": {
    "este": {
     "n": 4,
-    "avg": 2943
+    "avg": 2944
    },
    "délben": {
     "n": 6,
-    "avg": 2972
+    "avg": 3017
    }
   },
   "Napszak a jelenetben": {
    "délután": {
     "n": 5,
-    "avg": 3229
+    "avg": 3234
    },
    "reggel": {
     "n": 3,
-    "avg": 2607
+    "avg": 2609
    },
    "éjjel": {
     "n": 1,
-    "avg": 2326
+    "avg": 2563
    },
    "este": {
     "n": 1,
@@ -1359,11 +1371,11 @@
    },
    "szombat": {
     "n": 2,
-    "avg": 4846
+    "avg": 4848
    },
    "vasárnap": {
     "n": 2,
-    "avg": 3285
+    "avg": 3288
    },
    "hétfő": {
     "n": 2,
@@ -1371,7 +1383,7 @@
    },
    "kedd": {
     "n": 1,
-    "avg": 3554
+    "avg": 3574
    },
    "szerda": {
     "n": 1,
@@ -1379,7 +1391,7 @@
    },
    "csütörtök": {
     "n": 1,
-    "avg": 2326
+    "avg": 2563
    }
   }
  },
@@ -1406,73 +1418,73 @@
   },
   {
    "id": "nm-h2-01-receptfuzet",
-   "state": "awaiting_approval",
-   "approved_at": null
+   "state": "approved",
+   "approved_at": "2026-12-18 13:14"
   },
   {
    "id": "nm-h2-02-regi-penz",
-   "state": "awaiting_approval",
-   "approved_at": null
+   "state": "approved",
+   "approved_at": "2026-12-18 13:14"
   },
   {
    "id": "nm-h2-03-apa-elso-autoja",
-   "state": "awaiting_approval",
-   "approved_at": null
+   "state": "approved",
+   "approved_at": "2026-12-18 13:14"
   },
   {
    "id": "nm-h2-04-titkos-doboz",
-   "state": "awaiting_approval",
-   "approved_at": null
+   "state": "approved",
+   "approved_at": "2026-12-18 13:14"
   },
   {
    "id": "nm-h2-05-meg-nem-keso",
-   "state": "awaiting_approval",
-   "approved_at": null
+   "state": "approved",
+   "approved_at": "2026-12-18 13:14"
   },
   {
    "id": "nm-h2-06-karacsonyfa-disz",
-   "state": "awaiting_approval",
-   "approved_at": null
+   "state": "approved",
+   "approved_at": "2026-12-18 13:14"
   },
   {
    "id": "nm-h2-07-bodri-visszavag",
-   "state": "awaiting_approval",
-   "approved_at": null
+   "state": "approved",
+   "approved_at": "2026-12-18 13:14"
   },
   {
    "id": "nm-h2-08-szenteste-regen",
-   "state": "awaiting_approval",
-   "approved_at": null
+   "state": "approved",
+   "approved_at": "2026-12-18 13:14"
   },
   {
    "id": "nm-h2-09-ne-vegyel-semmit",
-   "state": "awaiting_approval",
-   "approved_at": null
+   "state": "approved",
+   "approved_at": "2026-12-18 13:14"
   },
   {
    "id": "nm-h2-10-ulesrend",
-   "state": "awaiting_approval",
-   "approved_at": null
+   "state": "approved",
+   "approved_at": "2026-12-18 13:14"
   },
   {
    "id": "nm-h2-11-unokak-versenye",
-   "state": "awaiting_approval",
-   "approved_at": null
+   "state": "approved",
+   "approved_at": "2026-12-18 13:14"
   },
   {
    "id": "nm-h2-12-a-dal",
-   "state": "awaiting_approval",
-   "approved_at": null
+   "state": "approved",
+   "approved_at": "2026-12-18 13:14"
   },
   {
    "id": "nm-h2-13-maradek",
-   "state": "awaiting_approval",
-   "approved_at": null
+   "state": "approved",
+   "approved_at": "2026-12-18 13:14"
   },
   {
    "id": "nm-h2-14-egy-gomb",
-   "state": "awaiting_approval",
-   "approved_at": null
+   "state": "approved",
+   "approved_at": "2026-12-18 13:14"
   }
  ]
 }

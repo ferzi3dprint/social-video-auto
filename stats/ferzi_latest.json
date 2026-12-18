@@ -1,0 +1,234 @@
+{
+ "generated": "2026-12-18T14:21+00:00",
+ "totals": {
+  "views": 1018,
+  "reach": 157,
+  "likes": 53,
+  "comments": 3,
+  "shares": 5,
+  "saves": 8,
+  "engagement": 69,
+  "videos": 1,
+  "followers": 2046,
+  "eng_rate": 0.0678
+ },
+ "by_platform": {
+  "instagram": {
+   "views": 213,
+   "reach": 157,
+   "likes": 1,
+   "comments": 1,
+   "shares": 0,
+   "saves": 1,
+   "followers": 274,
+   "videos": 1
+  },
+  "facebook": {
+   "views": 17,
+   "reach": 0,
+   "likes": 0,
+   "comments": 1,
+   "shares": 0,
+   "saves": 0,
+   "followers": null,
+   "videos": 1
+  },
+  "tiktok": {
+   "views": 788,
+   "reach": 0,
+   "likes": 52,
+   "comments": 1,
+   "shares": 5,
+   "saves": 7,
+   "followers": 1761,
+   "videos": 1
+  },
+  "youtube": {
+   "views": 0,
+   "reach": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "saves": 0,
+   "followers": 11,
+   "videos": 0
+  }
+ },
+ "profile": {
+  "instagram": {
+   "followers": 274,
+   "reach": 164.0,
+   "views": 229.0,
+   "impressions": 229.0,
+   "profile_views": 6.0,
+   "watch_minutes": null,
+   "avg_view_sec": null
+  },
+  "facebook": {
+   "followers": null,
+   "reach": null,
+   "views": null,
+   "impressions": null,
+   "profile_views": null,
+   "watch_minutes": null,
+   "avg_view_sec": null
+  },
+  "tiktok": {
+   "followers": 1761,
+   "reach": 65333,
+   "views": null,
+   "impressions": 77062,
+   "profile_views": 1,
+   "watch_minutes": null,
+   "avg_view_sec": null
+  },
+  "youtube": {
+   "followers": 11,
+   "reach": 0,
+   "views": null,
+   "impressions": 2698,
+   "profile_views": 0,
+   "watch_minutes": 0,
+   "avg_view_sec": 0
+  }
+ },
+ "series": [
+  {
+   "date": "2026-12-18",
+   "instagram": 213,
+   "facebook": 17,
+   "tiktok": 788,
+   "youtube": 0,
+   "total": 1018,
+   "new": 1018
+  }
+ ],
+ "followers": [
+  {
+   "date": "2026-12-18",
+   "instagram": 274,
+   "facebook": null,
+   "tiktok": 1761,
+   "youtube": 11
+  }
+ ],
+ "videos": [
+  {
+   "id": "ferzi-02-hu",
+   "title": "Csak egy gyors meeting… 🙃 Ezért nyomtattam magamnak egy stresszlevezető fidgetet 3D-nyomta",
+   "series": "ferzi_bemutato",
+   "posted_local": "2026-12-18 12:30",
+   "slot": "délben",
+   "weekday": "péntek",
+   "cast": [
+    "csongor"
+   ],
+   "props": [],
+   "mood": "delutan",
+   "decor": null,
+   "hook_text": "Csak egy gyors meeting…",
+   "hook_words": 0,
+   "words": 0,
+   "caption": "Csak egy gyors meeting… 🙃 Ezért nyomtattam magamnak egy stresszlevezető fidgetet 3D-nyomtatóval – egy darabban jön ki, nem kell szerelni. Ha akarod, nyomtasd ki te is: a letöltési link az első kommentben! 👇 Nálatok mennyi a „gyors” meeting?",
+   "hashtags": [
+    "#3dnyomtatás",
+    "#fidget",
+    "#irodaihumor",
+    "#stresszlevezetés",
+    "#ferzi3d"
+   ],
+   "product": "fidget",
+   "profile": "ferzi_hu",
+   "platforms": {
+    "facebook": {
+     "url": "https://www.facebook.com/reel/1513750454048720",
+     "metrics": {
+      "views": 17,
+      "reach": 0,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0
+     },
+     "followers": 146
+    },
+    "instagram": {
+     "url": "https://www.instagram.com/reel/DhFpnMBOn0y/",
+     "metrics": {
+      "views": 213,
+      "reach": 157,
+      "likes": 1,
+      "comments": 1,
+      "shares": 0,
+      "saves": 1
+     },
+     "followers": 274
+    },
+    "tiktok": {
+     "url": "https://www.tiktok.com/@ferzi_3dprint/video/7720604966389353767",
+     "metrics": {
+      "views": 788,
+      "reach": 0,
+      "likes": 52,
+      "comments": 1,
+      "shares": 5,
+      "saves": 7
+     },
+     "followers": 1760
+    }
+   },
+   "total": {
+    "views": 1018,
+    "reach": 157,
+    "likes": 53,
+    "comments": 3,
+    "shares": 5,
+    "saves": 8
+   },
+   "engagement": 69,
+   "eng_rate": 0.0678,
+   "age_h": 2.8
+  }
+ ],
+ "insights": [
+  {
+   "type": "info",
+   "text": "Még kevés a legalább 1 napos videó (0 db). Megbízható következtetés kb. 8–10 videó után lesz; addig csak a nyers számokat érdemes nézni."
+  },
+  {
+   "type": "trend",
+   "text": "Legerősebb platform: TikTok – a megtekintések 77%-a innen jön. Az ottani trendekhez (hang, hossz, hook) érdemes igazítani."
+  },
+  {
+   "type": "good",
+   "text": "Legtöbb mentés+megosztás arányosan: „Csak egy gyors meeting… 🙃 Ezért nyomtattam magamnak egy stresszlevezető fidgetet 3D-nyomta”. Ez mutatja, mit tartanak a nézők hasznosnak vagy továbbküldésre méltónak – ebből jöhet folytatás."
+  }
+ ],
+ "groups": {
+  "Termék": {
+   "fidget": {
+    "n": 1,
+    "avg": 1018
+   }
+  },
+  "Szereplők": {
+   "monológ": {
+    "n": 1,
+    "avg": 1018
+   }
+  },
+  "Időpont": {
+   "délben": {
+    "n": 1,
+    "avg": 1018
+   }
+  },
+  "Nap": {
+   "péntek": {
+    "n": 1,
+    "avg": 1018
+   }
+  }
+ },
+ "queue": []
+}
