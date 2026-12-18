@@ -67,7 +67,13 @@ def main(brief_path):
         else:
             p = f"{wd}/beat_{i:02d}.wav"
             vid_ = (cast.get(nb["speaker"]) or {}).get("voice_id") or series["voice_id"]
-            wds, _ = tts.synthesize(nb["say"], p, cfg, dict(series, voice_id=vid_))
+            ser_ = dict(series, voice_id=vid_)
+            if nb.get("voice_settings"):
+                ser_["voice_settings"] = nb["voice_settings"]
+            cfg_ = cfg
+            if nb.get("model"):                  # mondatonként más modell (pl. eleven_multilingual_v2 a tisztább magyar kiejtésért)
+                cfg_ = dict(cfg, voice=dict(cfg["voice"], elevenlabs_model=nb["model"]))
+            wds, _ = tts.synthesize(nb["say"], p, cfg_, ser_)
             a = _read(p)
             idx = np.where(np.abs(a) > 600)[0]
             s0, s1 = (max(0, idx[0] - int(0.03 * SR)), idx[-1] + 1) if len(idx) else (0, len(a))

@@ -1,0 +1,28 @@
+src_id: ferzi-02-gyors-meeting
+new_id: ferzi-02-hu-v3a
+series: ferzi_bemutato
+beats:
+- keep: true
+- keep: true
+- keep: true
+- speaker: csongor
+  say: MIKOR MEHETEK MÁR HAZA?!
+  model: eleven_multilingual_v2
+  voice_settings:
+    stability: 0.3
+    similarity_boost: 0.9
+    style: 0.7
+    use_speaker_boost: true
+- keep: true
+- keep: true
+- keep: true
+- keep: true
+caption: 'Csak egy gyors meeting… 🙃 Ezért nyomtattam magamnak egy stresszlevezető
+  fidgetet 3D-nyomtatóval – egy darabban jön ki, nem kell szerelni. Ha akarod, nyomtasd
+  ki te is: link a bióban. Nálatok mennyi a „gyors” meeting?'
+hashtags:
+- '#3dnyomtatás'
+- '#fidget'
+- '#irodaihumor'
+- '#stresszlevezetés'
+- '#ferzi3d'
