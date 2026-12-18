@@ -56,6 +56,14 @@ platforms:
 - youtube
 facebook_page_id: '1385958401267025'
 site_url: https://nagyimesei.netlify.app
+# automatikus első komment minden videó alá, minden platformon (platformonkénti UTM → mérhető, honnan jön a látogató)
+first_comment: "📖 Készítsd el a saját nagyis könyveteket! A Nagyi meséi kérdez, a nagyi mesél, a történetek megmaradnak az unokáknak. Előrendelés itt 👉 https://nagyimesei.netlify.app/?utm_source=social&utm_medium=komment&utm_campaign={id}"
+first_comments:
+  instagram: "📖 Készítsd el a saját nagyis könyveteket! A Nagyi meséi kérdez, a nagyi mesél, a történetek megmaradnak az unokáknak. Előrendelés itt 👉 https://nagyimesei.netlify.app/?utm_source=instagram&utm_medium=komment&utm_campaign={id}"
+  facebook: "📖 Készítsd el a saját nagyis könyveteket! A Nagyi meséi kérdez, a nagyi mesél, a történetek megmaradnak az unokáknak. Előrendelés itt 👉 https://nagyimesei.netlify.app/?utm_source=facebook&utm_medium=komment&utm_campaign={id}"
+  tiktok: "📖 Készítsd el a saját nagyis könyveteket! A Nagyi meséi kérdez, a nagyi mesél, a történetek megmaradnak az unokáknak. Előrendelés itt 👉 https://nagyimesei.netlify.app/?utm_source=tiktok&utm_medium=komment&utm_campaign={id}"
+  youtube: "📖 Készítsd el a saját nagyis könyveteket! A Nagyi meséi kérdez, a nagyi mesél, a történetek megmaradnak az unokáknak. Előrendelés itt 👉 https://nagyimesei.netlify.app/?utm_source=youtube&utm_medium=komment&utm_campaign={id}"
+
 # pinterest_board_id: ''   # Pinterest bekötése után ide jön a tábla azonosítója (Upload-Post: /api/uploadposts/pinterest/boards)
 hashtag_rules: 'pontosan 5, magyar ékezetekkel: #nagyimeséi + 2 széles (#nagymama/#nagypapa/#nagyszülők,
   #család) + 2 témás'

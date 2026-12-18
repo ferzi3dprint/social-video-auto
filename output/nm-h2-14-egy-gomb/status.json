@@ -1,8 +1,9 @@
 {
-  "id": "nm-h2-14-egy-gomb",
-  "series": "nagyi_mesei",
-  "order": "314_egy-gomb.yaml",
-  "file": "nm-h2-14-egy-gomb.mp4",
-  "state": "awaiting_approval",
-  "cta": true
+ "id": "nm-h2-14-egy-gomb",
+ "series": "nagyi_mesei",
+ "order": "314_egy-gomb.yaml",
+ "file": "nm-h2-14-egy-gomb.mp4",
+ "state": "approved",
+ "cta": true,
+ "approved_at": "2026-12-18 13:14"
 }

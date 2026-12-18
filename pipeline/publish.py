@@ -42,12 +42,19 @@ def post_video(mp4, script, series, cfg):
         if cfg["publish"].get("ai_label"):
             payload["pinterest_ai_disclosures"] = "AI_MODIFIED"
     # automatikus első komment (pl. letöltési link) – Upload-Post: Instagram, Facebook, YouTube, TikTok (újrakötött fiókkal)
+    vid = str(script.get("id") or "video")
+    fill = lambda t: str(t).replace("{id}", vid)
     fc = script.get("first_comment") or series.get("first_comment")
     if fc:
-        payload["first_comment"] = fc
+        payload["first_comment"] = fill(fc)
     # platformonkénti első komment (más-más UTM-es rövid link → mérhető, honnan jön a látogató);
     # ha a rövid link még nem él (nincs élesítve), az általános kommentet használjuk
-    for plat, txt in (script.get("first_comments") or {}).items():
+    fcs = dict(series.get("first_comments") or {})      # sorozatszintű (minden videóhoz), {id} = a videó azonosítója
+    fcs.update(script.get("first_comments") or {})       # a videó saját kommentje felülírja
+    for plat, txt in fcs.items():
+        if plat not in platforms:
+            continue
+        txt = fill(txt)
         import re
         link = (re.findall(r"https?://\S+", txt) or [None])[0]
         try:

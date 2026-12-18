@@ -1,7 +1,8 @@
 {
-  "id": "nm-h2-02-regi-penz",
-  "series": "nagyi_mesei",
-  "order": "302_regi-penz.yaml",
-  "file": "nm-h2-02-regi-penz.mp4",
-  "state": "awaiting_approval"
+ "id": "nm-h2-02-regi-penz",
+ "series": "nagyi_mesei",
+ "order": "302_regi-penz.yaml",
+ "file": "nm-h2-02-regi-penz.mp4",
+ "state": "approved",
+ "approved_at": "2026-12-18 13:14"
 }

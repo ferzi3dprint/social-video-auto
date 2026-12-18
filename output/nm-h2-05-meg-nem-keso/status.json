@@ -1,8 +1,9 @@
 {
-  "id": "nm-h2-05-meg-nem-keso",
-  "series": "nagyi_mesei",
-  "order": "305_meg-nem-keso.yaml",
-  "file": "nm-h2-05-meg-nem-keso.mp4",
-  "state": "awaiting_approval",
-  "cta": true
+ "id": "nm-h2-05-meg-nem-keso",
+ "series": "nagyi_mesei",
+ "order": "305_meg-nem-keso.yaml",
+ "file": "nm-h2-05-meg-nem-keso.mp4",
+ "state": "approved",
+ "cta": true,
+ "approved_at": "2026-12-18 13:14"
 }

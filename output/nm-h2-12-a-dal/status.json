@@ -1,8 +1,9 @@
 {
-  "id": "nm-h2-12-a-dal",
-  "series": "nagyi_mesei",
-  "order": "312_a-dal.yaml",
-  "file": "nm-h2-12-a-dal.mp4",
-  "state": "awaiting_approval",
-  "cta": true
+ "id": "nm-h2-12-a-dal",
+ "series": "nagyi_mesei",
+ "order": "312_a-dal.yaml",
+ "file": "nm-h2-12-a-dal.mp4",
+ "state": "approved",
+ "cta": true,
+ "approved_at": "2026-12-18 13:14"
 }

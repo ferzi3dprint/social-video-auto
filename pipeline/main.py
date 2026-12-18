@@ -420,6 +420,7 @@ def publish_next(cfg, force=False):
         subprocess.run(["gh", "release", "download", "videos", "-p", os.path.basename(mp4), "-D", wd, "--clobber"],
                        check=True)
     script = json.load(open(os.path.join(wd, "script.json"), encoding="utf-8"))
+    script.setdefault("id", st["id"])          # az első komment UTM-kampánya a videó azonosítója
     st["result"] = publish.post_video(mp4, script, cfg["series"][st["series"]], cfg)
     st["state"] = "posted" if not cfg.get("dry_run") else "posted_dry_run"
     st["posted_at"] = time.strftime("%Y-%m-%d %H:%M")

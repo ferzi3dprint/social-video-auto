@@ -1,8 +1,9 @@
 {
-  "id": "nm-h2-10-ulesrend",
-  "series": "nagyi_mesei",
-  "order": "310_ulesrend.yaml",
-  "file": "nm-h2-10-ulesrend.mp4",
-  "state": "awaiting_approval",
-  "cta": true
+ "id": "nm-h2-10-ulesrend",
+ "series": "nagyi_mesei",
+ "order": "310_ulesrend.yaml",
+ "file": "nm-h2-10-ulesrend.mp4",
+ "state": "approved",
+ "cta": true,
+ "approved_at": "2026-12-18 13:14"
 }
