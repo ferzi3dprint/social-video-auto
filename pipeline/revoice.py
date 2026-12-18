@@ -52,8 +52,11 @@ def main(brief_path):
     nf = len([f for f in os.listdir(f"{sd}/frames") if f.endswith(".png")])
     t = 0.0
     for i, (ob, nb) in enumerate(zip(old, rb["beats"])):
-        o0 = ob["start"] if i else 0.0
-        o1 = old[i + 1]["start"] if i + 1 < len(old) else nf / fps
+        src_i = nb.get("frames_from", i)        # ha a régi beat képkockái nem készültek el, másik beat képeit használjuk
+        o0 = old[src_i]["start"] if src_i else 0.0
+        o1 = old[src_i + 1]["start"] if src_i + 1 < len(old) else nf / fps
+        o1 = min(o1, nf / fps)                   # csak a ténylegesen renderelt képkockák
+        o0 = min(o0, o1 - 1 / fps)
         p = f"{wd}/beat_{i:02d}.wav"
         vid_ = (cast.get(nb["speaker"]) or {}).get("voice_id") or series["voice_id"]
         wds, _ = tts.synthesize(nb["say"], p, cfg, dict(series, voice_id=vid_))
@@ -64,7 +67,7 @@ def main(brief_path):
         dur = len(a) / SR
         lead = (ob["start"] - o0) if i == 0 else 0.0          # az első beat előtti csend marad
         tail = 0.7 if i + 1 == len(old) else 0.12
-        seg = max(o1 - o0, lead + dur + tail)                 # ha hosszabb a hang, a képet nyújtjuk (nem gyorsítjuk a hangot)
+        seg = lead + dur + tail                  # a beat hossza a hanghoz igazodik; a kép nyúlik vagy rövidül                 # ha hosszabb a hang, a képet nyújtjuk (nem gyorsítjuk a hangot)
         segs.append((o0, o1, t, seg, a, t + lead))
         words += [(x, t + lead + ws - off, t + lead + we - off) for x, ws, we in wds]
         print(f"beat {i}: hang {dur:.2f}s, régi kép {o1 - o0:.2f}s → új {seg:.2f}s")
