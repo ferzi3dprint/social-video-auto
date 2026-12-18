@@ -1,0 +1,52 @@
+id: ferzi-03d-utolso-esely
+series: ferzi_bemutato
+brief: 'Karácsonyi last-minute: a néző barátságos fricskázása (egész decemberben leszarta az ajándékvásárlást), a futár nem hozza ki – mini-Csongor megmenti a fogaskerekes forgó fenyő-rendezővel (ma este
+  kinyomtatod, holnapra kész). ≈25 mp.'
+scene:
+  set: iroda
+  product: fenyo
+  slides: xmas
+  product_height: 0.11
+script:
+  hook_text: Ugye te is basztál bevásárolni karácsonyra?
+  beats:
+  - speaker: csongor
+    say: '[shouting] Ugye te is basztál bevásárolni karácsonyra?!'
+    shot: close
+    action: lean_in
+  - speaker: csongor
+    say: '[sarcastic] Pár nap, és egy rohadt ajándékod sincs. [laughs] Most meg pánik.'
+    shot: low
+    action: shrug
+  - speaker: fonok
+    say: '[calm] A futárcég írt. Karácsonyig már nem szállítanak.'
+    shot: close
+    action: talk
+  - speaker: csongor
+    say: '[shouting] Hát persze, hogy nem, a kurva életbe!'
+    shot: close
+    action: shrug
+  - speaker: csongor
+    say: '[whispers] Nyugi. Megmentelek. Ezt a fenyőt ma este kinyomtatod háromdé nyomtatón.'
+    shot: close
+    action: point
+  - speaker: csongor
+    say: '[excited] Tekered a csillagot, és a fogaskerekek kinyitják. Toll, kulcs, szaloncukor, minden a helyén.'
+    shot: product
+    action: show_product
+  - speaker: fonok
+    say: '[calm] Ez is a stratégia része?'
+    shot: close
+    action: think
+  - speaker: csongor
+    say: '[calm] Ez az utolsó esélyed. Ha akarod, nyomtasd ki te is. A link a kommentben!'
+    shot: wide
+    action: wave
+  caption: 'Pár nap karácsonyig, és még semmid sincs? 🎄 Nyugi, megmentelek: ezt a fogaskerekes fenyő-rendezőt ma este kinyomtatod, holnapra kész az ajándék. Tekerd a csillagot, és a fa szétnyílik – toll,
+    kulcs, szaloncukor, minden a helyén. A letöltési link az első kommentben 👇 Ugye te is basztál bevásárolni karácsonyra? 😅'
+  hashtags:
+  - '#3dnyomtatás'
+  - '#karácsony'
+  - '#ajándékötlet'
+  - '#karácsonyfa'
+  - '#ferzi3d'
