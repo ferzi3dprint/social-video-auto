@@ -398,7 +398,7 @@ def main():
         if office:
             spin_from = next((bb["start"] for bb in plan["beats"] if bb["action"] == "show_product"), None)
             rbook = figurine.build_office(scfg, spin_from)
-            prop_focus = rbook.root.location + Vector((0, 0, 0.012))
+            prop_focus = rbook.root.location + Vector(getattr(rbook, "focus_local", (0, 0, 0.012)))
         else:
             rbook = figurine.build_nagyi_table(scfg.get("book"))
             prop_focus = props.build(scfg.get("props"))
@@ -425,7 +425,8 @@ def main():
         pf = tuple(prop_focus)
         shots["prop"] = ((pf[0] + 0.1, pf[1] - 0.27, pf[2] + 0.09), pf, 42, pf)
         if office:   # termék-közeli: a forgó modell kitölti a képet
-            shots["product"] = ((pf[0] + 0.03, pf[1] - 0.17, pf[2] + 0.1), pf, 55, pf)
+            so = getattr(rbook, "shot_offset", (0.03, -0.17, 0.1))   # nagyobb termékhez (fenyő) távolabbi kamera
+            shots["product"] = ((pf[0] + so[0], pf[1] + so[1], pf[2] + so[2]), pf, 55, pf)
             shots["prop"] = ((pf[0] - 0.02, pf[1] - 0.06, pf[2] + 0.16), pf, 50, pf)
     else:
         build_set(plan.get("set", "cozy_room"), P)

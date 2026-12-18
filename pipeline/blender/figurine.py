@@ -570,7 +570,8 @@ class TreeProduct:
         self.spin_from = spin_from
         k = height / 197.0                              # mm → jelenet (a fa teljes magassága = height)
         self.k = k
-        self.focus_local = (0.0, 0.0, height * 0.45)
+        self.focus_local = (0.0, 0.0, height * 0.5)
+        self.shot_offset = (0.06, -0.34, 0.07)          # a teljes fa (csillaggal) beférjen a termék-közelibe
         self.pivots, self.spin = {}, []
         mats = {}
         for f in sorted(x for x in os.listdir(folder) if x.endswith(".obj")):
