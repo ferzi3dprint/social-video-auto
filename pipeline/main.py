@@ -210,6 +210,32 @@ def render(vid, cfg, start=0, end=-1, res=None, workers=1):
     print(f"    kész {time.time() - t0:.0f} s alatt")
 
 
+def _probe_dur(path):
+    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path],
+                                capture_output=True, text=True, check=True).stdout)
+
+
+def _check_complete(vid, wd, plan, mp4):
+    """ALAPSZABÁLY (Csongor): videó csak teljesen, félbevágás nélkül mehet ki.
+    A kész videónak tartalmaznia kell minden képkockát és a teljes beszédet (az utolsó szó vége + ráhagyás)."""
+    frames = len(glob.glob(f"{wd}/frames/*.png")) or len(glob.glob(f"{wd}/frames/*.jpg"))
+    need = plan["n_frames"]
+    last_word = max((float(x[2]) for x in plan.get("words", [])), default=0.0)
+    vdur = _probe_dur(mp4)
+    errs = []
+    if frames and frames < need:
+        errs.append(f"hiányzó képkockák: {frames}/{need}")
+    if last_word and vdur < last_word + 0.15:
+        errs.append(f"a videó {vdur:.1f} s, de az utolsó szó {last_word:.1f} s-nál ér véget")
+    if errs:
+        msg = f"⛔️ {vid}: a videó nem teljes ({'; '.join(errs)}) – nem küldöm ki előnézetre, újra kell gyártani."
+        print(msg)
+        if telegram.enabled():
+            telegram.send_text(msg)
+        raise RuntimeError(msg)
+    print(f"    teljességi ellenőrzés rendben: {vdur:.1f} s, utolsó szó vége {last_word:.1f} s, {frames or '?'}/{need} kocka")
+
+
 def finish(vid, cfg):
     wd = workdir(vid)
     plan = json.load(open(f"{wd}/plan.json"))
@@ -225,6 +251,7 @@ def finish(vid, cfg):
     mp4 = compose.compose(f"{wd}/frames", plan["fps"], f"{wd}/voice.wav", f"{wd}/captions.ass",
                           f"{wd}/{vid}.mp4", size=(w, h), music=music)
     print(f"    {mp4}")
+    _check_complete(vid, wd, plan, mp4)
 
     print("[5/5] Előnézet")
     brief_file = next((q for q in sorted(glob.glob(os.path.join(ROOT, "briefs/queue/*.yaml")))
