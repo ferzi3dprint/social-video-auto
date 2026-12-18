@@ -45,6 +45,19 @@ def post_video(mp4, script, series, cfg):
     fc = script.get("first_comment") or series.get("first_comment")
     if fc:
         payload["first_comment"] = fc
+    # platformonkénti első komment (más-más UTM-es rövid link → mérhető, honnan jön a látogató);
+    # ha a rövid link még nem él (nincs élesítve), az általános kommentet használjuk
+    for plat, txt in (script.get("first_comments") or {}).items():
+        import re
+        link = (re.findall(r"https?://\S+", txt) or [None])[0]
+        try:
+            ok = not link or requests.head(link, allow_redirects=True, timeout=15).status_code < 400
+        except Exception:
+            ok = False
+        if ok:
+            payload[f"{plat}_first_comment"] = txt
+        else:
+            print(f"[publish] {plat}: a rövid link még nem él ({link}) – az általános komment megy")
     if series.get("facebook_page_id"):
         payload["facebook_page_id"] = series["facebook_page_id"]   # a Nagyi Meséi HU oldalra, ne a személyes profilra
     if cfg["publish"].get("ai_label"):
