@@ -1,0 +1,44 @@
+{
+  "hook_text": "MÉG HÁROM NAPIG EZT ESSZÜK",
+  "beats": [
+    {
+      "speaker": "apa",
+      "say": "Anya, ugye ma már nem töltött káposzta?",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Még három napig ezt esszük, fiam.",
+      "shot": "close",
+      "action": "nod"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Régen egy hétig. Akkor is jó volt.",
+      "shot": "wide",
+      "action": "laugh"
+    },
+    {
+      "speaker": "apa",
+      "say": "Akkor mesélj a régi karácsonyi maradékokról.",
+      "shot": "prop",
+      "action": "point_prop"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Kérdezze meg a könyv. Addig egyél.",
+      "shot": "product",
+      "action": "show_product"
+    }
+  ],
+  "caption": "Két ünnep között: még három napig töltött káposzta. 🍲 Nagyi szerint régen egy hétig ettek belőle – és az is jó volt.\n\nNálatok mi marad meg mindig? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagymama",
+    "#család",
+    "#maradék",
+    "#karácsony"
+  ],
+  "voiceover": "Anya, ugye ma már nem töltött káposzta? Még három napig ezt esszük, fiam. Régen egy hétig. Akkor is jó volt. Akkor mesélj a régi karácsonyi maradékokról. Kérdezze meg a könyv. Addig egyél."
+}
