@@ -39,12 +39,12 @@ def _estimate_timings(text, wav_path):
     return [(w, float(edges[i]), float(edges[i + 1])) for i, w in enumerate(words)]
 
 
-def _elevenlabs(text, out_wav, voice_id, model):
+def _elevenlabs(text, out_wav, voice_id, model, settings=None):
     r = requests.post(
         f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps",
         headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]},
         json={"text": text, "model_id": model, "output_format": "mp3_44100_192",
-              "voice_settings": {"stability": 0.45, "similarity_boost": 0.8, "style": 0.35}},
+              "voice_settings": settings or {"stability": 0.45, "similarity_boost": 0.8, "style": 0.35}},
         timeout=180,
     )
     r.raise_for_status()
@@ -53,8 +53,14 @@ def _elevenlabs(text, out_wav, voice_id, model):
     open(mp3, "wb").write(base64.b64decode(j["audio_base64"]))
     _to_wav(mp3, out_wav)
     al = j["alignment"]
-    words, cur, start = [], "", None
+    words, cur, start, intag = [], "", None, False
     for ch, s, e in zip(al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]):
+        if ch == "[":                    # v3 hangulatcímke ([angry], [sighs]…) – nem kerül a feliratba
+            intag = True
+            continue
+        if intag:
+            intag = ch != "]"
+            continue
         if ch.isspace():
             if cur:
                 words.append((cur, start, last))
@@ -97,7 +103,7 @@ def synthesize(text, out_wav, cfg, series):
             raise VoiceError("Hiányzik az ELEVENLABS_API_KEY secret.")
         LAST_PROVIDER = "elevenlabs"
         try:
-            words = _elevenlabs(text, out_wav, series["voice_id"], vc["elevenlabs_model"])
+            words = _elevenlabs(text, out_wav, series["voice_id"], vc["elevenlabs_model"], series.get("voice_settings"))
         except requests.HTTPError as e:
             code = e.response.status_code if e.response is not None else 0
             body = e.response.text[:400] if e.response is not None else ""

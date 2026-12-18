@@ -8,6 +8,7 @@ lead: csongor
 set: product_turntable
 palette: grafit
 voice_id: UVtCoryYv5rls9YZIdP7        # Csongor saját klónozott hangja (ElevenLabs)
+voice_settings: {stability: 0.0, similarity_boost: 0.75, style: 0.8, use_speaker_boost: true}   # v3 „Creative”: nyomatékos, hullámzó előadás
 cast:
   csongor:
     role: Mini-Csongor – mechatronikai mérnök, fekete FERZI 3D pólóban; a modellt mutatja be
@@ -27,7 +28,8 @@ style_rules: |
   - A szidás célpontja SOHA nem a néző, hanem mindenki életében ott lévő figura: főnök, anyós, a többi sofőr,
     a szomszéd fúrógépe, a családi csoportchat, az ügyfélszolgálat, a „csak egy gyors meeting”.
   - Legfeljebb 1–2 hangosabb kitörés a csúcsponton; a többi visszafojtott, sziszegős düh és szünetek.
-    ElevenLabs v3 hangulatcímkék takarékosan: [sighs], [frustrated], [whispers], [laughs].
+    ElevenLabs v3 hangulatcímkék BÁTRAN, mondatonként: [calm], [sarcastic], [frustrated], [angry], [shouting],
+    [exasperated], [sighs], [whispers], [laughs] – a hang legyen nyomatékos, hullámzó (halk → robbanás), ne egysíkú.
   - A káromkodás KELL – ez a műfaj lényege (Csongor kérése): ízes, magyaros, poénra időzített káromkodás, főleg a
     csúcsponton és a csattanóban. Nem öncélú halmozás, és soha nem gyűlöletkeltő / csoportot sértő szó.
   - Párbeszéd is lehet (főnök, anyós, ügyfél, sofőr mint második figura): ilyenkor mini-Csongor az idegbeteg,

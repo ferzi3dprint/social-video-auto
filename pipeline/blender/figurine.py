@@ -302,13 +302,13 @@ class Figure:
         if L.get("logo"):
             bpy.ops.object.text_add(location=(0, 0, 0))
             tx = bpy.context.object; tx.data.body = L["logo"]; tx.data.align_x = "CENTER"; tx.data.align_y = "CENTER"
-            tx.data.size = 0.075 * s; tx.data.extrude = 0.004 * s
+            tx.data.size = 0.042 * s; tx.data.extrude = 0.003 * s
             try:
                 tx.data.font = bpy.data.fonts.load("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
             except Exception:
                 pass
             tx.data.materials.append(mat(n + "logo", hexc("#F2F2EE"), 0.5))
-            tx.parent = T; tx.location = S((0, -0.172, 0.22)); tx.rotation_euler = (math.pi / 2, 0, 0)
+            tx.parent = T; tx.location = S((-0.075, -0.172, 0.3)); tx.rotation_euler = (math.pi / 2, 0, 0)   # bal mellkas, kis logó (a felirat ne takarja)
         if L.get("zip"):
             box(n + "zip", S((0.055, -0.173, 0.12)), S((0.012, 0.01, 0.32)), mat(n + "zipm", hexc("#B9B2A6"), 0.3, metal=0.6), 0.002 * s, T)
         self.shoulders = {}
