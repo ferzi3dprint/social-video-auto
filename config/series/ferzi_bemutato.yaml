@@ -42,9 +42,9 @@ style_rules: |
   - Kiejtés: a hangszövegben NE legyen gondolatjel (–) és perjel (/), és ne írjuk le a „Ferzi 3D” nevet (rosszul ejti).
   - Folyamatos mozgás: a termék legfeljebb 2–3 mp-ig áll egyedül a képen; közte reakcióképek, gesztusok,
     a két szereplő reagáljon egymásra, a vetítőn váltakozzanak a diák.
-  - Mindig legyen benne a modell neve és egy hasznos mondat arról, mire jó; a végén: „Ha akarod, nyomtasd ki te is. Link a bióban.” (a modellt bárki megveheti és kinyomtathatja)
-cta: 'Ha akarod, nyomtasd ki te is. Link a bióban.'
-link_line: "🔧 Modell + egyedi tervezés: link a bióban"
+  - Mindig legyen benne a modell neve és egy hasznos mondat arról, mire jó; a végén: „Ha akarod, nyomtasd ki te is. A link a kommentben!” (a link csak az automatikus első kommentben van, a leírásban nincs) (a modellt bárki megveheti és kinyomtathatja)
+cta: 'Ha akarod, nyomtasd ki te is. A link a kommentben!'
+link_line: ""        # a leírásban nincs link – a letöltési link az automatikus első kommentben (Csongor kérése)
 schedule: []
 telegram: ferzi       # előnézet a Ferzi Telegram-botra (nem a Nagyi meséire)
 max_seconds: 32      # cél: 20–30 mp (TikTok/Reels: rövidebb = többen nézik végig)

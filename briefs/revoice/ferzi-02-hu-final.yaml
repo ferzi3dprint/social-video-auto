@@ -1,0 +1,23 @@
+src_id: ferzi-02-gyors-meeting
+new_id: ferzi-02-hu-final
+series: ferzi_bemutato
+beats:
+- keep: true
+- keep: true
+- keep: true
+- audio: assets/voice_takes/ferzi-02-mikor-mehetek-haza.wav
+  text: Mikor mehetek már haza?!
+- keep: true
+- keep: true
+- keep: true
+- speaker: csongor
+  say: '[calm] Ha akarod, nyomtasd ki te is. A link a kommentben!'
+caption: 'Csak egy gyors meeting… 🙃 Ezért nyomtattam magamnak egy stresszlevezető
+  fidgetet 3D-nyomtatóval – egy darabban jön ki, nem kell szerelni. Ha akarod, nyomtasd
+  ki te is: a letöltési link az első kommentben! 👇 Nálatok mennyi a „gyors” meeting?'
+hashtags:
+- '#3dnyomtatás'
+- '#fidget'
+- '#irodaihumor'
+- '#stresszlevezetés'
+- '#ferzi3d'

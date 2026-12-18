@@ -64,6 +64,15 @@ def main(brief_path):
             wds = [(x, ws - o0, we - o0) for x, ws, we in plan.get("words", []) if o0 <= ws < o1]
             off, dur, lead, tail = 0.0, len(a) / SR, 0.0, 0.0
             seg = o1 - o0
+        elif nb.get("audio"):                    # jóváhagyott korábbi hangfelvétel (pl. a kiválasztott „B” kiejtés)
+            src_wav = os.path.join(ROOT, nb["audio"])
+            a = _read(src_wav)
+            wds = tts._estimate_timings(nb["text"], src_wav)
+            idx = np.where(np.abs(a) > 600)[0]
+            s0, s1 = (max(0, idx[0] - int(0.03 * SR)), idx[-1] + 1) if len(idx) else (0, len(a))
+            a = a[s0:s1]; off = s0 / SR
+            dur, lead, tail = len(a) / SR, 0.0, 0.12
+            seg = lead + dur + tail
         else:
             p = f"{wd}/beat_{i:02d}.wav"
             vid_ = (cast.get(nb["speaker"]) or {}).get("voice_id") or series["voice_id"]
