@@ -42,8 +42,10 @@ style_rules: |
   - Kiejtés: a hangszövegben NE legyen gondolatjel (–) és perjel (/), és ne írjuk le a „Ferzi 3D” nevet (rosszul ejti).
   - Folyamatos mozgás: a termék legfeljebb 2–3 mp-ig áll egyedül a képen; közte reakcióképek, gesztusok,
     a két szereplő reagáljon egymásra, a vetítőn váltakozzanak a diák.
-  - A poszt szövege MINDIG kérdéssel végződjön (pl. „Nálatok mennyi a „gyors” meeting?”) – ebből lesz a videó végén a
-    kommentre hívó zárókép („Írd meg kommentben!”), mini-Csongor hangján.
+  - A poszt szövege MINDIG kérdéssel végződjön – ebből lesz a videó végén a kommentre hívó zárókép („Írd meg kommentben!”),
+    mini-Csongor hangján. A záró kérdés is TRÁGÁR, cinkos, a nézőt barátságosan ugrató hangnemű (Csongor stílusa), pl.:
+    „Ugye te is basztál bevásárolni karácsonyra?”, „Nálatok is ilyen kibaszott hosszú a gyors meeting?”,
+    „Ki az a barom, aki index nélkül bevág eléd?”. Rövid (max. ~8 szó), egyenes kérdés, amire könnyű kommentben válaszolni.
   - Mindig legyen benne a modell neve és egy hasznos mondat arról, mire jó; a végén: „Ha akarod, nyomtasd ki te is. A link a kommentben!” (a link csak az automatikus első kommentben van, a leírásban nincs) (a modellt bárki megveheti és kinyomtathatja)
 cta: 'Ha akarod, nyomtasd ki te is. A link a kommentben!'
 link_line: ""        # a leírásban nincs link – a letöltési link az automatikus első kommentben (Csongor kérése)

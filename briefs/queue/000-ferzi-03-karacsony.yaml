@@ -17,5 +17,5 @@ script:
     - {speaker: csongor, say: "[excited] Tekered a csillagot, és a fogaskerekek kinyitják. Toll, kulcs, szaloncukor, minden a helyén.", shot: product, action: show_product}
     - {speaker: fonok, say: "[calm] Ez is a stratégia része?", shot: close, action: think}
     - {speaker: csongor, say: "[calm] Ez az utolsó esélyed. Ha akarod, nyomtasd ki te is. A link a kommentben!", shot: wide, action: wave}
-  caption: "December 18. és még semmid sincs? 🎄 Nyugi, megmentelek: ezt a fogaskerekes fenyő-rendezőt ma este kinyomtatod, holnapra kész az ajándék. Tekerd a csillagot, és a fa szétnyílik – toll, kulcs, szaloncukor, minden a helyén. A letöltési link az első kommentben 👇 Te mikor kezded a karácsonyi vásárlást? 😅"
+  caption: "December 18. és még semmid sincs? 🎄 Nyugi, megmentelek: ezt a fogaskerekes fenyő-rendezőt ma este kinyomtatod, holnapra kész az ajándék. Tekerd a csillagot, és a fa szétnyílik – toll, kulcs, szaloncukor, minden a helyén. A letöltési link az első kommentben 👇 Ugye te is basztál bevásárolni karácsonyra? 😅"
   hashtags: ["#3dnyomtatás", "#karácsony", "#ajándékötlet", "#karácsonyfa", "#ferzi3d"]
