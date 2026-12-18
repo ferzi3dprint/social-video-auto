@@ -37,9 +37,23 @@ def send_preview(mp4, vid, script):
     with open(mp4, "rb") as fh:
         kb = {"inline_keyboard": [[{"text": "✅ Mehet", "callback_data": f"ok:{vid}"},
                                     {"text": "❌ Nem kell", "callback_data": f"no:{vid}"}]]}
-        requests.post(_api("sendVideo"), data={"chat_id": os.environ["TELEGRAM_CHAT_ID"], "caption": text[:1024],
-                                               "reply_markup": json.dumps(kb)},
-                      files={"video": fh}, timeout=300).raise_for_status()
+        data = {"chat_id": os.environ["TELEGRAM_CHAT_ID"], "caption": text[:1024],
+                "reply_markup": json.dumps(kb), "supports_streaming": "true", **_dims(mp4)}
+        requests.post(_api("sendVideo"), data=data, files={"video": fh}, timeout=300).raise_for_status()
+
+
+def _dims(mp4):
+    """Méret + hossz a Telegramnak – enélkül a függőleges videót négyzetesre torzítva mutathatja."""
+    import subprocess
+    try:
+        out = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                              "stream=width,height:format=duration", "-of", "json", mp4],
+                             capture_output=True, text=True, check=True).stdout
+        j = json.loads(out)
+        st = j["streams"][0]
+        return {"width": st["width"], "height": st["height"], "duration": int(float(j["format"]["duration"]) + 0.5)}
+    except Exception:
+        return {"width": 1080, "height": 1920}
 
 
 def send_audio(path, caption=""):
