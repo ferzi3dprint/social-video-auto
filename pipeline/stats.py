@@ -91,8 +91,24 @@ def _videos():
             "decor": scene.get("decor"), "hook_text": script.get("hook_text", ""),
             "hook_words": len((beats[0].get("say") if beats else "").split()),
             "words": len((script.get("voiceover") or "").split()), "caption": script.get("caption", ""),
-            "hashtags": script.get("hashtags", []), "request_ids": rids,
+            "hashtags": script.get("hashtags", []), "request_ids": rids, "product": scene.get("product") or "",
         })
+    # külön (post-file) posztok – pl. a Ferzi-videók
+    ep = os.path.join(STATS, "posts_extra.json")
+    for e in (json.load(open(ep, encoding="utf-8")) if os.path.exists(ep) else []):
+        if not e.get("request_id"):
+            continue
+        try:
+            local = dt.datetime.strptime(e["posted_at"], "%Y-%m-%d %H:%M").replace(tzinfo=dt.timezone.utc).astimezone(TZ)
+        except (ValueError, KeyError):
+            local = None
+        out.append({"id": e["id"], "title": (e.get("caption") or e["id"]).split("\n")[0][:90], "series": e.get("series"),
+                    "posted_local": local.strftime("%Y-%m-%d %H:%M") if local else e.get("posted_at", ""),
+                    "slot": ("délben" if local and local.hour < 15 else "este") if local else "?",
+                    "weekday": ["hétfő", "kedd", "szerda", "csütörtök", "péntek", "szombat", "vasárnap"][local.weekday()] if local else "?",
+                    "cast": ["csongor"], "props": [], "mood": "delutan", "decor": None, "hook_text": e.get("hook_text", ""),
+                    "hook_words": 0, "words": 0, "caption": e.get("caption", ""), "hashtags": e.get("hashtags", []),
+                    "request_ids": [e["request_id"]], "product": e.get("product", ""), "profile": e.get("profile")})
     return out
 
 
@@ -112,9 +128,9 @@ def fetch_post(rid):
     return res
 
 
-def fetch_profile(cfg):
-    ser = cfg["series"]["nagyi_mesei"]
-    user = ser.get("upload_post_user", "default")
+def fetch_profile(cfg, series_id="nagyi_mesei", user=None):
+    ser = cfg["series"][series_id]
+    user = user or ser.get("upload_post_user") or "default"
     out = {}
     for plat in PLATFORMS:
         params = {"platforms": plat}
@@ -153,7 +169,7 @@ def _avg_by(videos, keyf):
     return {k: {"n": len(x), "avg": round(sum(x) / len(x))} for k, x in g.items()}
 
 
-def insights(videos, profile):
+def insights(videos, profile, kind="nagyi"):
     """Szabályalapú, magyar nyelvű következtetések. Kevés adatnál óvatos."""
     tips, ready = [], [v for v in videos if v.get("age_h", 0) >= 24]
     if len(ready) < 3:
@@ -174,12 +190,20 @@ def insights(videos, profile):
         if worst["id"] != best["id"]:
             tips.append({"type": "bad", "text": f"Leggyengébb: „{worst['title']}” – {worst['total']['views']:,} megtekintés. "
                          f"Hook: „{worst['hook_text']}”. Ilyen nyitást/témát ritkábban.".replace(",", " ")})
-    groups = {
-        "Szereplő": _avg_by(base, lambda v: [CAST_HU.get(c, c) for c in v["cast"] if c != "nagyi"] or ["csak Nagyi"]),
-        "Időpont": _avg_by(base, lambda v: [v["slot"]]),
-        "Napszak a jelenetben": _avg_by(base, lambda v: [MOOD_HU.get(v["mood"], v["mood"])]),
-        "Nap": _avg_by(base, lambda v: [v["weekday"]]),
-    }
+    if kind == "ferzi":
+        groups = {
+            "Termék": _avg_by(base, lambda v: [v.get("product") or "?"]),
+            "Szereplők": _avg_by(base, lambda v: ["párbeszéd (főnök/anyós)" if len(v["cast"]) > 1 else "monológ"]),
+            "Időpont": _avg_by(base, lambda v: [v["slot"]]),
+            "Nap": _avg_by(base, lambda v: [v["weekday"]]),
+        }
+    else:
+        groups = {
+            "Szereplő": _avg_by(base, lambda v: [CAST_HU.get(c, c) for c in v["cast"] if c != "nagyi"] or ["csak Nagyi"]),
+            "Időpont": _avg_by(base, lambda v: [v["slot"]]),
+            "Napszak a jelenetben": _avg_by(base, lambda v: [MOOD_HU.get(v["mood"], v["mood"])]),
+            "Nap": _avg_by(base, lambda v: [v["weekday"]]),
+        }
     if len(base) >= 4:
         for name, g in groups.items():
             cand = [(k, x) for k, x in g.items() if x["n"] >= 2]
@@ -209,12 +233,18 @@ def insights(videos, profile):
 
 # --- fő folyamat ---------------------------------------------------------------
 
-def collect(cfg):
+def is_ferzi(v):
+    return str(v.get("series") or "").startswith("ferzi")
+
+
+def collect(cfg, kind="nagyi"):
+    """kind = "nagyi" (Nagyi meséi, a régi kimenetek) vagy "ferzi" (Ferzi-videók → stats/ferzi_*.json, a Ferzi dashboardnak)."""
     os.makedirs(STATS, exist_ok=True)
-    hist = json.load(open(HIST, encoding="utf-8")) if os.path.exists(HIST) else {}
+    HIST_, LATEST_ = (HIST, LATEST) if kind == "nagyi" else (os.path.join(STATS, "ferzi_history.json"), os.path.join(STATS, "ferzi_latest.json"))
+    hist = json.load(open(HIST_, encoding="utf-8")) if os.path.exists(HIST_) else {}
     today = dt.datetime.now(TZ).strftime("%Y-%m-%d")
     now = dt.datetime.now(TZ)
-    videos = _videos()
+    videos = [v for v in _videos() if is_ferzi(v) == (kind == "ferzi")]
     for v in videos:
         plats = {}
         for rid in v["request_ids"]:
@@ -230,9 +260,9 @@ def collect(cfg):
         except ValueError:
             v["age_h"] = 0
         hist.setdefault(today, {})[v["id"]] = {p: d["metrics"] for p, d in plats.items()}
-    profile = fetch_profile(cfg)
+    profile = fetch_profile(cfg) if kind == "nagyi" else fetch_profile(cfg, "ferzi_bemutato", "ferzi_hu")
     hist.setdefault("_profile", {})[today] = {p: {"followers": d.get("followers")} for p, d in profile.items()}
-    json.dump(hist, open(HIST, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(hist, open(HIST_, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     # napi sorozat: összes megtekintés platformonként, napra
     days = sorted(d for d in hist if not d.startswith("_"))
@@ -248,7 +278,7 @@ def collect(cfg):
         series.append(row)
     followers = [{"date": d, **{p: (x or {}).get("followers") for p, x in fs.items()}} for d, fs in sorted(hist.get("_profile", {}).items())]
 
-    tips, groups = insights(videos, profile)
+    tips, groups = insights(videos, profile, kind)
     totals = {k: sum(v["total"][k] for v in videos) for k in KEYS}
     by_plat = {p: {k: sum(v["platforms"].get(p, {}).get("metrics", {}).get(k, 0) for v in videos) for k in KEYS} for p in PLATFORMS}
     for p in PLATFORMS:
@@ -257,7 +287,7 @@ def collect(cfg):
     queue = []
     for p in sorted(glob.glob(os.path.join(ROOT, "output", "*", "status.json"))):
         st = json.load(open(p, encoding="utf-8"))
-        if st.get("state") in ("approved", "awaiting_approval"):
+        if st.get("state") in ("approved", "awaiting_approval") and str(st.get("series") or "").startswith("ferzi") == (kind == "ferzi"):
             queue.append({"id": st["id"], "state": st["state"], "approved_at": st.get("approved_at")})
     data = {
         "generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
@@ -272,7 +302,7 @@ def collect(cfg):
     for v in data["videos"]:
         for d in v["platforms"].values():
             d.pop("raw", None)
-    json.dump(data, open(LATEST, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    json.dump(data, open(LATEST_, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     return data
 
 
@@ -345,6 +375,11 @@ def main():
     from .main import load_cfg
     cfg = load_cfg()
     data = collect(cfg)
+    try:   # Ferzi-videók külön (stats/ferzi_latest.json – a Ferzi3D_models dashboardja olvassa)
+        fz = collect(cfg, "ferzi")
+        print(f"[stats] Ferzi: {fz['totals']['videos']} videó, {fz['totals']['views']} megtekintés")
+    except Exception as e:
+        print("[stats] Ferzi hiba:", e)
     # weboldal-statisztika: csak a titkosított dashboardba megy, a nyilvános stats/latest.json-ba nem
     from . import webstats
     monday = dt.datetime.now(dt.timezone(dt.timedelta(hours=1))).weekday() == 0

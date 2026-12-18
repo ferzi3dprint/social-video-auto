@@ -37,10 +37,21 @@ jobs:
           series["upload_post_user"] = "${{ inputs.profile }}"
           series["platforms"] = "${{ inputs.platforms }}".split(",")
           script = json.load(open("tmp_post/${{ inputs.name }}.json", encoding="utf-8"))
-          print(json.dumps(publish.post_video("tmp_post/${{ inputs.name }}.mp4", script, series, cfg), ensure_ascii=False, indent=1)[:3000])
+          res = publish.post_video("tmp_post/${{ inputs.name }}.mp4", script, series, cfg)
+          print(json.dumps(res, ensure_ascii=False, indent=1)[:3000])
+          # statisztikához: külön posztok nyilvántartása (stats/posts_extra.json) – request_id alapján méri a stats.py
+          import datetime as dt
+          path = "stats/posts_extra.json"
+          ex = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else []
+          ex.append({"id": "${{ inputs.name }}", "series": "${{ inputs.series }}", "profile": "${{ inputs.profile }}",
+                     "request_id": res.get("request_id"), "posted_at": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M"),
+                     "caption": script.get("caption", ""), "hook_text": script.get("hook_text", ""), "hashtags": script.get("hashtags", []),
+                     "product": script.get("product", "")})
+          os.makedirs("stats", exist_ok=True)
+          json.dump(ex, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
           PY
       - name: Átmeneti fájlok törlése
         if: success()
         run: |
           git config user.name "video-bot" && git config user.email "bot@users.noreply.github.com"
-          git rm -q tmp_post/${{ inputs.name }}.* && git commit -q -m "Posztolva: ${{ inputs.name }}" && git pull -q --rebase && git push -q || true
+          git rm -q tmp_post/${{ inputs.name }}.* && git add stats/posts_extra.json && git commit -q -m "Posztolva: ${{ inputs.name }}" && git pull -q --rebase && git push -q || true
