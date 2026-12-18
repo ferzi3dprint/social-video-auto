@@ -1,0 +1,15 @@
+# Csak új hang + felirat a meglévő ferzi-01-gyors-meeting képkockáira (nincs újrarenderelés)
+src_id: ferzi-01-gyors-meeting
+new_id: ferzi-01c-gyors-meeting
+series: ferzi_bemutato
+beats:
+  - {speaker: fonok, say: "[calm] Csongikám… csak egy gyors meeting."}
+  - {speaker: csongor, say: "[sarcastic] Gyors. [sighs] Persze."}
+  - {speaker: csongor, say: "[frustrated] Két óra tizenhét perc, PowerPointtal… [angry] ANIMÁLT ÁTMENETEKKEL, [shouting] A KURVA ÉLETBE!"}
+  - {speaker: fonok, say: "[calm] Van kérdés?"}
+  - {speaker: csongor, say: "[exasperated] Van. [shouting] MIKOR LESZ VÉGE AZ ÉLETEMNEK?!"}
+  - {speaker: csongor, say: "[whispers] Ezért nyomtattam ki ezt a szart 3D-nyomtatón. Stresszlevezető fidget. Pörgetem… és nem ölök meg senkit."}
+  - {speaker: csongor, say: "[sarcastic] Egy darabban jön ki a nyomtatóból, és körbe-körbe forog, mint ez a szaros meeting… [angry] csak EZ legalább megnyugtat!"}
+  - {speaker: csongor, say: "[calm] Ferzi 3D – neked is kinyomtatjuk. Link a bióban."}
+caption: "Csak egy gyors meeting… 🙃 Ezért nyomtattam magamnak egy stresszlevezető fidgetet 3D-nyomtatóval – egy darabban jön ki, nem kell szerelni. Nálatok mennyi a „gyors” meeting?"
+hashtags: ["#3dnyomtatás", "#fidget", "#irodaihumor", "#stresszlevezetés", "#ferzi3d"]
