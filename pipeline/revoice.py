@@ -44,17 +44,16 @@ def main(brief_path):
     sd = os.path.join(ROOT, "output", src)
     plan = json.load(open(f"{sd}/plan.json", encoding="utf-8"))
     fps, n = plan["fps"], plan["n_frames"]
-    total = n / fps
     old = plan["beats"]
     assert len(old) == len(rb["beats"]), "a beatek száma egyezzen a régivel"
     wd = os.path.join(ROOT, "output", new); os.makedirs(wd, exist_ok=True)
-    mix = np.zeros(int(total * SR) + SR, np.float32)
-    words = []
+    words, segs = [], []
     cast = series.get("cast", {})
+    nf = len([f for f in os.listdir(f"{sd}/frames") if f.endswith(".png")])
+    t = 0.0
     for i, (ob, nb) in enumerate(zip(old, rb["beats"])):
-        start = ob["start"]
-        end = old[i + 1]["start"] - 0.1 if i + 1 < len(old) else total - 0.3
-        win = max(0.4, end - start)
+        o0 = ob["start"] if i else 0.0
+        o1 = old[i + 1]["start"] if i + 1 < len(old) else nf / fps
         p = f"{wd}/beat_{i:02d}.wav"
         vid_ = (cast.get(nb["speaker"]) or {}).get("voice_id") or series["voice_id"]
         wds, _ = tts.synthesize(nb["say"], p, cfg, dict(series, voice_id=vid_))
@@ -63,23 +62,31 @@ def main(brief_path):
         s0, s1 = (max(0, idx[0] - int(0.03 * SR)), idx[-1] + 1) if len(idx) else (0, len(a))
         a = a[s0:s1]; off = s0 / SR
         dur = len(a) / SR
-        f = 1.0
-        if dur > win:
-            f = min(1.45, dur / win)
-            _write(p + ".cut.wav", a); _tempo(p + ".cut.wav", p + ".fast.wav", f)
-            a = _read(p + ".fast.wav")
-        a = a[: int(win * SR)]
-        st = int(start * SR)
-        mix[st:st + len(a)] += a
-        words += [(x, start + (ws - off) / f, start + (we - off) / f) for x, ws, we in wds if (ws - off) / f < win]
-        print(f"beat {i}: {dur:.2f}s → ablak {win:.2f}s (×{f:.2f})")
+        lead = (ob["start"] - o0) if i == 0 else 0.0          # az első beat előtti csend marad
+        tail = 0.7 if i + 1 == len(old) else 0.12
+        seg = max(o1 - o0, lead + dur + tail)                 # ha hosszabb a hang, a képet nyújtjuk (nem gyorsítjuk a hangot)
+        segs.append((o0, o1, t, seg, a, t + lead))
+        words += [(x, t + lead + ws - off, t + lead + we - off) for x, ws, we in wds]
+        print(f"beat {i}: hang {dur:.2f}s, régi kép {o1 - o0:.2f}s → új {seg:.2f}s")
+        t += seg
+    total = t
+    mix = np.zeros(int(total * SR) + SR, np.float32)
+    fdir = f"{wd}/frames"; os.makedirs(fdir, exist_ok=True)
+    k = 0
+    for o0, o1, t0, seg, a, at in segs:
+        st = int(at * SR); mix[st:st + len(a)] += a
+        f0, f1 = int(round(o0 * fps)), max(int(round(o0 * fps)) + 1, int(round(o1 * fps)))
+        nn = int(round((t0 + seg) * fps)) - int(round(t0 * fps))
+        for j in range(nn):
+            src_f = min(nf - 1, f0 + int(j * (f1 - f0) / nn))
+            os.symlink(os.path.abspath(f"{sd}/frames/f_{src_f:05d}.png"), f"{fdir}/f_{k:05d}.png"); k += 1
     _write(f"{wd}/voice.wav", mix[: int(total * SR)])
     w, h = cfg["video"]["width"], cfg["video"]["height"]
     chunks = timeline.caption_chunks(words)
     compose.write_ass(chunks, f"{wd}/captions.ass", w, h, title=plan["title"],
                       hook_text=plan.get("hook_text"), hook_end=min(3.0, old[0]["end"] + 0.6))
     music = os.path.join(ROOT, "assets/music", f"{plan['series']}.mp3")
-    mp4 = compose.compose(f"{sd}/frames", fps, f"{wd}/voice.wav", f"{wd}/captions.ass", f"{wd}/{new}.mp4", size=(w, h), music=music)
+    mp4 = compose.compose(fdir, fps, f"{wd}/voice.wav", f"{wd}/captions.ass", f"{wd}/{new}.mp4", size=(w, h), music=music)
     script = {"caption": rb["caption"], "hashtags": rb["hashtags"], "beats": rb["beats"], "title": plan["title"]}
     json.dump(script, open(f"{wd}/script.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     json.dump({"id": new, "series": rb["series"], "file": f"{new}.mp4", "state": "preview"}, open(f"{wd}/status.json", "w"), indent=2)
