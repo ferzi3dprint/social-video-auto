@@ -55,3 +55,24 @@ def caption_chunks(words, max_words=3):
         e2 = chunks[i + 1][1] if i + 1 < len(chunks) and chunks[i + 1][1] - e < 0.35 else e + 0.15
         fixed.append((t, s, e2))
     return fixed
+
+
+DISPLAY = {"háromdé": "3D-", "Háromdé": "3D-", "háromdés": "3D-s"}
+
+
+def display_words(words, extra=None):
+    """A hangszövegben kiejtés szerint írt szavak (pl. „háromdé nyomtatón”) a feliratban helyesen jelenjenek meg
+    („3D-nyomtatón”). A kötőjelre végződő csere a következő szóval összevonódik."""
+    m = dict(DISPLAY, **(extra or {}))
+    out, i = [], 0
+    while i < len(words):
+        w, a, b = words[i]
+        core = w.strip(".,!?…")
+        if core in m:
+            rep = m[core] + w[len(core):] if w.startswith(core) else m[core]
+            if rep.endswith("-") and i + 1 < len(words):
+                n, _, b2 = words[i + 1]
+                out.append((rep + n, a, b2)); i += 2; continue
+            out.append((rep, a, b)); i += 1; continue
+        out.append((w, a, b)); i += 1
+    return out

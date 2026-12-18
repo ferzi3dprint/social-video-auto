@@ -206,7 +206,7 @@ def finish(vid, cfg):
     telegram.use_channel(series.get("telegram"))
     print("[4/5] Vágás + feliratok")
     w, h = cfg["video"]["width"], cfg["video"]["height"]
-    chunks = timeline.caption_chunks([tuple(x) for x in plan["words"]])
+    chunks = timeline.caption_chunks(timeline.display_words([tuple(x) for x in plan["words"]]))
     compose.write_ass(chunks, f"{wd}/captions.ass", w, h, title=plan["title"],
                       hook_text=plan.get("hook_text"), hook_end=min(3.0, plan["beats"][0]["end"] + 0.6))
     music = os.path.join(ROOT, "assets/music", f"{plan['series']}.mp3")

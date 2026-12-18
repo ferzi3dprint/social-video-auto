@@ -108,7 +108,7 @@ def main(brief_path):
             os.symlink(os.path.abspath(f"{sd}/frames/f_{src_f:05d}.png"), f"{fdir}/f_{k:05d}.png"); k += 1
     _write(f"{wd}/voice.wav", mix[: int(total * SR)])
     w, h = cfg["video"]["width"], cfg["video"]["height"]
-    chunks = timeline.caption_chunks(words)
+    chunks = timeline.caption_chunks(timeline.display_words(words))
     compose.write_ass(chunks, f"{wd}/captions.ass", w, h, title=plan["title"],
                       hook_text=rb.get("hook_text", plan.get("hook_text")), hook_end=min(3.0, old[0]["end"] + 0.6))
     music = os.path.join(ROOT, "assets/music", f"{plan['series']}.mp3")
