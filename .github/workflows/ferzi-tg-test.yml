@@ -1,0 +1,21 @@
+# Ferzi Telegram-bekötés ellenőrzése: a FERZI_TELEGRAM_* secretekkel küld egy próbaüzenetet a Ferzi chatbe
+name: ferzi-tg-test
+on: workflow_dispatch
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          python3 - <<'PY'
+          import json, os, urllib.request, urllib.parse
+          t, c = os.environ.get("T", ""), os.environ.get("C", "")
+          print("token:", "van" if t else "NINCS", "| chat:", "van" if c else "NINCS")
+          me = json.load(urllib.request.urlopen(f"https://api.telegram.org/bot{t}/getMe", timeout=30))
+          print("bot:", me.get("result", {}).get("username"))
+          data = urllib.parse.urlencode({"chat_id": c, "text": "✅ Ferzi Telegram bekötve – innen jönnek a Ferzi-videók előnézetei."}).encode()
+          r = json.load(urllib.request.urlopen(f"https://api.telegram.org/bot{t}/sendMessage", data=data, timeout=30))
+          print("küldés:", r.get("ok"))
+          PY
+        env:
+          T: ${{ secrets.FERZI_TELEGRAM_BOT_TOKEN }}
+          C: ${{ secrets.FERZI_TELEGRAM_CHAT_ID }}
