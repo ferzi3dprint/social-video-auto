@@ -22,6 +22,9 @@ tone: >-
   Fanyar, egyre jobban felhúzott „kiakadós” monológ (közel hajol a kamerához, nyugodtan kezd,
   fokozatosan bedurvul, de NEM ordibál végig), a végén száraz, váratlan csattanó. A cél: szakadjanak a röhögéstől.
 style_rules: |
+  - HOOK (első 1–2 mp): hideg indítás – a csúcspont (a legnagyobb kiakadás, pl. „A KURVA ÉLETBE!”) kerül az elejére
+    erős képernyőszöveggel (POV-helyzet, pl. „POV: »csak 5 perc« volt”), utána indul a történet. Soha ne nyugodt
+    felvezetéssel kezdjünk. A forgó modell első 3 mp-ben is felvillanhat.
   - Hossz: 20–30 mp, legfeljebb 8 rövid beat; az első másodpercben már legyen poén/feszültség.
   - Szerkezet: 1) nyugodt, gyanúsan kedves kezdés („Nyugodt vagyok. Teljesen nyugodt.”) →
     2) a mindennapi bosszúság fokozódó részletezése → 3) a modell bemutatása mint a „megoldás”, 1–2 valódi
