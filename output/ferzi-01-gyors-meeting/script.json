@@ -1,0 +1,62 @@
+{
+  "hook_text": "Csak egy gyors meeting…",
+  "beats": [
+    {
+      "speaker": "fonok",
+      "say": "Csongikám, csak egy gyors meeting.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "csongor",
+      "say": "Gyors. Persze.",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "csongor",
+      "say": "Két óra tizenhét perc, PowerPointtal… ANIMÁLT ÁTMENETEKKEL, a kurva életbe!",
+      "shot": "low",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "fonok",
+      "say": "Van kérdés?",
+      "shot": "wide",
+      "action": "nod"
+    },
+    {
+      "speaker": "csongor",
+      "say": "Van. Mikor lesz vége az életemnek?!",
+      "shot": "close",
+      "action": "shrug"
+    },
+    {
+      "speaker": "csongor",
+      "say": "Közben itt pörgetem ezt: bolygómű, egy darabban nyomtatva, nem kell szerelni.",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "csongor",
+      "say": "Ugyanúgy körbe-körbe megy, mint ez a szaros meeting… csak ez legalább ér valamit.",
+      "shot": "prop",
+      "action": "talk"
+    },
+    {
+      "speaker": "csongor",
+      "say": "Ferzi 3D. Link a bióban.",
+      "shot": "wide",
+      "action": "wave"
+    }
+  ],
+  "caption": "Csak egy gyors meeting… 🙃 Közben legalább a bolygóműves fidget pörög – egy darabban nyomtatható, nem kell szerelni. Nálatok mennyi a „gyors” meeting?",
+  "hashtags": [
+    "#3dnyomtatás",
+    "#fidget",
+    "#irodaihumor",
+    "#mérnök",
+    "#ferzi3d"
+  ],
+  "voiceover": "Csongikám, csak egy gyors meeting. Gyors. Persze. Két óra tizenhét perc, PowerPointtal… ANIMÁLT ÁTMENETEKKEL, a kurva életbe! Van kérdés? Van. Mikor lesz vége az életemnek?! Közben itt pörgetem ezt: bolygómű, egy darabban nyomtatva, nem kell szerelni. Ugyanúgy körbe-körbe megy, mint ez a szaros meeting… csak ez legalább ér valamit. Ferzi 3D. Link a bióban."
+}
