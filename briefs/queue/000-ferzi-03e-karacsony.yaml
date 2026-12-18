@@ -1,7 +1,7 @@
-id: ferzi-03d-utolso-esely
+id: ferzi-03e-utolso-esely
 series: ferzi_bemutato
 brief: 'Karácsonyi last-minute: a néző barátságos fricskázása (egész decemberben leszarta az ajándékvásárlást), a futár nem hozza ki – mini-Csongor megmenti a fogaskerekes forgó fenyő-rendezővel (ma este
-  kinyomtatod, holnapra kész). ≈25 mp.'
+  kinyomtatod, holnapra kész). Max. 30 mp a zárással együtt, pörgős, 70% ordibálás.'
 scene:
   set: iroda
   product: fenyo
@@ -15,23 +15,23 @@ script:
     shot: close
     action: lean_in
   - speaker: csongor
-    say: '[sarcastic] Pár nap, és egy rohadt ajándékod sincs. [laughs] Most meg pánik.'
+    say: '[angry] Pár nap, és egy rohadt ajándékod sincs, bazd meg!'
     shot: low
     action: shrug
   - speaker: fonok
-    say: '[calm] A futárcég írt. Karácsonyig már nem szállítanak.'
+    say: '[calm] A futár írt. Karácsonyig már nem hoz semmit.'
     shot: close
     action: talk
   - speaker: csongor
-    say: '[shouting] Hát persze, hogy nem, a kurva életbe!'
+    say: '[shouting] A kurva életbe! Hát persze, hogy nem hoz!'
     shot: close
     action: shrug
   - speaker: csongor
-    say: '[whispers] Nyugi. Megmentelek. Ezt a fenyőt ma este kinyomtatod háromdé nyomtatón.'
+    say: '[frustrated] Nyugi, bazd meg! Letöltöd, ma este kinyomtatod háromdé nyomtatón, és kész az ajándék!'
     shot: close
     action: point
   - speaker: csongor
-    say: '[excited] Tekered a csillagot, és a fogaskerekek kinyitják. Toll, kulcs, szaloncukor, minden a helyén.'
+    say: '[excited] Tekered a csillagot, nyílik a fenyő! Toll, kulcs, szaloncukor, minden a helyén!'
     shot: product
     action: show_product
   - speaker: fonok
@@ -39,7 +39,7 @@ script:
     shot: close
     action: think
   - speaker: csongor
-    say: '[calm] Ez az utolsó esélyed. Ha akarod, nyomtasd ki te is. A link a kommentben!'
+    say: '[shouting] Ez az utolsó esélyed, bazd meg! Nyomtasd ki te is, a link a kommentben!'
     shot: wide
     action: wave
   caption: 'Pár nap karácsonyig, és még semmid sincs? 🎄 Nyugi, megmentelek: ezt a fogaskerekes fenyő-rendezőt ma este kinyomtatod, holnapra kész az ajándék. Tekerd a csillagot, és a fa szétnyílik – toll,

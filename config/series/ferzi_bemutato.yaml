@@ -29,6 +29,11 @@ style_rules: |
   - Szerkezet: 1) nyugodt, gyanúsan kedves kezdés („Nyugodt vagyok. Teljesen nyugodt.”) →
     2) a mindennapi bosszúság fokozódó részletezése → 3) a modell bemutatása mint a „megoldás”, 1–2 valódi
     műszaki adattal (pl. egy darabban nyomtatható, 30°-os ferde fogazás) → 4) száraz, váratlan csattanó.
+  - TEMPÓ ÉS HANGNEM (Csongor, 2026-12-18): a TELJES videó max. 30 mp a záró kérdéssel együtt, ezért a forgatókönyv
+    összesen kb. 60–75 szó. Pörgős, pattogós, rövid mondatok, nincs vontatott beszéd. Mucsi-stílus: kb. 30% nyugodt,
+    sziszegős rész, 70% ordibálás, üvöltözés, káromkodás ([shouting], [angry], [frustrated]). Több intenzív káromkodás
+    végig (pl. „a kurva életbe”, „bazd meg”, „szar az egész”), nem csak a nyitásban. Mindig legyen vita a másik
+    szereplővel (főnök, anyós stb.), aki idegesítően nyugodt. A megoldás gyorsan: letöltöd, kinyomtatod, kész.
   - NYITÁS (Csongor szabálya, 2026-12-18): a videó ELSŐ mondata MINDIG egy trágár, cinkos kérdés, ami a nézőt
     barátságosan megfricskázza, és ez a képernyős hook-felirat is, pl. „Ugye te is basztál bevásárolni karácsonyra?”.
     Lehet ugyanaz, mint a záró kommentkérdés. Ezen a két ugrató kérdésen kívül a szidás célpontja nem a néző.
@@ -54,6 +59,8 @@ cta: 'Ha akarod, nyomtasd ki te is. A link a kommentben!'
 link_line: ""        # a leírásban nincs link – a letöltési link az automatikus első kommentben (Csongor kérése)
 schedule: []
 telegram: ferzi       # előnézet a Ferzi Telegram-botra (nem a Nagyi meséire)
-max_seconds: 32      # cél: 20–30 mp (TikTok/Reels: rövidebb = többen nézik végig)
+max_seconds: 27      # beszéd max. ~27 mp + kb. 3 mp kommentkérdés = a teljes videó MAX. 30 mp (Csongor, 2026-12-18)
+voice_tempo: 1.15    # pörgős, pattogós beszéd (hangmagasság-változás nélkül gyorsítva)
+beat_gap: 0.08       # szinte nincs szünet a mondatok között – egymás szavába vágnak
 preview_only: true   # amíg Csongor nem hagyja jóvá a formátumot és nincs Ferzi Upload-Post profil
 no_cta: false        # Csongor kérése (2026-12-18): minden Ferzi-videó végén kommentre hívó kérdés (a poszt szövegének utolsó kérdéséből, mini-Csongor hangján)

@@ -72,11 +72,12 @@ def add_cta(cfg, vid, item, src=None, dst=None, voice_wav=None):
         last_spk = ((script0.get("beats") or [{}])[-1]).get("speaker") or item.get("speaker", "nagyi")
         voice_id = ((series.get("cast") or {}).get(last_spk) or {}).get("voice_id") or series.get("voice_id")
         tts.synthesize(item["say"], raw, cfg, dict(series, voice_id=voice_id))
+    tempo = float(series.get("voice_tempo", 1.0))
     clean = os.path.join(wd, "cta_voice.wav")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", raw, "-af",
                     "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
                     "silenceremove=start_periods=1:start_threshold=-60dB,areverse,afade=t=in:d=0.01,"
-                    f"adelay={int(LEAD * 1000)}:all=1,apad=pad_dur={AFTER},aresample=48000,aformat=channel_layouts=stereo",
+                    + (f"atempo={tempo}," if abs(tempo - 1) > 0.01 else "") + f"adelay={int(LEAD * 1000)}:all=1,apad=pad_dur={AFTER},aresample=48000,aformat=channel_layouts=stereo",
                     clean], check=True)
     tail = max(2.0, _dur(clean))
     # 2) utolsó képkocka -> lassú ráközelítés + sötétítés + szöveg

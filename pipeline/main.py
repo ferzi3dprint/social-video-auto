@@ -78,7 +78,7 @@ def prepare(brief_path, cfg):
     multi = any(bt.get("speaker") and bt["speaker"] != lead for bt in script["beats"])
     try:
         if multi:
-            voice, words, beats, mouths, total = dialogue_audio(script, series, cfg, wd, fps)
+            voice, words, beats, mouths, total = dialogue_audio(script, series, cfg, wd, fps, gap=float(series.get("beat_gap", 0.22)))
         else:
             raw = f"{wd}/voice_raw.wav"
             words, dur = tts.synthesize(script["voiceover"], raw, cfg, series)
@@ -135,6 +135,13 @@ def dialogue_audio(script, series, cfg, wd, fps, gap=0.22):
             raise tts.VoiceError(f"Nincs hang beállítva ehhez a szereplőhöz: {who}")
         w_path = f"{wd}/beat_{i:02d}.wav"
         wds, _ = tts.synthesize(bt["say"], w_path, cfg, dict(series, voice_id=vid_))
+        tempo = float(series.get("voice_tempo", 1.0))
+        if abs(tempo - 1.0) > 0.01:   # pörgősebb tempó hangmagasság-változás nélkül
+            fast = w_path.replace(".wav", "_fast.wav")
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", w_path, "-af", f"atempo={tempo}",
+                            "-ar", str(sr), "-ac", "1", "-c:a", "pcm_s16le", fast], check=True)
+            os.replace(fast, w_path)
+            wds = [(x, ws / tempo, we / tempo) for x, ws, we in wds]
         with wave.open(w_path) as w:
             a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32)
         env = np.abs(a) > 600
