@@ -1,0 +1,62 @@
+{
+  "hook_text": "December 18. És még semmid sincs?",
+  "beats": [
+    {
+      "speaker": "csongor",
+      "say": "[shouting] December tizennyolc, és még EGY ROHADT AJÁNDÉKOD SINCS?!",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[sarcastic] Egész decemberben leszartad, mi? [laughs] Most meg pánik.",
+      "shot": "low",
+      "action": "shrug"
+    },
+    {
+      "speaker": "fonok",
+      "say": "[calm] A futárcég írt. Karácsonyig már nem szállítanak.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[shouting] Hát persze, hogy nem, a kurva életbe!",
+      "shot": "close",
+      "action": "shrug"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[whispers] Nyugi. Megmentelek. Ezt a fenyőt ma este kinyomtatod háromdé nyomtatón.",
+      "shot": "product",
+      "action": "point"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[excited] Tekered a csillagot, és a fogaskerekek kinyitják. Toll, kulcs, szaloncukor, minden a helyén.",
+      "shot": "wide",
+      "action": "show_product"
+    },
+    {
+      "speaker": "fonok",
+      "say": "[calm] Ez is a stratégia része?",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[calm] Ez az utolsó esélyed. Ha akarod, nyomtasd ki te is. A link a kommentben!",
+      "shot": "wide",
+      "action": "wave"
+    }
+  ],
+  "caption": "December 18. és még semmid sincs? 🎄 Nyugi, megmentelek: ezt a fogaskerekes fenyő-rendezőt ma este kinyomtatod, holnapra kész az ajándék. Tekerd a csillagot, és a fa szétnyílik – toll, kulcs, szaloncukor, minden a helyén. A letöltési link az első kommentben 👇 Te mikor kezded a karácsonyi vásárlást? 😅",
+  "hashtags": [
+    "#3dnyomtatás",
+    "#karácsony",
+    "#ajándékötlet",
+    "#karácsonyfa",
+    "#ferzi3d"
+  ],
+  "voiceover": "[shouting] December tizennyolc, és még EGY ROHADT AJÁNDÉKOD SINCS?! [sarcastic] Egész decemberben leszartad, mi? [laughs] Most meg pánik. [calm] A futárcég írt. Karácsonyig már nem szállítanak. [shouting] Hát persze, hogy nem, a kurva életbe! [whispers] Nyugi. Megmentelek. Ezt a fenyőt ma este kinyomtatod háromdé nyomtatón. [excited] Tekered a csillagot, és a fogaskerekek kinyitják. Toll, kulcs, szaloncukor, minden a helyén. [calm] Ez is a stratégia része? [calm] Ez az utolsó esélyed. Ha akarod, nyomtasd ki te is. A link a kommentben!"
+}
