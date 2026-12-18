@@ -1,4 +1,4 @@
-id: ferzi-03e-utolso-esely
+id: ferzi-03f-utolso-esely
 series: ferzi_bemutato
 brief: 'Karácsonyi last-minute: a néző barátságos fricskázása (egész decemberben leszarta az ajándékvásárlást), a futár nem hozza ki – mini-Csongor megmenti a fogaskerekes forgó fenyő-rendezővel (ma este
   kinyomtatod, holnapra kész). Max. 30 mp a zárással együtt, pörgős, 70% ordibálás.'
@@ -23,11 +23,11 @@ script:
     shot: close
     action: talk
   - speaker: csongor
-    say: '[shouting] A kurva életbe! Hát persze, hogy nem hoz!'
+    say: '[shouting] A kurva életbe, bazd meg!'
     shot: close
     action: shrug
   - speaker: csongor
-    say: '[frustrated] Nyugi, bazd meg! Letöltöd, ma este kinyomtatod háromdé nyomtatón, és kész az ajándék!'
+    say: '[frustrated] Nyugi! Letöltöd, ma este kinyomtatod háromdé nyomtatón, kész az ajándék!'
     shot: close
     action: point
   - speaker: csongor
@@ -39,7 +39,7 @@ script:
     shot: close
     action: think
   - speaker: csongor
-    say: '[shouting] Ez az utolsó esélyed, bazd meg! Nyomtasd ki te is, a link a kommentben!'
+    say: '[shouting] Utolsó esélyed, bazd meg! Nyomtasd ki te is, a link a kommentben!'
     shot: wide
     action: wave
   caption: 'Pár nap karácsonyig, és még semmid sincs? 🎄 Nyugi, megmentelek: ezt a fogaskerekes fenyő-rendezőt ma este kinyomtatod, holnapra kész az ajándék. Tekerd a csillagot, és a fa szétnyílik – toll,
