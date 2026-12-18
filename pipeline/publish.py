@@ -41,6 +41,10 @@ def post_video(mp4, script, series, cfg):
             payload["pinterest_link"] = series["site_url"].rstrip("/") + "/?utm_source=pinterest&utm_medium=pin&utm_campaign=" + str(script.get("id") or "video")
         if cfg["publish"].get("ai_label"):
             payload["pinterest_ai_disclosures"] = "AI_MODIFIED"
+    # automatikus első komment (pl. letöltési link) – Upload-Post: Instagram, Facebook, YouTube, TikTok (újrakötött fiókkal)
+    fc = script.get("first_comment") or series.get("first_comment")
+    if fc:
+        payload["first_comment"] = fc
     if series.get("facebook_page_id"):
         payload["facebook_page_id"] = series["facebook_page_id"]   # a Nagyi Meséi HU oldalra, ne a személyes profilra
     if cfg["publish"].get("ai_label"):
