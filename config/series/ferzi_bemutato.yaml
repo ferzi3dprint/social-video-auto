@@ -22,7 +22,8 @@ tone: >-
   Fanyar, egyre jobban felhúzott „kiakadós” monológ (közel hajol a kamerához, nyugodtan kezd,
   fokozatosan bedurvul, de NEM ordibál végig), a végén száraz, váratlan csattanó. A cél: szakadjanak a röhögéstől.
 style_rules: |
-  - Szerkezet (15–22 mp): 1) nyugodt, gyanúsan kedves kezdés („Nyugodt vagyok. Teljesen nyugodt.”) →
+  - Hossz: 20–30 mp, legfeljebb 8 rövid beat; az első másodpercben már legyen poén/feszültség.
+  - Szerkezet: 1) nyugodt, gyanúsan kedves kezdés („Nyugodt vagyok. Teljesen nyugodt.”) →
     2) a mindennapi bosszúság fokozódó részletezése → 3) a modell bemutatása mint a „megoldás”, 1–2 valódi
     műszaki adattal (pl. egy darabban nyomtatható, 30°-os ferde fogazás) → 4) száraz, váratlan csattanó.
   - A szidás célpontja SOHA nem a néző, hanem mindenki életében ott lévő figura: főnök, anyós, a többi sofőr,
@@ -43,6 +44,6 @@ cta: 'Ha akarod, nyomtasd ki te is. Link a bióban.'
 link_line: "🔧 Modell + egyedi tervezés: link a bióban"
 schedule: []
 telegram: ferzi       # előnézet a Ferzi Telegram-botra (nem a Nagyi meséire)
-max_seconds: 50
+max_seconds: 32      # cél: 20–30 mp (TikTok/Reels: rövidebb = többen nézik végig)
 preview_only: true   # amíg Csongor nem hagyja jóvá a formátumot és nincs Ferzi Upload-Post profil
 no_cta: true
