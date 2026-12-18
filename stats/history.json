@@ -191,7 +191,7 @@
     "followers": 17
    },
    "youtube": {
-    "followers": 24
+    "followers": 25
    }
   }
  },
@@ -1602,8 +1602,8 @@
     "saves": 0
    },
    "instagram": {
-    "views": 1598,
-    "reach": 1189,
+    "views": 1599,
+    "reach": 1190,
     "likes": 48,
     "comments": 0,
     "shares": 1,
@@ -1636,7 +1636,7 @@
     "saves": 0
    },
    "instagram": {
-    "views": 1397,
+    "views": 1398,
     "reach": 1131,
     "likes": 51,
     "comments": 0,
@@ -1670,8 +1670,8 @@
     "saves": 0
    },
    "instagram": {
-    "views": 1228,
-    "reach": 1067,
+    "views": 1229,
+    "reach": 1068,
     "likes": 55,
     "comments": 2,
     "shares": 1,
@@ -1722,7 +1722,7 @@
   },
   "nm-h1-05-horgasz": {
    "youtube": {
-    "views": 1210,
+    "views": 1211,
     "reach": 0,
     "likes": 14,
     "comments": 4,
@@ -1756,7 +1756,7 @@
   },
   "nm-h1-06-csaladfa": {
    "youtube": {
-    "views": 1875,
+    "views": 1926,
     "reach": 0,
     "likes": 16,
     "comments": 0,
@@ -1824,9 +1824,9 @@
   },
   "nm-h1-08-altatodal": {
    "youtube": {
-    "views": 1783,
+    "views": 2052,
     "reach": 0,
-    "likes": 25,
+    "likes": 24,
     "comments": 4,
     "shares": 0,
     "saves": 0
@@ -1858,9 +1858,9 @@
   },
   "nm-h1-09-papa80": {
    "youtube": {
-    "views": 1195,
+    "views": 1295,
     "reach": 0,
-    "likes": 17,
+    "likes": 16,
     "comments": 2,
     "shares": 0,
     "saves": 0
@@ -1874,15 +1874,15 @@
     "saves": 0
    },
    "instagram": {
-    "views": 168,
-    "reach": 130,
-    "likes": 7,
+    "views": 182,
+    "reach": 143,
+    "likes": 8,
     "comments": 0,
     "shares": 0,
     "saves": 0
    },
    "tiktok": {
-    "views": 255,
+    "views": 257,
     "reach": 0,
     "likes": 26,
     "comments": 0,
@@ -1892,15 +1892,15 @@
   },
   "nm-h1-10-szinkron": {
    "youtube": {
-    "views": 330,
+    "views": 632,
     "reach": 0,
-    "likes": 4,
+    "likes": 10,
     "comments": 0,
     "shares": 0,
     "saves": 0
    },
    "facebook": {
-    "views": 52,
+    "views": 76,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -1908,15 +1908,15 @@
     "saves": 0
    },
    "instagram": {
-    "views": 144,
-    "reach": 121,
+    "views": 148,
+    "reach": 124,
     "likes": 2,
     "comments": 0,
     "shares": 0,
     "saves": 0
    },
    "tiktok": {
-    "views": 189,
+    "views": 191,
     "reach": 0,
     "likes": 15,
     "comments": 0,
@@ -1956,6 +1956,40 @@
     "comments": 0,
     "shares": 1,
     "saves": 2
+   }
+  },
+  "nm-h1-11-elso-randi": {
+   "youtube": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "facebook": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
    }
   }
  }

@@ -2,7 +2,7 @@
  "2026-12-18": {
   "ferzi-02-hu": {
    "facebook": {
-    "views": 17,
+    "views": 24,
     "reach": 0,
     "likes": 0,
     "comments": 1,
@@ -10,20 +10,30 @@
     "saves": 0
    },
    "instagram": {
-    "views": 213,
-    "reach": 157,
+    "views": 236,
+    "reach": 182,
     "likes": 1,
     "comments": 1,
     "shares": 0,
     "saves": 1
    },
    "tiktok": {
-    "views": 788,
+    "views": 826,
     "reach": 0,
-    "likes": 52,
+    "likes": 53,
     "comments": 1,
     "shares": 5,
     "saves": 7
+   }
+  },
+  "ferzi-02-hu-yt": {
+   "youtube": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
    }
   }
  },
