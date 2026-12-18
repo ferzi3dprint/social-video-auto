@@ -453,20 +453,36 @@ SLOTS = {"nagyi": ((-0.05, 0.0, 0.0), -18), "right": ((0.33, -0.07, 0.0), -38),
 
 # ----------------------------------------------------------------- díszlet: iroda (Ferzi bemutató)
 
-def _slide_png(path):
+SLIDES = [
+    ("Q3 SZINERGIA-STRATÉGIA 2.0", ["• Proaktív paradigmaváltás", "• Szinergiák szinergiája", "• Még több meeting a meetingekről"], "bars", "dia 3 / 87"),
+    ("GONDOLKODJUNK A DOBOZON KÍVÜL", ["• …de a dobozon belül maradva", "• Minden e-mailre: „Reply All”", "• Péntek 16:55 – rövid egyeztetés"], "pie", "dia 14 / 87"),
+    ("✨ ANIMÁLT ÁTMENET ✨", ["• Most jön a csillogós rész", "• Hangeffekt: whoosh", "• Még 46 dia ugyanilyen"], "arrow", "dia 41 / 87"),
+    ("KÉRDÉSEK?", ["• Ha nincs, jövő héten folytatjuk", "• 8:00-kor. Hétfőn.", "• Kötelező."], "bars", "dia 87 / 87"),
+]
+
+
+def _slide_png(path, k=0):
     from PIL import Image, ImageDraw, ImageFont
     W, H = 1280, 720
+    title, lines, chart, foot = SLIDES[k % len(SLIDES)]
     im = Image.new("RGB", (W, H), (245, 247, 250)); d = ImageDraw.Draw(im)
     f = lambda s: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", s)
-    d.rectangle((0, 0, W, 110), fill=(32, 70, 150))
-    d.text((40, 28), "Q3 SZINERGIA-STRATÉGIA 2.0", font=f(54), fill="white")
-    d.text((40, 150), "• Proaktív paradigmaváltás", font=f(40), fill=(40, 40, 50))
-    d.text((40, 215), "• Szinergiák szinergiája", font=f(40), fill=(40, 40, 50))
-    d.text((40, 280), "• Még több meeting a meetingekről", font=f(40), fill=(40, 40, 50))
-    for i, h in enumerate((120, 180, 90, 260, 140)):
-        x = 760 + i * 95
-        d.rectangle((x, 620 - h, x + 60, 620), fill=[(232, 92, 60), (60, 140, 220), (250, 190, 40), (90, 180, 90), (170, 90, 200)][i])
-    d.text((40, 640), "dia 3 / 87", font=f(30), fill=(120, 120, 130))
+    d.rectangle((0, 0, W, 110), fill=[(32, 70, 150), (150, 40, 60), (110, 50, 170), (30, 120, 90)][k % 4])
+    d.text((40, 28), title, font=f(52), fill="white")
+    for i, ln in enumerate(lines):
+        d.text((40, 150 + i * 65), ln, font=f(38), fill=(40, 40, 50))
+    cols = [(232, 92, 60), (60, 140, 220), (250, 190, 40), (90, 180, 90), (170, 90, 200)]
+    if chart == "bars":
+        for i, h in enumerate((120, 180, 90, 260, 140)):
+            x = 760 + i * 95
+            d.rectangle((x, 620 - h, x + 60, 620), fill=cols[i])
+    elif chart == "pie":
+        a = 0
+        for i, v in enumerate((40, 25, 20, 15)):
+            d.pieslice((860, 360, 1140, 640), a, a + v * 3.6, fill=cols[i]); a += v * 3.6
+    else:
+        d.polygon([(760, 560), (1080, 560), (1080, 500), (1200, 600), (1080, 700), (1080, 640), (760, 640)], fill=cols[2])
+    d.text((40, 640), foot, font=f(30), fill=(120, 120, 130))
     im.save(path)
 
 
@@ -513,6 +529,9 @@ class Product:
         self.home = {o.name: o.location.copy() for _, o in objs}
 
     def animate(self, ok, t):
+        sl = getattr(self, "slides", None)
+        if sl:
+            sl[0].image = sl[1][int(t // 4.5) % len(sl[1])]
         w = 0.6 + 5.0 * (0 if self.spin_from is None else smoothstep(min(1.0, max(0.0, (t - self.spin_from) / 0.6))))
         a = w * t
         wc = a * 11 / 40                       # bolygótartó (álló gyűrű): Zs/(Zs+Zr)
@@ -539,7 +558,10 @@ def build_office(scfg=None, spin_from=None):
     bpy.context.object.data.materials.append(mat("carpet", hexc("#5C6470"), 0.95))
     box("wall", (0, 0.62, 1), (8, 0.1, 3), mat("owall", hexc("#C9CED6"), 0.9), 0)
     # vetítővászon a diával
-    png = "/tmp/ferzi_slide.png"; _slide_png(png)
+    pngs = []
+    for k in range(len(SLIDES)):
+        pngs.append(f"/tmp/ferzi_slide_{k}.png"); _slide_png(pngs[-1], k)
+    png = pngs[0]
     box("screenframe", (0.12, 0.565, 0.3), (0.5, 0.01, 0.3), mat("sfr", hexc("#2B2E34"), 0.4), 0.004)
     bpy.ops.mesh.primitive_plane_add(size=1, location=(0.12, 0.558, 0.3), rotation=(math.pi / 2, 0, 0))
     sl = bpy.context.object; sl.scale = (0.48, 0.27, 1); sl.data.materials.append(_img_mat("slide", png, emit=0.9))
@@ -575,4 +597,8 @@ def build_office(scfg=None, spin_from=None):
     area("fill", (0.6, -0.5, 0.2), (0.1, 0, 0.1), 4, (1, 0.95, 0.9), 0.6)
     area("prodkey", (0.12, -0.12, 0.25), (0.12, -0.01, 0.075), 3, (1, 1, 1), 0.12)
     folder = os.path.join(ASSETS, "products", (scfg or {}).get("product", "fidget"))
-    return Product(folder, (0.12, -0.005, 0.0725), size=0.07, spin_from=spin_from)
+    prod = Product(folder, (0.12, -0.005, 0.0725), size=0.07, spin_from=spin_from)
+    # a vetítőn váltakozó diák (kb. 4,5 mp-enként) – legyen mozgás a háttérben is
+    node = next((nd for nd in sl.data.materials[0].node_tree.nodes if nd.type == "TEX_IMAGE"), None)
+    prod.slides = (node, [bpy.data.images.load(p_) for p_ in pngs]) if node else None
+    return prod

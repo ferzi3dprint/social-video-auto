@@ -35,9 +35,14 @@ style_rules: |
   - Párbeszéd is lehet (főnök, anyós, ügyfél, sofőr mint második figura): ilyenkor mini-Csongor az idegbeteg,
     egyre jobban felhúzott fél, a másik szereplő idegesítően nyugodt / értetlen – ebből jön a robbanás.
   - Valódi személy nevét, hangját, mondásait NEM használjuk; csak a stílus (fokozódó, fanyar kiakadás) a minta.
-  - Mindig legyen benne a modell neve és egy hasznos mondat arról, mire jó; a végén: „Ferzi 3D – link a bióban.”
-cta: 'Ferzi 3D – link a bióban.'
+  - Kiejtés: a hangszövegben NE legyen gondolatjel (–) és perjel (/), és ne írjuk le a „Ferzi 3D” nevet (rosszul ejti).
+  - Folyamatos mozgás: a termék legfeljebb 2–3 mp-ig áll egyedül a képen; közte reakcióképek, gesztusok,
+    a két szereplő reagáljon egymásra, a vetítőn váltakozzanak a diák.
+  - Mindig legyen benne a modell neve és egy hasznos mondat arról, mire jó; a végén: „Ha akarod, nyomtasd ki te is. Link a bióban.” (a modellt bárki megveheti és kinyomtathatja)
+cta: 'Ha akarod, nyomtasd ki te is. Link a bióban.'
 link_line: "🔧 Modell + egyedi tervezés: link a bióban"
 schedule: []
+telegram: ferzi       # előnézet a Ferzi Telegram-botra (nem a Nagyi meséire)
+max_seconds: 50
 preview_only: true   # amíg Csongor nem hagyja jóvá a formátumot és nincs Ferzi Upload-Post profil
 no_cta: true

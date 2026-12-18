@@ -41,6 +41,7 @@ def main(brief_path):
     rb = yaml.safe_load(open(brief_path, encoding="utf-8"))
     src, new = rb["src_id"], rb["new_id"]
     series = cfg["series"][rb["series"]]
+    telegram.use_channel(series.get("telegram"))
     sd = os.path.join(ROOT, "output", src)
     plan = json.load(open(f"{sd}/plan.json", encoding="utf-8"))
     fps, n = plan["fps"], plan["n_frames"]

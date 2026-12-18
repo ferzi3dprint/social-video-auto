@@ -55,6 +55,7 @@ def workdir(vid):
 def prepare(brief_path, cfg):
     brief = yaml.safe_load(open(brief_path, encoding="utf-8"))
     series = dict(cfg["series"][brief["series"]])
+    telegram.use_channel(series.get("telegram"))
     if brief.get("voice_id"):          # briefenként felülírható hang (pl. hangok összehasonlítása)
         series["voice_id"] = brief["voice_id"]
     vid = brief["id"]
@@ -86,7 +87,7 @@ def prepare(brief_path, cfg):
                         f"adelay={int(PAD * 1000)}:all=1,apad=pad_dur={TAIL}", voice], check=True)
         words = [(w, s + PAD, e + PAD) for w, s, e in words]
         total = dur + PAD + TAIL
-    n = math.ceil(min(total, cfg["video"]["max_seconds"] + 1) * fps)
+    n = math.ceil(min(total, series.get("max_seconds", cfg["video"]["max_seconds"]) + 1) * fps)
     if not multi:
         beats = timeline.beat_times(script["beats"], words, n / fps)
         mouths = {lead: timeline.mouth_curve(voice, fps, n)}
@@ -153,7 +154,7 @@ def dialogue_audio(script, series, cfg, wd, fps, gap=0.22):
             w.setframerate(sr)
             w.writeframes(np.clip(arr, -32768, 32767).astype(np.int16).tobytes())
     _write(voice, mix)
-    n = math.ceil(min(total, cfg["video"]["max_seconds"] + 1) * fps)
+    n = math.ceil(min(total, series.get("max_seconds", cfg["video"]["max_seconds"]) + 1) * fps)
     mouths = {}
     for who, arr in per.items():
         pth = f"{wd}/mouth_{who}.wav"
@@ -202,6 +203,7 @@ def finish(vid, cfg):
     plan = json.load(open(f"{wd}/plan.json"))
     script = json.load(open(f"{wd}/script.json", encoding="utf-8"))
     series = cfg["series"][plan["series"]]
+    telegram.use_channel(series.get("telegram"))
     print("[4/5] Vágás + feliratok")
     w, h = cfg["video"]["width"], cfg["video"]["height"]
     chunks = timeline.caption_chunks([tuple(x) for x in plan["words"]])

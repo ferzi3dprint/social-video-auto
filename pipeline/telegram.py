@@ -12,6 +12,18 @@ def _api(method):
     return f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/{method}"
 
 
+def use_channel(name):
+    """Sorozatonkénti Telegram: a Ferzi-videók a Ferzi botra mennek, nem a Nagyi meséire."""
+    if name == "ferzi" and os.getenv("FERZI_TELEGRAM_BOT_TOKEN") and os.getenv("FERZI_TELEGRAM_CHAT_ID"):
+        os.environ["TELEGRAM_BOT_TOKEN"] = os.environ["FERZI_TELEGRAM_BOT_TOKEN"].strip()
+        os.environ["TELEGRAM_CHAT_ID"] = os.environ["FERZI_TELEGRAM_CHAT_ID"].strip()
+        return True
+    if name == "ferzi":       # nincs Ferzi bot beállítva: inkább ne menjen sehova, mint a Nagyi csatornára
+        os.environ.pop("TELEGRAM_BOT_TOKEN", None)
+        return False
+    return False
+
+
 def enabled():
     return bool(os.getenv("TELEGRAM_BOT_TOKEN") and os.getenv("TELEGRAM_CHAT_ID"))
 

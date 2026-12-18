@@ -1,0 +1,22 @@
+id: ferzi-02-gyors-meeting
+series: ferzi_bemutato
+brief: "„Csak egy gyors meeting” – 2. render: több mozgás (reakcióképek, váltakozó diák), rövid termék-közelik, új zárás."
+scene:
+  set: iroda
+  product: fidget
+script:
+  hook_text: Csak egy gyors meeting…
+  beats:
+    - {speaker: fonok, say: "[calm] Csongikám… csak egy gyors meeting.", shot: close, action: talk}
+    - {speaker: csongor, say: "[sarcastic] Gyors. [sighs] Persze.", shot: close, action: think}
+    - {speaker: csongor, say: "[frustrated] Két óra tizenhét perc, PowerPointtal… [angry] ANIMÁLT ÁTMENETEKKEL, [shouting] A KURVA ÉLETBE!", shot: low, action: lean_in}
+    - {speaker: fonok, say: "[calm] Van kérdés?", shot: wide, action: nod}
+    - {speaker: csongor, say: "[exasperated] Van. [shouting] MIKOR LESZ VÉGE AZ ÉLETEMNEK?!", shot: close, action: shrug}
+    - {speaker: csongor, say: "[whispers] Ezért nyomtattam ki ezt a szart, háromdé nyomtatón.", shot: product, action: show_product}
+    - {speaker: csongor, say: "[sarcastic] Stresszlevezető fidget. Pörgetem, és nem ölök meg senkit.", shot: close, action: point_prop}
+    - {speaker: fonok, say: "[calm] Ez… a Q3 stratégia része?", shot: close, action: think}
+    - {speaker: csongor, say: "[angry] Egy darabban jön ki a nyomtatóból, és körbe-körbe forog, mint ez a [shouting] SZAROS MEETING!", shot: low, action: lean_in}
+    - {speaker: csongor, say: "[sarcastic] Csak ez legalább megnyugtat.", shot: prop, action: talk}
+    - {speaker: csongor, say: "[calm] Ha akarod, nyomtasd ki te is. Link a bióban.", shot: wide, action: wave}
+  caption: "Csak egy gyors meeting… 🙃 Ezért nyomtattam magamnak egy stresszlevezető fidgetet 3D-nyomtatóval – egy darabban jön ki, nem kell szerelni. Ha akarod, nyomtasd ki te is: link a bióban. Nálatok mennyi a „gyors” meeting?"
+  hashtags: ["#3dnyomtatás", "#fidget", "#irodaihumor", "#stresszlevezetés", "#ferzi3d"]
