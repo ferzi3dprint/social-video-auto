@@ -9,6 +9,14 @@ from . import telegram
 r = requests.get("https://api.upload-post.com/api/uploadposts/users",
                  headers={"Authorization": f"Apikey {os.environ.get('UPLOAD_POST_API_KEY', '')}"}, timeout=60)
 print(r.status_code, r.text[:3000])
+try:   # tömör összesítő a logba: profil → platform: név (@handle), újrakötés kell?
+    for prof in r.json().get("profiles", []):
+        print("PROFIL", prof.get("username"), "| FB oldal:", prof.get("facebook_page_name"))
+        for k, v in (prof.get("social_accounts") or {}).items():
+            if isinstance(v, dict):
+                print("   ", k, "|", v.get("display_name"), "|", v.get("handle"), "| újrakötés:", v.get("reauth_required"))
+except Exception as e:
+    print("összesítő hiba:", e)
 if r.status_code != 200:
     telegram.send_text(f"⛔️ Upload-Post kulcs ellenőrzése sikertelen ({r.status_code}): {r.text[:300]}")
 else:
