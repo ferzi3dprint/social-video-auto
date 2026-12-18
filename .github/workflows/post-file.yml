@@ -1,0 +1,39 @@
+name: post-file
+# Egy kész videó azonnali posztolása egy adott Upload-Post profilra (pl. Ferzi magyar fiókok) – Csongor kérésére.
+# A tmp_post/<név>.mp4 + <név>.json (caption, hashtags) fájlt posztolja, majd törli.
+on:
+  workflow_dispatch:
+    inputs:
+      name: { description: "tmp_post/<név> (kiterjesztés nélkül)", required: true }
+      series: { description: "sorozat (a link-sorhoz)", default: "ferzi_bemutato" }
+      profile: { description: "Upload-Post profil", default: "ferzi_hu" }
+      platforms: { description: "vesszővel", default: "instagram,tiktok,facebook" }
+permissions:
+  contents: write
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    env:
+      UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install requests pyyaml
+      - name: Posztolás
+        run: |
+          python - <<'PY'
+          import json, yaml, os
+          from pipeline import publish
+          cfg = yaml.safe_load(open("config/settings.yaml", encoding="utf-8"))
+          series = yaml.safe_load(open(f"config/series/${{ inputs.series }}.yaml", encoding="utf-8"))
+          series["upload_post_user"] = "${{ inputs.profile }}"
+          series["platforms"] = "${{ inputs.platforms }}".split(",")
+          script = json.load(open("tmp_post/${{ inputs.name }}.json", encoding="utf-8"))
+          print(json.dumps(publish.post_video("tmp_post/${{ inputs.name }}.mp4", script, series, cfg), ensure_ascii=False, indent=1)[:3000])
+          PY
+      - name: Átmeneti fájlok törlése
+        if: always()
+        run: |
+          git config user.name "video-bot" && git config user.email "bot@users.noreply.github.com"
+          git rm -q tmp_post/${{ inputs.name }}.* && git commit -q -m "Posztolva: ${{ inputs.name }}" && git pull -q --rebase && git push -q || true
