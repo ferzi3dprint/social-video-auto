@@ -136,9 +136,10 @@ def main():
         if len(done) == 1 and telegram.enabled():   # minta az elsőről
             try:
                 import requests
-                with open(os.path.join(workdir(vid), st.get("file", f"{vid}.mp4")), "rb") as fh:
-                    requests.post(telegram._api("sendVideo"), data={"chat_id": os.environ["TELEGRAM_CHAT_ID"],
-                                  "caption": f"🎬 Minta a kommentre hívó zárással: {vid}"}, files={"video": fh}, timeout=300)
+                vp = os.path.join(workdir(vid), st.get("file", f"{vid}.mp4"))
+                with open(vp, "rb") as fh:
+                    requests.post(telegram._api("sendVideo"), data={"chat_id": os.environ["TELEGRAM_CHAT_ID"], "supports_streaming": "true",
+                                  "caption": f"🎬 Minta a kommentre hívó zárással: {vid}", **telegram._dims(vp)}, files={"video": fh}, timeout=300)
             except Exception as e:
                 print("minta küldése sikertelen:", e)
     if telegram.enabled() and done:
