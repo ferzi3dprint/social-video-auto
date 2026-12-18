@@ -2,6 +2,7 @@
 src_id: ferzi-02-gyors-meeting
 new_id: ferzi-02-en-quick-meeting
 series: ferzi_bemutato
+hook_text: Just a quick meeting…
 beats:
   - {speaker: fonok, say: "[calm] Just a quick meeting."}
   - {speaker: csongor, say: "[sarcastic] Quick. [frustrated] Two hours of PowerPoint… [shouting] ARE YOU FUCKING KIDDING ME?!"}

@@ -88,7 +88,7 @@ def main(brief_path):
     w, h = cfg["video"]["width"], cfg["video"]["height"]
     chunks = timeline.caption_chunks(words)
     compose.write_ass(chunks, f"{wd}/captions.ass", w, h, title=plan["title"],
-                      hook_text=plan.get("hook_text"), hook_end=min(3.0, old[0]["end"] + 0.6))
+                      hook_text=rb.get("hook_text", plan.get("hook_text")), hook_end=min(3.0, old[0]["end"] + 0.6))
     music = os.path.join(ROOT, "assets/music", f"{plan['series']}.mp3")
     mp4 = compose.compose(fdir, fps, f"{wd}/voice.wav", f"{wd}/captions.ass", f"{wd}/{new}.mp4", size=(w, h), music=music)
     script = {"caption": rb["caption"], "hashtags": rb["hashtags"], "beats": rb["beats"], "title": plan["title"]}
