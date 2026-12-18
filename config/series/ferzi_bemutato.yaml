@@ -13,10 +13,10 @@ cast:
     role: Mini-Csongor – mechatronikai mérnök, fekete FERZI 3D pólóban; a modellt mutatja be
     voice_id: UVtCoryYv5rls9YZIdP7
   fonok:
-    role: A főnök – idegesítően nyugodt, „csak egy gyors meeting” típus
+    role: "A főnök – idegesítően nyugodt, „csak egy gyors meeting” típus"
     voice_id: rlxsbADLInnFyRAXDQLB
   anyos:
-    role: Az anyós – mindent jobban tud, „mire jó ez, fiam?” (hang: később választjuk)
+    role: "Az anyós – mindent jobban tud, „mire jó ez, fiam?” (hang: később választjuk)"
 tone: >-
   Fanyar, egyre jobban felhúzott „kiakadós” monológ (közel hajol a kamerához, nyugodtan kezd,
   fokozatosan bedurvul, de NEM ordibál végig), a végén száraz, váratlan csattanó. A cél: szakadjanak a röhögéstől.
