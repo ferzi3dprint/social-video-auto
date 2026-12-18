@@ -461,10 +461,19 @@ SLIDES = [
 ]
 
 
-def _slide_png(path, k=0):
+XMAS_SLIDES = [
+    ("🎄 KARÁCSONYIG: 6 NAP", ["• Megvett ajándék: 0 db", "• Pánikszint: 87%", "• Terv: majd holnap"], "bars", "dia 1 / 24"),
+    ("FUTÁRSZOLGÁLAT – STÁTUSZ", ["• Szállítás: január 8.", "• Csomagpont: TELE", "• Ügyfélszolgálat: zene szól"], "pie", "dia 6 / 24"),
+    ("AJÁNDÉKLISTA", ["☐ Anyós", "☐ Főnök (Secret Santa)", "☐ Mindenki más"], "arrow", "dia 12 / 24"),
+    ("MEGOLDÁS: 3D-NYOMTATÁS", ["• Ma este nyomtatod", "• Holnap becsomagolod", "• Mindenki boldog"], "bars", "dia 24 / 24"),
+]
+
+
+def _slide_png(path, k=0, slides=None):
     from PIL import Image, ImageDraw, ImageFont
     W, H = 1280, 720
-    title, lines, chart, foot = SLIDES[k % len(SLIDES)]
+    slides = slides or SLIDES
+    title, lines, chart, foot = slides[k % len(slides)]
     im = Image.new("RGB", (W, H), (245, 247, 250)); d = ImageDraw.Draw(im)
     f = lambda s: ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", s)
     d.rectangle((0, 0, W, 110), fill=[(32, 70, 150), (150, 40, 60), (110, 50, 170), (30, 120, 90)][k % 4])
@@ -546,6 +555,72 @@ class Product:
                 o.rotation_euler.z = wp
 
 
+class TreeProduct:
+    """Fogaskerekes forgó fenyő-rendező: a csillag (tengely) negyed fordulatot tesz, a tálcák a hátsó csap körül
+    felváltva balra/jobbra nyílnak (áttételek: 13/57 belső, 14/30 külső, 16/60 belső, 22/22 külső)."""
+    focus_local = (0.0, 0.0, 0.05)
+    P = (0.0, 27.5)                                   # csap helye (mm, a tengelyhez képest)
+    RATIO = {1: -13 / 57, 2: 14 / 30, 3: -16 / 60, 4: 22 / 22}   # tálca-fordulat / csillag-fordulat (CCW+)
+    COLS = {"tray": ("#0A3D18", 0.42, 0.0), "gear": ("#D49A2A", 0.3, 0.7), "shaft": ("#D49A2A", 0.3, 0.7),
+            "star": ("#F2B520", 0.25, 0.8), "base": ("#4A2A16", 0.55, 0.0)}
+
+    def __init__(self, folder, loc, height=0.11, spin_from=None):
+        import os
+        self.root = empty("product", loc)
+        self.spin_from = spin_from
+        k = height / 197.0                              # mm → jelenet (a fa teljes magassága = height)
+        self.k = k
+        self.focus_local = (0.0, 0.0, height * 0.45)
+        self.pivots, self.spin = {}, []
+        mats = {}
+        for f in sorted(x for x in os.listdir(folder) if x.endswith(".obj")):
+            name = f[:-4]
+            bpy.ops.object.select_all(action="DESELECT")
+            bpy.ops.wm.obj_import(filepath=os.path.join(folder, f), forward_axis="Y", up_axis="Z")
+            o = bpy.context.selected_objects[0]
+            kind = ("gear" if "gear" in name else "tray" if name.startswith("tray") else "star" if name.startswith("star")
+                    else "shaft" if name == "shaft" else "base")
+            if kind not in mats:
+                c, r, mt = self.COLS[kind]
+                mats[kind] = mat("tree_" + kind, hexc(c), r, metal=mt) if mt else mat("tree_" + kind, hexc(c), r)
+            o.data.materials.clear(); o.data.materials.append(mats[kind])
+            try:
+                bpy.ops.object.shade_auto_smooth(angle=math.radians(35))
+            except Exception:
+                bpy.ops.object.shade_flat()
+            o.scale = (k, k, k)
+            if name.startswith("tray"):                 # tálca + saját kereke: forgáspont a csapnál
+                i = int(name[-1])
+                if i not in self.pivots:
+                    self.pivots[i] = empty(f"tree_pivot{i}", (self.P[0] * k, self.P[1] * k, 0.0))
+                    self.pivots[i].parent = self.root
+                    self.pivots[i].location = (self.P[0] * k, self.P[1] * k, 0.0)
+                o.parent = self.pivots[i]
+                o.location = (-self.P[0] * k, -self.P[1] * k, 0.0)
+            else:
+                o.parent = self.root
+                o.location = (0.0, 0.0, 0.0)
+                if kind in ("gear", "shaft", "star"):
+                    self.spin.append(o)
+        self.root.rotation_euler.z = math.radians(-25)    # kicsit ferdén, hogy a nyílás iránya látszódjon
+
+    def knob(self, t):
+        if self.spin_from is None:
+            return 0.0
+        u = (t - self.spin_from - 0.3) / 1.4             # 1,4 mp alatt nyílik ki
+        return 90.0 * smoothstep(min(1.0, max(0.0, u)))
+
+    def animate(self, ok, t):
+        sl = getattr(self, "slides", None)
+        if sl:
+            sl[0].image = sl[1][int(t // 4.5) % len(sl[1])]
+        a = self.knob(t)
+        for o in self.spin:
+            o.rotation_euler.z = math.radians(-a)
+        for i, pv in self.pivots.items():
+            pv.rotation_euler.z = math.radians(a * self.RATIO[i])
+
+
 def build_office(scfg=None, spin_from=None):
     import os
     w = bpy.context.scene.world or bpy.data.worlds.new("World")
@@ -559,8 +634,9 @@ def build_office(scfg=None, spin_from=None):
     box("wall", (0, 0.62, 1), (8, 0.1, 3), mat("owall", hexc("#C9CED6"), 0.9), 0)
     # vetítővászon a diával
     pngs = []
-    for k in range(len(SLIDES)):
-        pngs.append(f"/tmp/ferzi_slide_{k}.png"); _slide_png(pngs[-1], k)
+    sls = XMAS_SLIDES if (scfg or {}).get("slides") == "xmas" else SLIDES
+    for k in range(len(sls)):
+        pngs.append(f"/tmp/ferzi_slide_{k}.png"); _slide_png(pngs[-1], k, sls)
     png = pngs[0]
     box("screenframe", (0.12, 0.565, 0.3), (0.5, 0.01, 0.3), mat("sfr", hexc("#2B2E34"), 0.4), 0.004)
     bpy.ops.mesh.primitive_plane_add(size=1, location=(0.12, 0.558, 0.3), rotation=(math.pi / 2, 0, 0))
@@ -597,7 +673,10 @@ def build_office(scfg=None, spin_from=None):
     area("fill", (0.6, -0.5, 0.2), (0.1, 0, 0.1), 4, (1, 0.95, 0.9), 0.6)
     area("prodkey", (0.12, -0.12, 0.25), (0.12, -0.01, 0.075), 3, (1, 1, 1), 0.12)
     folder = os.path.join(ASSETS, "products", (scfg or {}).get("product", "fidget"))
-    prod = Product(folder, (0.12, -0.005, 0.0725), size=0.07, spin_from=spin_from)
+    if os.path.exists(os.path.join(folder, "tray1.obj")):   # fogaskerekes fenyő-rendező
+        prod = TreeProduct(folder, (0.12, -0.005, 0.0725), height=(scfg or {}).get("product_height", 0.11), spin_from=spin_from)
+    else:
+        prod = Product(folder, (0.12, -0.005, 0.0725), size=0.07, spin_from=spin_from)
     # a vetítőn váltakozó diák (kb. 4,5 mp-enként) – legyen mozgás a háttérben is
     node = next((nd for nd in sl.data.materials[0].node_tree.nodes if nd.type == "TEX_IMAGE"), None)
     prod.slides = (node, [bpy.data.images.load(p_) for p_ in pngs]) if node else None
