@@ -1,0 +1,15 @@
+# Csak egy mondat cseréje: „MIKOR LESZ VÉGE?!” → „MIKOR MEHETEK HAZA?!” (a „lesz”-t rosszul ejtette); a többi hang marad
+src_id: ferzi-02-gyors-meeting
+new_id: ferzi-02-hu-v2
+series: ferzi_bemutato
+beats:
+  - {keep: true}
+  - {keep: true}
+  - {keep: true}
+  - {speaker: csongor, say: "[shouting] MIKOR MEHETEK HAZA?!"}
+  - {keep: true}
+  - {keep: true}
+  - {keep: true}
+  - {keep: true}
+caption: "Csak egy gyors meeting… 🙃 Ezért nyomtattam magamnak egy stresszlevezető fidgetet 3D-nyomtatóval – egy darabban jön ki, nem kell szerelni. Ha akarod, nyomtasd ki te is: link a bióban. Nálatok mennyi a „gyors” meeting?"
+hashtags: ["#3dnyomtatás", "#fidget", "#irodaihumor", "#stresszlevezetés", "#ferzi3d"]

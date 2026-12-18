@@ -49,6 +49,7 @@ def main(brief_path):
     assert len(old) == len(rb["beats"]), "a beatek száma egyezzen a régivel"
     wd = os.path.join(ROOT, "output", new); os.makedirs(wd, exist_ok=True)
     words, segs = [], []
+    old_voice = _read(f"{sd}/voice.wav") if any(b.get("keep") for b in rb["beats"]) else None
     cast = series.get("cast", {})
     nf = len([f for f in os.listdir(f"{sd}/frames") if f.endswith(".png")])
     t = 0.0
@@ -58,17 +59,23 @@ def main(brief_path):
         o1 = old[src_i + 1]["start"] if src_i + 1 < len(old) else nf / fps
         o1 = min(o1, nf / fps)                   # csak a ténylegesen renderelt képkockák
         o0 = min(o0, o1 - 1 / fps)
-        p = f"{wd}/beat_{i:02d}.wav"
-        vid_ = (cast.get(nb["speaker"]) or {}).get("voice_id") or series["voice_id"]
-        wds, _ = tts.synthesize(nb["say"], p, cfg, dict(series, voice_id=vid_))
-        a = _read(p)
-        idx = np.where(np.abs(a) > 600)[0]
-        s0, s1 = (max(0, idx[0] - int(0.03 * SR)), idx[-1] + 1) if len(idx) else (0, len(a))
-        a = a[s0:s1]; off = s0 / SR
-        dur = len(a) / SR
-        lead = (ob["start"] - o0) if i == 0 else 0.0          # az első beat előtti csend marad
-        tail = 0.7 if i + 1 == len(old) else 0.12
-        seg = lead + dur + tail                  # a beat hossza a hanghoz igazodik; a kép nyúlik vagy rövidül                 # ha hosszabb a hang, a képet nyújtjuk (nem gyorsítjuk a hangot)
+        if nb.get("keep"):                       # az eredeti hang marad (csak a többi mondat cserélődik)
+            a = old_voice[int(o0 * SR):int(o1 * SR)]
+            wds = [(x, ws - o0, we - o0) for x, ws, we in plan.get("words", []) if o0 <= ws < o1]
+            off, dur, lead, tail = 0.0, len(a) / SR, 0.0, 0.0
+            seg = o1 - o0
+        else:
+            p = f"{wd}/beat_{i:02d}.wav"
+            vid_ = (cast.get(nb["speaker"]) or {}).get("voice_id") or series["voice_id"]
+            wds, _ = tts.synthesize(nb["say"], p, cfg, dict(series, voice_id=vid_))
+            a = _read(p)
+            idx = np.where(np.abs(a) > 600)[0]
+            s0, s1 = (max(0, idx[0] - int(0.03 * SR)), idx[-1] + 1) if len(idx) else (0, len(a))
+            a = a[s0:s1]; off = s0 / SR
+            dur = len(a) / SR
+            lead = (ob["start"] - o0) if i == 0 else 0.0      # az első beat előtti csend marad
+            tail = 0.7 if i + 1 == len(old) else 0.12
+            seg = lead + dur + tail              # a beat hossza a hanghoz igazodik; a kép nyúlik vagy rövidül                 # ha hosszabb a hang, a képet nyújtjuk (nem gyorsítjuk a hangot)
         segs.append((o0, o1, t, seg, a, t + lead))
         words += [(x, t + lead + ws - off, t + lead + we - off) for x, ws, we in wds]
         print(f"beat {i}: hang {dur:.2f}s, régi kép {o1 - o0:.2f}s → új {seg:.2f}s")
