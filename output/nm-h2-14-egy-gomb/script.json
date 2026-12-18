@@ -1,0 +1,44 @@
+{
+  "hook_text": "CSAK EGY GOMB?!",
+  "beats": [
+    {
+      "speaker": "papa",
+      "say": "Na és hol van a menü meg a jelszó?",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "lili",
+      "say": "Nincs, papa. Csak egy nagy gomb.",
+      "shot": "close",
+      "action": "laugh"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Kérdez, én megnyomom, és mesélek.",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "lili",
+      "say": "A kérdéseket mi írjuk be a családi oldalon.",
+      "shot": "prop",
+      "action": "point_prop"
+    },
+    {
+      "speaker": "papa",
+      "say": "Na, ezt még én is megtanulom.",
+      "shot": "close",
+      "action": "nod"
+    }
+  ],
+  "caption": "Nincs menü, nincs jelszó, nincs app – csak egy nagy gomb. 🔘 A kérdéseket a család írja be a családi oldalon, nagyi csak mesél. A könyv 2027 tavaszán érkezik.\n\nKinek adnád? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagypapa",
+    "#család",
+    "#egyszerű",
+    "#ajándékötlet"
+  ],
+  "voiceover": "Na és hol van a menü meg a jelszó? Nincs, papa. Csak egy nagy gomb. Kérdez, én megnyomom, és mesélek. A kérdéseket mi írjuk be a családi oldalon. Na, ezt még én is megtanulom."
+}
