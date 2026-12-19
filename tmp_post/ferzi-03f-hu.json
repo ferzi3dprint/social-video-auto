@@ -10,5 +10,11 @@
  ],
  "first_comment": "🎄 Töltsd le és nyomtasd ki te is, ma estére kész: https://cults3d.com/:5484401 🖨️ Kérdésed van a nyomtatáshoz? Írd meg kommentben!",
  "product": "fenyo",
- "hook_text": "Ugye te is basztál bevásárolni karácsonyra?"
+ "hook_text": "Ugye te is basztál bevásárolni karácsonyra?",
+ "first_comments": {
+  "instagram": "🎄 Töltsd le és nyomtasd ki te is, ma estére kész: https://ferzi3d.netlify.app/k-ig 🖨️ Kérdésed van a nyomtatáshoz? Írd meg kommentben!",
+  "tiktok": "🎄 Töltsd le és nyomtasd ki te is, ma estére kész: https://ferzi3d.netlify.app/k-tt 🖨️ Kérdésed van a nyomtatáshoz? Írd meg kommentben!",
+  "facebook": "🎄 Töltsd le és nyomtasd ki te is, ma estére kész: https://ferzi3d.netlify.app/k-fb 🖨️ Kérdésed van a nyomtatáshoz? Írd meg kommentben!",
+  "youtube": "🎄 Töltsd le és nyomtasd ki te is, ma estére kész: https://ferzi3d.netlify.app/k-yt 🖨️ Kérdésed van a nyomtatáshoz? Írd meg kommentben!"
+ }
 }
