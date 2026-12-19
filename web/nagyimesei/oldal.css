@@ -1,0 +1,19 @@
+:root{--bg:#f4f6f1;--surface:#fff;--ink:#1d2721;--muted:#59675e;--line:#d9dfd5;--accent:#466650;--soft:#dfe9de}
+@media (prefers-color-scheme:dark){:root{--bg:#121815;--surface:#1a221d;--ink:#e7ece5;--muted:#a2b0a6;--line:#2d3830;--accent:#9cc4a4;--soft:#24342a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.65 "Albert Sans",system-ui,sans-serif}
+a{color:var(--accent)}.wrap{max-width:760px;margin:0 auto;padding:8px 20px 40px}
+.top{display:flex;align-items:center;justify-content:space-between;max-width:1100px;margin:0 auto;padding:14px 20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink);text-decoration:none}.logo img{border-radius:6px}
+.crumbs{font-size:14px;color:var(--muted);margin:6px 0 14px}.crumbs a{color:var(--muted)}
+h1{font:300 clamp(2rem,5vw,3.1rem)/1.1 "Albert Sans",sans-serif;letter-spacing:-.03em;margin:.2em 0 .4em}
+h2{font:500 1.35rem/1.3 "Albert Sans",sans-serif;margin:1.8em 0 .4em}h3{font:600 1.05rem/1.3 "Albert Sans",sans-serif;margin:1.4em 0 .3em;color:var(--accent)}
+.lead{font:400 1.2rem/1.55 Literata,Georgia,serif;color:var(--muted)}
+.pic{position:relative;margin:22px 0;border-radius:16px;overflow:hidden;background:var(--soft)}.pic img{display:block;width:100%;height:auto}
+.pic .tag{position:absolute;right:12px;bottom:12px;background:rgba(40,36,30,.7);color:#f5f1e8;font-size:13px;padding:4px 10px;border-radius:99px}
+.pic figcaption{font-size:14px;color:var(--muted);padding:8px 12px;background:var(--surface)}
+ol{padding-left:1.4em}li{margin:.25em 0}
+.btn{display:inline-block;background:var(--ink);color:var(--bg);text-decoration:none;padding:12px 20px;border-radius:99px;font-weight:500;margin:4px 6px 4px 0}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.sm{padding:8px 16px;font-size:15px}
+.cta-box{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px;margin:36px 0}.cta-box h2{margin-top:0}
+.cta-box .price{color:var(--muted)}.cta-box .price b{color:var(--ink)}
+.more ul{padding-left:1.2em}.list{list-style:none;padding:0}.list li{padding:12px 0;border-bottom:1px solid var(--line)}.muted{color:var(--muted);font-size:15px}.foot{text-align:center;font-size:14px;color:var(--muted);padding:30px 20px 50px}.foot a{color:var(--muted)}
