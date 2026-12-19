@@ -196,7 +196,10 @@
   },
   "2026-12-19": {
    "instagram": {
-    "followers": null
+    "followers": 444
+   },
+   "facebook": {
+    "followers": 3
    },
    "tiktok": {
     "followers": 17
@@ -2007,7 +2010,7 @@
  "2026-12-19": {
   "nagyi-hook-final-fnmw8": {
    "facebook": {
-    "views": 0,
+    "views": 228,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -2015,12 +2018,12 @@
     "saves": 0
    },
    "instagram": {
-    "views": 0,
-    "reach": 0,
-    "likes": 0,
+    "views": 719,
+    "reach": 537,
+    "likes": 32,
     "comments": 0,
     "shares": 0,
-    "saves": 0
+    "saves": 1
    },
    "tiktok": {
     "views": 693,
@@ -2031,7 +2034,7 @@
     "saves": 8
    },
    "youtube": {
-    "views": 19,
+    "views": 21,
     "reach": 0,
     "likes": 1,
     "comments": 0,
@@ -2041,7 +2044,7 @@
   },
   "nm-h1-01-recept": {
    "youtube": {
-    "views": 2862,
+    "views": 2863,
     "reach": 0,
     "likes": 26,
     "comments": 0,
@@ -2049,7 +2052,7 @@
     "saves": 0
    },
    "facebook": {
-    "views": 0,
+    "views": 154,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -2057,12 +2060,12 @@
     "saves": 0
    },
    "instagram": {
-    "views": 0,
-    "reach": 0,
-    "likes": 0,
+    "views": 1608,
+    "reach": 1198,
+    "likes": 48,
     "comments": 0,
-    "shares": 0,
-    "saves": 0
+    "shares": 1,
+    "saves": 5
    },
    "tiktok": {
     "views": 720,
@@ -2083,7 +2086,7 @@
     "saves": 0
    },
    "facebook": {
-    "views": 0,
+    "views": 241,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -2091,12 +2094,12 @@
     "saves": 0
    },
    "instagram": {
-    "views": 0,
-    "reach": 0,
-    "likes": 0,
+    "views": 1411,
+    "reach": 1138,
+    "likes": 52,
     "comments": 0,
-    "shares": 0,
-    "saves": 0
+    "shares": 3,
+    "saves": 1
    },
    "tiktok": {
     "views": 666,
@@ -2117,20 +2120,20 @@
     "saves": 0
    },
    "facebook": {
-    "views": 0,
+    "views": 222,
     "reach": 0,
-    "likes": 0,
+    "likes": 1,
     "comments": 0,
     "shares": 0,
     "saves": 0
    },
    "instagram": {
-    "views": 0,
-    "reach": 0,
-    "likes": 0,
-    "comments": 0,
-    "shares": 0,
-    "saves": 0
+    "views": 1229,
+    "reach": 1068,
+    "likes": 55,
+    "comments": 2,
+    "shares": 1,
+    "saves": 5
    },
    "tiktok": {
     "views": 648,
@@ -2151,20 +2154,20 @@
     "saves": 0
    },
    "facebook": {
-    "views": 0,
+    "views": 186,
     "reach": 0,
-    "likes": 0,
+    "likes": 1,
     "comments": 0,
     "shares": 0,
     "saves": 0
    },
    "instagram": {
-    "views": 0,
-    "reach": 0,
-    "likes": 0,
+    "views": 1252,
+    "reach": 1026,
+    "likes": 44,
     "comments": 0,
     "shares": 0,
-    "saves": 0
+    "saves": 2
    },
    "tiktok": {
     "views": 655,
@@ -2185,7 +2188,7 @@
     "saves": 0
    },
    "facebook": {
-    "views": 0,
+    "views": 220,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -2193,9 +2196,9 @@
     "saves": 0
    },
    "instagram": {
-    "views": 0,
-    "reach": 0,
-    "likes": 0,
+    "views": 393,
+    "reach": 306,
+    "likes": 17,
     "comments": 0,
     "shares": 0,
     "saves": 0
@@ -2211,7 +2214,7 @@
   },
   "nm-h1-06-csaladfa": {
    "youtube": {
-    "views": 2305,
+    "views": 2381,
     "reach": 0,
     "likes": 21,
     "comments": 0,
@@ -2219,7 +2222,7 @@
     "saves": 0
    },
    "facebook": {
-    "views": 0,
+    "views": 166,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -2235,12 +2238,12 @@
     "saves": 2
    },
    "instagram": {
-    "views": 0,
-    "reach": 0,
-    "likes": 0,
-    "comments": 0,
+    "views": 1322,
+    "reach": 1016,
+    "likes": 52,
+    "comments": 5,
     "shares": 0,
-    "saves": 0
+    "saves": 4
    }
   },
   "nm-h1-07-nyaralas": {
@@ -2279,15 +2282,15 @@
   },
   "nm-h1-08-altatodal": {
    "youtube": {
-    "views": 2842,
+    "views": 3093,
     "reach": 0,
-    "likes": 37,
+    "likes": 38,
     "comments": 4,
     "shares": 0,
     "saves": 0
    },
    "facebook": {
-    "views": 0,
+    "views": 245,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -2295,9 +2298,9 @@
     "saves": 0
    },
    "instagram": {
-    "views": 0,
-    "reach": 0,
-    "likes": 0,
+    "views": 290,
+    "reach": 262,
+    "likes": 11,
     "comments": 0,
     "shares": 0,
     "saves": 0
@@ -2313,15 +2316,15 @@
   },
   "nm-h1-09-papa80": {
    "youtube": {
-    "views": 1380,
+    "views": 1399,
     "reach": 0,
-    "likes": 16,
+    "likes": 17,
     "comments": 2,
     "shares": 0,
     "saves": 0
    },
    "facebook": {
-    "views": 0,
+    "views": 216,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -2329,9 +2332,9 @@
     "saves": 0
    },
    "instagram": {
-    "views": 0,
-    "reach": 0,
-    "likes": 0,
+    "views": 183,
+    "reach": 145,
+    "likes": 8,
     "comments": 0,
     "shares": 0,
     "saves": 0
@@ -2347,7 +2350,7 @@
   },
   "nm-h1-10-szinkron": {
    "youtube": {
-    "views": 942,
+    "views": 944,
     "reach": 0,
     "likes": 9,
     "comments": 0,
@@ -2355,7 +2358,7 @@
     "saves": 0
    },
    "facebook": {
-    "views": 0,
+    "views": 81,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -2363,9 +2366,9 @@
     "saves": 0
    },
    "instagram": {
-    "views": 0,
-    "reach": 0,
-    "likes": 0,
+    "views": 164,
+    "reach": 138,
+    "likes": 4,
     "comments": 0,
     "shares": 0,
     "saves": 0
@@ -2381,7 +2384,7 @@
   },
   "nm-h1-11-elso-randi": {
    "youtube": {
-    "views": 1110,
+    "views": 1245,
     "reach": 0,
     "likes": 13,
     "comments": 1,
@@ -2389,18 +2392,18 @@
     "saves": 0
    },
    "facebook": {
-    "views": 0,
+    "views": 33,
     "reach": 0,
     "likes": 0,
-    "comments": 0,
+    "comments": 1,
     "shares": 0,
     "saves": 0
    },
    "instagram": {
-    "views": 0,
-    "reach": 0,
-    "likes": 0,
-    "comments": 0,
+    "views": 176,
+    "reach": 137,
+    "likes": 2,
+    "comments": 1,
     "shares": 0,
     "saves": 0
    },
@@ -2431,7 +2434,15 @@
     "saves": 0
    },
    "youtube": {
-    "views": 0,
+    "views": 2,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 248,
     "reach": 0,
     "likes": 0,
     "comments": 1,
@@ -2449,7 +2460,7 @@
     "saves": 0
    },
    "facebook": {
-    "views": 0,
+    "views": 175,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -2457,12 +2468,12 @@
     "saves": 0
    },
    "instagram": {
-    "views": 0,
-    "reach": 0,
-    "likes": 0,
+    "views": 1086,
+    "reach": 867,
+    "likes": 49,
     "comments": 0,
-    "shares": 0,
-    "saves": 0
+    "shares": 2,
+    "saves": 1
    },
    "tiktok": {
     "views": 725,
@@ -2471,6 +2482,24 @@
     "comments": 0,
     "shares": 1,
     "saves": 2
+   }
+  },
+  "nm-h1-12-ig-fb": {
+   "facebook": {
+    "views": 3,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 190,
+    "reach": 153,
+    "likes": 2,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
    }
   }
  }

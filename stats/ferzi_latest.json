@@ -1,42 +1,42 @@
 {
- "generated": "2026-12-19T11:32+00:00",
+ "generated": "2026-12-19T16:01+00:00",
  "totals": {
-  "views": 1122,
-  "reach": 0,
-  "likes": 58,
-  "comments": 4,
+  "views": 1910,
+  "reach": 322,
+  "likes": 63,
+  "comments": 6,
   "shares": 5,
-  "saves": 7,
-  "engagement": 74,
+  "saves": 8,
+  "engagement": 82,
   "videos": 3,
-  "followers": 1772,
-  "eng_rate": 0.066
+  "followers": 2046,
+  "eng_rate": 0.0429
  },
  "by_platform": {
   "instagram": {
-   "views": 0,
+   "views": 395,
+   "reach": 322,
+   "likes": 1,
+   "comments": 2,
+   "shares": 0,
+   "saves": 1,
+   "followers": 274,
+   "videos": 2
+  },
+  "facebook": {
+   "views": 27,
    "reach": 0,
    "likes": 0,
    "comments": 1,
    "shares": 0,
    "saves": 0,
    "followers": null,
-   "videos": 2
-  },
-  "facebook": {
-   "views": 0,
-   "reach": 0,
-   "likes": 0,
-   "comments": 0,
-   "shares": 0,
-   "saves": 0,
-   "followers": null,
    "videos": 1
   },
   "tiktok": {
-   "views": 1122,
+   "views": 1488,
    "reach": 0,
-   "likes": 58,
+   "likes": 62,
    "comments": 2,
    "shares": 5,
    "saves": 7,
@@ -56,11 +56,11 @@
  },
  "profile": {
   "instagram": {
-   "followers": null,
-   "reach": null,
-   "views": null,
-   "impressions": null,
-   "profile_views": null,
+   "followers": 274,
+   "reach": 232.0,
+   "views": 324.0,
+   "impressions": 324.0,
+   "profile_views": 6.0,
    "watch_minutes": null,
    "avg_view_sec": null
   },
@@ -77,7 +77,7 @@
    "followers": 1761,
    "reach": 65340,
    "views": null,
-   "impressions": 77153,
+   "impressions": 77156,
    "profile_views": 1,
    "watch_minutes": null,
    "avg_view_sec": null
@@ -104,12 +104,12 @@
   },
   {
    "date": "2026-12-19",
-   "instagram": 0,
-   "facebook": 0,
-   "tiktok": 1122,
+   "instagram": 395,
+   "facebook": 27,
+   "tiktok": 1488,
    "youtube": 0,
-   "total": 1122,
-   "new": -7
+   "total": 1910,
+   "new": 781
   }
  ],
  "followers": [
@@ -122,7 +122,7 @@
   },
   {
    "date": "2026-12-19",
-   "instagram": null,
+   "instagram": 274,
    "facebook": null,
    "tiktok": 1761,
    "youtube": 11
@@ -171,8 +171,8 @@
     "instagram": {
      "url": "https://www.instagram.com/reel/DhIMr3JBcbp/",
      "metrics": {
-      "views": 0,
-      "reach": 0,
+      "views": 106,
+      "reach": 98,
       "likes": 0,
       "comments": 1,
       "shares": 0,
@@ -183,9 +183,9 @@
     "tiktok": {
      "url": "https://www.tiktok.com/@ferzi3dprinten/video/7720972228648520993",
      "metrics": {
-      "views": 256,
+      "views": 620,
       "reach": 0,
-      "likes": 4,
+      "likes": 8,
       "comments": 1,
       "shares": 0,
       "saves": 0
@@ -194,16 +194,16 @@
     }
    },
    "total": {
-    "views": 256,
-    "reach": 0,
-    "likes": 4,
+    "views": 726,
+    "reach": 98,
+    "likes": 8,
     "comments": 3,
     "shares": 0,
     "saves": 0
    },
-   "engagement": 7,
-   "eng_rate": 0.0273,
-   "age_h": 0.3
+   "engagement": 11,
+   "eng_rate": 0.0152,
+   "age_h": 4.8
   },
   {
    "id": "ferzi-02-hu-yt",
@@ -255,7 +255,7 @@
    },
    "engagement": 0,
    "eng_rate": null,
-   "age_h": 19.9
+   "age_h": 24.4
   },
   {
    "id": "ferzi-02-hu",
@@ -287,10 +287,10 @@
     "facebook": {
      "url": "https://www.facebook.com/reel/1513750454048720",
      "metrics": {
-      "views": 0,
+      "views": 27,
       "reach": 0,
       "likes": 0,
-      "comments": 0,
+      "comments": 1,
       "shares": 0,
       "saves": 0
      },
@@ -299,19 +299,19 @@
     "instagram": {
      "url": "https://www.instagram.com/reel/DhFpnMBOn0y/",
      "metrics": {
-      "views": 0,
-      "reach": 0,
-      "likes": 0,
-      "comments": 0,
+      "views": 289,
+      "reach": 224,
+      "likes": 1,
+      "comments": 1,
       "shares": 0,
-      "saves": 0
+      "saves": 1
      },
-     "followers": 273
+     "followers": null
     },
     "tiktok": {
      "url": "https://www.tiktok.com/@ferzi_3dprint/video/7720604966389353767",
      "metrics": {
-      "views": 866,
+      "views": 868,
       "reach": 0,
       "likes": 54,
       "comments": 1,
@@ -322,26 +322,34 @@
     }
    },
    "total": {
-    "views": 866,
-    "reach": 0,
-    "likes": 54,
-    "comments": 1,
+    "views": 1184,
+    "reach": 224,
+    "likes": 55,
+    "comments": 3,
     "shares": 5,
-    "saves": 7
+    "saves": 8
    },
-   "engagement": 67,
-   "eng_rate": 0.0774,
-   "age_h": 24.0
+   "engagement": 71,
+   "eng_rate": 0.06,
+   "age_h": 28.5
   }
  ],
  "insights": [
   {
    "type": "info",
-   "text": "Még kevés a legalább 1 napos videó (1 db). Megbízható következtetés kb. 8–10 videó után lesz; addig csak a nyers számokat érdemes nézni."
+   "text": "Még kevés a legalább 1 napos videó (2 db). Megbízható következtetés kb. 8–10 videó után lesz; addig csak a nyers számokat érdemes nézni."
+  },
+  {
+   "type": "good",
+   "text": "Legjobb: „Csak egy gyors meeting… 🙃 Ezért nyomtattam magamnak egy stresszlevezető fidgetet 3D-nyomta” – 1 184 megtekintés (az átlag 2,0-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
+  },
+  {
+   "type": "bad",
+   "text": "Leggyengébb: „Csak egy gyors meeting… 🙃 Ezért nyomtattam magamnak egy stresszlevezető fidgetet 3D-nyomta” – 0 megtekintés. Hook: „Csak egy gyors meeting…”. Ilyen nyitást/témát ritkábban."
   },
   {
    "type": "trend",
-   "text": "Legerősebb platform: TikTok – a megtekintések 100%-a innen jön. Az ottani trendekhez (hang, hossz, hook) érdemes igazítani."
+   "text": "Legerősebb platform: TikTok – a megtekintések 73%-a innen jön. Az ottani trendekhez (hang, hossz, hook) érdemes igazítani."
   },
   {
    "type": "good",
@@ -351,26 +359,30 @@
  "groups": {
   "Termék": {
    "fidget": {
-    "n": 1,
-    "avg": 866
+    "n": 2,
+    "avg": 592
    }
   },
   "Szereplők": {
    "monológ": {
-    "n": 1,
-    "avg": 866
+    "n": 2,
+    "avg": 592
    }
   },
   "Időpont": {
    "délben": {
     "n": 1,
-    "avg": 866
+    "avg": 1184
+   },
+   "este": {
+    "n": 1,
+    "avg": 0
    }
   },
   "Nap": {
    "péntek": {
-    "n": 1,
-    "avg": 866
+    "n": 2,
+    "avg": 592
    }
   }
  },
