@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-19T16:01+00:00",
+ "generated": "2026-12-19T16:33+00:00",
  "totals": {
-  "views": 1910,
+  "views": 1951,
   "reach": 322,
   "likes": 63,
   "comments": 6,
@@ -10,11 +10,11 @@
   "engagement": 82,
   "videos": 3,
   "followers": 2046,
-  "eng_rate": 0.0429
+  "eng_rate": 0.042
  },
  "by_platform": {
   "instagram": {
-   "views": 395,
+   "views": 396,
    "reach": 322,
    "likes": 1,
    "comments": 2,
@@ -34,7 +34,7 @@
    "videos": 1
   },
   "tiktok": {
-   "views": 1488,
+   "views": 1528,
    "reach": 0,
    "likes": 62,
    "comments": 2,
@@ -77,7 +77,7 @@
    "followers": 1761,
    "reach": 65340,
    "views": null,
-   "impressions": 77156,
+   "impressions": 77169,
    "profile_views": 1,
    "watch_minutes": null,
    "avg_view_sec": null
@@ -104,12 +104,12 @@
   },
   {
    "date": "2026-12-19",
-   "instagram": 395,
+   "instagram": 396,
    "facebook": 27,
-   "tiktok": 1488,
+   "tiktok": 1528,
    "youtube": 0,
-   "total": 1910,
-   "new": 781
+   "total": 1951,
+   "new": 822
   }
  ],
  "followers": [
@@ -171,7 +171,7 @@
     "instagram": {
      "url": "https://www.instagram.com/reel/DhIMr3JBcbp/",
      "metrics": {
-      "views": 106,
+      "views": 107,
       "reach": 98,
       "likes": 0,
       "comments": 1,
@@ -183,7 +183,7 @@
     "tiktok": {
      "url": "https://www.tiktok.com/@ferzi3dprinten/video/7720972228648520993",
      "metrics": {
-      "views": 620,
+      "views": 658,
       "reach": 0,
       "likes": 8,
       "comments": 1,
@@ -194,7 +194,7 @@
     }
    },
    "total": {
-    "views": 726,
+    "views": 765,
     "reach": 98,
     "likes": 8,
     "comments": 3,
@@ -202,8 +202,8 @@
     "saves": 0
    },
    "engagement": 11,
-   "eng_rate": 0.0152,
-   "age_h": 4.8
+   "eng_rate": 0.0144,
+   "age_h": 5.3
   },
   {
    "id": "ferzi-02-hu-yt",
@@ -255,7 +255,7 @@
    },
    "engagement": 0,
    "eng_rate": null,
-   "age_h": 24.4
+   "age_h": 24.9
   },
   {
    "id": "ferzi-02-hu",
@@ -311,7 +311,7 @@
     "tiktok": {
      "url": "https://www.tiktok.com/@ferzi_3dprint/video/7720604966389353767",
      "metrics": {
-      "views": 868,
+      "views": 870,
       "reach": 0,
       "likes": 54,
       "comments": 1,
@@ -322,7 +322,7 @@
     }
    },
    "total": {
-    "views": 1184,
+    "views": 1186,
     "reach": 224,
     "likes": 55,
     "comments": 3,
@@ -330,8 +330,8 @@
     "saves": 8
    },
    "engagement": 71,
-   "eng_rate": 0.06,
-   "age_h": 28.5
+   "eng_rate": 0.0599,
+   "age_h": 29.1
   }
  ],
  "insights": [
@@ -341,7 +341,7 @@
   },
   {
    "type": "good",
-   "text": "Legjobb: „Csak egy gyors meeting… 🙃 Ezért nyomtattam magamnak egy stresszlevezető fidgetet 3D-nyomta” – 1 184 megtekintés (az átlag 2,0-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
+   "text": "Legjobb: „Csak egy gyors meeting… 🙃 Ezért nyomtattam magamnak egy stresszlevezető fidgetet 3D-nyomta” – 1 186 megtekintés (az átlag 2,0-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
   },
   {
    "type": "bad",
@@ -360,19 +360,19 @@
   "Termék": {
    "fidget": {
     "n": 2,
-    "avg": 592
+    "avg": 593
    }
   },
   "Szereplők": {
    "monológ": {
     "n": 2,
-    "avg": 592
+    "avg": 593
    }
   },
   "Időpont": {
    "délben": {
     "n": 1,
-    "avg": 1184
+    "avg": 1186
    },
    "este": {
     "n": 1,
@@ -382,7 +382,7 @@
   "Nap": {
    "péntek": {
     "n": 2,
-    "avg": 592
+    "avg": 593
    }
   }
  },
