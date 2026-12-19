@@ -1,0 +1,38 @@
+{
+  "hook_text": "EGY NARANCS VOLT AZ AJÁNDÉK",
+  "beats": [
+    {
+      "speaker": "lili",
+      "say": "Mama, mit kaptál az első karácsonyodra?",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Egy narancsot. Egész télen éreztem az illatát.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "lili",
+      "say": "Csak egy narancsot?!",
+      "shot": "close",
+      "action": "laugh"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Elmondtam a könyvnek is, hogy te is emlékezz rá.",
+      "shot": "product",
+      "action": "show_product"
+    }
+  ],
+  "caption": "Egy narancs volt a karácsonyi ajándék… és egész télen érezte az illatát. 🍊🎄\n\nTe mit kérdeznél a nagyidtól az ő gyerekkori karácsonyáról? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagymama",
+    "#karácsony",
+    "#emlékek",
+    "#család"
+  ],
+  "voiceover": "Mama, mit kaptál az első karácsonyodra? Egy narancsot. Egész télen éreztem az illatát. Csak egy narancsot?! Elmondtam a könyvnek is, hogy te is emlékezz rá."
+}
