@@ -1,0 +1,62 @@
+{
+  "hook_text": "Ugye nálad is kábeldzsungel az asztal?",
+  "beats": [
+    {
+      "speaker": "csongor",
+      "say": "[shouting] Ugye nálad is kibaszott kábeldzsungel van az asztalon?!",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[angry] Telefon, AirPods, töltő, szanaszét, a kurva életbe!",
+      "shot": "low",
+      "action": "shrug"
+    },
+    {
+      "speaker": "fonok",
+      "say": "[calm] Fiam, a mi időnkben a telefon a falon lógott.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[shouting] Nem érdekel, apu! Eltüntetem az egészet!",
+      "shot": "close",
+      "action": "shrug"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[frustrated] Kinyomtatod háromdé nyomtatón, asztal alá csavarozod, kész!",
+      "shot": "wide",
+      "action": "point"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[excited] Kifordítod, már tölt is! AirPods mellette, csukod, eltűnt!",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "fonok",
+      "say": "[calm] És a tárcsa hol van rajta?",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[shouting] Nincs tárcsa, bazd meg! Nyomtasd ki te is, a link a kommentben!",
+      "shot": "wide",
+      "action": "wave"
+    }
+  ],
+  "caption": "Telefon, AirPods, töltőkábel – mindig minden szanaszét? 📱\nEzt a kiforduló tartót az asztal alá csavarozod: benne a MagSafe-töltő, a telefon tölt, az AirPods mellette, becsukod és eltűnt az egész. 3D-nyomtatón kinyomtatod. A letöltési link az első kommentben 👇\nUgye a te asztalodon is kibaszott káosz van? 😅",
+  "hashtags": [
+    "#3dnyomtatás",
+    "#iphone",
+    "#setup",
+    "#asztal",
+    "#ferzi3d"
+  ],
+  "voiceover": "[shouting] Ugye nálad is kibaszott kábeldzsungel van az asztalon?! [angry] Telefon, AirPods, töltő, szanaszét, a kurva életbe! [calm] Fiam, a mi időnkben a telefon a falon lógott. [shouting] Nem érdekel, apu! Eltüntetem az egészet! [frustrated] Kinyomtatod háromdé nyomtatón, asztal alá csavarozod, kész! [excited] Kifordítod, már tölt is! AirPods mellette, csukod, eltűnt! [calm] És a tárcsa hol van rajta? [shouting] Nincs tárcsa, bazd meg! Nyomtasd ki te is, a link a kommentben!"
+}
