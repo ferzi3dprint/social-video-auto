@@ -13,6 +13,17 @@ voice_id: fNmw8sukfGuvWVOp33Ge
 tone: meleg, humoros szituációs jelenet; kis csattanó, a végén a könyv a megoldás;
   a felnőtt gyerekeknek szól
 cta: Rendeld elő a Nagyi meséi dobozt!
+# Nézettség-optimalizálás (Csongor, 2026-12-19 – az IG/TikTok-nézettség dec. 15-től visszaesett):
+max_seconds: 17        # 12–17 mp (rövidebb = többen nézik végig); a beszéd soha nem vágódik félbe
+retention_rules: |
+  - Napi 1 videó (17:30), ne fussanak egymás elől.
+  - Első 1,5 mp: a nézőnek szóló kérdés vagy meglepő mondat + mozgás (soha nem nyugodt felvezetés).
+  - Változatosság: minden héten legalább 3 különböző helyszín (konyha, kert, nappali, ünnepi asztal, autó, kórházi
+    váró, iskolai ünnepség …), ne mindig ugyanaz az asztal; a díszlet a téma része legyen.
+  - Több Lili (ő a legnézettebb szereplő), Papa ritkábban főszereplő; a szombati posztok a legerősebbek.
+  - Max. 5 rövid beat, a csattanó az utolsó 2 mp-ben, a végén loop-szerű visszacsatolás az első mondatra.
+  - A könyv szerepe legyen természetes (nem reklámszöveg); a termékmagyarázós videók aránya max. 1/3.
+
 schedule:
 - '17:30'
 character_set: figurine
@@ -58,6 +69,12 @@ facebook_page_id: '1385958401267025'
 site_url: https://nagyimesei.netlify.app
 # automatikus első komment minden videó alá, minden platformon (platformonkénti UTM → mérhető, honnan jön a látogató)
 first_comment: "📖 Készítsd el a saját nagyis könyveteket! A Nagyi meséi kérdez, a nagyi mesél, a történetek megmaradnak az unokáknak. Előrendelés itt 👉 https://nagyimesei.netlify.app/?utm_source=social&utm_medium=komment&utm_campaign={id}"
+# Link-teszt (Csongor, 2026-12-19): 4 napig felváltva link-komment / link nélküli kérdés-komment, hogy kiderüljön,
+# rontja-e a link a nézettséget (főleg TikTokon). Páros nap = link, páratlan = link nélkül. Kiértékelés: 12.24.
+comment_test:
+  start: "2026-12-20"
+  days: 4
+  no_link_comment: "💬 Te mit kérdeznél meg a nagyidtól, ha még ma megkérdezhetnéd? Írd meg kommentben! 👇"
 first_comments:
   instagram: "📖 Készítsd el a saját nagyis könyveteket! A Nagyi meséi kérdez, a nagyi mesél, a történetek megmaradnak az unokáknak. Előrendelés itt 👉 https://nagyimesei.netlify.app/?utm_source=instagram&utm_medium=komment&utm_campaign={id}"
   facebook: "📖 Készítsd el a saját nagyis könyveteket! A Nagyi meséi kérdez, a nagyi mesél, a történetek megmaradnak az unokáknak. Előrendelés itt 👉 https://nagyimesei.netlify.app/?utm_source=facebook&utm_medium=komment&utm_campaign={id}"

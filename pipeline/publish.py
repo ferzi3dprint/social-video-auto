@@ -44,6 +44,17 @@ def post_video(mp4, script, series, cfg):
     # automatikus első komment (pl. letöltési link) – Upload-Post: Instagram, Facebook, YouTube, TikTok (újrakötött fiókkal)
     vid = str(script.get("id") or "video")
     fill = lambda t: str(t).replace("{id}", vid)
+    # link-teszt: a teszt napjain felváltva link nélküli kérdés-komment megy (series.comment_test)
+    variant = "link"
+    ct = series.get("comment_test") or {}
+    if ct.get("start"):
+        import datetime as _dt
+        day = (_dt.date.today() - _dt.date.fromisoformat(ct["start"])).days
+        if 0 <= day < int(ct.get("days", 4)) and day % 2 == 1:
+            variant = "no_link"
+            series = dict(series, first_comment=ct.get("no_link_comment"), first_comments={})
+            script = {k: v for k, v in script.items() if k not in ("first_comment", "first_comments")}
+    print(f"[publish] komment-változat: {variant}")
     fc = script.get("first_comment") or series.get("first_comment")
     if fc:
         payload["first_comment"] = fill(fc)
@@ -98,4 +109,6 @@ def post_video(mp4, script, series, cfg):
         except Exception as e:
             res["stories"] = {"error": str(e)[:300]}
             print("[publish] sztori hiba:", e)
+    if isinstance(res, dict):
+        res["comment_variant"] = variant
     return res

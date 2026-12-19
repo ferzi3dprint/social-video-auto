@@ -44,7 +44,7 @@ publish:
 
 schedule:
   # Budapesti idő szerint; a GitHub workflow cronja UTC-ben van megadva
-  slots: ["12:30", "17:30"]
+  slots: ["17:30"]   # Csongor, 2026-12-19: napi 1 Nagyi-videó (a napi 2 egymás elől vitte el a nézőket)
 
 # Sorozatok: config/series/<sorozat>.yaml – minden sorozat külön fájl
 # (karakter, díszlet, hang, hangnem, fiók, hashtagek, időzítés).

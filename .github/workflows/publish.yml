@@ -7,7 +7,6 @@ permissions:
 
 on:
   schedule:
-    - cron: "30 11 * * *"   # 12:30 Budapest (télen UTC+1; nyári időszámításkor 13:30 lenne)
     - cron: "30 16 * * *"   # 17:30 Budapest (télen UTC+1)
   workflow_dispatch:
     inputs:
