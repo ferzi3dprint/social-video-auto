@@ -5,3 +5,7 @@
 /fb          /?utm_source=facebook&utm_medium=oldal    302
 /pin         /?utm_source=pinterest&utm_medium=profil  302
 /kerdesek    /kerdesek-nagyszuloknek/                  301
+# QR-kód a könyvön / dobozon → családi oldal. A QR mindig erre a címre mutat; ha változik a cél vagy a domain,
+# csak ezt a sort kell átírni (a netlify.app cím egyedi domain beállítása után is él, a Netlify átirányít).
+/q           /csalad/?utm_source=qr&utm_medium=konyv&utm_campaign=csalad   302
+/Q           /csalad/?utm_source=qr&utm_medium=konyv&utm_campaign=csalad   302
