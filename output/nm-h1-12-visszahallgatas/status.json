@@ -3,7 +3,46 @@
   "series": "nagyi_mesei",
   "order": "212_visszahallgatas.yaml",
   "file": "nm-h1-12-visszahallgatas.mp4",
-  "state": "approved",
+  "state": "posted",
   "approved_at": "2026-12-12 10:28",
-  "cta": true
+  "cta": true,
+  "result": {
+    "success": true,
+    "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=74d0eb0b891b4908807d23cead69760e. Docs: https://docs.upload-post.com/api/upload-status",
+    "request_id": "74d0eb0b891b4908807d23cead69760e",
+    "total_platforms": 4,
+    "job_id": "73bd1bfe802c4fad8919b0b2b79c3ee3",
+    "stories": {
+      "success": true,
+      "results": {
+        "instagram": {
+          "success": false,
+          "error": "Your Instagram session has expired. Please reconnect your Instagram account at https://app.upload-post.com/manage-users. Learn more: https://docs.upload-post.com/resources/common-errors#session-expired Reconnect it in one click: https://app.upload-post.com/manage-users?reconnect=instagram&profile=default",
+          "error_code": "account_reauth_required",
+          "failure_stage": "precheck",
+          "reconnect_url": "https://app.upload-post.com/manage-users?reconnect=instagram&profile=default",
+          "status": "failed",
+          "attempts": 0
+        },
+        "facebook": {
+          "success": false,
+          "error": "Your Facebook session has expired. Please reconnect your Facebook account. Go to Manage Users, remove the account, and connect it again. Learn more: https://docs.upload-post.com/resources/common-errors#session-expired Reconnect it in one click: https://app.upload-post.com/manage-users?reconnect=facebook&profile=default",
+          "error_code": "account_reauth_required",
+          "failure_stage": "precheck",
+          "reconnect_url": "https://app.upload-post.com/manage-users?reconnect=facebook&profile=default",
+          "status": "failed",
+          "attempts": 0
+        }
+      },
+      "usage": {
+        "count": 62,
+        "limit": -1,
+        "last_reset": "2026-12-11T15:58:21.743399"
+      },
+      "request_id": "858f3b4fbb394ff388f48d4c7901632c",
+      "job_id": "0683e3ef7b5740168ab5490c234a88bc",
+      "status": "failed"
+    }
+  },
+  "posted_at": "2026-12-19 11:31"
 }
