@@ -1,0 +1,62 @@
+{
+  "hook_text": "Ugye te is basztál bevásárolni karácsonyra?",
+  "beats": [
+    {
+      "speaker": "csongor",
+      "say": "[shouting] Ugye te is basztál bevásárolni karácsonyra?!",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[angry] Pár nap, és egy rohadt ajándékod sincs, bazd meg!",
+      "shot": "low",
+      "action": "shrug"
+    },
+    {
+      "speaker": "fonok",
+      "say": "[calm] A futár írt. Karácsonyig már nem hoz semmit.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[shouting] A kurva életbe, bazd meg!",
+      "shot": "close",
+      "action": "shrug"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[frustrated] Nyugi! Letöltöd, ma este kinyomtatod háromdé nyomtatón, kész az ajándék!",
+      "shot": "wide",
+      "action": "point"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[excited] Tekered a csillagot, nyílik a fenyő! Toll, kulcs, szaloncukor, minden a helyén!",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "fonok",
+      "say": "[calm] Ez is a stratégia része?",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[shouting] Utolsó esélyed, bazd meg! Nyomtasd ki te is, a link a kommentben!",
+      "shot": "wide",
+      "action": "wave"
+    }
+  ],
+  "caption": "Pár nap karácsonyig, és még semmid sincs? 🎄 Nyugi, megmentelek: ezt a fogaskerekes fenyő-rendezőt ma este kinyomtatod, holnapra kész az ajándék. Tekerd a csillagot, és a fa szétnyílik – toll, kulcs, szaloncukor, minden a helyén. A letöltési link az első kommentben 👇 Ugye te is basztál bevásárolni karácsonyra? 😅",
+  "hashtags": [
+    "#3dnyomtatás",
+    "#karácsony",
+    "#ajándékötlet",
+    "#karácsonyfa",
+    "#ferzi3d"
+  ],
+  "voiceover": "[shouting] Ugye te is basztál bevásárolni karácsonyra?! [angry] Pár nap, és egy rohadt ajándékod sincs, bazd meg! [calm] A futár írt. Karácsonyig már nem hoz semmit. [shouting] A kurva életbe, bazd meg! [frustrated] Nyugi! Letöltöd, ma este kinyomtatod háromdé nyomtatón, kész az ajándék! [excited] Tekered a csillagot, nyílik a fenyő! Toll, kulcs, szaloncukor, minden a helyén! [calm] Ez is a stratégia része? [shouting] Utolsó esélyed, bazd meg! Nyomtasd ki te is, a link a kommentben!"
+}
