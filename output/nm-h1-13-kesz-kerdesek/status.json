@@ -3,7 +3,22 @@
   "series": "nagyi_mesei",
   "order": "213_kesz-kerdesek.yaml",
   "file": "nm-h1-13-kesz-kerdesek.mp4",
-  "state": "approved",
+  "state": "posted",
   "approved_at": "2026-12-12 10:43",
-  "cta": true
+  "cta": true,
+  "result": {
+    "success": true,
+    "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=442d939ee0f246e3a150c595e845faf8. Docs: https://docs.upload-post.com/api/upload-status",
+    "request_id": "442d939ee0f246e3a150c595e845faf8",
+    "total_platforms": 4,
+    "job_id": "3c22d9eeb44e426c85fec1b1e716bf1d",
+    "stories": {
+      "success": true,
+      "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=093208de38004505bacfab685a75ecf0. Docs: https://docs.upload-post.com/api/upload-status",
+      "request_id": "093208de38004505bacfab685a75ecf0",
+      "total_platforms": 2,
+      "job_id": "1fa3efc6653040b7869d4ae09057d1dc"
+    }
+  },
+  "posted_at": "2026-12-19 16:31"
 }
