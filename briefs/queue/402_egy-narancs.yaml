@@ -1,0 +1,40 @@
+# Új formátum (2026-12-19): 12–17 mp, ≤5 beat, nézőnek szóló kérdés – nagyi_table – 25 szó
+id: nm-h3-03-egy-narancs
+series: nagyi_mesei
+brief: Egy narancs volt az ajándék
+scene:
+  props: []
+  mood: este
+  cast:
+  - nagyi
+  - lili
+  decor: karacsony
+script:
+  hook_text: EGY NARANCS VOLT AZ AJÁNDÉK
+  beats:
+  - speaker: lili
+    say: Mama, mit kaptál az első karácsonyodra?
+    shot: close
+    action: lean_in
+  - speaker: nagyi
+    say: Egy narancsot. Egész télen éreztem az illatát.
+    shot: close
+    action: talk
+  - speaker: lili
+    say: Csak egy narancsot?!
+    shot: close
+    action: laugh
+  - speaker: nagyi
+    say: Elmondtam a könyvnek is, hogy te is emlékezz rá.
+    shot: product
+    action: show_product
+  caption: 'Egy narancs volt a karácsonyi ajándék… és egész télen érezte az illatát. 🍊🎄
+
+
+    Te mit kérdeznél a nagyidtól az ő gyerekkori karácsonyáról? 👇'
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagymama'
+  - '#karácsony'
+  - '#emlékek'
+  - '#család'

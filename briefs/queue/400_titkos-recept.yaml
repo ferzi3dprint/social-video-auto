@@ -1,0 +1,45 @@
+# Új formátum (2026-12-19): 12–17 mp, ≤5 beat, nézőnek szóló kérdés – konyha – 23 szó
+id: nm-h3-01-titkos-recept
+series: nagyi_mesei
+brief: Mennyi liszt kell bele?
+scene:
+  props:
+  - pogacsa
+  mood: delutan
+  cast:
+  - nagyi
+  - lili
+  set: konyha
+script:
+  hook_text: MENNYI LISZT KELL BELE?
+  beats:
+  - speaker: lili
+    say: Mama, mennyi liszt kell a pogácsába?
+    shot: close
+    action: lean_in
+  - speaker: nagyi
+    say: Amennyit felvesz.
+    shot: close
+    action: shrug
+  - speaker: lili
+    say: Ezt hogy írjam le?!
+    shot: close
+    action: laugh
+  - speaker: nagyi
+    say: Sehogy. A könyvnek már elmeséltem, ott megvan minden.
+    shot: product
+    action: show_product
+  - speaker: lili
+    say: És mennyi liszt?
+    shot: close
+    action: think
+  caption: '„Amennyit felvesz.” 😅 Nagyi receptjei sosem voltak leírva… most végre megmaradnak.
+
+
+    Nálatok kinek a receptjét kellene megmenteni? 👇'
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagymama'
+  - '#recept'
+  - '#család'
+  - '#emlékek'

@@ -1,9 +1,10 @@
 {
-  "id": "nm-h1-14-bejgli",
-  "series": "nagyi_mesei",
-  "order": "214_bejgli.yaml",
-  "file": "nm-h1-14-bejgli.mp4",
-  "state": "approved",
-  "approved_at": "2026-12-12 12:35",
-  "cta": true
+ "id": "nm-h1-14-bejgli",
+ "series": "nagyi_mesei",
+ "order": "214_bejgli.yaml",
+ "file": "nm-h1-14-bejgli.mp4",
+ "state": "held",
+ "approved_at": "2026-12-12 12:35",
+ "cta": true,
+ "held_note": "2026-12-19: Csongor kérésére félretéve (új, rövidebb formátum jön); később elszórva felhasználható – /ok-val visszaállítható"
 }

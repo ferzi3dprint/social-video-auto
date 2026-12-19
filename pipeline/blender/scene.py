@@ -405,6 +405,10 @@ def main():
             props.apply_mood(scfg.get("mood"), scfg.get("cloth"), scfg.get("decor"))
         if scfg.get("set") == "kert":
             props.build_garden()
+        elif scfg.get("set") == "konyha":
+            props.build_kitchen()
+        elif scfg.get("set") == "nappali":
+            props.build_livingroom()
         open_from = next((bb["start"] for bb in plan["beats"] if bb["action"] == "show_product"), None)
         cam, tgt = setup_camera()
         focus = empty("Focus", (0, 0, 0.13))

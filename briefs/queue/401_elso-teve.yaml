@@ -1,0 +1,40 @@
+# Új formátum (2026-12-19): 12–17 mp, ≤5 beat, nézőnek szóló kérdés – nappali – 27 szó
+id: nm-h3-02-elso-teve
+series: nagyi_mesei
+brief: Egy csatorna volt…
+scene:
+  props: []
+  mood: este
+  cast:
+  - papa
+  - lili
+  set: nappali
+script:
+  hook_text: EGY CSATORNA VOLT…
+  beats:
+  - speaker: lili
+    say: Papa, milyen volt az első tévétek?
+    shot: close
+    action: lean_in
+  - speaker: papa
+    say: Fekete-fehér. Egy csatorna. És mégis mindenki nézte.
+    shot: close
+    action: talk
+  - speaker: lili
+    say: Ezt mondd el a könyvnek is!
+    shot: close
+    action: laugh
+  - speaker: papa
+    say: Jó. De csak ha közben megy a meccs.
+    shot: close
+    action: shrug
+  caption: 'Fekete-fehér, egy csatorna, és mégis az egész ház azt nézte. 📺
+
+
+    Nálatok mi volt az első tévé? 👇'
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagypapa'
+  - '#régiidők'
+  - '#családihumor'
+  - '#emlékek'

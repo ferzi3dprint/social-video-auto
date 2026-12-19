@@ -1,0 +1,41 @@
+# Új formátum (2026-12-19): 12–17 mp, ≤5 beat, nézőnek szóló kérdés – kert – 24 szó
+id: nm-h3-04-hol-ismerkedtetek
+series: nagyi_mesei
+brief: Te tudod, hol ismerkedtek meg?
+scene:
+  props: []
+  mood: este
+  cast:
+  - nagyi
+  - papa
+  - lili
+  set: kert
+script:
+  hook_text: TE TUDOD, HOL ISMERKEDTEK MEG?
+  beats:
+  - speaker: lili
+    say: Mama, papa, hol ismerkedtetek meg?
+    shot: close
+    action: lean_in
+  - speaker: papa
+    say: A búcsúban. Én szólítottam le.
+    shot: close
+    action: talk
+  - speaker: nagyi
+    say: Ő azt hiszi. Én már egy hete kiszemeltem.
+    shot: close
+    action: laugh
+  - speaker: lili
+    say: Ezt azonnal mondjátok el a könyvnek!
+    shot: close
+    action: laugh
+  caption: 'Papa szerint ő szólította le. Nagyi szerint már egy hete kiszemelte. 😄
+
+
+    Te tudod, hol ismerkedtek meg a nagyszüleid? 👇'
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagyszülők'
+  - '#szerelem'
+  - '#családihumor'
+  - '#emlékek'

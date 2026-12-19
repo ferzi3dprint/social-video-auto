@@ -543,3 +543,102 @@ def build_garden():
     l.rotation_euler = (math.radians(35), 0, 0)
     w = bpy.context.scene.world
     w.node_tree.nodes["Background"].inputs[0].default_value = (*hexc("#1A1E33"), 1)
+
+
+# ----------------------------------------------------------------- új díszletek (2026-12-19): konyha, nappali
+def _clear_room():
+    for o in list(bpy.data.objects):
+        if o.name in ("wall", "win", "curt-1", "curt1", "photoframe", "photo") or o.name.startswith("bok"):
+            bpy.data.objects.remove(o, do_unlink=True)
+
+
+def tex_tiles():
+    def draw(d, im):
+        w, h = im.size
+        n = 8
+        for i in range(n):
+            for j in range(n * 2):
+                c = (238, 240, 236) if (i + j) % 2 else (214, 226, 230)
+                d.rectangle([i * w // n + 2, j * h // (2 * n) + 2, (i + 1) * w // n - 2, (j + 1) * h // (2 * n) - 2], fill=c)
+    return _tex("tiles", draw, size=(512, 1024), bg=(180, 186, 188))
+
+
+def build_kitchen():
+    """Nagyi konyhája: csempés fal, felső és alsó szekrények, tűzhely lábassal, ablak muskátlival, lógó serpenyők."""
+    _clear_room()
+    _plane("tilewall", (4.0, 2.0), (0, 1.42, 1.0), (math.pi / 2, 0, math.pi), _img_mat("tilewall", tex_tiles()), None)
+    cab = mat("cab", hexc("#E8DCC4"), 0.5)
+    knob = mat("knob", hexc("#B08850"), 0.3, metal=0.7)
+    top = mat("worktop", hexc("#7A5A3E"), 0.5)
+    for i in range(6):                                    # alsó szekrénysor + munkalap
+        x = -1.05 + i * 0.42
+        box(f"lcab{i}", (x, 1.18, 0.22), (0.4, 0.4, 0.44), cab, 0.01)
+        sphere(f"lk{i}", (x + 0.14, 0.975, 0.36), (0.012, 0.012, 0.012), knob, None, 10)
+    box("worktop", (0, 1.18, 0.455), (2.6, 0.44, 0.03), top, 0.006)
+    for i in range(5):                                    # felső szekrények
+        x = -1.0 + i * 0.5
+        if abs(x) < 0.3:
+            continue
+        box(f"ucab{i}", (x, 1.3, 1.05), (0.46, 0.22, 0.42), cab, 0.01)
+    box("stove", (0.0, 1.17, 0.47), (0.5, 0.36, 0.012), mat("stove", hexc("#2A2A2C"), 0.3), 0.004)
+    pot = mat("pot", hexc("#C4473B"), 0.35)
+    cyl("pot", (0.0, 1.15, 0.53), 0.09, 0.11, pot, verts=32)
+    cyl("lid", (0.0, 1.15, 0.59), 0.095, 0.012, mat("lid", hexc("#D8D8D8"), 0.25, metal=0.8), verts=32)
+    for k in range(3):                                    # gőz
+        sphere(f"steam{k}", (0.0 + 0.02 * k, 1.15, 0.66 + 0.06 * k), (0.03, 0.03, 0.03), mat(f"steam{k}", hexc("#FFFFFF"), 0.9), None, 10)
+    box("win", (0.0, 1.36, 1.05), (0.5, 0.02, 0.42), mat("winl", hexc("#FFE9C4"), 0.2, emit=1.8), 0)
+    for i, c in enumerate(["#D94A4A", "#E87A5A", "#D94A4A"]):   # muskátli az ablakban
+        cyl(f"mpot{i}", (-0.15 + i * 0.15, 1.3, 0.86), 0.035, 0.05, mat("mpot", hexc("#B5653A"), 0.7), verts=16)
+        sphere(f"mfl{i}", (-0.15 + i * 0.15, 1.3, 0.92), (0.05, 0.04, 0.04), mat(f"mfl{i}", hexc(c), 0.7), None, 14)
+    pan = mat("pan", hexc("#3A3A3C"), 0.35, metal=0.6)
+    for i, r in enumerate((0.07, 0.09, 0.06)):            # lógó serpenyők
+        x = 0.75 + i * 0.2
+        cyl(f"pan{i}", (x, 1.36, 0.85 - r), r, 0.012, pan, rot=(math.pi / 2, 0, 0), verts=24)
+        cyl(f"panh{i}", (x, 1.36, 0.85 + 0.04), 0.006, 0.1, pan, verts=8)
+    for i in range(9):                                    # meleg bokeh-fények (a hangulat-rendszer használja)
+        sphere(f"bok{i}", (-0.9 + (i * 0.23) % 1.8, 1.25, 0.6 + (i * 0.31) % 0.6), (0.02, 0.02, 0.02),
+               mat(f"b{i}", hexc(["#FFB36B", "#FFD9A0"][i % 2]), emit=8), None, 10)
+    bpy.context.scene.world.node_tree.nodes["Background"].inputs[0].default_value = (*hexc("#3A3026"), 1)
+
+
+def tex_wallpaper():
+    def draw(d, im):
+        w, h = im.size
+        for y in range(0, h, 64):
+            for x in range(0, w, 64):
+                ox = 32 if (y // 64) % 2 else 0
+                d.ellipse([x + ox + 22, y + 22, x + ox + 42, y + 42], fill=(196, 160, 120))
+                d.ellipse([x + ox + 28, y + 28, x + ox + 36, y + 36], fill=(150, 98, 70))
+    return _tex("wallpaper", draw, size=(512, 1024), bg=(228, 206, 172))
+
+
+def build_livingroom():
+    """Nappali: tapétás fal, kanapé párnákkal, tévé komódon, állólámpa, könyvespolc, falon családi képek."""
+    _clear_room()
+    _plane("paper", (4.0, 2.0), (0, 1.42, 1.0), (math.pi / 2, 0, math.pi), _img_mat("paper", tex_wallpaper()), None)
+    sofa = mat("sofa", hexc("#5E7F73"), 0.85)
+    box("sofab", (-0.55, 1.18, 0.2), (1.0, 0.36, 0.22), sofa, 0.04)
+    box("sofaback", (-0.55, 1.32, 0.42), (1.0, 0.1, 0.36), sofa, 0.04)
+    for sd in (-1, 1):
+        box(f"arm{sd}", (-0.55 + 0.52 * sd, 1.2, 0.34), (0.1, 0.38, 0.22), sofa, 0.04)
+    for i, c in enumerate(["#E3B85C", "#C9605A", "#E3B85C"]):
+        box(f"pillow{i}", (-0.85 + i * 0.3, 1.24, 0.38), (0.2, 0.08, 0.18), mat(f"pil{i}", hexc(c), 0.9), 0.04)
+    wood = mat("dresser", hexc("#7A5236"), 0.5)
+    box("dresser", (0.55, 1.22, 0.2), (0.7, 0.3, 0.4), wood, 0.01)
+    box("tv", (0.55, 1.26, 0.62), (0.56, 0.04, 0.34), mat("tvb", hexc("#1A1A1C"), 0.3), 0.01)
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(0.55, 1.236, 0.62), rotation=(math.pi / 2, 0, 0))
+    sc = bpy.context.object
+    sc.scale = (0.52, 0.3, 1)
+    sc.data.materials.append(mat("tvscr", hexc("#6C9BD2"), 0.3, emit=0.9))
+    lampm = mat("lampp", hexc("#2B2B2D"), 0.4, metal=0.5)
+    cyl("flamp", (1.05, 1.15, 0.45), 0.008, 0.9, lampm, verts=10)
+    bpy.ops.mesh.primitive_cone_add(radius1=0.12, radius2=0.07, depth=0.16, location=(1.05, 1.15, 0.95))
+    bpy.context.object.data.materials.append(mat("shade", hexc("#F4E3C3"), 0.7, emit=1.5))
+    for i, (x, z, c) in enumerate([(-0.85, 0.95, "#8FA8B8"), (-0.55, 1.05, "#B89B7A"), (-0.25, 0.92, "#A3B38A")]):
+        box(f"pf{i}", (x, 1.36, z), (0.16, 0.012, 0.2), mat("pfr2", hexc("#8A5A34"), 0.4), 0.004)
+        box(f"pp{i}", (x, 1.352, z), (0.13, 0.004, 0.16), mat(f"pp{i}", hexc(c), 0.7, emit=0.15), 0)
+    box("win", (1.45, 1.36, 0.75), (0.45, 0.02, 0.6), mat("winl", hexc("#FFE9C4"), 0.2, emit=1.8), 0)
+    for i in range(9):
+        sphere(f"bok{i}", (-0.9 + (i * 0.23) % 1.8, 1.25, 0.55 + (i * 0.31) % 0.6), (0.02, 0.02, 0.02),
+               mat(f"b{i}", hexc(["#FFB36B", "#FFD9A0"][i % 2]), emit=8), None, 10)
+    bpy.context.scene.world.node_tree.nodes["Background"].inputs[0].default_value = (*hexc("#33281F"), 1)

@@ -3,7 +3,8 @@
  "series": "nagyi_mesei",
  "order": "307_bodri-visszavag.yaml",
  "file": "nm-h2-07-bodri-visszavag.mp4",
- "state": "approved",
+ "state": "held",
  "cta": true,
- "approved_at": "2026-12-18 13:14"
+ "approved_at": "2026-12-18 13:14",
+ "held_note": "2026-12-19: Csongor kérésére félretéve (új, rövidebb formátum jön); később elszórva felhasználható – /ok-val visszaállítható"
 }

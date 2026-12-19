@@ -49,7 +49,7 @@ def post_video(mp4, script, series, cfg):
     ct = series.get("comment_test") or {}
     if ct.get("start"):
         import datetime as _dt
-        day = (_dt.date.today() - _dt.date.fromisoformat(ct["start"])).days
+        day = (_dt.date.today() - _dt.date.fromisoformat(str(ct["start"]))).days
         if 0 <= day < int(ct.get("days", 4)) and day % 2 == 1:
             variant = "no_link"
             series = dict(series, first_comment=ct.get("no_link_comment"), first_comments={})

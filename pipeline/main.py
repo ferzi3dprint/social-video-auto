@@ -440,6 +440,9 @@ def queue_report(cfg):
 def publish_next(cfg, force=False):
     """A soron következő jóváhagyott videót posztolja (a 'videos' release-ből tölti le)."""
     # a GitHub időzítője órákat késhet: időponton kívül csak kifejezett kérésre posztol
+    if not force and cfg["publish"].get("paused"):
+        print("A Nagyi-posztolás szünetel (settings.publish.paused) – az új videók jóváhagyására vár.")
+        return
     if not force and not _due_slot(cfg):
         print(f"Most nincs esedékes posztolási időpont ({_now_bp():%H:%M}), kihagyom.")
         return
