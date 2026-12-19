@@ -1,0 +1,21 @@
+# Angol fidget-videó (ferzi-02) – új zárás: „Link in the comments!” + trágár kommentkérdés, pörgős tempó (Csongor kérése, 2026-12-19)
+src_id: ferzi-02-gyors-meeting
+new_id: ferzi-02-en2-quick-meeting
+series: ferzi_bemutato
+no_preview: true
+hook_text: Just a quick meeting…
+beats:
+  - {speaker: fonok, say: "[calm] Just a quick meeting."}
+  - {speaker: csongor, say: "[sarcastic] Quick. [frustrated] Two hours of PowerPoint… [shouting] ARE YOU FUCKING KIDDING ME?!"}
+  - {speaker: fonok, say: "[calm] Any questions?"}
+  - {speaker: csongor, say: "[shouting] WHEN DOES IT END?!"}
+  - {speaker: csongor, say: "[whispers] That's why I 3D printed this stress relief fidget."}
+  - {speaker: fonok, say: "[calm] Is that part of the Q3 strategy?"}
+  - {speaker: csongor, say: "[angry] At least this thing spins. Unlike this [shouting] SHITTY MEETING!"}
+  - {speaker: csongor, say: "[calm] Want one? Print it yourself. Link in the comments!"}
+cta:
+  say: "[sarcastic] Be honest – how many fucking hours of meetings did you sit through this week?"
+  screen: How many fucking meeting hours this week?
+  caption: ""
+caption: "Just a quick meeting… 🙃\nSo I 3D printed myself a stress relief fidget – it prints in one piece, no assembly. Want one? The download link is in the first comment 👇\nBe honest: how many fucking hours of meetings did you sit through this week?"
+hashtags: ["#3dprinting", "#fidget", "#officehumor", "#stressrelief", "#ferzi3d"]

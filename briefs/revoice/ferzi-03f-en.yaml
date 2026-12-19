@@ -1,0 +1,21 @@
+# Angol karácsonyi videó a ferzi-03f képkockáira (Csongor saját hangja angolul, pörgős tempó)
+src_id: ferzi-03f-utolso-esely
+new_id: ferzi-03f-en-last-chance
+series: ferzi_bemutato
+no_preview: true
+hook_text: Didn't buy a single fucking gift yet?
+beats:
+  - {speaker: csongor, say: "[shouting] You didn't buy a single fucking Christmas present either, did you?!"}
+  - {speaker: csongor, say: "[angry] A few days left and not one damn gift. [laughs] Now you panic."}
+  - {speaker: fonok, say: "[calm] The courier texted. Nothing arrives before Christmas."}
+  - {speaker: csongor, say: "[shouting] Fuck my life!"}
+  - {speaker: csongor, say: "[frustrated] Relax! Download it, 3D print it tonight, gift done!"}
+  - {speaker: csongor, say: "[excited] Twist the star, the tree opens! Pens, keys, candy, everything in its place!"}
+  - {speaker: fonok, say: "[calm] Is that part of the strategy too?"}
+  - {speaker: csongor, say: "[shouting] Last chance, dammit! Print it yourself, link in the comments!"}
+cta:
+  say: "[sarcastic] Be honest – you didn't buy shit for Christmas yet, did you?"
+  screen: You didn't buy shit for Christmas yet, right?
+  caption: ""
+caption: "A few days to Christmas and you've got nothing? 🎄\nRelax, I've got you: 3D print this gear-driven Christmas tree organizer tonight and your gift is done by tomorrow. Twist the star and the tree spirals open – pens, keys, candy, everything in its place. Download link in the first comment 👇\nBe honest – you didn't buy shit for Christmas yet, did you? 😅"
+hashtags: ["#3dprinting", "#christmasgift", "#christmastree", "#lastminutegift", "#ferzi3d"]

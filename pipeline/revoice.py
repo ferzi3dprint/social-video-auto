@@ -83,6 +83,10 @@ def main(brief_path):
             if nb.get("model"):                  # mondatonként más modell (pl. eleven_multilingual_v2 a tisztább magyar kiejtésért)
                 cfg_ = dict(cfg, voice=dict(cfg["voice"], elevenlabs_model=nb["model"]))
             wds, _ = tts.synthesize(nb["say"], p, cfg_, ser_)
+            tempo = float(rb.get("voice_tempo", series.get("voice_tempo", 1.0)))
+            if abs(tempo - 1.0) > 0.01:          # a sorozat pörgős tempója (hangmagasság-változás nélkül)
+                _tempo(p, p.replace(".wav", "_t.wav"), tempo); os.replace(p.replace(".wav", "_t.wav"), p)
+                wds = [(x, ws / tempo, we / tempo) for x, ws, we in wds]
             a = _read(p)
             idx = np.where(np.abs(a) > 600)[0]
             s0, s1 = (max(0, idx[0] - int(0.03 * SR)), idx[-1] + 1) if len(idx) else (0, len(a))
@@ -116,7 +120,12 @@ def main(brief_path):
     script = {"caption": rb["caption"], "hashtags": rb["hashtags"], "beats": rb["beats"], "title": plan["title"]}
     json.dump(script, open(f"{wd}/script.json", "w", encoding="utf-8"), ensure_ascii=False, indent=2)
     json.dump({"id": new, "series": rb["series"], "file": f"{new}.mp4", "state": "preview"}, open(f"{wd}/status.json", "w"), indent=2)
-    if telegram.enabled():
+    if rb.get("cta"):                            # kommentre hívó zárás (pl. trágár kérdés) – ugyanúgy, mint a főgyártásban
+        from . import cta
+        tmp = cta.add_cta(cfg, new, rb["cta"], src=mp4, dst=f"{wd}/cta_out.mp4")
+        os.replace(tmp, mp4)
+        print("kommentre hívó zárás hozzáadva")
+    if telegram.enabled() and not rb.get("no_preview"):
         telegram.send_preview(mp4, new, script)
     print(mp4)
 
