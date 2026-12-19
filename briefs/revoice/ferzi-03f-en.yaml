@@ -16,6 +16,7 @@ beats:
 cta:
   say: "[sarcastic] Be honest – you didn't buy shit for Christmas yet, did you?"
   screen: You didn't buy shit for Christmas yet, right?
+  label: "Comment below!"
   caption: ""
 caption: "A few days to Christmas and you've got nothing? 🎄\nRelax, I've got you: 3D print this gear-driven Christmas tree organizer tonight and your gift is done by tomorrow. Twist the star and the tree spirals open – pens, keys, candy, everything in its place. Download link in the first comment 👇\nBe honest – you didn't buy shit for Christmas yet, did you? 😅"
 hashtags: ["#3dprinting", "#christmasgift", "#christmastree", "#lastminutegift", "#ferzi3d"]

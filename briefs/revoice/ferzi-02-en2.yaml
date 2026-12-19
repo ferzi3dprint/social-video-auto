@@ -16,6 +16,7 @@ beats:
 cta:
   say: "[sarcastic] Be honest – how many fucking hours of meetings did you sit through this week?"
   screen: How many fucking meeting hours this week?
+  label: "Comment below!"
   caption: ""
 caption: "Just a quick meeting… 🙃\nSo I 3D printed myself a stress relief fidget – it prints in one piece, no assembly. Want one? The download link is in the first comment 👇\nBe honest: how many fucking hours of meetings did you sit through this week?"
 hashtags: ["#3dprinting", "#fidget", "#officehumor", "#stressrelief", "#ferzi3d"]
