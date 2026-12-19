@@ -13,7 +13,7 @@ script:
     shot: close
     action: lean_in
   - speaker: csongor
-    say: '[angry] Telefon, AirPods, töltő, minden szanaszét, a kurva életbe!'
+    say: '[angry] Telefon, AirPods, töltő, szanaszét, a kurva életbe!'
     shot: low
     action: shrug
   - speaker: fonok
@@ -25,11 +25,11 @@ script:
     shot: close
     action: shrug
   - speaker: csongor
-    say: '[frustrated] Kinyomtatod háromdé nyomtatón, az asztal alá csavarozod, kész!'
+    say: '[frustrated] Kinyomtatod háromdé nyomtatón, asztal alá csavarozod, kész!'
     shot: close
     action: point
   - speaker: csongor
-    say: '[excited] Kifordítod, a telefon már tölt is! AirPods mellette, becsukod, eltűnt!'
+    say: '[excited] Kifordítod, már tölt is! AirPods mellette, csukod, eltűnt!'
     shot: product
     action: show_product
   - speaker: fonok
