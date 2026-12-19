@@ -446,6 +446,120 @@ def FigGrandma():
     return Figure("nagyi")
 
 
+class DockProduct:
+    """Swing Dock: asztal alá szerelt, kiforduló tálca (iPhone + AirPods, MagSafe). A tálca a csap körül 90°-ot fordul
+    az asztal elé. Hálók mm-ben: asztallap alja z=0, asztal eleje y=0 (+y az asztal belseje), a tálca a saját csapjánál."""
+
+    def __init__(self, folder, front, width=0.10, spin_from=None):
+        import json as _j
+        import os
+        fr = _j.load(open(os.path.join(folder, "frame.json")))
+        P = fr["P"]
+        self.root = empty("product", front)
+        self.spin_from = spin_from
+        k = width / 232.0
+        self.k = k
+        cols = {"mount": ("#141416", 0.5), "tray": ("#141416", 0.45), "phone": ("#C7772F", 0.3), "pods": ("#EDEDEA", 0.3)}
+        self.pivot = empty("dock_pivot", (0, 0, 0))
+        self.pivot.parent = self.root
+        self.pivot.location = (P[0] * k, P[1] * k, 0.0)
+        for name in ("mount", "tray", "phone", "pods"):
+            bpy.ops.object.select_all(action="DESELECT")
+            bpy.ops.wm.obj_import(filepath=os.path.join(folder, name + ".obj"), forward_axis="Y", up_axis="Z")
+            o = bpy.context.selected_objects[0]
+            c, r = cols[name]
+            o.data.materials.clear(); o.data.materials.append(mat("dock_" + name, hexc(c), r))
+            try:
+                bpy.ops.object.shade_auto_smooth(angle=math.radians(35))
+            except Exception:
+                bpy.ops.object.shade_flat()
+            o.scale = (k, k, k)
+            if name == "mount":
+                o.parent = self.root
+                o.location = (0.0, 0.0, 0.0)
+            else:
+                o.parent = self.pivot
+                o.location = (0.0, 0.0, 0.0)
+        # nyitott tálca közepe (a termék-közeli fókusza); kamera elölről, felülről, hogy a zsebekbe lássunk
+        self.focus_local = ((P[0] + 55) * k, (P[1] - 95) * k, -20 * k)
+        self.shot_offset = (0.09, -0.26, 0.18)   # a teljes kinyílt tálca beférjen
+
+    def angle(self, t):
+        if self.spin_from is None:
+            return 0.0
+        u = min(1.0, max(0.0, (t - self.spin_from - 0.4) / 1.0))   # 1 mp alatt fordul ki
+        return 90.0 * smoothstep(u)
+
+    def animate(self, ok, t):
+        self.pivot.rotation_euler.z = math.radians(-self.angle(t))
+
+
+def _build_home(scfg, spin_from):
+    """Otthoni dolgozósarok: íróasztal (alatta a Swing Dock), kábeldzsungel, monitor, lámpa, polc, ablak."""
+    import os
+    import random
+    oak = mat("desk", hexc("#9A6A3E"), 0.55)
+    box("desktop", (0.14, 0.03, 0.069), (0.3, 0.17, 0.01), oak, 0.002)
+    leg = mat("dleg", hexc("#2B2D31"), 0.35, metal=0.6)
+    for x in (0.0, 0.28):
+        for y in (-0.045, 0.105):
+            box(f"dleg{x}{y}", (x, y, 0.032), (0.008, 0.008, 0.064), leg, 0.001)
+    box("monstand", (0.17, 0.09, 0.0755), (0.03, 0.02, 0.003), leg, 0.001)
+    box("monneck", (0.17, 0.095, 0.092), (0.006, 0.004, 0.03), leg, 0.001)
+    box("monitor", (0.17, 0.092, 0.13), (0.13, 0.006, 0.075), mat("monb", hexc("#1C1D20"), 0.4), 0.002)
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(0.17, 0.0885, 0.13), rotation=(math.pi / 2, 0, 0))
+    scr = bpy.context.object
+    scr.scale = (0.122, 0.067, 1)
+    scr.data.materials.append(mat("monscr", hexc("#3F6FC9"), 0.3, emit=0.8))
+    box("kbd", (0.16, 0.01, 0.0755), (0.09, 0.03, 0.003), mat("kbd", hexc("#E8E8E4"), 0.5), 0.001)
+    cab = mat("cable", hexc("#121214"), 0.5)
+    rnd = random.Random(7)
+    for i in range(7):   # kábeldzsungel az asztalon (a poén)
+        pts = [(0.03 + rnd.random() * 0.22, -0.045 + rnd.random() * 0.12, 0.0752) for _ in range(5)]
+        cu = bpy.data.curves.new(f"cab{i}", "CURVE")
+        cu.dimensions = "3D"
+        cu.bevel_depth = 0.0012
+        sp = cu.splines.new("BEZIER")
+        sp.bezier_points.add(len(pts) - 1)
+        for bp, pt in zip(sp.bezier_points, pts):
+            bp.co = pt
+            bp.handle_left_type = bp.handle_right_type = "AUTO"
+        ob = bpy.data.objects.new(f"cab{i}", cu)
+        ob.data.materials.append(cab)
+        bpy.context.collection.objects.link(ob)
+    cyl("mug0", (0.05, 0.07, 0.083), 0.009, 0.019, mat("mug0", hexc("#C8442F"), 0.35), verts=24)
+    cyl("lampb", (0.255, 0.08, 0.076), 0.014, 0.003, leg, verts=24)
+    cyl("lampa", (0.255, 0.08, 0.1), 0.0015, 0.05, leg, verts=12)
+    sphere("lamph", (0.245, 0.07, 0.127), (0.016, 0.016, 0.012), mat("lamph", hexc("#E0B040"), 0.4), None, 16)
+    box("shelf", (-0.12, 0.56, 0.3), (0.3, 0.05, 0.008), oak, 0.002)
+    for i, c in enumerate(["#3E6B8A", "#B0503A", "#D9B44A", "#4E7A4A", "#7A4E8A"]):
+        box(f"bk{i}", (-0.24 + i * 0.022, 0.56, 0.33), (0.016, 0.04, 0.05 + 0.01 * (i % 2)), mat(f"bk{i}", hexc(c), 0.6), 0.001)
+    box("pic", (0.18, 0.566, 0.33), (0.16, 0.01, 0.11), mat("picf", hexc("#2B2D31"), 0.4), 0.002)
+    box("picin", (0.18, 0.56, 0.33), (0.14, 0.005, 0.09), mat("picin", hexc("#5E8FB0"), 0.5, emit=0.2), 0)
+    box("win", (0.62, 0.56, 0.35), (0.3, 0.02, 0.4), mat("winl", hexc("#FFE9C8"), 0.2, emit=1.6), 0)
+    cyl("opot", (-0.32, 0.4, 0.05), 0.05, 0.1, mat("opot", hexc("#F2F0EA"), 0.5), verts=32)
+    for i, (x, y, z, r) in enumerate([(0, 0, 0.14, 0.06), (0.04, 0.02, 0.19, 0.045), (-0.03, -0.01, 0.2, 0.04)]):
+        sphere(f"oleaf{i}", (-0.32 + x, 0.4 + y, z), (r, r, r * 1.3), mat("oleaf", hexc("#3E7A46"), 0.6), None, 16)
+
+    def area(name, loc, target, power, color, size):
+        bpy.ops.object.light_add(type="AREA", location=loc)
+        l = bpy.context.object
+        l.name = name
+        l.data.energy, l.data.color, l.data.size = power, color, size
+        l.rotation_euler = (Vector(target) - Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+
+    area("key", (-0.4, -0.6, 0.6), (0.05, 0, 0.12), 16, (1, 0.93, 0.85), 0.5)
+    area("rim", (0.45, 0.45, 0.4), (0.1, 0, 0.14), 26, (1, 0.9, 0.8), 0.25)
+    area("rim2", (-0.4, 0.4, 0.3), (0, 0, 0.12), 16, (0.85, 0.9, 1), 0.2)
+    area("fill", (0.6, -0.5, 0.2), (0.1, 0, 0.1), 4, (1, 0.95, 0.9), 0.6)
+    area("prodkey", (0.14, -0.2, 0.2), (0.14, -0.1, 0.06), 4, (1, 1, 1), 0.15)
+    area("under", (0.14, -0.25, 0.01), (0.14, -0.08, 0.06), 3, (1, 0.97, 0.92), 0.2)
+    folder = os.path.join(ASSETS, "products", (scfg or {}).get("product", "swingdock"))
+    prod = DockProduct(folder, (0.09, 0.03 - 0.085, 0.064), width=(scfg or {}).get("product_width", 0.10), spin_from=spin_from)
+    prod.slides = None
+    return prod
+
+
 # szereplőhelyek az asztalon: (hely, elforgatás fokban – a középső nagyi felé fordulnak)
 SLOTS = {"nagyi": ((-0.05, 0.0, 0.0), -18), "right": ((0.33, -0.07, 0.0), -38),
          "left": ((-0.25, 0.13, 0.0), 30), "back": ((0.2, 0.2, 0.0), -10)}
@@ -627,12 +741,15 @@ def build_office(scfg=None, spin_from=None):
     w = bpy.context.scene.world or bpy.data.worlds.new("World")
     bpy.context.scene.world = w
     w.use_nodes = True
+    home = (scfg or {}).get("set") == "otthon"
     w.node_tree.nodes["Background"].inputs[0].default_value = (*hexc("#2A2F38"), 1)
     w.node_tree.nodes["Background"].inputs[1].default_value = 0.3
     # padló (szőnyegpadló) és hátfal
     bpy.ops.mesh.primitive_plane_add(size=6, location=(0, 0, 0))
-    bpy.context.object.data.materials.append(mat("carpet", hexc("#5C6470"), 0.95))
-    box("wall", (0, 0.62, 1), (8, 0.1, 3), mat("owall", hexc("#C9CED6"), 0.9), 0)
+    bpy.context.object.data.materials.append(mat("carpet", hexc("#8A6A4C" if home else "#5C6470"), 0.8 if home else 0.95))
+    box("wall", (0, 0.62, 1), (8, 0.1, 3), mat("owall", hexc("#D9CDBA" if home else "#C9CED6"), 0.9), 0)
+    if home:
+        return _build_home(scfg, spin_from)
     # vetítővászon a diával
     pngs = []
     sls = XMAS_SLIDES if (scfg or {}).get("slides") == "xmas" else SLIDES

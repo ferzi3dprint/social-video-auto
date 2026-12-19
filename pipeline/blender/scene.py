@@ -394,7 +394,7 @@ def main():
         sc.render.use_freestyle = False
         import props
         scfg = plan.get("scene") or {}
-        office = scfg.get("set") == "iroda"
+        office = scfg.get("set") in ("iroda", "otthon")
         if office:
             spin_from = next((bb["start"] for bb in plan["beats"] if bb["action"] == "show_product"), None)
             rbook = figurine.build_office(scfg, spin_from)
