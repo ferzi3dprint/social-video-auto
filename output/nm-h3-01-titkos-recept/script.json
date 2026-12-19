@@ -1,0 +1,44 @@
+{
+  "hook_text": "MENNYI LISZT KELL BELE?",
+  "beats": [
+    {
+      "speaker": "lili",
+      "say": "Mama, mennyi liszt kell a pogácsába?",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Amennyit felvesz.",
+      "shot": "close",
+      "action": "shrug"
+    },
+    {
+      "speaker": "lili",
+      "say": "Ezt hogy írjam le?!",
+      "shot": "close",
+      "action": "laugh"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Sehogy. A könyvnek már elmeséltem, ott megvan minden.",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "lili",
+      "say": "És mennyi liszt?",
+      "shot": "close",
+      "action": "think"
+    }
+  ],
+  "caption": "„Amennyit felvesz.” 😅 Nagyi receptjei sosem voltak leírva… most végre megmaradnak.\n\nNálatok kinek a receptjét kellene megmenteni? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagymama",
+    "#recept",
+    "#család",
+    "#emlékek"
+  ],
+  "voiceover": "Mama, mennyi liszt kell a pogácsába? Amennyit felvesz. Ezt hogy írjam le?! Sehogy. A könyvnek már elmeséltem, ott megvan minden. És mennyi liszt?"
+}
