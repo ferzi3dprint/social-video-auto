@@ -1,0 +1,38 @@
+{
+  "hook_text": "EGY CSATORNA VOLT…",
+  "beats": [
+    {
+      "speaker": "lili",
+      "say": "Papa, milyen volt az első tévétek?",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "papa",
+      "say": "Fekete-fehér. Egy csatorna. És mégis mindenki nézte.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "lili",
+      "say": "Ezt mondd el a könyvnek is!",
+      "shot": "close",
+      "action": "laugh"
+    },
+    {
+      "speaker": "papa",
+      "say": "Jó. De csak ha közben megy a meccs.",
+      "shot": "close",
+      "action": "shrug"
+    }
+  ],
+  "caption": "Fekete-fehér, egy csatorna, és mégis az egész ház azt nézte. 📺\n\nNálatok mi volt az első tévé? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagypapa",
+    "#régiidők",
+    "#családihumor",
+    "#emlékek"
+  ],
+  "voiceover": "Papa, milyen volt az első tévétek? Fekete-fehér. Egy csatorna. És mégis mindenki nézte. Ezt mondd el a könyvnek is! Jó. De csak ha közben megy a meccs."
+}
