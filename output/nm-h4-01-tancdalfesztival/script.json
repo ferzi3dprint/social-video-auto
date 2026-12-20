@@ -1,0 +1,44 @@
+{
+  "hook_text": "MAMA, TE ÉNEKELTÉL A TÉVÉBEN?!",
+  "beats": [
+    {
+      "speaker": "lili",
+      "say": "[shouting] Mama, te énekeltél a tévében?!",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "[laughs] Hatvannyolcban. A táncdalfesztiválon.",
+      "shot": "close",
+      "action": "laugh"
+    },
+    {
+      "speaker": "lili",
+      "say": "És ezt eddig miért nem mondtad?!",
+      "shot": "close",
+      "action": "shrug"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Mert senki nem kérdezte. A könyv megkérdezte.",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "lili",
+      "say": "[whispers] Mama… te híres voltál?",
+      "shot": "close",
+      "action": "think"
+    }
+  ],
+  "caption": "Egy régi felvétel, és kiderült, hogy nagyi 1968-ban a táncdalfesztiválon énekelt. 🎤 Csak eddig senki nem kérdezte…\n\nA te nagyidnak mi a titkos múltja? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagymama",
+    "#titok",
+    "#családihumor",
+    "#emlékek"
+  ],
+  "voiceover": "[shouting] Mama, te énekeltél a tévében?! [laughs] Hatvannyolcban. A táncdalfesztiválon. És ezt eddig miért nem mondtad?! Mert senki nem kérdezte. A könyv megkérdezte. [whispers] Mama… te híres voltál?"
+}
