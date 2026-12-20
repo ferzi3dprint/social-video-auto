@@ -27,3 +27,15 @@ ferzi-04-kabeldzsungel:
   say: "[sarcastic] Ugye a te asztalodon is kibaszott káosz van?"
   screen: Ugye nálad is káosz van az asztalon?
   caption: ""
+ferzi-05-anyos-rendet-rak:
+  say: "[sarcastic] Ugye nálad is az anyós baszta szét a rendet?"
+  screen: Ugye nálad is az anyós rak rendet?
+  caption: ""
+ferzi-06-szetbaszod-a-tollat:
+  say: "[sarcastic] Ugye te is szétbaszod a tollat, amikor ideges vagy?"
+  screen: Ugye te is szétkattintod a tollat?
+  caption: ""
+ferzi-07-nincs-premium:
+  say: "[sarcastic] Ugye te is szarul jártál idén a prémiummal?"
+  screen: Ugye te is szarul jártál a prémiummal?
+  caption: ""

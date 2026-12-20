@@ -557,8 +557,14 @@ def _build_home(scfg, spin_from):
     area("fill", (0.6, -0.5, 0.2), (0.1, 0, 0.1), 4, (1, 0.95, 0.9), 0.6)
     area("prodkey", (0.14, -0.2, 0.2), (0.14, -0.1, 0.06), 4, (1, 1, 1), 0.15)
     area("under", (0.14, -0.25, 0.01), (0.14, -0.08, 0.06), 3, (1, 0.97, 0.92), 0.2)
-    folder = os.path.join(ASSETS, "products", (scfg or {}).get("product", "swingdock"))
-    prod = DockProduct(folder, (0.09, 0.03 - 0.085, 0.064), width=(scfg or {}).get("product_width", 0.10), spin_from=spin_from)
+    pname = (scfg or {}).get("product", "swingdock")
+    folder = os.path.join(ASSETS, "products", pname)
+    if pname == "swingdock":
+        prod = DockProduct(folder, (0.09, 0.03 - 0.085, 0.064), width=(scfg or {}).get("product_width", 0.10), spin_from=spin_from)
+    elif os.path.exists(os.path.join(folder, "tray1.obj")):   # a fenyő az íróasztalon
+        prod = TreeProduct(folder, (0.065, -0.02, 0.0742), height=(scfg or {}).get("product_height", 0.11), spin_from=spin_from)
+    else:                                                                          # pl. fidget az íróasztalon
+        prod = Product(folder, (0.065, -0.02, 0.0742), size=0.07, spin_from=spin_from)
     prod.slides = None
     return prod
 
