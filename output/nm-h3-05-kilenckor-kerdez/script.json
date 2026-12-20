@@ -1,0 +1,38 @@
+{
+  "hook_text": "MINDEN REGGEL KILENCKOR KÉRDEZ",
+  "beats": [
+    {
+      "speaker": "lili",
+      "say": "Mama, a könyv megint kérdez!",
+      "shot": "close",
+      "action": "laugh"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Minden reggel kilenckor. Én megnyomom a gombot, és mesélek.",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "lili",
+      "say": "És mi este visszahallgatjuk?",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Igen. Holnap te írd meg neki a kérdést.",
+      "shot": "close",
+      "action": "talk"
+    }
+  ],
+  "caption": "Minden reggel kilenckor kérdez valamit, nagyi megnyomja a gombot és mesél – a család este visszahallgatja. 📖\n\nTe mit kérdeznél meg tőle elsőként? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagymama",
+    "#ajándékötlet",
+    "#család",
+    "#emlékek"
+  ],
+  "voiceover": "Mama, a könyv megint kérdez! Minden reggel kilenckor. Én megnyomom a gombot, és mesélek. És mi este visszahallgatjuk? Igen. Holnap te írd meg neki a kérdést."
+}
