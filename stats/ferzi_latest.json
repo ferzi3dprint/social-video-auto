@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-20T16:33+00:00",
+ "generated": "2026-12-20T20:14+00:00",
  "totals": {
-  "views": 2056,
+  "views": 2058,
   "reach": 1084,
   "likes": 63,
   "comments": 6,
@@ -9,8 +9,8 @@
   "saves": 8,
   "engagement": 82,
   "videos": 3,
-  "followers": 2047,
-  "eng_rate": 0.0399
+  "followers": 2048,
+  "eng_rate": 0.0398
  },
  "by_platform": {
   "instagram": {
@@ -20,7 +20,7 @@
    "comments": 2,
    "shares": 0,
    "saves": 1,
-   "followers": 274,
+   "followers": 275,
    "videos": 2
   },
   "facebook": {
@@ -44,7 +44,7 @@
    "videos": 2
   },
   "youtube": {
-   "views": 1,
+   "views": 3,
    "reach": 0,
    "likes": 0,
    "comments": 1,
@@ -56,10 +56,10 @@
  },
  "profile": {
   "instagram": {
-   "followers": 274,
-   "reach": 372.0,
-   "views": 496.0,
-   "impressions": 496.0,
+   "followers": 275,
+   "reach": 373.0,
+   "views": 497.0,
+   "impressions": 497.0,
    "profile_views": 10.0,
    "watch_minutes": null,
    "avg_view_sec": null
@@ -77,8 +77,8 @@
    "followers": 1759,
    "reach": 66109,
    "views": null,
-   "impressions": 78051,
-   "profile_views": 4,
+   "impressions": 78055,
+   "profile_views": 7,
    "watch_minutes": null,
    "avg_view_sec": null
   },
@@ -116,9 +116,9 @@
    "instagram": 399,
    "facebook": 30,
    "tiktok": 1626,
-   "youtube": 1,
-   "total": 2056,
-   "new": 15
+   "youtube": 3,
+   "total": 2058,
+   "new": 17
   }
  ],
  "followers": [
@@ -138,7 +138,7 @@
   },
   {
    "date": "2026-12-20",
-   "instagram": 274,
+   "instagram": 275,
    "facebook": null,
    "tiktok": 1759,
    "youtube": 14
@@ -175,7 +175,7 @@
     "youtube": {
      "url": "https://www.youtube.com/watch?v=Hp04lfN4sgs",
      "metrics": {
-      "views": 1,
+      "views": 3,
       "reach": 0,
       "likes": 0,
       "comments": 1,
@@ -210,7 +210,7 @@
     }
    },
    "total": {
-    "views": 858,
+    "views": 860,
     "reach": 99,
     "likes": 8,
     "comments": 3,
@@ -219,7 +219,7 @@
    },
    "engagement": 11,
    "eng_rate": 0.0128,
-   "age_h": 29.3
+   "age_h": 33.0
   },
   {
    "id": "ferzi-02-hu-yt",
@@ -271,7 +271,7 @@
    },
    "engagement": 0,
    "eng_rate": null,
-   "age_h": 48.9
+   "age_h": 52.6
   },
   {
    "id": "ferzi-02-hu",
@@ -347,7 +347,7 @@
    },
    "engagement": 71,
    "eng_rate": 0.0593,
-   "age_h": 53.0
+   "age_h": 56.7
   }
  ],
  "insights": [
@@ -372,19 +372,19 @@
   "Termék": {
    "fidget": {
     "n": 3,
-    "avg": 685
+    "avg": 686
    }
   },
   "Szereplők": {
    "monológ": {
     "n": 3,
-    "avg": 685
+    "avg": 686
    }
   },
   "Időpont": {
    "délben": {
     "n": 2,
-    "avg": 1028
+    "avg": 1029
    },
    "este": {
     "n": 1,
@@ -398,7 +398,7 @@
    },
    "szombat": {
     "n": 1,
-    "avg": 858
+    "avg": 860
    }
   }
  },
