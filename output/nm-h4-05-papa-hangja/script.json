@@ -1,0 +1,38 @@
+{
+  "hook_text": "EZ A PAPA HANGJA?!",
+  "beats": [
+    {
+      "speaker": "lili",
+      "say": "[gasps] Csend! Ez a papa hangja!",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "papa",
+      "say": "[surprised] Én beszélek… a könyvből?",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Tavaly mesélted. A háborús karácsonyt.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "papa",
+      "say": "[softly] Azt hittem, már senki nem emlékszik rá.",
+      "shot": "close",
+      "action": "think"
+    }
+  ],
+  "caption": "Karácsonyi vacsora közben egyszer csak megszólalt papa hangja… egy történettel, amit már mindenki elfelejtett. 🎄🤍\n\nNálatok kinek a történetét kellene megőrizni idén karácsonykor? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#karácsony",
+    "#nagypapa",
+    "#emlékek",
+    "#család"
+  ],
+  "voiceover": "[gasps] Csend! Ez a papa hangja! [surprised] Én beszélek… a könyvből? Tavaly mesélted. A háborús karácsonyt. [softly] Azt hittem, már senki nem emlékszik rá."
+}
