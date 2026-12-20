@@ -1,0 +1,38 @@
+{
+  "hook_text": "NEM EMLÉKSZEM A NAGYAPÁM HANGJÁRA",
+  "beats": [
+    {
+      "speaker": "alkoto",
+      "say": "[sad] Nem emlékszem a nagyapám hangjára.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "alkoto",
+      "say": "Mindkét nagyapám elment. Ma már csak a család meséiből ismerem őket.",
+      "shot": "wide",
+      "action": "think"
+    },
+    {
+      "speaker": "alkoto",
+      "say": "Ezért készítettem egy könyvet, ami kérdez… és megőrzi a hangjukat.",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "alkoto",
+      "say": "[softly] Te emlékszel még a nagyszüleid hangjára?",
+      "shot": "close",
+      "action": "lean_in"
+    }
+  ],
+  "caption": "Mindkét nagyapám elment, és ma már csak a család meséiből ismerem őket. Ezért készült a Nagyi meséi: egy könyv, ami kérdez, és megőrzi a hangjukat. 🤍\n\nTe emlékszel még a nagyszüleid hangjára? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagyszülők",
+    "#emlékek",
+    "#család",
+    "#történetek"
+  ],
+  "voiceover": "[sad] Nem emlékszem a nagyapám hangjára. Mindkét nagyapám elment. Ma már csak a család meséiből ismerem őket. Ezért készítettem egy könyvet, ami kérdez… és megőrzi a hangjukat. [softly] Te emlékszel még a nagyszüleid hangjára?"
+}
