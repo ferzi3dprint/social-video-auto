@@ -1,10 +1,26 @@
 {
- "id": "nm-h4-01-tancdalfesztival",
- "series": "nagyi_mesei",
- "order": "410_tancdalfesztival.yaml",
- "file": "nm-h4-01-tancdalfesztival.mp4",
- "state": "approved",
- "cta": true,
- "approved_at": "2026-12-20T11:46:21+00:00",
- "approved_via": "chat (Csongor, 2026-12-20)"
+  "id": "nm-h4-01-tancdalfesztival",
+  "series": "nagyi_mesei",
+  "order": "410_tancdalfesztival.yaml",
+  "file": "nm-h4-01-tancdalfesztival.mp4",
+  "state": "posted",
+  "cta": true,
+  "approved_at": "2026-12-20T11:46:21+00:00",
+  "approved_via": "chat (Csongor, 2026-12-20)",
+  "result": {
+    "success": true,
+    "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=3b292e2048b74b369355f553dafdffea. Docs: https://docs.upload-post.com/api/upload-status",
+    "request_id": "3b292e2048b74b369355f553dafdffea",
+    "total_platforms": 4,
+    "job_id": "4294e681521a4cce8a41ba08fc5d2d6c",
+    "stories": {
+      "success": true,
+      "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=1bd98438f7de47aa94994c0497142151. Docs: https://docs.upload-post.com/api/upload-status",
+      "request_id": "1bd98438f7de47aa94994c0497142151",
+      "total_platforms": 2,
+      "job_id": "63b392b11e7948ac8d4d69affc2e2559"
+    },
+    "comment_variant": "link"
+  },
+  "posted_at": "2026-12-20 16:31"
 }
