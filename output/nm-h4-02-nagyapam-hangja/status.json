@@ -1,8 +1,10 @@
 {
-  "id": "nm-h4-02-nagyapam-hangja",
-  "series": "nagyi_mesei",
-  "order": "411_alkoto-nagyapam-hangja.yaml",
-  "file": "nm-h4-02-nagyapam-hangja.mp4",
-  "state": "awaiting_approval",
-  "cta": true
+ "id": "nm-h4-02-nagyapam-hangja",
+ "series": "nagyi_mesei",
+ "order": "411_alkoto-nagyapam-hangja.yaml",
+ "file": "nm-h4-02-nagyapam-hangja.mp4",
+ "state": "approved",
+ "cta": true,
+ "approved_at": "2026-12-20T11:46:22+00:00",
+ "approved_via": "chat (Csongor, 2026-12-20)"
 }

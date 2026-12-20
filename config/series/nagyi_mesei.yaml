@@ -82,7 +82,7 @@ first_comment: "📖 Készítsd el a saját nagyis könyveteket! A Nagyi meséi 
 # Link-teszt (Csongor, 2026-12-19): 4 napig felváltva link-komment / link nélküli kérdés-komment, hogy kiderüljön,
 # rontja-e a link a nézettséget (főleg TikTokon). Páros nap = link, páratlan = link nélkül. Kiértékelés: 12.24.
 comment_test:
-  start: null          # az új formátumú videók első posztolási napján indul (Claude állítja be)
+  start: "2026-12-20"   # az új formátumú videók első posztolási napja
   days: 4
   no_link_comment: "💬 Te mit kérdeznél meg a nagyidtól, ha még ma megkérdezhetnéd? Írd meg kommentben! 👇"
 first_comments:

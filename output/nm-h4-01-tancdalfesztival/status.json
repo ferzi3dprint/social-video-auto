@@ -1,8 +1,10 @@
 {
-  "id": "nm-h4-01-tancdalfesztival",
-  "series": "nagyi_mesei",
-  "order": "410_tancdalfesztival.yaml",
-  "file": "nm-h4-01-tancdalfesztival.mp4",
-  "state": "awaiting_approval",
-  "cta": true
+ "id": "nm-h4-01-tancdalfesztival",
+ "series": "nagyi_mesei",
+ "order": "410_tancdalfesztival.yaml",
+ "file": "nm-h4-01-tancdalfesztival.mp4",
+ "state": "approved",
+ "cta": true,
+ "approved_at": "2026-12-20T11:46:21+00:00",
+ "approved_via": "chat (Csongor, 2026-12-20)"
 }

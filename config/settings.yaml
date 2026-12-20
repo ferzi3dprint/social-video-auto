@@ -41,7 +41,7 @@ publish:
   provider: upload-post
   platforms: [instagram, facebook, tiktok, youtube]
   ai_label: true
-  paused: true       # 2026-12-19: a régi sor félretéve; az új 5 rövid videó jóváhagyásáig nincs Nagyi-posztolás
+  paused: false      # 2026-12-20: újraindítva az új, kutatás-alapú videókkal
 
 schedule:
   # Budapesti idő szerint; a GitHub workflow cronja UTC-ben van megadva
