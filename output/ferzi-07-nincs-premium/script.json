@@ -1,0 +1,56 @@
+{
+  "hook_text": "Idén sincs prémium?",
+  "beats": [
+    {
+      "speaker": "fonok",
+      "say": "[calm] Idén nincs prémium. De lesz csapatépítő.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[shouting] Csapatépítő?! Ugye te is ezt kaptad prémium helyett, bazd meg?!",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[angry] Egész évben gürizünk, és kapunk egy kibaszott kirándulást!",
+      "shot": "low",
+      "action": "shrug"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[frustrated] Na jó. Kinyomtattam magamnak egy fidgetet, legalább ez forog.",
+      "shot": "close",
+      "action": "point"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[excited] Egyben jön ki, nem kell összerakni, és megnyugtat!",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "fonok",
+      "say": "[calm] Nekem is nyomtatnál egyet?",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[shouting] Nyomtasd ki magadnak, bazd meg! Link a kommentben!",
+      "shot": "wide",
+      "action": "wave"
+    }
+  ],
+  "caption": "Prémium helyett csapatépítő… 🙃\nLegalább ez a bolygóműves fidget forog: 3D-nyomtatón egyben kinyomtatod, nem kell összerakni. A letöltési link az első kommentben 👇\nUgye te is szarul jártál idén a prémiummal? 😅",
+  "hashtags": [
+    "#3dnyomtatás",
+    "#fidget",
+    "#irodaihumor",
+    "#prémium",
+    "#ferzi3d"
+  ],
+  "voiceover": "[calm] Idén nincs prémium. De lesz csapatépítő. [shouting] Csapatépítő?! Ugye te is ezt kaptad prémium helyett, bazd meg?! [angry] Egész évben gürizünk, és kapunk egy kibaszott kirándulást! [frustrated] Na jó. Kinyomtattam magamnak egy fidgetet, legalább ez forog. [excited] Egyben jön ki, nem kell összerakni, és megnyugtat! [calm] Nekem is nyomtatnál egyet? [shouting] Nyomtasd ki magadnak, bazd meg! Link a kommentben!"
+}
