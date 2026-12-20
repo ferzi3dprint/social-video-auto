@@ -1,0 +1,44 @@
+{
+  "hook_text": "HOGYHOGY NINCS WIFI?!",
+  "beats": [
+    {
+      "speaker": "bence",
+      "say": "[shouting] Papa, hogyhogy nincs wifi?!",
+      "shot": "close",
+      "action": "shrug"
+    },
+    {
+      "speaker": "papa",
+      "say": "Nálunk nincs wifi. Nálunk sztorik vannak.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "papa",
+      "say": "Egyszer egy Simsonnal a Balatonig mentem. Benzin nélkül.",
+      "shot": "wide",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "bence",
+      "say": "[gasps] Benzin nélkül?! És aztán?!",
+      "shot": "close",
+      "action": "laugh"
+    },
+    {
+      "speaker": "papa",
+      "say": "[laughs] A könyvnek elmeséltem. Ott se kell hozzá wifi.",
+      "shot": "product",
+      "action": "show_product"
+    }
+  ],
+  "caption": "Nincs wifi a nagyszülőknél… de van egy Simsonos történet, amit senki nem hisz el. 🛵\n\nTe mit hallgatnál meg a nagyszüleidtől, ha nincs wifi? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagypapa",
+    "#nincswifi",
+    "#családihumor",
+    "#emlékek"
+  ],
+  "voiceover": "[shouting] Papa, hogyhogy nincs wifi?! Nálunk nincs wifi. Nálunk sztorik vannak. Egyszer egy Simsonnal a Balatonig mentem. Benzin nélkül. [gasps] Benzin nélkül?! És aztán?! [laughs] A könyvnek elmeséltem. Ott se kell hozzá wifi."
+}
