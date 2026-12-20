@@ -1,0 +1,38 @@
+{
+  "hook_text": "TE TUDOD, HOL ISMERKEDTEK MEG?",
+  "beats": [
+    {
+      "speaker": "lili",
+      "say": "Mama, papa, hol ismerkedtetek meg?",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "papa",
+      "say": "A búcsúban. Én szólítottam le.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Ő azt hiszi. Én már egy hete kiszemeltem.",
+      "shot": "close",
+      "action": "laugh"
+    },
+    {
+      "speaker": "lili",
+      "say": "Ezt azonnal mondjátok el a könyvnek!",
+      "shot": "close",
+      "action": "laugh"
+    }
+  ],
+  "caption": "Papa szerint ő szólította le. Nagyi szerint már egy hete kiszemelte. 😄\n\nTe tudod, hol ismerkedtek meg a nagyszüleid? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagyszülők",
+    "#szerelem",
+    "#családihumor",
+    "#emlékek"
+  ],
+  "voiceover": "Mama, papa, hol ismerkedtetek meg? A búcsúban. Én szólítottam le. Ő azt hiszi. Én már egy hete kiszemeltem. Ezt azonnal mondjátok el a könyvnek!"
+}
