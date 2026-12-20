@@ -457,6 +457,20 @@ def publish_next(cfg, force=False):
         except ValueError:
             pass
     ready = _approved_queue()
+    # Csongor (2026-12-20): a félretett (held) régi videókból hetente 1 bekerül – a legrégebbi, ha 7 napja nem ment ki held-videó
+    every = int(cfg["publish"].get("held_every_days", 0) or 0)
+    if every:
+        held = sorted([x for x in _statuses() if x["state"] == "held"], key=lambda x: (x.get("approved_at") or x.get("created_at") or "", x["id"]))
+        last_held = max((x.get("posted_at", "") for x in _statuses() if x.get("was_held") and x["state"].startswith("posted")), default="")
+        try:
+            due = not last_held or (datetime.utcnow() - datetime.strptime(last_held, "%Y-%m-%d %H:%M")).days >= every
+        except ValueError:
+            due = True
+        if held and due and datetime.utcnow().weekday() == 5:      # szombaton (a legerősebb nap)
+            h = held[0]
+            h["was_held"] = True
+            ready = [h] + ready
+            print(f"Heti félretett videó: {h['id']}")
     if not ready:
         print("Nincs jóváhagyott, még ki nem tett videó.")
         if telegram.enabled():

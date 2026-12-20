@@ -42,6 +42,7 @@ publish:
   platforms: [instagram, facebook, tiktok, youtube]
   ai_label: true
   paused: false      # 2026-12-20: újraindítva az új, kutatás-alapú videókkal
+  held_every_days: 7 # a félretett régi videókból hetente 1 (szombaton) bekerül – Csongor, 2026-12-20
 
 schedule:
   # Budapesti idő szerint; a GitHub workflow cronja UTC-ben van megadva
