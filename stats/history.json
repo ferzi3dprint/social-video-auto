@@ -210,7 +210,7 @@
   },
   "2026-12-20": {
    "instagram": {
-    "followers": 442
+    "followers": 443
    },
    "facebook": {
     "followers": 3
@@ -2588,7 +2588,7 @@
   },
   "nm-h1-01-recept": {
    "youtube": {
-    "views": 2863,
+    "views": 2864,
     "reach": 0,
     "likes": 26,
     "comments": 0,
@@ -2638,8 +2638,8 @@
     "saves": 0
    },
    "instagram": {
-    "views": 1418,
-    "reach": 1143,
+    "views": 1421,
+    "reach": 1145,
     "likes": 52,
     "comments": 0,
     "shares": 3,
@@ -2672,7 +2672,7 @@
     "saves": 0
    },
    "instagram": {
-    "views": 1232,
+    "views": 1234,
     "reach": 1069,
     "likes": 55,
     "comments": 2,
@@ -2698,7 +2698,7 @@
     "saves": 0
    },
    "facebook": {
-    "views": 186,
+    "views": 187,
     "reach": 0,
     "likes": 1,
     "comments": 0,
@@ -2766,7 +2766,7 @@
     "saves": 0
    },
    "facebook": {
-    "views": 166,
+    "views": 168,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -2826,9 +2826,9 @@
   },
   "nm-h1-08-altatodal": {
    "youtube": {
-    "views": 3235,
+    "views": 3338,
     "reach": 0,
-    "likes": 39,
+    "likes": 40,
     "comments": 4,
     "shares": 0,
     "saves": 0
@@ -2842,7 +2842,7 @@
     "saves": 0
    },
    "instagram": {
-    "views": 290,
+    "views": 291,
     "reach": 262,
     "likes": 11,
     "comments": 0,
@@ -2860,7 +2860,7 @@
   },
   "nm-h1-09-papa80": {
    "youtube": {
-    "views": 1440,
+    "views": 1446,
     "reach": 0,
     "likes": 18,
     "comments": 2,
@@ -2868,7 +2868,7 @@
     "saves": 0
    },
    "facebook": {
-    "views": 217,
+    "views": 218,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -2894,7 +2894,7 @@
   },
   "nm-h1-10-szinkron": {
    "youtube": {
-    "views": 939,
+    "views": 941,
     "reach": 0,
     "likes": 9,
     "comments": 0,
@@ -2928,7 +2928,7 @@
   },
   "nm-h1-11-elso-randi": {
    "youtube": {
-    "views": 1669,
+    "views": 1682,
     "reach": 0,
     "likes": 14,
     "comments": 1,
@@ -2986,7 +2986,7 @@
     "saves": 0
    },
    "tiktok": {
-    "views": 250,
+    "views": 251,
     "reach": 0,
     "likes": 0,
     "comments": 1,
@@ -3004,7 +3004,7 @@
     "saves": 0
    },
    "facebook": {
-    "views": 113,
+    "views": 114,
     "reach": 0,
     "likes": 0,
     "comments": 1,
@@ -3012,8 +3012,8 @@
     "saves": 0
    },
    "instagram": {
-    "views": 147,
-    "reach": 124,
+    "views": 149,
+    "reach": 125,
     "likes": 4,
     "comments": 1,
     "shares": 0,
@@ -3030,7 +3030,7 @@
   },
   "nm-x-215-apa-buli": {
    "youtube": {
-    "views": 1332,
+    "views": 1333,
     "reach": 0,
     "likes": 20,
     "comments": 2,
@@ -3072,12 +3072,46 @@
     "saves": 0
    },
    "instagram": {
-    "views": 384,
-    "reach": 329,
+    "views": 391,
+    "reach": 337,
     "likes": 9,
     "comments": 1,
     "shares": 0,
     "saves": 1
+   }
+  },
+  "nm-h4-01-tancdalfesztival": {
+   "youtube": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "facebook": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
    }
   }
  }

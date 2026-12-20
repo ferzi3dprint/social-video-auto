@@ -1,21 +1,21 @@
 {
- "generated": "2026-12-20T11:32+00:00",
+ "generated": "2026-12-20T16:33+00:00",
  "totals": {
-  "views": 2050,
-  "reach": 1083,
+  "views": 2056,
+  "reach": 1084,
   "likes": 63,
   "comments": 6,
   "shares": 5,
   "saves": 8,
   "engagement": 82,
   "videos": 3,
-  "followers": 2048,
-  "eng_rate": 0.04
+  "followers": 2047,
+  "eng_rate": 0.0399
  },
  "by_platform": {
   "instagram": {
-   "views": 396,
-   "reach": 323,
+   "views": 399,
+   "reach": 324,
    "likes": 1,
    "comments": 2,
    "shares": 0,
@@ -34,17 +34,17 @@
    "videos": 1
   },
   "tiktok": {
-   "views": 1624,
+   "views": 1626,
    "reach": 760,
    "likes": 62,
    "comments": 2,
    "shares": 5,
    "saves": 7,
-   "followers": 1760,
+   "followers": 1759,
    "videos": 2
   },
   "youtube": {
-   "views": 0,
+   "views": 1,
    "reach": 0,
    "likes": 0,
    "comments": 1,
@@ -57,10 +57,10 @@
  "profile": {
   "instagram": {
    "followers": 274,
-   "reach": 369.0,
-   "views": 487.0,
-   "impressions": 487.0,
-   "profile_views": 9.0,
+   "reach": 372.0,
+   "views": 496.0,
+   "impressions": 496.0,
+   "profile_views": 10.0,
    "watch_minutes": null,
    "avg_view_sec": null
   },
@@ -74,10 +74,10 @@
    "avg_view_sec": null
   },
   "tiktok": {
-   "followers": 1760,
+   "followers": 1759,
    "reach": 66109,
    "views": null,
-   "impressions": 78029,
+   "impressions": 78051,
    "profile_views": 4,
    "watch_minutes": null,
    "avg_view_sec": null
@@ -113,12 +113,12 @@
   },
   {
    "date": "2026-12-20",
-   "instagram": 396,
+   "instagram": 399,
    "facebook": 30,
-   "tiktok": 1624,
-   "youtube": 0,
-   "total": 2050,
-   "new": 9
+   "tiktok": 1626,
+   "youtube": 1,
+   "total": 2056,
+   "new": 15
   }
  ],
  "followers": [
@@ -140,7 +140,7 @@
    "date": "2026-12-20",
    "instagram": 274,
    "facebook": null,
-   "tiktok": 1760,
+   "tiktok": 1759,
    "youtube": 14
   }
  ],
@@ -175,7 +175,7 @@
     "youtube": {
      "url": "https://www.youtube.com/watch?v=Hp04lfN4sgs",
      "metrics": {
-      "views": 0,
+      "views": 1,
       "reach": 0,
       "likes": 0,
       "comments": 1,
@@ -210,7 +210,7 @@
     }
    },
    "total": {
-    "views": 857,
+    "views": 858,
     "reach": 99,
     "likes": 8,
     "comments": 3,
@@ -219,7 +219,7 @@
    },
    "engagement": 11,
    "eng_rate": 0.0128,
-   "age_h": 24.3
+   "age_h": 29.3
   },
   {
    "id": "ferzi-02-hu-yt",
@@ -271,7 +271,7 @@
    },
    "engagement": 0,
    "eng_rate": null,
-   "age_h": 43.9
+   "age_h": 48.9
   },
   {
    "id": "ferzi-02-hu",
@@ -315,8 +315,8 @@
     "instagram": {
      "url": "https://www.instagram.com/reel/DhFpnMBOn0y/",
      "metrics": {
-      "views": 289,
-      "reach": 224,
+      "views": 292,
+      "reach": 225,
       "likes": 1,
       "comments": 1,
       "shares": 0,
@@ -327,7 +327,7 @@
     "tiktok": {
      "url": "https://www.tiktok.com/@ferzi_3dprint/video/7720604966389353767",
      "metrics": {
-      "views": 874,
+      "views": 876,
       "reach": 760,
       "likes": 54,
       "comments": 1,
@@ -338,22 +338,22 @@
     }
    },
    "total": {
-    "views": 1193,
-    "reach": 984,
+    "views": 1198,
+    "reach": 985,
     "likes": 55,
     "comments": 3,
     "shares": 5,
     "saves": 8
    },
    "engagement": 71,
-   "eng_rate": 0.0595,
-   "age_h": 48.0
+   "eng_rate": 0.0593,
+   "age_h": 53.0
   }
  ],
  "insights": [
   {
    "type": "good",
-   "text": "Legjobb: „Csak egy gyors meeting… 🙃 Ezért nyomtattam magamnak egy stresszlevezető fidgetet 3D-nyomta” – 1 193 megtekintés (az átlag 1,7-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
+   "text": "Legjobb: „Csak egy gyors meeting… 🙃 Ezért nyomtattam magamnak egy stresszlevezető fidgetet 3D-nyomta” – 1 198 megtekintés (az átlag 1,7-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
   },
   {
    "type": "bad",
@@ -372,19 +372,19 @@
   "Termék": {
    "fidget": {
     "n": 3,
-    "avg": 683
+    "avg": 685
    }
   },
   "Szereplők": {
    "monológ": {
     "n": 3,
-    "avg": 683
+    "avg": 685
    }
   },
   "Időpont": {
    "délben": {
     "n": 2,
-    "avg": 1025
+    "avg": 1028
    },
    "este": {
     "n": 1,
@@ -394,11 +394,11 @@
   "Nap": {
    "péntek": {
     "n": 2,
-    "avg": 596
+    "avg": 599
    },
    "szombat": {
     "n": 1,
-    "avg": 857
+    "avg": 858
    }
   }
  },
