@@ -1,0 +1,56 @@
+{
+  "hook_text": "Ugye nálad is az anyós rak",
+  "beats": [
+    {
+      "speaker": "csongor",
+      "say": "[shouting] Ugye nálad is az anyós rak rendet karácsonykor, bazd meg?!",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[angry] Kulcs a hűtőben, toll a kukában, a kurva életbe!",
+      "shot": "low",
+      "action": "shrug"
+    },
+    {
+      "speaker": "fonok",
+      "say": "[calm] Fiam, a mi időnkben egy szög volt a falban.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[shouting] Szög?! Én kinyomtattam ezt, apu!",
+      "shot": "close",
+      "action": "point"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[excited] Tekered a csillagot, kinyílik! Kulcs, toll, minden a helyén!",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "fonok",
+      "say": "[calm] És az anyósod hova teszi?",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[shouting] Sehova, bazd meg! Nyomtasd ki te is, link a kommentben!",
+      "shot": "wide",
+      "action": "wave"
+    }
+  ],
+  "caption": "Az anyós rendet rak, és utána semmit nem találsz? 🎄\nEz a fogaskerekes fenyő-rendező: tekerd a csillagot, és minden a helyén van – kulcs, toll, apróság. 3D-nyomtatón kinyomtatod. A letöltési link az első kommentben 👇\nUgye nálad is az anyós baszta szét a rendet? 😅",
+  "hashtags": [
+    "#3dnyomtatás",
+    "#karácsony",
+    "#anyós",
+    "#rendrakás",
+    "#ferzi3d"
+  ],
+  "voiceover": "[shouting] Ugye nálad is az anyós rak rendet karácsonykor, bazd meg?! [angry] Kulcs a hűtőben, toll a kukában, a kurva életbe! [calm] Fiam, a mi időnkben egy szög volt a falban. [shouting] Szög?! Én kinyomtattam ezt, apu! [excited] Tekered a csillagot, kinyílik! Kulcs, toll, minden a helyén! [calm] És az anyósod hova teszi? [shouting] Sehova, bazd meg! Nyomtasd ki te is, link a kommentben!"
+}
