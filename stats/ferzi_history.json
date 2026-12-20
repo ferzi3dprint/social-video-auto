@@ -65,6 +65,20 @@
    "youtube": {
     "followers": 13
    }
+  },
+  "2026-12-20": {
+   "instagram": {
+    "followers": 274
+   },
+   "facebook": {
+    "followers": null
+   },
+   "tiktok": {
+    "followers": 1760
+   },
+   "youtube": {
+    "followers": 14
+   }
   }
  },
  "2026-12-19": {
@@ -123,6 +137,70 @@
    },
    "tiktok": {
     "views": 748,
+    "reach": 0,
+    "likes": 8,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   }
+  }
+ },
+ "2026-12-20": {
+  "ferzi-02-hu": {
+   "facebook": {
+    "views": 30,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 289,
+    "reach": 224,
+    "likes": 1,
+    "comments": 1,
+    "shares": 0,
+    "saves": 1
+   },
+   "tiktok": {
+    "views": 874,
+    "reach": 760,
+    "likes": 54,
+    "comments": 1,
+    "shares": 5,
+    "saves": 7
+   }
+  },
+  "ferzi-02-hu-yt": {
+   "youtube": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   }
+  },
+  "ferzi-02-en2": {
+   "youtube": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 107,
+    "reach": 99,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 750,
     "reach": 0,
     "likes": 8,
     "comments": 1,
