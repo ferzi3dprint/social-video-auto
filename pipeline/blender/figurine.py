@@ -241,6 +241,9 @@ LOOKS = {
     "csongor": dict(skin="#E9B793", hair="#5B3A24", hair_style="quiff", top="#141416", shirt="#141416", brow=1.5,
                     bottom="pants", bottom_col="#2E3138", thin_mustache=True, tee=True, logo="FERZI 3D",
                     scale=1.04, head=1.06),
+    # mini-Csongor a Nagyi meséi videókban (az alkotó): ugyanaz a figura, de márkajelzés nélküli, zsályazöld pólóban
+    "alkoto": dict(skin="#E9B793", hair="#5B3A24", hair_style="quiff", top="#6F8F7A", shirt="#6F8F7A", brow=1.5,
+                   bottom="pants", bottom_col="#2E3138", thin_mustache=True, tee=True, scale=1.04, head=1.06),
     # a főnök: kopaszodó, ősz oldalt, szemüveg, bajusz, sötét öltöny, piros nyakkendő (a mellkas-csík)
     "fonok": dict(skin="#E6AC86", hair="#BDB6AE", hair_style="bald", top="#3A3F4A", shirt="#B8323A",
                   bottom="pants", bottom_col="#2C3038", glasses=True, mustache=True, scale=1.1),

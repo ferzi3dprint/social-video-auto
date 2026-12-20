@@ -1,0 +1,44 @@
+# Kutatás-alapú formátum (2026-12-20): erős nyitó felkiáltás/kérdés a konfliktus közepén, nyitott hurok, 10–15 mp – 25 szó
+id: nm-h4-01-tancdalfesztival
+series: nagyi_mesei
+brief: Mama, te énekeltél a tévében?!
+scene:
+  props: []
+  mood: este
+  cast:
+  - nagyi
+  - lili
+  set: nappali
+script:
+  hook_text: MAMA, TE ÉNEKELTÉL A TÉVÉBEN?!
+  beats:
+  - speaker: lili
+    say: '[shouting] Mama, te énekeltél a tévében?!'
+    shot: close
+    action: lean_in
+  - speaker: nagyi
+    say: '[laughs] Hatvannyolcban. A táncdalfesztiválon.'
+    shot: close
+    action: laugh
+  - speaker: lili
+    say: És ezt eddig miért nem mondtad?!
+    shot: close
+    action: shrug
+  - speaker: nagyi
+    say: Mert senki nem kérdezte. A könyv megkérdezte.
+    shot: product
+    action: show_product
+  - speaker: lili
+    say: '[whispers] Mama… te híres voltál?'
+    shot: close
+    action: think
+  caption: 'Egy régi felvétel, és kiderült, hogy nagyi 1968-ban a táncdalfesztiválon énekelt. 🎤 Csak eddig senki nem kérdezte…
+
+
+    A te nagyidnak mi a titkos múltja? 👇'
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagymama'
+  - '#titok'
+  - '#családihumor'
+  - '#emlékek'

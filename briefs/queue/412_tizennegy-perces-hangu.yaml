@@ -1,0 +1,44 @@
+# Kutatás-alapú formátum (2026-12-20): erős nyitó felkiáltás/kérdés a konfliktus közepén, nyitott hurok, 10–15 mp – 28 szó
+id: nm-h4-03-tizennegy-perc
+series: nagyi_mesei
+brief: Tizennégy perces hangüzenet?!
+scene:
+  props: []
+  mood: delutan
+  cast:
+  - anya
+  - nagyi
+  set: konyha
+script:
+  hook_text: TIZENNÉGY PERCES HANGÜZENET?!
+  beats:
+  - speaker: anya
+    say: '[shouting] Anyu! Tizennégy perces hangüzenet?!'
+    shot: close
+    action: shrug
+  - speaker: nagyi
+    say: Csak elmondtam, mi volt a piacon.
+    shot: close
+    action: talk
+  - speaker: anya
+    say: Senki nem hallgat meg tizennégy percet!
+    shot: close
+    action: laugh
+  - speaker: nagyi
+    say: '[laughs] A könyv meghallgat. És meg is jegyzi.'
+    shot: product
+    action: show_product
+  - speaker: anya
+    say: '[sighs] Jó… mi volt a piacon?'
+    shot: close
+    action: think
+  caption: 'Tizennégy perces hangüzenet a piacról… 😅 Ismerős?
+
+
+    Nálatok ki küldi a leghosszabb hangüzeneteket? 👇'
+  hashtags:
+  - '#nagyimeséi'
+  - '#hangüzenet'
+  - '#anyuka'
+  - '#családihumor'
+  - '#nagymama'

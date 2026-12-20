@@ -1,8 +1,9 @@
 {
-  "id": "nm-h3-01-titkos-recept",
-  "series": "nagyi_mesei",
-  "order": "400_titkos-recept.yaml",
-  "file": "nm-h3-01-titkos-recept.mp4",
-  "state": "awaiting_approval",
-  "cta": true
+ "id": "nm-h3-01-titkos-recept",
+ "series": "nagyi_mesei",
+ "order": "400_titkos-recept.yaml",
+ "file": "nm-h3-01-titkos-recept.mp4",
+ "state": "held",
+ "cta": true,
+ "held_note": "2026-12-20: Csongor szerint túl hasonló a korábbiakhoz – félretéve"
 }

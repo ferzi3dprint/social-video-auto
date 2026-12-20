@@ -1,8 +1,9 @@
 {
-  "id": "nm-h3-04-hol-ismerkedtetek",
-  "series": "nagyi_mesei",
-  "order": "403_hol-ismerkedtetek.yaml",
-  "file": "nm-h3-04-hol-ismerkedtetek.mp4",
-  "state": "awaiting_approval",
-  "cta": true
+ "id": "nm-h3-04-hol-ismerkedtetek",
+ "series": "nagyi_mesei",
+ "order": "403_hol-ismerkedtetek.yaml",
+ "file": "nm-h3-04-hol-ismerkedtetek.mp4",
+ "state": "held",
+ "cta": true,
+ "held_note": "2026-12-20: Csongor szerint túl hasonló a korábbiakhoz – félretéve"
 }

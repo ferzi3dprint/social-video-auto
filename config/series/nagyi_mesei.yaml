@@ -16,13 +16,19 @@ cta: Rendeld elő a Nagyi meséi dobozt!
 # Nézettség-optimalizálás (Csongor, 2026-12-19 – az IG/TikTok-nézettség dec. 15-től visszaesett):
 max_seconds: 17        # 12–17 mp (rövidebb = többen nézik végig); a beszéd soha nem vágódik félbe
 retention_rules: |
-  - Napi 1 videó (17:30), ne fussanak egymás elől.
-  - Első 1,5 mp: a nézőnek szóló kérdés vagy meglepő mondat + mozgás (soha nem nyugodt felvezetés).
-  - Változatosság: minden héten legalább 3 különböző helyszín (konyha, kert, nappali, ünnepi asztal, autó, kórházi
-    váró, iskolai ünnepség …), ne mindig ugyanaz az asztal; a díszlet a téma része legyen.
-  - Több Lili (ő a legnézettebb szereplő), Papa ritkábban főszereplő; a szombati posztok a legerősebbek.
-  - Max. 5 rövid beat, a csattanó az utolsó 2 mp-ben, a végén loop-szerű visszacsatolás az első mondatra.
-  - A könyv szerepe legyen természetes (nem reklámszöveg); a termékmagyarázós videók aránya max. 1/3.
+  KUTATÁS ALAPJÁN (2026-12-20) – minden új Nagyi-videóra kötelező:
+  - 0–2 mp HÁROM rétegű hook egyszerre: mozgás + nagy képernyős felirat + kimondott kíváncsiság-rés. Rögtön a
+    konfliktus KÖZEPÉN indulunk (erős felkiáltás vagy megfogó kérdés), soha nem felvezetéssel.
+  - Nyitott hurok: az első mondat kérdést vet fel, amit csak a végén oldunk fel (10 mp-en belül).
+  - Képváltás 2–3 mp-enként (minden beat új beállítás), a hangulat/érzelem a videó közepén fordul.
+  - Hossz 10–15 mp, max. 5 rövid beat; a vége visszakapcsol az elejére (loop).
+  - Természetes, felismerhető otthoni helyzetek (hangüzenet, wifi, családi vacsora, tévé, telefon), amiket
+    a néző a saját családjából ismer; a „menő nagyi” fordulat (meglepő múlt, váratlan humor) működik a legjobban.
+  - Témák: ne ismételjük a korábbiakat (levél 👍, GPS/tehén, anyák napja, Bodri, Lili interjú, csomag,
+    vasárnap 9, vasárnapi ebéd, Valentin, újév, recept, első tévé, narancs, megismerkedés, 9-kor kérdez).
+  - A könyv a csattanó része, nem reklám; termékmagyarázó max. 1/5. Havonta 1–2 alkotói videó (mini-alkotó, saját
+    történet: miért készült a Nagyi meséi).
+  - Minden mondat felirattal (némítva is érthető legyen).
 
 schedule:
 - '17:30'
@@ -34,6 +40,10 @@ cast:
   papa:
     role: Papa – morcos-vicces, nem kér GPS-t, „minek az?” típus
     voice_id: NOpBlnGInO9m6vDvFkFC
+  alkoto:
+    role: "A mini-alkotó (a Nagyi meséi készítője, név nélkül) – őszinte, halk, személyes: mindkét nagyapja meghalt,
+      és ma már csak a család meséiből ismeri őket; ezért készítette a könyvet"
+    voice_id: UVtCoryYv5rls9YZIdP7
   bence:
     role: Bence, Apa kamasz fia (kb. 15 éves) – laza, csipkelődő, házibuliba készül
     voice_id: So1xYhVoPuU9ivXmy9r8

@@ -1,0 +1,41 @@
+# Kutatás-alapú formátum (2026-12-20): erős nyitó felkiáltás/kérdés a konfliktus közepén, nyitott hurok, 10–15 mp – 21 szó
+id: nm-h4-05-papa-hangja
+series: nagyi_mesei
+brief: Ez a papa hangja?!
+scene:
+  props: []
+  mood: este
+  cast:
+  - lili
+  - papa
+  - nagyi
+  decor: karacsony
+script:
+  hook_text: EZ A PAPA HANGJA?!
+  beats:
+  - speaker: lili
+    say: '[gasps] Csend! Ez a papa hangja!'
+    shot: close
+    action: lean_in
+  - speaker: papa
+    say: '[surprised] Én beszélek… a könyvből?'
+    shot: close
+    action: think
+  - speaker: nagyi
+    say: Tavaly mesélted. A háborús karácsonyt.
+    shot: close
+    action: talk
+  - speaker: papa
+    say: '[softly] Azt hittem, már senki nem emlékszik rá.'
+    shot: close
+    action: think
+  caption: 'Karácsonyi vacsora közben egyszer csak megszólalt papa hangja… egy történettel, amit már mindenki elfelejtett. 🎄🤍
+
+
+    Nálatok kinek a történetét kellene megőrizni idén karácsonykor? 👇'
+  hashtags:
+  - '#nagyimeséi'
+  - '#karácsony'
+  - '#nagypapa'
+  - '#emlékek'
+  - '#család'
