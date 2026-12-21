@@ -1,10 +1,26 @@
 {
- "id": "nm-h4-02-nagyapam-hangja",
- "series": "nagyi_mesei",
- "order": "411_alkoto-nagyapam-hangja.yaml",
- "file": "nm-h4-02-nagyapam-hangja.mp4",
- "state": "approved",
- "cta": true,
- "approved_at": "2026-12-20T11:46:22+00:00",
- "approved_via": "chat (Csongor, 2026-12-20)"
+  "id": "nm-h4-02-nagyapam-hangja",
+  "series": "nagyi_mesei",
+  "order": "411_alkoto-nagyapam-hangja.yaml",
+  "file": "nm-h4-02-nagyapam-hangja.mp4",
+  "state": "posted",
+  "cta": true,
+  "approved_at": "2026-12-20T11:46:22+00:00",
+  "approved_via": "chat (Csongor, 2026-12-20)",
+  "result": {
+    "success": true,
+    "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=0cd36819afaa4f9599b23dd97c434c83. Docs: https://docs.upload-post.com/api/upload-status",
+    "request_id": "0cd36819afaa4f9599b23dd97c434c83",
+    "total_platforms": 4,
+    "job_id": "225588fc70684e03bf5733f8dc52d75d",
+    "stories": {
+      "success": true,
+      "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=7e5d5ccd3f604d95a3cb7a898c1b1eae. Docs: https://docs.upload-post.com/api/upload-status",
+      "request_id": "7e5d5ccd3f604d95a3cb7a898c1b1eae",
+      "total_platforms": 2,
+      "job_id": "63242dc5869c4403aec3fe75699fab97"
+    },
+    "comment_variant": "no_link"
+  },
+  "posted_at": "2026-12-21 16:33"
 }
