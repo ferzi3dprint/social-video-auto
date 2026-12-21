@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-21T11:33+00:00",
+ "generated": "2026-12-21T16:34+00:00",
  "totals": {
-  "views": 2063,
+  "views": 2064,
   "reach": 1790,
   "likes": 63,
   "comments": 6,
@@ -34,7 +34,7 @@
    "videos": 1
   },
   "tiktok": {
-   "views": 1629,
+   "views": 1630,
    "reach": 1465,
    "likes": 62,
    "comments": 2,
@@ -77,7 +77,7 @@
    "followers": 1761,
    "reach": 66880,
    "views": null,
-   "impressions": 78087,
+   "impressions": 78097,
    "profile_views": 7,
    "watch_minutes": null,
    "avg_view_sec": null
@@ -124,10 +124,10 @@
    "date": "2026-12-21",
    "instagram": 400,
    "facebook": 31,
-   "tiktok": 1629,
+   "tiktok": 1630,
    "youtube": 3,
-   "total": 2063,
-   "new": 5
+   "total": 2064,
+   "new": 6
   }
  ],
  "followers": [
@@ -235,7 +235,7 @@
    },
    "engagement": 11,
    "eng_rate": 0.0128,
-   "age_h": 48.3
+   "age_h": 53.3
   },
   {
    "id": "ferzi-02-hu-yt",
@@ -287,7 +287,7 @@
    },
    "engagement": 0,
    "eng_rate": null,
-   "age_h": 67.9
+   "age_h": 72.9
   },
   {
    "id": "ferzi-02-hu",
@@ -343,7 +343,7 @@
     "tiktok": {
      "url": "https://www.tiktok.com/@ferzi_3dprint/video/7720604966389353767",
      "metrics": {
-      "views": 879,
+      "views": 880,
       "reach": 773,
       "likes": 54,
       "comments": 1,
@@ -354,7 +354,7 @@
     }
    },
    "total": {
-    "views": 1203,
+    "views": 1204,
     "reach": 999,
     "likes": 55,
     "comments": 3,
@@ -363,13 +363,13 @@
    },
    "engagement": 71,
    "eng_rate": 0.059,
-   "age_h": 72.0
+   "age_h": 77.1
   }
  ],
  "insights": [
   {
    "type": "good",
-   "text": "Legjobb: „Csak egy gyors meeting… 🙃 Ezért nyomtattam magamnak egy stresszlevezető fidgetet 3D-nyomta” – 1 203 megtekintés (az átlag 1,7-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
+   "text": "Legjobb: „Csak egy gyors meeting… 🙃 Ezért nyomtattam magamnak egy stresszlevezető fidgetet 3D-nyomta” – 1 204 megtekintés (az átlag 1,8-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
   },
   {
    "type": "bad",
