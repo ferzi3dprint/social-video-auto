@@ -247,7 +247,7 @@
     "followers": 19
    },
    "youtube": {
-    "followers": 30
+    "followers": 31
    }
   }
  },
@@ -3744,8 +3744,8 @@
     "saves": 0
    },
    "instagram": {
-    "views": 719,
-    "reach": 537,
+    "views": 722,
+    "reach": 538,
     "likes": 32,
     "comments": 0,
     "shares": 0,
@@ -3787,7 +3787,7 @@
    },
    "instagram": {
     "views": 1609,
-    "reach": 1199,
+    "reach": 1200,
     "likes": 48,
     "comments": 0,
     "shares": 1,
@@ -3812,7 +3812,7 @@
     "saves": 0
    },
    "facebook": {
-    "views": 246,
+    "views": 248,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -3880,7 +3880,7 @@
     "saves": 0
    },
    "facebook": {
-    "views": 188,
+    "views": 189,
     "reach": 0,
     "likes": 1,
     "comments": 0,
@@ -3930,7 +3930,7 @@
     "saves": 0
    },
    "tiktok": {
-    "views": 673,
+    "views": 674,
     "reach": 646,
     "likes": 8,
     "comments": 0,
@@ -3940,7 +3940,7 @@
   },
   "nm-h1-06-csaladfa": {
    "youtube": {
-    "views": 2388,
+    "views": 2389,
     "reach": 0,
     "likes": 21,
     "comments": 0,
@@ -3948,7 +3948,7 @@
     "saves": 0
    },
    "facebook": {
-    "views": 169,
+    "views": 170,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -4110,7 +4110,7 @@
   },
   "nm-h1-11-elso-randi": {
    "youtube": {
-    "views": 1771,
+    "views": 1773,
     "reach": 0,
     "likes": 14,
     "comments": 1,
@@ -4202,7 +4202,7 @@
     "saves": 0
    },
    "tiktok": {
-    "views": 261,
+    "views": 262,
     "reach": 247,
     "likes": 1,
     "comments": 1,
@@ -4212,7 +4212,7 @@
   },
   "nm-h4-01-tancdalfesztival": {
    "youtube": {
-    "views": 5,
+    "views": 7,
     "reach": 0,
     "likes": 0,
     "comments": 1,
@@ -4228,7 +4228,7 @@
     "saves": 0
    },
    "instagram": {
-    "views": 1269,
+    "views": 1270,
     "reach": 1043,
     "likes": 64,
     "comments": 1,
@@ -4246,7 +4246,7 @@
   },
   "nm-h4-02-nagyapam-hangja": {
    "facebook": {
-    "views": 176,
+    "views": 213,
     "reach": 0,
     "likes": 0,
     "comments": 1,
@@ -4254,19 +4254,27 @@
     "saves": 0
    },
    "instagram": {
-    "views": 151,
-    "reach": 131,
-    "likes": 5,
+    "views": 172,
+    "reach": 151,
+    "likes": 6,
     "comments": 1,
     "shares": 0,
     "saves": 0
    },
    "tiktok": {
-    "views": 750,
+    "views": 753,
     "reach": 0,
     "likes": 6,
     "comments": 1,
     "shares": 1,
+    "saves": 0
+   },
+   "youtube": {
+    "views": 585,
+    "reach": 0,
+    "likes": 12,
+    "comments": 1,
+    "shares": 0,
     "saves": 0
    }
   },
@@ -4296,7 +4304,7 @@
     "saves": 1
    },
    "tiktok": {
-    "views": 725,
+    "views": 727,
     "reach": 679,
     "likes": 47,
     "comments": 0,

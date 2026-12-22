@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-21T23:12+00:00",
+ "generated": "2026-12-22T11:32+00:00",
  "totals": {
-  "views": 2066,
+  "views": 2068,
   "reach": 1795,
   "likes": 64,
   "comments": 6,
@@ -9,12 +9,12 @@
   "saves": 8,
   "engagement": 83,
   "videos": 3,
-  "followers": 2051,
-  "eng_rate": 0.0402
+  "followers": 2050,
+  "eng_rate": 0.0401
  },
  "by_platform": {
   "instagram": {
-   "views": 400,
+   "views": 401,
    "reach": 325,
    "likes": 1,
    "comments": 2,
@@ -34,13 +34,13 @@
    "videos": 1
   },
   "tiktok": {
-   "views": 1632,
+   "views": 1633,
    "reach": 1470,
    "likes": 63,
    "comments": 2,
    "shares": 5,
    "saves": 7,
-   "followers": 1761,
+   "followers": 1760,
    "videos": 2
   },
   "youtube": {
@@ -57,9 +57,9 @@
  "profile": {
   "instagram": {
    "followers": 275,
-   "reach": 375.0,
-   "views": 500.0,
-   "impressions": 500.0,
+   "reach": 373.0,
+   "views": 491.0,
+   "impressions": 491.0,
    "profile_views": 10.0,
    "watch_minutes": null,
    "avg_view_sec": null
@@ -74,10 +74,10 @@
    "avg_view_sec": null
   },
   "tiktok": {
-   "followers": 1761,
-   "reach": 66904,
+   "followers": 1760,
+   "reach": 66917,
    "views": null,
-   "impressions": 78110,
+   "impressions": 78120,
    "profile_views": 8,
    "watch_minutes": null,
    "avg_view_sec": null
@@ -86,10 +86,10 @@
    "followers": 15,
    "reach": 0,
    "views": null,
-   "impressions": 9,
+   "impressions": 1070,
    "profile_views": 0,
-   "watch_minutes": 0,
-   "avg_view_sec": 0
+   "watch_minutes": 118,
+   "avg_view_sec": 7
   }
  },
  "series": [
@@ -131,12 +131,12 @@
   },
   {
    "date": "2026-12-22",
-   "instagram": 400,
+   "instagram": 401,
    "facebook": 31,
-   "tiktok": 1632,
+   "tiktok": 1633,
    "youtube": 3,
-   "total": 2066,
-   "new": 2
+   "total": 2068,
+   "new": 4
   }
  ],
  "followers": [
@@ -172,7 +172,7 @@
    "date": "2026-12-22",
    "instagram": 275,
    "facebook": null,
-   "tiktok": 1761,
+   "tiktok": 1760,
    "youtube": 15
   }
  ],
@@ -251,7 +251,7 @@
    },
    "engagement": 11,
    "eng_rate": 0.0128,
-   "age_h": 59.9
+   "age_h": 72.3
   },
   {
    "id": "ferzi-02-hu-yt",
@@ -303,7 +303,7 @@
    },
    "engagement": 0,
    "eng_rate": null,
-   "age_h": 79.5
+   "age_h": 91.9
   },
   {
    "id": "ferzi-02-hu",
@@ -347,7 +347,7 @@
     "instagram": {
      "url": "https://www.instagram.com/reel/DhFpnMBOn0y/",
      "metrics": {
-      "views": 293,
+      "views": 294,
       "reach": 226,
       "likes": 1,
       "comments": 1,
@@ -359,18 +359,18 @@
     "tiktok": {
      "url": "https://www.tiktok.com/@ferzi_3dprint/video/7720604966389353767",
      "metrics": {
-      "views": 882,
+      "views": 883,
       "reach": 778,
       "likes": 55,
       "comments": 1,
       "shares": 5,
       "saves": 7
      },
-     "followers": 1760
+     "followers": 1761
     }
    },
    "total": {
-    "views": 1206,
+    "views": 1208,
     "reach": 1004,
     "likes": 56,
     "comments": 3,
@@ -378,14 +378,14 @@
     "saves": 8
    },
    "engagement": 72,
-   "eng_rate": 0.0597,
-   "age_h": 83.7
+   "eng_rate": 0.0596,
+   "age_h": 96.0
   }
  ],
  "insights": [
   {
    "type": "good",
-   "text": "Legjobb: „Csak egy gyors meeting… 🙃 Ezért nyomtattam magamnak egy stresszlevezető fidgetet 3D-nyomta” – 1 206 megtekintés (az átlag 1,8-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
+   "text": "Legjobb: „Csak egy gyors meeting… 🙃 Ezért nyomtattam magamnak egy stresszlevezető fidgetet 3D-nyomta” – 1 208 megtekintés (az átlag 1,8-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
   },
   {
    "type": "bad",
@@ -416,7 +416,7 @@
   "Időpont": {
    "délben": {
     "n": 2,
-    "avg": 1033
+    "avg": 1034
    },
    "este": {
     "n": 1,
@@ -426,7 +426,7 @@
   "Nap": {
    "péntek": {
     "n": 2,
-    "avg": 603
+    "avg": 604
    },
    "szombat": {
     "n": 1,
