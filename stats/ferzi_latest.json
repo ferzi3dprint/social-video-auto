@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-22T16:33+00:00",
+ "generated": "2026-12-22T21:39+00:00",
  "totals": {
-  "views": 2068,
+  "views": 2071,
   "reach": 1795,
   "likes": 64,
   "comments": 6,
@@ -34,7 +34,7 @@
    "videos": 1
   },
   "tiktok": {
-   "views": 1633,
+   "views": 1636,
    "reach": 1470,
    "likes": 63,
    "comments": 2,
@@ -77,7 +77,7 @@
    "followers": 1760,
    "reach": 66917,
    "views": null,
-   "impressions": 78126,
+   "impressions": 78136,
    "profile_views": 8,
    "watch_minutes": null,
    "avg_view_sec": null
@@ -133,10 +133,10 @@
    "date": "2026-12-22",
    "instagram": 401,
    "facebook": 31,
-   "tiktok": 1633,
+   "tiktok": 1636,
    "youtube": 3,
-   "total": 2068,
-   "new": 4
+   "total": 2071,
+   "new": 7
   }
  ],
  "followers": [
@@ -251,7 +251,7 @@
    },
    "engagement": 11,
    "eng_rate": 0.0128,
-   "age_h": 77.3
+   "age_h": 82.4
   },
   {
    "id": "ferzi-02-hu-yt",
@@ -303,7 +303,7 @@
    },
    "engagement": 0,
    "eng_rate": null,
-   "age_h": 96.9
+   "age_h": 102.0
   },
   {
    "id": "ferzi-02-hu",
@@ -359,7 +359,7 @@
     "tiktok": {
      "url": "https://www.tiktok.com/@ferzi_3dprint/video/7720604966389353767",
      "metrics": {
-      "views": 883,
+      "views": 886,
       "reach": 778,
       "likes": 55,
       "comments": 1,
@@ -370,7 +370,7 @@
     }
    },
    "total": {
-    "views": 1208,
+    "views": 1211,
     "reach": 1004,
     "likes": 56,
     "comments": 3,
@@ -378,14 +378,14 @@
     "saves": 8
    },
    "engagement": 72,
-   "eng_rate": 0.0596,
-   "age_h": 101.0
+   "eng_rate": 0.0595,
+   "age_h": 106.1
   }
  ],
  "insights": [
   {
    "type": "good",
-   "text": "Legjobb: „Csak egy gyors meeting… 🙃 Ezért nyomtattam magamnak egy stresszlevezető fidgetet 3D-nyomta” – 1 208 megtekintés (az átlag 1,8-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
+   "text": "Legjobb: „Csak egy gyors meeting… 🙃 Ezért nyomtattam magamnak egy stresszlevezető fidgetet 3D-nyomta” – 1 211 megtekintés (az átlag 1,8-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
   },
   {
    "type": "bad",
@@ -404,19 +404,19 @@
   "Termék": {
    "fidget": {
     "n": 3,
-    "avg": 689
+    "avg": 690
    }
   },
   "Szereplők": {
    "monológ": {
     "n": 3,
-    "avg": 689
+    "avg": 690
    }
   },
   "Időpont": {
    "délben": {
     "n": 2,
-    "avg": 1034
+    "avg": 1036
    },
    "este": {
     "n": 1,
@@ -426,7 +426,7 @@
   "Nap": {
    "péntek": {
     "n": 2,
-    "avg": 604
+    "avg": 606
    },
    "szombat": {
     "n": 1,
