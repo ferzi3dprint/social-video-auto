@@ -1,8 +1,8 @@
 {
- "generated": "2026-12-22T21:39+00:00",
+ "generated": "2026-12-23T11:32+00:00",
  "totals": {
-  "views": 2071,
-  "reach": 1795,
+  "views": 2072,
+  "reach": 1796,
   "likes": 64,
   "comments": 6,
   "shares": 5,
@@ -34,8 +34,8 @@
    "videos": 1
   },
   "tiktok": {
-   "views": 1636,
-   "reach": 1470,
+   "views": 1637,
+   "reach": 1471,
    "likes": 63,
    "comments": 2,
    "shares": 5,
@@ -75,10 +75,10 @@
   },
   "tiktok": {
    "followers": 1760,
-   "reach": 66917,
+   "reach": 66944,
    "views": null,
-   "impressions": 78136,
-   "profile_views": 8,
+   "impressions": 78145,
+   "profile_views": 9,
    "watch_minutes": null,
    "avg_view_sec": null
   },
@@ -86,9 +86,9 @@
    "followers": 15,
    "reach": 0,
    "views": null,
-   "impressions": 1070,
+   "impressions": 1208,
    "profile_views": 0,
-   "watch_minutes": 118,
+   "watch_minutes": 136,
    "avg_view_sec": 7
   }
  },
@@ -137,6 +137,15 @@
    "youtube": 3,
    "total": 2071,
    "new": 7
+  },
+  {
+   "date": "2026-12-23",
+   "instagram": 401,
+   "facebook": 31,
+   "tiktok": 1637,
+   "youtube": 3,
+   "total": 2072,
+   "new": 1
   }
  ],
  "followers": [
@@ -170,6 +179,13 @@
   },
   {
    "date": "2026-12-22",
+   "instagram": 275,
+   "facebook": null,
+   "tiktok": 1760,
+   "youtube": 15
+  },
+  {
+   "date": "2026-12-23",
    "instagram": 275,
    "facebook": null,
    "tiktok": 1760,
@@ -251,7 +267,7 @@
    },
    "engagement": 11,
    "eng_rate": 0.0128,
-   "age_h": 82.4
+   "age_h": 96.3
   },
   {
    "id": "ferzi-02-hu-yt",
@@ -303,7 +319,7 @@
    },
    "engagement": 0,
    "eng_rate": null,
-   "age_h": 102.0
+   "age_h": 115.9
   },
   {
    "id": "ferzi-02-hu",
@@ -359,33 +375,33 @@
     "tiktok": {
      "url": "https://www.tiktok.com/@ferzi_3dprint/video/7720604966389353767",
      "metrics": {
-      "views": 886,
-      "reach": 778,
+      "views": 887,
+      "reach": 779,
       "likes": 55,
       "comments": 1,
       "shares": 5,
       "saves": 7
      },
-     "followers": 1761
+     "followers": 1760
     }
    },
    "total": {
-    "views": 1211,
-    "reach": 1004,
+    "views": 1212,
+    "reach": 1005,
     "likes": 56,
     "comments": 3,
     "shares": 5,
     "saves": 8
    },
    "engagement": 72,
-   "eng_rate": 0.0595,
-   "age_h": 106.1
+   "eng_rate": 0.0594,
+   "age_h": 120.0
   }
  ],
  "insights": [
   {
    "type": "good",
-   "text": "Legjobb: „Csak egy gyors meeting… 🙃 Ezért nyomtattam magamnak egy stresszlevezető fidgetet 3D-nyomta” – 1 211 megtekintés (az átlag 1,8-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
+   "text": "Legjobb: „Csak egy gyors meeting… 🙃 Ezért nyomtattam magamnak egy stresszlevezető fidgetet 3D-nyomta” – 1 212 megtekintés (az átlag 1,8-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
   },
   {
    "type": "bad",
@@ -404,13 +420,13 @@
   "Termék": {
    "fidget": {
     "n": 3,
-    "avg": 690
+    "avg": 691
    }
   },
   "Szereplők": {
    "monológ": {
     "n": 3,
-    "avg": 690
+    "avg": 691
    }
   },
   "Időpont": {
