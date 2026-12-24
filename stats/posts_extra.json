@@ -66,5 +66,39 @@
    "#ajándékötlet"
   ],
   "product": ""
+ },
+ {
+  "id": "ferzi-03f-hu",
+  "series": "ferzi_bemutato",
+  "profile": "ferzi_hu",
+  "request_id": "76929dd13a58497d80e81849af01ee7c",
+  "posted_at": "2026-12-19 16:30",
+  "caption": "Pár nap karácsonyig, és még semmid sincs? 🎄\nNyugi, megmentelek: ezt a fogaskerekes fenyő-rendezőt ma este kinyomtatod 3D-nyomtatón, holnapra kész az ajándék. Tekerd a csillagot, és a fa szétnyílik – toll, kulcs, szaloncukor, minden a helyén. A letöltési link az első kommentben 👇\nUgye te is basztál bevásárolni karácsonyra? 😅",
+  "hook_text": "Ugye te is basztál bevásárolni karácsonyra?",
+  "hashtags": [
+   "#3dnyomtatás",
+   "#karácsony",
+   "#ajándékötlet",
+   "#karácsonyfa",
+   "#ferzi3d"
+  ],
+  "product": "fenyo"
+ },
+ {
+  "id": "ferzi-03f-en",
+  "series": "ferzi_bemutato",
+  "profile": "Ferzi_eng",
+  "request_id": "f80559fdfe2c44f5becef17282969606",
+  "posted_at": "2026-12-19 16:30",
+  "caption": "A few days to Christmas and you've got nothing? 🎄\nRelax, I've got you: 3D print this gear-driven Christmas tree organizer tonight and your gift is done by tomorrow. Twist the star and the tree spirals open – pens, keys, candy, everything in its place. Download link in the first comment 👇\nBe honest – you didn't buy shit for Christmas yet, did you? 😅",
+  "hook_text": "Didn't buy a single fucking gift yet?",
+  "hashtags": [
+   "#3dprinting",
+   "#christmasgift",
+   "#christmastree",
+   "#lastminutegift",
+   "#ferzi3d"
+  ],
+  "product": "fenyo"
  }
 ]

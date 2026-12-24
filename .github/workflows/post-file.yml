@@ -54,4 +54,19 @@ jobs:
         if: success()
         run: |
           git config user.name "video-bot" && git config user.email "bot@users.noreply.github.com"
-          git rm -q tmp_post/${{ inputs.name }}.* && git add stats/posts_extra.json && git commit -q -m "Posztolva: ${{ inputs.name }}" && git pull -q --rebase && git push -q || true
+          cp stats/posts_extra.json /tmp/mine.json
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python - <<'PY'
+          import json, os
+          mine = json.load(open("/tmp/mine.json", encoding="utf-8"))
+          p = "stats/posts_extra.json"
+          cur = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else []
+          ids = {(x.get("id"), x.get("request_id")) for x in cur}
+          cur += [x for x in mine if (x.get("id"), x.get("request_id")) not in ids]
+          json.dump(cur, open(p, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+          PY
+            git rm -q --ignore-unmatch tmp_post/${{ inputs.name }}.*
+            git add stats/posts_extra.json && git commit -q -m "Posztolva: ${{ inputs.name }}" || true
+            git push -q && break; sleep $((RANDOM % 10 + 3))
+          done
