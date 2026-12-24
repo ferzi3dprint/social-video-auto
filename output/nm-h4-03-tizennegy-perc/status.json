@@ -1,10 +1,26 @@
 {
- "id": "nm-h4-03-tizennegy-perc",
- "series": "nagyi_mesei",
- "order": "412_tizennegy-perces-hangu.yaml",
- "file": "nm-h4-03-tizennegy-perc.mp4",
- "state": "approved",
- "cta": true,
- "approved_at": "2026-12-24 08:02:18",
- "approved_via": "chat (Csongor, 2026-12-20 előzetes jóváhagyás; 12-24 ellenőrizve)"
+  "id": "nm-h4-03-tizennegy-perc",
+  "series": "nagyi_mesei",
+  "order": "412_tizennegy-perces-hangu.yaml",
+  "file": "nm-h4-03-tizennegy-perc.mp4",
+  "state": "posted",
+  "cta": true,
+  "approved_at": "2026-12-24 08:02:18",
+  "approved_via": "chat (Csongor, 2026-12-20 előzetes jóváhagyás; 12-24 ellenőrizve)",
+  "result": {
+    "success": true,
+    "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=40cf395fcfd84c948559f62e85c7ef4d. Docs: https://docs.upload-post.com/api/upload-status",
+    "request_id": "40cf395fcfd84c948559f62e85c7ef4d",
+    "total_platforms": 4,
+    "job_id": "47280289b6944d6abc91e92ce939a3fe",
+    "stories": {
+      "success": true,
+      "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=8d8be97cbfaf4967ad223b7c4eafd2f2. Docs: https://docs.upload-post.com/api/upload-status",
+      "request_id": "8d8be97cbfaf4967ad223b7c4eafd2f2",
+      "total_platforms": 2,
+      "job_id": "a727cfa16be74eb1aaa9d77c46d91259"
+    },
+    "comment_variant": "link"
+  },
+  "posted_at": "2026-12-24 16:31"
 }
