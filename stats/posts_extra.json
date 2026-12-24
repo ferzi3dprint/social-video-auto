@@ -100,5 +100,41 @@
    "#ferzi3d"
   ],
   "product": "fenyo"
+ },
+ {
+  "id": "ferzi-05-en",
+  "series": "ferzi_bemutato",
+  "profile": "Ferzi_eng",
+  "request_id": "71e6c40c08194e47a285986554257bfd",
+  "posted_at": "2026-12-24 19:01",
+  "caption": "Mother-in-law tidied up and now you can't find anything? 🎄\nThis is the gear-driven Christmas tree organizer: twist the star and everything has its place – keys, pens, small stuff. 3D print it yourself. Download link in the first comment 👇\nBe honest – your mother-in-law wrecked your system too, right? 😅",
+  "hook_text": "Does your mother-in-law \"tidy up\" too?",
+  "hashtags": [
+   "#3dprinting",
+   "#christmas",
+   "#motherinlaw",
+   "#deskorganizer",
+   "#ferzi3d"
+  ],
+  "product": "fenyo",
+  "ok": true
+ },
+ {
+  "id": "ferzi-05-hu",
+  "series": "ferzi_bemutato",
+  "profile": "ferzi_hu",
+  "request_id": "83a822293d50421fb01b068601ff764e",
+  "posted_at": "2026-12-24 19:02",
+  "caption": "Az anyós rendet rak, és utána semmit nem találsz? 🎄\nEz a fogaskerekes fenyő-rendező: tekerd a csillagot, és minden a helyén van – kulcs, toll, apróság. 3D-nyomtatón kinyomtatod. A letöltési link az első kommentben 👇\nUgye nálad is az anyós baszta szét a rendet? 😅",
+  "hook_text": "Ugye nálad is az anyós rak",
+  "hashtags": [
+   "#3dnyomtatás",
+   "#karácsony",
+   "#anyós",
+   "#rendrakás",
+   "#ferzi3d"
+  ],
+  "product": "fenyo",
+  "ok": true
  }
 ]
