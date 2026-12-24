@@ -4960,7 +4960,7 @@
  "2026-12-24": {
   "nagyi-hook-final-fnmw8": {
    "facebook": {
-    "views": 230,
+    "views": 231,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -5036,7 +5036,7 @@
     "saves": 0
    },
    "facebook": {
-    "views": 249,
+    "views": 250,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -5052,7 +5052,7 @@
     "saves": 1
    },
    "tiktok": {
-    "views": 668,
+    "views": 669,
     "reach": 635,
     "likes": 6,
     "comments": 0,
@@ -5078,7 +5078,7 @@
     "saves": 0
    },
    "instagram": {
-    "views": 1239,
+    "views": 1240,
     "reach": 1073,
     "likes": 55,
     "comments": 2,
@@ -5334,7 +5334,7 @@
   },
   "nm-h1-11-elso-randi": {
    "youtube": {
-    "views": 1778,
+    "views": 1779,
     "reach": 0,
     "likes": 14,
     "comments": 1,
@@ -5342,7 +5342,7 @@
     "saves": 0
    },
    "facebook": {
-    "views": 37,
+    "views": 38,
     "reach": 0,
     "likes": 0,
     "comments": 1,
@@ -5384,7 +5384,7 @@
     "saves": 0
    },
    "youtube": {
-    "views": 4,
+    "views": 5,
     "reach": 0,
     "likes": 0,
     "comments": 1,
@@ -5444,7 +5444,7 @@
     "saves": 0
    },
    "facebook": {
-    "views": 13,
+    "views": 14,
     "reach": 0,
     "likes": 0,
     "comments": 1,
@@ -5452,8 +5452,8 @@
     "saves": 0
    },
    "instagram": {
-    "views": 1279,
-    "reach": 1052,
+    "views": 1285,
+    "reach": 1058,
     "likes": 64,
     "comments": 1,
     "shares": 2,
@@ -5494,7 +5494,7 @@
     "saves": 0
    },
    "youtube": {
-    "views": 1214,
+    "views": 1223,
     "reach": 0,
     "likes": 14,
     "comments": 1,
@@ -5552,6 +5552,32 @@
     "comments": 1,
     "shares": 0,
     "saves": 1
+   }
+  },
+  "nm-h4-03-tizennegy-perc": {
+   "youtube": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "facebook": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
    }
   }
  }

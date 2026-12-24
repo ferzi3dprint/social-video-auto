@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-24T11:32+00:00",
+ "generated": "2026-12-24T16:32+00:00",
  "totals": {
-  "views": 5178,
+  "views": 5180,
   "reach": 3498,
   "likes": 95,
   "comments": 14,
@@ -24,7 +24,7 @@
    "videos": 4
   },
   "facebook": {
-   "views": 89,
+   "views": 91,
    "reach": 0,
    "likes": 1,
    "comments": 2,
@@ -77,7 +77,7 @@
    "followers": 1760,
    "reach": 66951,
    "views": null,
-   "impressions": 78171,
+   "impressions": 78176,
    "profile_views": 9,
    "watch_minutes": null,
    "avg_view_sec": null
@@ -150,11 +150,11 @@
   {
    "date": "2026-12-24",
    "instagram": 644,
-   "facebook": 89,
+   "facebook": 91,
    "tiktok": 3247,
    "youtube": 1198,
-   "total": 5178,
-   "new": 3102
+   "total": 5180,
+   "new": 3104
   }
  ],
  "followers": [
@@ -251,7 +251,7 @@
     "facebook": {
      "url": "https://www.facebook.com/reel/41385925434325991",
      "metrics": {
-      "views": 58,
+      "views": 60,
       "reach": 0,
       "likes": 1,
       "comments": 1,
@@ -286,7 +286,7 @@
     }
    },
    "total": {
-    "views": 2260,
+    "views": 2262,
     "reach": 898,
     "likes": 26,
     "comments": 5,
@@ -295,7 +295,7 @@
    },
    "engagement": 33,
    "eng_rate": 0.0146,
-   "age_h": 115.0
+   "age_h": 120.0
   },
   {
    "id": "ferzi-03f-en",
@@ -371,7 +371,7 @@
    },
    "engagement": 8,
    "eng_rate": 0.0095,
-   "age_h": 115.0
+   "age_h": 120.0
   },
   {
    "id": "ferzi-02-en2",
@@ -447,7 +447,7 @@
    },
    "engagement": 11,
    "eng_rate": 0.0128,
-   "age_h": 120.3
+   "age_h": 125.3
   },
   {
    "id": "ferzi-02-hu-yt",
@@ -499,7 +499,7 @@
    },
    "engagement": 0,
    "eng_rate": null,
-   "age_h": 139.9
+   "age_h": 144.9
   },
   {
    "id": "ferzi-02-hu",
@@ -575,13 +575,13 @@
    },
    "engagement": 72,
    "eng_rate": 0.0592,
-   "age_h": 144.0
+   "age_h": 149.0
   }
  ],
  "insights": [
   {
    "type": "good",
-   "text": "Legjobb: „Pár nap karácsonyig, és még semmid sincs? 🎄” – 2 260 megtekintés (az átlag 2,2-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
+   "text": "Legjobb: „Pár nap karácsonyig, és még semmid sincs? 🎄” – 2 262 megtekintés (az átlag 2,2-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
   },
   {
    "type": "bad",
@@ -589,11 +589,11 @@
   },
   {
    "type": "trend",
-   "text": "Termék: „fenyo” átlag 1 550 vs. „fidget” 692 megtekintés → több „fenyo” legyen."
+   "text": "Termék: „fenyo” átlag 1 552 vs. „fidget” 692 megtekintés → több „fenyo” legyen."
   },
   {
    "type": "trend",
-   "text": "Nap: „szombat” átlag 1 320 vs. „péntek” 608 megtekintés → több „szombat” legyen."
+   "text": "Nap: „szombat” átlag 1 321 vs. „péntek” 608 megtekintés → több „szombat” legyen."
   },
   {
    "type": "trend",
@@ -612,7 +612,7 @@
    },
    "fenyo": {
     "n": 2,
-    "avg": 1550
+    "avg": 1552
    }
   },
   "Szereplők": {
@@ -638,7 +638,7 @@
    },
    "szombat": {
     "n": 3,
-    "avg": 1320
+    "avg": 1321
    }
   }
  },
@@ -646,7 +646,7 @@
  "by_lang": {
   "HU": {
    "videos": 3,
-   "views": 3477,
+   "views": 3479,
    "likes": 82,
    "comments": 8,
    "followers": 2050
