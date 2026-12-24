@@ -1,0 +1,21 @@
+# Angol szinkron a ferzi-06 képkockáira (bolygóműves fidget)
+src_id: ferzi-06-szetbaszod-a-tollat
+new_id: ferzi-06-en-pen-clicker
+series: ferzi_bemutato
+no_preview: true
+hook_text: Do you click your pen to death too?
+beats:
+  - {speaker: csongor, say: "[shouting] Do you click your pen to death when you're stressed, dammit?!"}
+  - {speaker: csongor, say: "[angry] Click-clack, click-clack, everyone goes crazy, fuck my life!"}
+  - {speaker: fonok, say: "[calm] Son, we used to spin records."}
+  - {speaker: csongor, say: "[shouting] And I spin this, dad! 3D printed, comes out in one piece!"}
+  - {speaker: csongor, say: "[excited] It spins, it's silent, and it annoys nobody!"}
+  - {speaker: fonok, say: "[calm] And the pen?"}
+  - {speaker: csongor, say: "[shouting] In the trash, dammit! Print it yourself, link in the comments!"}
+cta:
+  say: "[sarcastic] Be honest – you destroy your pen when you're stressed, right?"
+  screen: You click your pen to death too, right?
+  label: "Comment below!"
+  caption: ""
+caption: "Instead of clicking your pen: a planetary gear fidget that spins silently. 🌀\nPrints in one piece, no assembly. Download link in the first comment 👇\nBe honest – you destroy your pen when you're stressed, right? 😅"
+hashtags: ["#3dprinting", "#fidget", "#stressrelief", "#printinplace", "#ferzi3d"]

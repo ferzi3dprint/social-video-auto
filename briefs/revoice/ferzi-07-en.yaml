@@ -1,0 +1,21 @@
+# Angol szinkron a ferzi-07 képkockáira (bolygóműves fidget)
+src_id: ferzi-07-nincs-premium
+new_id: ferzi-07-en-no-bonus
+series: ferzi_bemutato
+no_preview: true
+hook_text: No bonus this year either?
+beats:
+  - {speaker: fonok, say: "[calm] No bonus this year. But there will be team building."}
+  - {speaker: csongor, say: "[shouting] Team building?! Did you get that instead of a bonus too, dammit?!"}
+  - {speaker: csongor, say: "[angry] We grind all year and get one fucking field trip!"}
+  - {speaker: csongor, say: "[frustrated] Fine. I printed myself a fidget, at least this spins."}
+  - {speaker: csongor, say: "[excited] Comes out in one piece, no assembly, and it calms me down!"}
+  - {speaker: fonok, say: "[calm] Would you print one for me too?"}
+  - {speaker: csongor, say: "[shouting] Print your own, dammit! Link in the comments!"}
+cta:
+  say: "[sarcastic] Be honest – you got screwed on your bonus this year too, right?"
+  screen: Got screwed on your bonus too?
+  label: "Comment below!"
+  caption: ""
+caption: "Team building instead of a bonus… 🙃\nAt least this planetary gear fidget spins: 3D print it in one piece, no assembly. Download link in the first comment 👇\nBe honest – you got screwed on your bonus this year too, right? 😅"
+hashtags: ["#3dprinting", "#fidget", "#officehumor", "#bonus", "#ferzi3d"]

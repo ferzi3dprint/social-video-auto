@@ -1,0 +1,21 @@
+# Angol szinkron a ferzi-05 képkockáira (fenyő-rendező)
+src_id: ferzi-05-anyos-rendet-rak
+new_id: ferzi-05-en-mother-in-law
+series: ferzi_bemutato
+no_preview: true
+hook_text: Does your mother-in-law "tidy up" too?
+beats:
+  - {speaker: csongor, say: "[shouting] Does your mother-in-law tidy up at Christmas too, dammit?!"}
+  - {speaker: csongor, say: "[angry] Keys in the fridge, pen in the trash, fuck my life!"}
+  - {speaker: fonok, say: "[calm] Son, in my day we had one nail in the wall."}
+  - {speaker: csongor, say: "[shouting] A nail?! I 3D printed this, dad!"}
+  - {speaker: csongor, say: "[excited] Twist the star, it opens! Keys, pens, everything in its place!"}
+  - {speaker: fonok, say: "[calm] And where does your mother-in-law put things?"}
+  - {speaker: csongor, say: "[shouting] Nowhere, dammit! Print it yourself, link in the comments!"}
+cta:
+  say: "[sarcastic] Be honest – your mother-in-law fucked up your system too, right?"
+  screen: Your mother-in-law "tidied up" too, right?
+  label: "Comment below!"
+  caption: ""
+caption: "Mother-in-law tidied up and now you can't find anything? 🎄\nThis is the gear-driven Christmas tree organizer: twist the star and everything has its place – keys, pens, small stuff. 3D print it yourself. Download link in the first comment 👇\nBe honest – your mother-in-law wrecked your system too, right? 😅"
+hashtags: ["#3dprinting", "#christmas", "#motherinlaw", "#deskorganizer", "#ferzi3d"]
