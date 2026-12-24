@@ -1,8 +1,10 @@
 {
-  "id": "nm-h4-04-nincs-wifi",
-  "series": "nagyi_mesei",
-  "order": "413_nincs-wifi.yaml",
-  "file": "nm-h4-04-nincs-wifi.mp4",
-  "state": "awaiting_approval",
-  "cta": true
+ "id": "nm-h4-04-nincs-wifi",
+ "series": "nagyi_mesei",
+ "order": "413_nincs-wifi.yaml",
+ "file": "nm-h4-04-nincs-wifi.mp4",
+ "state": "approved",
+ "cta": true,
+ "approved_at": "2026-12-24 08:02:19",
+ "approved_via": "chat (Csongor, 2026-12-20 előzetes jóváhagyás; 12-24 ellenőrizve)"
 }

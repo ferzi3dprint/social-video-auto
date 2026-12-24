@@ -1,8 +1,10 @@
 {
-  "id": "nm-h4-03-tizennegy-perc",
-  "series": "nagyi_mesei",
-  "order": "412_tizennegy-perces-hangu.yaml",
-  "file": "nm-h4-03-tizennegy-perc.mp4",
-  "state": "awaiting_approval",
-  "cta": true
+ "id": "nm-h4-03-tizennegy-perc",
+ "series": "nagyi_mesei",
+ "order": "412_tizennegy-perces-hangu.yaml",
+ "file": "nm-h4-03-tizennegy-perc.mp4",
+ "state": "approved",
+ "cta": true,
+ "approved_at": "2026-12-24 08:02:18",
+ "approved_via": "chat (Csongor, 2026-12-20 előzetes jóváhagyás; 12-24 ellenőrizve)"
 }
