@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-23T21:27+00:00",
+ "generated": "2026-12-24T09:01+00:00",
  "totals": {
   "views": 2076,
   "reach": 1796,
@@ -75,9 +75,9 @@
   },
   "tiktok": {
    "followers": 1760,
-   "reach": 66944,
+   "reach": 66951,
    "views": null,
-   "impressions": 78163,
+   "impressions": 78168,
    "profile_views": 9,
    "watch_minutes": null,
    "avg_view_sec": null
@@ -146,6 +146,15 @@
    "youtube": 3,
    "total": 2076,
    "new": 5
+  },
+  {
+   "date": "2026-12-24",
+   "instagram": 401,
+   "facebook": 31,
+   "tiktok": 1641,
+   "youtube": 3,
+   "total": 2076,
+   "new": 0
   }
  ],
  "followers": [
@@ -186,6 +195,13 @@
   },
   {
    "date": "2026-12-23",
+   "instagram": 275,
+   "facebook": null,
+   "tiktok": 1760,
+   "youtube": 15
+  },
+  {
+   "date": "2026-12-24",
    "instagram": 275,
    "facebook": null,
    "tiktok": 1760,
@@ -267,7 +283,7 @@
    },
    "engagement": 11,
    "eng_rate": 0.0128,
-   "age_h": 106.2
+   "age_h": 117.8
   },
   {
    "id": "ferzi-02-hu-yt",
@@ -319,7 +335,7 @@
    },
    "engagement": 0,
    "eng_rate": null,
-   "age_h": 125.8
+   "age_h": 137.4
   },
   {
    "id": "ferzi-02-hu",
@@ -395,7 +411,7 @@
    },
    "engagement": 72,
    "eng_rate": 0.0592,
-   "age_h": 130.0
+   "age_h": 141.5
   }
  ],
  "insights": [
