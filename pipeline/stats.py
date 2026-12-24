@@ -394,6 +394,10 @@ def main():
     try:
         from . import crm
         crm.from_stats(data)
+        try:
+            crm.nagyi_orders(webstats.fetch("nagyimesei"))
+        except Exception as e:
+            print("[crm] előrendelés-szinkron hiba:", str(e)[:200])
     except Exception as e:
         print("[crm] hiba:", e)
     if "--telegram" in sys.argv:
