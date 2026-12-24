@@ -1,0 +1,22 @@
+# Angol szinkron a ferzi-04 képkockáira (Swing Dock)
+src_id: ferzi-04-kabeldzsungel
+new_id: ferzi-04-en-cable-jungle
+series: ferzi_bemutato
+no_preview: true
+hook_text: Is your desk a cable jungle too?
+beats:
+  - {speaker: csongor, say: "[shouting] Is your desk a fucking cable jungle too?!"}
+  - {speaker: csongor, say: "[angry] Phone, AirPods, charger, everywhere, fuck my life!"}
+  - {speaker: fonok, say: "[calm] Son, in my day the phone hung on the wall."}
+  - {speaker: csongor, say: "[shouting] I don't care, dad! I'm making it all disappear!"}
+  - {speaker: csongor, say: "[frustrated] 3D print it, screw it under the desk, done!"}
+  - {speaker: csongor, say: "[excited] Swing it out, it's already charging! AirPods next to it, close it, gone!"}
+  - {speaker: fonok, say: "[calm] And where's the rotary dial?"}
+  - {speaker: csongor, say: "[shouting] There's no dial, dammit! Print it yourself, link in the comments!"}
+cta:
+  say: "[sarcastic] Be honest – your desk is a fucking mess too, right?"
+  screen: Your desk is a mess too, right?
+  label: "Comment below!"
+  caption: ""
+caption: "Phone, AirPods, charging cable – always everywhere? 📱\nScrew this swing-out dock under your desk: MagSafe charger inside, the phone charges, AirPods next to it, swing it shut and it's all gone. 3D print it yourself. Download link in the first comment 👇\nBe honest – your desk is a mess too, right? 😅"
+hashtags: ["#3dprinting", "#iphone", "#desksetup", "#cablemanagement", "#ferzi3d"]
