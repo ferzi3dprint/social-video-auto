@@ -1,57 +1,57 @@
 {
- "generated": "2026-12-24T09:01+00:00",
+ "generated": "2026-12-24T09:04+00:00",
  "totals": {
-  "views": 2076,
-  "reach": 1796,
-  "likes": 64,
-  "comments": 6,
-  "shares": 5,
-  "saves": 8,
-  "engagement": 83,
-  "videos": 3,
+  "views": 5177,
+  "reach": 3498,
+  "likes": 95,
+  "comments": 14,
+  "shares": 6,
+  "saves": 9,
+  "engagement": 124,
+  "videos": 5,
   "followers": 2050,
-  "eng_rate": 0.04
+  "eng_rate": 0.024
  },
  "by_platform": {
   "instagram": {
-   "views": 401,
-   "reach": 325,
+   "views": 644,
+   "reach": 549,
+   "likes": 4,
+   "comments": 4,
+   "shares": 0,
+   "saves": 2,
+   "followers": 275,
+   "videos": 4
+  },
+  "facebook": {
+   "views": 89,
+   "reach": 0,
    "likes": 1,
    "comments": 2,
    "shares": 0,
-   "saves": 1,
-   "followers": 275,
-   "videos": 2
-  },
-  "facebook": {
-   "views": 31,
-   "reach": 0,
-   "likes": 0,
-   "comments": 1,
-   "shares": 0,
    "saves": 0,
    "followers": null,
-   "videos": 1
-  },
-  "tiktok": {
-   "views": 1641,
-   "reach": 1471,
-   "likes": 63,
-   "comments": 2,
-   "shares": 5,
-   "saves": 7,
-   "followers": 1760,
    "videos": 2
   },
+  "tiktok": {
+   "views": 3246,
+   "reach": 2949,
+   "likes": 79,
+   "comments": 4,
+   "shares": 6,
+   "saves": 7,
+   "followers": 1760,
+   "videos": 4
+  },
   "youtube": {
-   "views": 3,
+   "views": 1198,
    "reach": 0,
-   "likes": 0,
-   "comments": 1,
+   "likes": 11,
+   "comments": 4,
    "shares": 0,
    "saves": 0,
    "followers": 15,
-   "videos": 2
+   "videos": 4
   }
  },
  "profile": {
@@ -149,12 +149,12 @@
   },
   {
    "date": "2026-12-24",
-   "instagram": 401,
-   "facebook": 31,
-   "tiktok": 1641,
-   "youtube": 3,
-   "total": 2076,
-   "new": 0
+   "instagram": 644,
+   "facebook": 89,
+   "tiktok": 3246,
+   "youtube": 1198,
+   "total": 5177,
+   "new": 3101
   }
  ],
  "followers": [
@@ -209,6 +209,170 @@
   }
  ],
  "videos": [
+  {
+   "id": "ferzi-03f-hu",
+   "title": "Pár nap karácsonyig, és még semmid sincs? 🎄",
+   "series": "ferzi_bemutato",
+   "posted_local": "2026-12-19 17:30",
+   "slot": "este",
+   "weekday": "szombat",
+   "cast": [
+    "csongor"
+   ],
+   "props": [],
+   "mood": "delutan",
+   "decor": null,
+   "hook_text": "Ugye te is basztál bevásárolni karácsonyra?",
+   "hook_words": 0,
+   "words": 0,
+   "caption": "Pár nap karácsonyig, és még semmid sincs? 🎄\nNyugi, megmentelek: ezt a fogaskerekes fenyő-rendezőt ma este kinyomtatod 3D-nyomtatón, holnapra kész az ajándék. Tekerd a csillagot, és a fa szétnyílik – toll, kulcs, szaloncukor, minden a helyén. A letöltési link az első kommentben 👇\nUgye te is basztál bevásárolni karácsonyra? 😅",
+   "hashtags": [
+    "#3dnyomtatás",
+    "#karácsony",
+    "#ajándékötlet",
+    "#karácsonyfa",
+    "#ferzi3d"
+   ],
+   "product": "fenyo",
+   "profile": "ferzi_hu",
+   "platforms": {
+    "youtube": {
+     "url": "https://www.youtube.com/watch?v=QZDEd1z8EXQ",
+     "metrics": {
+      "views": 1193,
+      "reach": 0,
+      "likes": 11,
+      "comments": 2,
+      "shares": 0,
+      "saves": 0
+     },
+     "followers": 15
+    },
+    "facebook": {
+     "url": "https://www.facebook.com/reel/41385925434325991",
+     "metrics": {
+      "views": 58,
+      "reach": 0,
+      "likes": 1,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0
+     },
+     "followers": 146
+    },
+    "instagram": {
+     "url": "https://www.instagram.com/reel/DhIwsrohgg5/",
+     "metrics": {
+      "views": 130,
+      "reach": 117,
+      "likes": 3,
+      "comments": 1,
+      "shares": 0,
+      "saves": 1
+     },
+     "followers": 275
+    },
+    "tiktok": {
+     "url": "https://www.tiktok.com/@ferzi_3dprint/video/7721053340049657121",
+     "metrics": {
+      "views": 879,
+      "reach": 781,
+      "likes": 11,
+      "comments": 1,
+      "shares": 1,
+      "saves": 0
+     },
+     "followers": 1760
+    }
+   },
+   "total": {
+    "views": 2260,
+    "reach": 898,
+    "likes": 26,
+    "comments": 5,
+    "shares": 1,
+    "saves": 1
+   },
+   "engagement": 33,
+   "eng_rate": 0.0146,
+   "age_h": 112.6
+  },
+  {
+   "id": "ferzi-03f-en",
+   "title": "A few days to Christmas and you've got nothing? 🎄",
+   "series": "ferzi_bemutato",
+   "posted_local": "2026-12-19 17:30",
+   "slot": "este",
+   "weekday": "szombat",
+   "cast": [
+    "csongor"
+   ],
+   "props": [],
+   "mood": "delutan",
+   "decor": null,
+   "hook_text": "Didn't buy a single fucking gift yet?",
+   "hook_words": 0,
+   "words": 0,
+   "caption": "A few days to Christmas and you've got nothing? 🎄\nRelax, I've got you: 3D print this gear-driven Christmas tree organizer tonight and your gift is done by tomorrow. Twist the star and the tree spirals open – pens, keys, candy, everything in its place. Download link in the first comment 👇\nBe honest – you didn't buy shit for Christmas yet, did you? 😅",
+   "hashtags": [
+    "#3dprinting",
+    "#christmasgift",
+    "#christmastree",
+    "#lastminutegift",
+    "#ferzi3d"
+   ],
+   "product": "fenyo",
+   "profile": "Ferzi_eng",
+   "platforms": {
+    "youtube": {
+     "url": "https://www.youtube.com/watch?v=EwrReUGOCr4",
+     "metrics": {
+      "views": 2,
+      "reach": 0,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0
+     },
+     "followers": 0
+    },
+    "instagram": {
+     "url": "https://www.instagram.com/reel/DhIwttcBKcZ/",
+     "metrics": {
+      "views": 113,
+      "reach": 107,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0
+     },
+     "followers": 0
+    },
+    "tiktok": {
+     "url": "https://www.tiktok.com/@ferzi3dprinten/video/7721053377198558503",
+     "metrics": {
+      "views": 726,
+      "reach": 697,
+      "likes": 5,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0
+     },
+     "followers": 0
+    }
+   },
+   "total": {
+    "views": 841,
+    "reach": 804,
+    "likes": 5,
+    "comments": 3,
+    "shares": 0,
+    "saves": 0
+   },
+   "engagement": 8,
+   "eng_rate": 0.0095,
+   "age_h": 112.6
+  },
   {
    "id": "ferzi-02-en2",
    "title": "Just a quick meeting… 🙃",
@@ -411,13 +575,13 @@
    },
    "engagement": 72,
    "eng_rate": 0.0592,
-   "age_h": 141.5
+   "age_h": 141.6
   }
  ],
  "insights": [
   {
    "type": "good",
-   "text": "Legjobb: „Csak egy gyors meeting… 🙃 Ezért nyomtattam magamnak egy stresszlevezető fidgetet 3D-nyomta” – 1 216 megtekintés (az átlag 1,8-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
+   "text": "Legjobb: „Pár nap karácsonyig, és még semmid sincs? 🎄” – 2 260 megtekintés (az átlag 2,2-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
   },
   {
    "type": "bad",
@@ -425,7 +589,15 @@
   },
   {
    "type": "trend",
-   "text": "Legerősebb platform: TikTok – a megtekintések 79%-a innen jön. Az ottani trendekhez (hang, hossz, hook) érdemes igazítani."
+   "text": "Termék: „fenyo” átlag 1 550 vs. „fidget” 692 megtekintés → több „fenyo” legyen."
+  },
+  {
+   "type": "trend",
+   "text": "Nap: „szombat” átlag 1 320 vs. „péntek” 608 megtekintés → több „szombat” legyen."
+  },
+  {
+   "type": "trend",
+   "text": "Legerősebb platform: TikTok – a megtekintések 63%-a innen jön. Az ottani trendekhez (hang, hossz, hook) érdemes igazítani."
   },
   {
    "type": "good",
@@ -437,12 +609,16 @@
    "fidget": {
     "n": 3,
     "avg": 692
+   },
+   "fenyo": {
+    "n": 2,
+    "avg": 1550
    }
   },
   "Szereplők": {
    "monológ": {
-    "n": 3,
-    "avg": 692
+    "n": 5,
+    "avg": 1035
    }
   },
   "Időpont": {
@@ -451,8 +627,8 @@
     "avg": 1038
    },
    "este": {
-    "n": 1,
-    "avg": 0
+    "n": 3,
+    "avg": 1034
    }
   },
   "Nap": {
@@ -461,10 +637,26 @@
     "avg": 608
    },
    "szombat": {
-    "n": 1,
-    "avg": 860
+    "n": 3,
+    "avg": 1320
    }
   }
  },
- "queue": []
+ "queue": [],
+ "by_lang": {
+  "HU": {
+   "videos": 3,
+   "views": 3476,
+   "likes": 82,
+   "comments": 8,
+   "followers": 2050
+  },
+  "EN": {
+   "videos": 2,
+   "views": 1701,
+   "likes": 13,
+   "comments": 6,
+   "followers": 0
+  }
+ }
 }

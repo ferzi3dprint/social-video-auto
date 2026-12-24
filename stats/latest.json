@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-24T09:01+00:00",
+ "generated": "2026-12-24T09:04+00:00",
  "totals": {
   "views": 43769,
   "reach": 17078,
@@ -2028,5 +2028,6 @@
    "state": "approved",
    "approved_at": "2026-12-24 08:02:20"
   }
- ]
+ ],
+ "by_lang": null
 }
