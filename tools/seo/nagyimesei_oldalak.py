@@ -11,7 +11,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 SITE = os.path.join(ROOT, "web", "nagyimesei")
 BASE = "https://nagyimesei.netlify.app"
 TODAY = dt.date.today().isoformat()
-ENDPOINT = re.search(r'endpoint:\s*"([^"]+)"', open(os.path.join(SITE, "index.html"), encoding="utf-8").read()).group(1)
+# a mérés végpontja: a főoldal szkriptje 2026-12-17 óta külön fájlban van (js/oldal.js)
+ENDPOINT = next(m.group(1) for f in ("index.html", os.path.join("js", "oldal.js"))
+                if os.path.exists(os.path.join(SITE, f))
+                for m in [re.search(r'endpoint:\s*"([^"]+)"', open(os.path.join(SITE, f), encoding="utf-8").read())] if m)
 PRICE = "56 125 Ft"
 E = html.escape
 
