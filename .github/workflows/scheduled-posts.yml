@@ -1,0 +1,75 @@
+name: scheduled-posts
+# Előre betett, napra ütemezett posztok (sched/<dátum>/). Nem függ a chattől/kerettől.
+on:
+  schedule:
+    - cron: "12 17 * * *"      # 18:12 Budapest (tél) – utána megvárja az _at időt
+  workflow_dispatch:
+    inputs:
+      day: { description: "ÉÉÉÉ-HH-NN (üres = ma)", default: "" }
+permissions:
+  contents: write
+concurrency: { group: scheduled-posts, cancel-in-progress: false }
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    env:
+      UPLOAD_POST_API_KEY: ${{ secrets.UPLOAD_POST_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.FERZI_TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.FERZI_TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: pip install requests pyyaml
+      - name: Aznapi posztok
+        run: |
+          python - <<'PY'
+          import json, yaml, os, glob, time, datetime as dt, requests
+          from zoneinfo import ZoneInfo
+          from pipeline import publish
+          tz = ZoneInfo("Europe/Budapest")
+          day = "${{ inputs.day }}".strip() or dt.datetime.now(tz).strftime("%Y-%m-%d")
+          files = sorted(glob.glob(f"sched/{day}/*.json"))
+          print(day, files)
+          cfg = yaml.safe_load(open("config/settings.yaml", encoding="utf-8"))
+          out = []
+          for f in files:
+              j = json.load(open(f, encoding="utf-8"))
+              at = j.get("_at")
+              if at and not "${{ inputs.day }}".strip():
+                  tgt = dt.datetime.strptime(f"{day} {at}", "%Y-%m-%d %H:%M").replace(tzinfo=tz)
+                  w = (tgt - dt.datetime.now(tz)).total_seconds()
+                  if w > 0: print("várakozás", int(w), "mp"); time.sleep(w)
+              series = yaml.safe_load(open(f"config/series/{j.get('_series','ferzi_bemutato')}.yaml", encoding="utf-8"))
+              series["upload_post_user"] = j["_profile"]
+              series["platforms"] = j["_platforms"]
+              try:
+                  res = publish.post_video(f[:-5] + ".mp4", j, series, cfg)
+                  ok = bool(res.get("request_id") or res.get("success"))
+              except Exception as e:
+                  res, ok = {"error": str(e)[:300]}, False
+              print(f, json.dumps(res, ensure_ascii=False)[:1500])
+              out.append(("✅" if ok else "❌") + f" {os.path.basename(f)[:-5]} → {j['_profile']}: {res.get('request_id') or res.get('error','')}")
+              path = "stats/posts_extra.json"
+              ex = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else []
+              ex.append({"id": os.path.basename(f)[:-5], "series": j.get("_series", "ferzi_bemutato"), "profile": j["_profile"],
+                         "request_id": res.get("request_id"), "posted_at": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M"),
+                         "caption": j.get("caption", ""), "hook_text": j.get("hook_text", ""), "hashtags": j.get("hashtags", []),
+                         "product": j.get("product", ""), "ok": ok})
+              json.dump(ex, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+              if ok:
+                  os.remove(f); os.remove(f[:-5] + ".mp4")
+          if out and os.environ.get("TELEGRAM_BOT_TOKEN"):
+              try:
+                  requests.post(f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/sendMessage",
+                                data={"chat_id": os.environ["TELEGRAM_CHAT_ID"], "text": "📤 Ütemezett Ferzi-posztok " + day + ":\n" + "\n".join(out)}, timeout=30)
+              except Exception: pass
+          if any(o.startswith("❌") for o in out): raise SystemExit(1)
+          PY
+      - name: Mentés
+        if: always()
+        run: |
+          git config user.name "video-bot" && git config user.email "bot@users.noreply.github.com"
+          git add -A sched stats/posts_extra.json && git commit -q -m "Ütemezett posztok" || true
+          for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
