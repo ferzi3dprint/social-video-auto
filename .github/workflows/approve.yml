@@ -4,6 +4,7 @@ name: approve
 
 permissions:
   contents: write
+  actions: write
 
 on:
   schedule:
@@ -34,6 +35,13 @@ jobs:
         with: { python-version: "3.13" }
       - run: pip install -r requirements.txt
       - run: python -m pipeline.main approve
+      - name: Ütemezett Ferzi-posztok tartalék indítása (a GitHub saját cronja megbízhatatlan)
+        run: |
+          d=$(TZ=Europe/Budapest date +%F); h=$(TZ=Europe/Budapest date +%H)
+          if [ "$h" -ge 19 ] && [ "$h" -le 22 ] && ls sched/$d/*.json >/dev/null 2>&1; then
+            run_today=$(gh api "repos/${{ github.repository }}/actions/workflows/scheduled-posts.yml/runs?created=>=${d}T00:00:00Z" -q '[.workflow_runs[]|select(.status!="completed" or .conclusion=="success")]|length' 2>/dev/null || echo 0)
+            if [ "$run_today" = "0" ]; then gh workflow run scheduled-posts.yml -R ${{ github.repository }} && echo "scheduled-posts elindítva ($d)"; else echo "ma már futott/fut ($run_today)"; fi
+          fi
       - if: ${{ inputs.report }}
         run: python -m pipeline.main queue
       - run: |
