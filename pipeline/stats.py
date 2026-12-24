@@ -261,6 +261,7 @@ def collect(cfg, kind="nagyi"):
             v["age_h"] = 0
         hist.setdefault(today, {})[v["id"]] = {p: d["metrics"] for p, d in plats.items()}
     profile = fetch_profile(cfg) if kind == "nagyi" else fetch_profile(cfg, "ferzi_bemutato", "ferzi_hu")
+    profile_en = fetch_profile(cfg, "ferzi_bemutato", "Ferzi_eng") if kind == "ferzi" else {}
     hist.setdefault("_profile", {})[today] = {p: {"followers": d.get("followers")} for p, d in profile.items()}
     json.dump(hist, open(HIST_, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
@@ -292,12 +293,18 @@ def collect(cfg, kind="nagyi"):
     data = {
         "generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
         "totals": {**totals, "engagement": _tot(totals), "videos": len(videos),
-                   "followers": sum((profile.get(p) or {}).get("followers") or 0 for p in PLATFORMS),
+                   "followers": sum((profile.get(p) or {}).get("followers") or 0 for p in PLATFORMS)
+                                + sum((profile_en.get(p) or {}).get("followers") or 0 for p in PLATFORMS),
                    "eng_rate": round(_tot(totals) / totals["views"], 4) if totals["views"] else None},
         "by_platform": by_plat, "profile": profile, "series": series, "followers": followers,
         "videos": sorted([{k: v[k] for k in v if k not in ("request_ids",)} for v in videos],
                          key=lambda v: v["posted_local"], reverse=True),
         "insights": tips, "groups": groups, "queue": queue,
+        "by_lang": ({lg: {"videos": len(vs), "views": sum(v["total"]["views"] for v in vs), "likes": sum(v["total"]["likes"] for v in vs),
+                          "comments": sum(v["total"]["comments"] for v in vs),
+                          "followers": sum(((profile_en if lg == "EN" else profile).get(p) or {}).get("followers") or 0 for p in PLATFORMS)}
+                     for lg, vs in (("HU", [v for v in videos if v.get("profile") != "Ferzi_eng"]), ("EN", [v for v in videos if v.get("profile") == "Ferzi_eng"]))}
+                    if kind == "ferzi" else None),
     }
     for v in data["videos"]:
         for d in v["platforms"].values():
