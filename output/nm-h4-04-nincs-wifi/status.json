@@ -1,10 +1,26 @@
 {
- "id": "nm-h4-04-nincs-wifi",
- "series": "nagyi_mesei",
- "order": "413_nincs-wifi.yaml",
- "file": "nm-h4-04-nincs-wifi.mp4",
- "state": "approved",
- "cta": true,
- "approved_at": "2026-12-24 08:02:19",
- "approved_via": "chat (Csongor, 2026-12-20 előzetes jóváhagyás; 12-24 ellenőrizve)"
+  "id": "nm-h4-04-nincs-wifi",
+  "series": "nagyi_mesei",
+  "order": "413_nincs-wifi.yaml",
+  "file": "nm-h4-04-nincs-wifi.mp4",
+  "state": "posted",
+  "cta": true,
+  "approved_at": "2026-12-24 08:02:19",
+  "approved_via": "chat (Csongor, 2026-12-20 előzetes jóváhagyás; 12-24 ellenőrizve)",
+  "result": {
+    "success": true,
+    "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=63404790640b4f9bb4112e30036e4067. Docs: https://docs.upload-post.com/api/upload-status",
+    "request_id": "63404790640b4f9bb4112e30036e4067",
+    "total_platforms": 4,
+    "job_id": "55b98469c48e42938be23adf83edd4b2",
+    "stories": {
+      "success": true,
+      "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=c6da6266c4f4446fa97b6d08c821b785. Docs: https://docs.upload-post.com/api/upload-status",
+      "request_id": "c6da6266c4f4446fa97b6d08c821b785",
+      "total_platforms": 2,
+      "job_id": "5bad90a5f5ee4216974c22a1b8207992"
+    },
+    "comment_variant": "link"
+  },
+  "posted_at": "2026-12-25 16:31"
 }
