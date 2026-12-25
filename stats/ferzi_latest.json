@@ -1,66 +1,66 @@
 {
- "generated": "2026-12-25T16:33+00:00",
+ "generated": "2026-12-25T21:26+00:00",
  "totals": {
-  "views": 7679,
-  "reach": 3978,
-  "likes": 138,
-  "comments": 21,
-  "shares": 6,
+  "views": 8570,
+  "reach": 4450,
+  "likes": 148,
+  "comments": 28,
+  "shares": 8,
   "saves": 10,
-  "engagement": 175,
-  "videos": 7,
-  "followers": 2051,
-  "eng_rate": 0.0228
+  "engagement": 194,
+  "videos": 9,
+  "followers": 2052,
+  "eng_rate": 0.0226
  },
  "by_platform": {
   "instagram": {
-   "views": 1175,
-   "reach": 1021,
-   "likes": 12,
-   "comments": 6,
-   "shares": 0,
+   "views": 1467,
+   "reach": 1264,
+   "likes": 15,
+   "comments": 8,
+   "shares": 2,
    "saves": 2,
-   "followers": 275,
-   "videos": 6
+   "followers": 276,
+   "videos": 8
   },
   "facebook": {
-   "views": 131,
+   "views": 142,
    "reach": 0,
    "likes": 1,
-   "comments": 3,
+   "comments": 4,
    "shares": 0,
    "saves": 0,
    "followers": null,
-   "videos": 3
+   "videos": 4
   },
   "tiktok": {
-   "views": 4176,
-   "reach": 2957,
-   "likes": 98,
-   "comments": 6,
+   "views": 4723,
+   "reach": 3186,
+   "likes": 105,
+   "comments": 8,
    "shares": 6,
    "saves": 8,
    "followers": 1760,
-   "videos": 6
+   "videos": 8
   },
   "youtube": {
-   "views": 2197,
+   "views": 2238,
    "reach": 0,
    "likes": 27,
-   "comments": 6,
+   "comments": 8,
    "shares": 0,
    "saves": 0,
    "followers": 16,
-   "videos": 6
+   "videos": 8
   }
  },
  "profile": {
   "instagram": {
-   "followers": 275,
-   "reach": 749.0,
-   "views": 928.0,
-   "impressions": 928.0,
-   "profile_views": 17.0,
+   "followers": 276,
+   "reach": 884.0,
+   "views": 1097.0,
+   "impressions": 1097.0,
+   "profile_views": 22.0,
    "watch_minutes": null,
    "avg_view_sec": null
   },
@@ -75,9 +75,9 @@
   },
   "tiktok": {
    "followers": 1760,
-   "reach": 66963,
+   "reach": 67192,
    "views": null,
-   "impressions": 78452,
+   "impressions": 78758,
    "profile_views": 9,
    "watch_minutes": null,
    "avg_view_sec": null
@@ -158,12 +158,12 @@
   },
   {
    "date": "2026-12-25",
-   "instagram": 1175,
-   "facebook": 131,
-   "tiktok": 4176,
-   "youtube": 2197,
-   "total": 7679,
-   "new": 1331
+   "instagram": 1467,
+   "facebook": 142,
+   "tiktok": 4723,
+   "youtube": 2238,
+   "total": 8570,
+   "new": 2222
   }
  ],
  "followers": [
@@ -218,13 +218,177 @@
   },
   {
    "date": "2026-12-25",
-   "instagram": 275,
+   "instagram": 276,
    "facebook": null,
    "tiktok": 1760,
    "youtube": 16
   }
  ],
  "videos": [
+  {
+   "id": "ferzi-06-hu",
+   "title": "Toll-kattogtatás helyett: bolygóműves fidget, ami csendben forog. 🌀",
+   "series": "ferzi_bemutato",
+   "posted_local": "2026-12-25 19:03",
+   "slot": "este",
+   "weekday": "péntek",
+   "cast": [
+    "csongor"
+   ],
+   "props": [],
+   "mood": "delutan",
+   "decor": null,
+   "hook_text": "Ugye te is szétkattintod a tollat?",
+   "hook_words": 0,
+   "words": 0,
+   "caption": "Toll-kattogtatás helyett: bolygóműves fidget, ami csendben forog. 🌀\n3D-nyomtatón egyben kinyomtatod, nem kell összerakni. A letöltési link az első kommentben 👇\nUgye te is szétbaszod a tollat, amikor ideges vagy? 😅",
+   "hashtags": [
+    "#3dnyomtatás",
+    "#fidget",
+    "#stresszlevezetés",
+    "#ideges",
+    "#ferzi3d"
+   ],
+   "product": "fidget",
+   "profile": "ferzi_hu",
+   "platforms": {
+    "youtube": {
+     "url": "https://www.youtube.com/watch?v=1UF5hO_r-5o",
+     "metrics": {
+      "views": 0,
+      "reach": 0,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0
+     },
+     "followers": 16
+    },
+    "facebook": {
+     "url": "https://www.facebook.com/reel/2110032879703141",
+     "metrics": {
+      "views": 6,
+      "reach": 0,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0
+     },
+     "followers": 146
+    },
+    "tiktok": {
+     "url": "https://www.tiktok.com/@ferzi_3dprint/video/7723303709014379809",
+     "metrics": {
+      "views": 295,
+      "reach": 0,
+      "likes": 5,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0
+     },
+     "followers": 1760
+    },
+    "instagram": {
+     "url": "https://www.instagram.com/reel/DhYYIMlqGhV/",
+     "metrics": {
+      "views": 167,
+      "reach": 129,
+      "likes": 2,
+      "comments": 1,
+      "shares": 1,
+      "saves": 0
+     },
+     "followers": 275
+    }
+   },
+   "total": {
+    "views": 468,
+    "reach": 129,
+    "likes": 7,
+    "comments": 4,
+    "shares": 1,
+    "saves": 0
+   },
+   "engagement": 12,
+   "eng_rate": 0.0256,
+   "age_h": 3.4
+  },
+  {
+   "id": "ferzi-06-en",
+   "title": "Instead of clicking your pen: a planetary gear fidget that spins silently. 🌀",
+   "series": "ferzi_bemutato",
+   "posted_local": "2026-12-25 19:02",
+   "slot": "este",
+   "weekday": "péntek",
+   "cast": [
+    "csongor"
+   ],
+   "props": [],
+   "mood": "delutan",
+   "decor": null,
+   "hook_text": "Do you click your pen to death too?",
+   "hook_words": 0,
+   "words": 0,
+   "caption": "Instead of clicking your pen: a planetary gear fidget that spins silently. 🌀\nPrints in one piece, no assembly. Download link in the first comment 👇\nBe honest – you destroy your pen when you're stressed, right? 😅",
+   "hashtags": [
+    "#3dprinting",
+    "#fidget",
+    "#stressrelief",
+    "#printinplace",
+    "#ferzi3d"
+   ],
+   "product": "fidget",
+   "profile": "Ferzi_eng",
+   "platforms": {
+    "youtube": {
+     "url": "https://www.youtube.com/watch?v=nkklSehLVSg",
+     "metrics": {
+      "views": 1,
+      "reach": 0,
+      "likes": 0,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0
+     },
+     "followers": 0
+    },
+    "tiktok": {
+     "url": "https://www.tiktok.com/@ferzi3dprinten/video/7723303537819536679",
+     "metrics": {
+      "views": 251,
+      "reach": 0,
+      "likes": 2,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0
+     },
+     "followers": 0
+    },
+    "instagram": {
+     "url": "https://www.instagram.com/reel/DhYYBrYT5s3/",
+     "metrics": {
+      "views": 115,
+      "reach": 109,
+      "likes": 1,
+      "comments": 1,
+      "shares": 0,
+      "saves": 0
+     },
+     "followers": 0
+    }
+   },
+   "total": {
+    "views": 367,
+    "reach": 109,
+    "likes": 3,
+    "comments": 3,
+    "shares": 0,
+    "saves": 0
+   },
+   "engagement": 6,
+   "eng_rate": 0.0163,
+   "age_h": 3.4
+  },
   {
    "id": "ferzi-05-hu",
    "title": "Az anyós rendet rak, és utána semmit nem találsz? 🎄",
@@ -255,7 +419,7 @@
     "youtube": {
      "url": "https://www.youtube.com/watch?v=GZYufLBD99k",
      "metrics": {
-      "views": 999,
+      "views": 1039,
       "reach": 0,
       "likes": 16,
       "comments": 1,
@@ -267,7 +431,7 @@
     "facebook": {
      "url": "https://www.facebook.com/reel/3729555497207374",
      "metrics": {
-      "views": 32,
+      "views": 37,
       "reach": 0,
       "likes": 0,
       "comments": 1,
@@ -279,11 +443,11 @@
     "instagram": {
      "url": "https://www.instagram.com/reel/DhV6EPkqKKD/",
      "metrics": {
-      "views": 418,
-      "reach": 366,
+      "views": 428,
+      "reach": 371,
       "likes": 7,
       "comments": 1,
-      "shares": 0,
+      "shares": 1,
       "saves": 0
      },
      "followers": 275
@@ -292,7 +456,7 @@
      "url": "https://www.tiktok.com/@ferzi_3dprint/video/7722947937810124071",
      "metrics": {
       "views": 248,
-      "reach": 0,
+      "reach": 228,
       "likes": 11,
       "comments": 1,
       "shares": 0,
@@ -302,16 +466,16 @@
     }
    },
    "total": {
-    "views": 1697,
-    "reach": 366,
+    "views": 1752,
+    "reach": 599,
     "likes": 34,
     "comments": 4,
-    "shares": 0,
+    "shares": 1,
     "saves": 1
    },
-   "engagement": 39,
-   "eng_rate": 0.023,
-   "age_h": 21.5
+   "engagement": 40,
+   "eng_rate": 0.0228,
+   "age_h": 26.4
   },
   {
    "id": "ferzi-05-en",
@@ -387,7 +551,7 @@
    },
    "engagement": 12,
    "eng_rate": 0.0152,
-   "age_h": 21.5
+   "age_h": 26.4
   },
   {
    "id": "ferzi-03f-hu",
@@ -456,7 +620,7 @@
      "url": "https://www.tiktok.com/@ferzi_3dprint/video/7721053340049657121",
      "metrics": {
       "views": 882,
-      "reach": 786,
+      "reach": 787,
       "likes": 11,
       "comments": 1,
       "shares": 1,
@@ -467,7 +631,7 @@
    },
    "total": {
     "views": 2273,
-    "reach": 903,
+    "reach": 904,
     "likes": 26,
     "comments": 5,
     "shares": 1,
@@ -475,7 +639,7 @@
    },
    "engagement": 33,
    "eng_rate": 0.0145,
-   "age_h": 144.0
+   "age_h": 148.9
   },
   {
    "id": "ferzi-03f-en",
@@ -551,7 +715,7 @@
    },
    "engagement": 8,
    "eng_rate": 0.0095,
-   "age_h": 144.0
+   "age_h": 148.9
   },
   {
    "id": "ferzi-02-en2",
@@ -627,7 +791,7 @@
    },
    "engagement": 11,
    "eng_rate": 0.0128,
-   "age_h": 149.3
+   "age_h": 154.2
   },
   {
    "id": "ferzi-02-hu-yt",
@@ -679,7 +843,7 @@
    },
    "engagement": 0,
    "eng_rate": null,
-   "age_h": 168.9
+   "age_h": 173.8
   },
   {
    "id": "ferzi-02-hu",
@@ -735,7 +899,7 @@
     "tiktok": {
      "url": "https://www.tiktok.com/@ferzi_3dprint/video/7720604966389353767",
      "metrics": {
-      "views": 892,
+      "views": 893,
       "reach": 782,
       "likes": 55,
       "comments": 1,
@@ -746,7 +910,7 @@
     }
    },
    "total": {
-    "views": 1217,
+    "views": 1218,
     "reach": 1008,
     "likes": 56,
     "comments": 3,
@@ -754,14 +918,14 @@
     "saves": 8
    },
    "engagement": 72,
-   "eng_rate": 0.0592,
-   "age_h": 173.0
+   "eng_rate": 0.0591,
+   "age_h": 177.9
   }
  ],
  "insights": [
   {
    "type": "good",
-   "text": "Legjobb: „Pár nap karácsonyig, és még semmid sincs? 🎄” – 2 273 megtekintés (az átlag 2,2-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
+   "text": "Legjobb: „Pár nap karácsonyig, és még semmid sincs? 🎄” – 2 273 megtekintés (az átlag 2,1-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
   },
   {
    "type": "bad",
@@ -769,15 +933,15 @@
   },
   {
    "type": "trend",
-   "text": "Termék: „fenyo” átlag 1 558 vs. „fidget” 693 megtekintés → több „fenyo” legyen."
+   "text": "Termék: „fenyo” átlag 1 414 vs. „fidget” 693 megtekintés → több „fenyo” legyen."
   },
   {
    "type": "trend",
-   "text": "Nap: „szombat” átlag 1 325 vs. „péntek” 608 megtekintés → több „szombat” legyen."
+   "text": "Nap: „szombat” átlag 1 325 vs. „péntek” 609 megtekintés → több „szombat” legyen."
   },
   {
    "type": "trend",
-   "text": "Legerősebb platform: TikTok – a megtekintések 63%-a innen jön. Az ottani trendekhez (hang, hossz, hook) érdemes igazítani."
+   "text": "Legerősebb platform: TikTok – a megtekintések 54%-a innen jön. Az ottani trendekhez (hang, hossz, hook) érdemes igazítani."
   },
   {
    "type": "good",
@@ -791,51 +955,55 @@
     "avg": 693
    },
    "fenyo": {
-    "n": 2,
-    "avg": 1558
+    "n": 4,
+    "avg": 1414
    }
   },
   "Szereplők": {
    "monológ": {
-    "n": 5,
-    "avg": 1039
+    "n": 7,
+    "avg": 1105
    }
   },
   "Időpont": {
    "délben": {
     "n": 2,
-    "avg": 1039
+    "avg": 1040
    },
    "este": {
-    "n": 3,
-    "avg": 1038
+    "n": 5,
+    "avg": 1131
    }
   },
   "Nap": {
    "péntek": {
     "n": 2,
-    "avg": 608
+    "avg": 609
    },
    "szombat": {
     "n": 3,
     "avg": 1325
+   },
+   "csütörtök": {
+    "n": 2,
+    "avg": 1270
    }
   }
  },
  "queue": [],
  "by_lang": {
   "HU": {
-   "videos": 4,
-   "views": 5187,
-   "likes": 116,
-   "comments": 12,
-   "followers": 2051
+   "videos": 5,
+   "views": 5711,
+   "likes": 123,
+   "comments": 16,
+   "followers": 2052
   },
   "EN": {
-   "videos": 3,
-   "views": 2492,
-   "likes": 22,
-   "comments": 9,
+   "videos": 4,
+   "views": 2859,
+   "likes": 25,
+   "comments": 12,
    "followers": 0
   }
  }
