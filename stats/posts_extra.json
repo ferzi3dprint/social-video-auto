@@ -136,5 +136,41 @@
   ],
   "product": "fenyo",
   "ok": true
+ },
+ {
+  "id": "ferzi-06-en",
+  "series": "ferzi_bemutato",
+  "profile": "Ferzi_eng",
+  "request_id": "a39383fd45644d6e8e8370bc12b4b8ae",
+  "posted_at": "2026-12-25 18:02",
+  "caption": "Instead of clicking your pen: a planetary gear fidget that spins silently. 🌀\nPrints in one piece, no assembly. Download link in the first comment 👇\nBe honest – you destroy your pen when you're stressed, right? 😅",
+  "hook_text": "Do you click your pen to death too?",
+  "hashtags": [
+   "#3dprinting",
+   "#fidget",
+   "#stressrelief",
+   "#printinplace",
+   "#ferzi3d"
+  ],
+  "product": "fidget",
+  "ok": true
+ },
+ {
+  "id": "ferzi-06-hu",
+  "series": "ferzi_bemutato",
+  "profile": "ferzi_hu",
+  "request_id": "1fd03cfd25a942e1831ccae7b00457db",
+  "posted_at": "2026-12-25 18:03",
+  "caption": "Toll-kattogtatás helyett: bolygóműves fidget, ami csendben forog. 🌀\n3D-nyomtatón egyben kinyomtatod, nem kell összerakni. A letöltési link az első kommentben 👇\nUgye te is szétbaszod a tollat, amikor ideges vagy? 😅",
+  "hook_text": "Ugye te is szétkattintod a tollat?",
+  "hashtags": [
+   "#3dnyomtatás",
+   "#fidget",
+   "#stresszlevezetés",
+   "#ideges",
+   "#ferzi3d"
+  ],
+  "product": "fidget",
+  "ok": true
  }
 ]
