@@ -341,7 +341,7 @@ const isAi = k => k === 'ai' || k === 'ai_slow';
 const slowFor = B => { const d = A.devices.find(x => x.id === B) || A.devices[0]; return !(d && d.settings && d.settings.rate === 'Normál'); };
 const targetsOf = q => (q.books && q.books.length) ? q.books.filter(id => A.devices.some(d => d.id === id)) : A.devices.map(d => d.id);
 const isActive = q => q.status !== 'draft' && q.status !== 'removed';
-const needsPut = (q, B) => isActive(q) && targetsOf(q).includes(B) && !dlv(q)[B];
+const needsPut = (q, B) => isActive(q) && q.status !== 'answered' && targetsOf(q).includes(B) && !dlv(q)[B];   // a megválaszolt soha nem megy vissza
 const needsDel = (q, B) => !!dlv(q)[B] && (q.status === 'removed' || (q.status !== 'draft' && !targetsOf(q).includes(B)));
 const recsOn = (q, B) => A.recordings.filter(r => r.question_id === q.id && (!B || (r.device_id || '') === B || !r.device_id));
 function statusOf(q){
@@ -1170,7 +1170,7 @@ async function adoptFactory(bookQs, B){
     const g = GY_BY[bq.id]; if (!g) continue;
     let q = A.questions.find(x => x.factory_id === bq.id);
     if (!q){ q = await store.addQuestion({kind:'question', text:g.text, topic:g.topic, factory_id:g.id, status:'queued', sort:g.order}); A.questions.push(q); changed = true; }
-    if (!isActive(q) || dlv(q)[B] || !targetsOf(q).includes(B) || !isPristine(q)) continue;
+    if (!isActive(q) || q.status === 'answered' || dlv(q)[B] || !targetsOf(q).includes(B) || !isPristine(q)) continue;
     if (!bq.audio && AI_VOICE) continue;
     await setDelivered(q, B, true); if (bq.order !== undefined) await store.updateQuestion(q.id, {book_order:bq.order}); changed = true;
   }
@@ -1195,7 +1195,8 @@ async function makePlan(){
   A.plan = {
     book: B,
     put: A.questions.filter(q => needsPut(q, B)),
-    del: [...new Set([...A.questions.filter(q => needsDel(q, B) && onBook.has(bid(q))).map(bid), ...list.questions.filter(q => !known.has(q.id)).map(q => q.id)])],
+    del: [...new Set([...A.questions.filter(q => needsDel(q, B) && onBook.has(bid(q))).map(bid), ...list.questions.filter(q => !known.has(q.id)).map(q => q.id),
+          ...list.questions.filter(bq => { const q = byBid(bq.id); return q && q.status === 'answered' && !bq.answered; }).map(bq => bq.id)])],   // már megválaszolt (pl. gyári visszaállítás után újra felkerült)
     drop: A.questions.filter(q => needsDel(q, B) && !onBook.has(bid(q))),
     lost: A.questions.filter(q => isActive(q) && dlv(q)[B] && !onBook.has(bid(q))),
     pull: list.recordings.filter(r => !r.synced || !(haveRec.has(B + '|' + r.file) || haveRec.has('|' + r.file))),
