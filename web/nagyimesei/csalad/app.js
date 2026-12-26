@@ -758,6 +758,7 @@ function viewQuestions(){
     ${pend ? `<div class="banner"><p><b>${pend} változás</b> vár a könyvre. Csatlakoztasd a könyvet, és szinkronizálj.</p><button class="btn small" data-goto="konyv">A könyv</button></div>` : ''}
     ${composer()}
     ${A.questions.length ? `<div class="part-h"><h2>Kérdéseitek</h2><p>Itt látod, mi van a könyvön és milyen sorrendben kérdez, mi vár feltöltésre, és mire válaszolt a nagyi.</p></div>` + next + grp(all('removed'),'Levételre vár', 'g-removed') + grp(all('answered'),'Megválaszolva', 'g-done') + grp(all('draft'),'Piszkozatok – még nem mennek a könyvre', 'g-draft')
+        + `<div class="card" style="margin-top:18px"><b>Újrakezdés az alapkérdésekkel</b><p class="small muted" style="margin:6px 0 10px">Minden saját és módosított kérdés törlődik (a megválaszoltak és a mesék megmaradnak), az ${GY.length} gyári alapkérdés pedig visszakerül eredeti szövegével és sorrendjével. A könyvre a következő szinkronkor kerül át.</p><button class="btn ghost small danger-btn" id="qFactoryReset">Visszaállítás az alapkérdésekre</button></div>`
       : `<div class="empty">${ICON.bubble}<p>Még nincs kérdés. Írjátok meg az elsőt, vagy válasszatok a <b>💡 Kérdésötletek</b> közül!</p></div>`}`;
 }
 
@@ -1548,6 +1549,30 @@ async function memoir(bookId){
 }
 
 /* ═══════════════ EVENTS ═══════════════ */
+/* a család kérdéslistája vissza a gyári alapra: saját/módosított kérdések ki, a gyáriak eredeti szöveggel és sorrendben vissza.
+   A megválaszolt kérdések és a mesék megmaradnak. A könyvre a következő szinkron viszi át (törlés, újrafeltöltés, sorrend). */
+async function resetToFactory(){
+  if (!confirm(`Visszaállítod a kérdéseket az ${GY.length} gyári alapkérdésre?\n\nMinden saját és módosított kérdés törlődik (a megválaszoltak és a mesék megmaradnak). A könyvre a következő szinkronkor kerül át.`)) return;
+  let del = 0, fix = 0;
+  for (const q of [...A.questions]){
+    if (q.status === 'answered') continue;
+    if (!q.factory_id){
+      if (Object.keys(dlv(q)).length) await store.updateQuestion(q.id, {status:'removed'}); else await store.deleteQuestion(q.id);
+      del++; continue;
+    }
+    const g = GY_BY[q.factory_id]; if (!g) continue;
+    const was = isPristine(q);
+    const patch = {kind:'question', text:g.text, topic:g.topic, asked_by:null, show_from:null, sort:g.order, status:'queued'};
+    if (q.audio_kind === 'own' || (q.audio_path && !was)) Object.assign(patch, {audio_path:null, audio_seconds:null, audio_kind:null});
+    if (!was && Object.keys(dlv(q)).length) patch.delivered = {};          // a könyvön a módosított változat van: a gyárit újra fel kell tenni
+    if (!was || q.status !== 'queued' || q.sort !== g.order){ await store.updateQuestion(q.id, patch); fix++; }
+  }
+  const have = new Set(A.questions.map(q => q.factory_id).filter(Boolean));
+  const miss = GY.filter(g => !have.has(g.id));
+  if (miss.length) await store.addQuestions(miss.map(g => ({kind:'question', text:g.text, topic:g.topic, factory_id:g.id, status:'queued', sort:g.order})));
+  await refresh(); await syncStatuses(); render();
+  toast(`Kész: ${del} saját kérdés törölve, ${fix + miss.length} alapkérdés visszaállítva. Szinkronizálj, hogy a könyvre is átkerüljön.`, 7000);
+}
 async function act(fn){ try{ await fn(); }catch(err){ toast(err.message, 4500); } }
 document.addEventListener('click', async e => {
   const t = e.target.closest('button,a'); if (!t) return;
@@ -1602,6 +1627,7 @@ document.addEventListener('click', async e => {
       const U = upcoming(); if (!U.length || U[0].id === t.dataset.next) return;
       await store.updateQuestion(t.dataset.next, {sort:(U[0].sort || 0) - 1}); await refresh(); render(); toast('A könyv ezt kérdezi legközelebb (a szinkron után).'); }); }
   if (t.id === 'qShowAll'){ A.showAllQ = !A.showAllQ; return render(); }
+  if (t.id === 'qFactoryReset') return act(resetToFactory);
   if (t.dataset.playQ){ const q = A.questions.find(x => x.id === t.dataset.playQ); const box = t.closest('.q').querySelector('.player'); box.innerHTML = '<p class="small muted">Betöltés…</p>';
     try{ box.innerHTML = `<audio controls autoplay src="${URL.createObjectURL(await store.getAudio(q.audio_path))}" style="margin-top:10px"></audio>`; }catch(err){ box.innerHTML = `<p class="err">${esc(err.message)}</p>`; } return; }
   if (t.dataset.act){
