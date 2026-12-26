@@ -1,0 +1,12 @@
+{
+ "version": "0.9.0",
+ "file": "nagyi_mesei-0.9.0.uf2",
+ "size": 720896,
+ "crc": "61709485",
+ "date": "2026-11-11",
+ "notes": [
+  "Gyári állapot: a könyv átadható másnak (a könyv menüjéből vagy a családi oldalról).",
+  "A kérdések sorrendje szabadon átrendezhető, a gyári kérdéseké is.",
+  "Gyári alapkérdések: az új könyv 52 kérdéssel érkezik."
+ ]
+}

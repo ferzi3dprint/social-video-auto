@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Nagyi meséi – statisztika</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root {
+  color-scheme: light;
+  --page: #f9f9f7; --surface: #fcfcfb; --surface-2: #f0efec; --ink: #0b0b0b; --ink-2: #52514e; --muted: #898781;
+  --grid: #e1e0d9; --axis: #c3c2b7; --ring: rgba(11,11,11,0.10);
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #eda100; --s5: #e87ba4; --s6: #008300;
+  --good: #0ca30c; --good-text: #006300; --warning: #fab219; --serious: #ec835a; --critical: #d03b3b;
+  --star-bg: #e8f1fc; --orange-bg: #fdeee6;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) {
+    color-scheme: dark;
+    --page: #0d0d0d; --surface: #1a1a19; --surface-2: #383835; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #898781;
+    --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10);
+    --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #008300;
+    --good-text: #0ca30c; --star-bg: #16263a; --orange-bg: #3a2216;
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #0d0d0d; --surface: #1a1a19; --surface-2: #383835; --ink: #ffffff; --ink-2: #c3c2b7; --muted: #898781;
+  --grid: #2c2c2a; --axis: #383835; --ring: rgba(255,255,255,0.10);
+  --s1: #3987e5; --s2: #d95926; --s3: #199e70; --s4: #c98500; --s5: #d55181; --s6: #008300;
+  --good-text: #0ca30c; --star-bg: #16263a; --orange-bg: #3a2216;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--page); color: var(--ink); }
+body { font: 15px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; -webkit-text-size-adjust: 100%; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 16px; }
+header.top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+h1 { font-size: 20px; margin: 4px 0; }
+h2 { font-size: 17px; margin: 28px 0 10px; }
+h3 { font-size: 15px; margin: 0 0 6px; }
+.muted { color: var(--muted); } .ink2 { color: var(--ink-2); }
+.card { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 14px; }
+.grid { display: grid; gap: 12px; }
+.tiles { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.cards { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); }
+.tile .lbl { font-size: 13px; color: var(--ink-2); }
+.tile .val { font-size: 24px; font-weight: 600; margin-top: 2px; }
+.tile .sub { font-size: 13px; color: var(--ink-2); }
+.up { color: var(--good-text); } .down { color: var(--critical); }
+button, .btn { font: inherit; border: 1px solid var(--ring); background: var(--surface); color: var(--ink); border-radius: 8px;
+  padding: 8px 12px; cursor: pointer; min-height: 40px; }
+button.primary { background: var(--s1); color: #fff; border-color: transparent; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+.chip[aria-pressed="true"] { background: var(--surface-2); font-weight: 600; }
+.chart-box { position: relative; height: 240px; }
+.donut-box { position: relative; height: 170px; }
+.legend-list { list-style: none; padding: 0; margin: 8px 0 0; font-size: 13px; }
+.legend-list li { display: flex; align-items: center; gap: 6px; padding: 2px 0; }
+.legend-list .sw { width: 10px; height: 10px; border-radius: 2px; flex: 0 0 auto; }
+.legend-list .pct { margin-left: auto; font-variant-numeric: tabular-nums; }
+.over { color: var(--critical); font-weight: 600; }
+.badge { display: inline-block; font-size: 12px; padding: 1px 7px; border-radius: 99px; border: 1px solid var(--ring); color: var(--ink-2); }
+.badge.crit { border-color: var(--critical); color: var(--critical); }
+.badge.warn { border-color: var(--serious); color: var(--ink); }
+.star { background: var(--star-bg); border-color: var(--s1); }
+.orange { background: var(--orange-bg); border-color: var(--s2); }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; font-size: 13px; margin-top: 8px; }
+.kv dt { color: var(--ink-2); } .kv dd { margin: 0; font-variant-numeric: tabular-nums; }
+.band { margin: 10px 0 4px; }
+.band svg { width: 100%; height: 46px; display: block; }
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--grid); white-space: nowrap; }
+th { color: var(--ink-2); font-weight: 600; cursor: pointer; user-select: none; position: sticky; top: 0; background: var(--surface); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+.ai { white-space: pre-wrap; font-size: 14px; }
+input[type=password], input[type=search] { font: inherit; width: 100%; padding: 10px; border-radius: 8px;
+  border: 1px solid var(--axis); background: var(--surface); color: var(--ink); min-height: 44px; }
+#login { max-width: 380px; margin: 12vh auto; }
+#login label.chk { display: flex; gap: 8px; align-items: center; margin: 12px 0; }
+#err { color: var(--critical); min-height: 1.4em; margin-top: 8px; }
+footer { margin: 36px 0 24px; font-size: 13px; color: var(--ink-2); }
+.hidden { display: none !important; }
+.quicknav { position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; overflow-x: auto; padding: 8px 0; margin: 8px 0 0;
+  background: var(--page); -webkit-overflow-scrolling: touch; }
+.quicknav a { flex: 0 0 auto; font-size: 13px; color: var(--ink-2); text-decoration: none; border: 1px solid var(--ring);
+  border-radius: 99px; padding: 5px 10px; background: var(--surface); }
+h2 { scroll-margin-top: 56px; }
+.hl .big { font-size: 28px; font-weight: 600; margin: 2px 0 6px; }
+.hl ul { margin: 4px 0 0; padding-left: 18px; font-size: 14px; }
+.hl.good { border-color: var(--good); } .hl.warn { border-color: var(--serious); } .hl.crit { border-color: var(--critical); }
+.chart-box.tall { height: 340px; }
+details.msg { background: var(--surface); border: 1px solid var(--ring); border-radius: 12px; padding: 10px 14px; margin-bottom: 8px; }
+details.msg summary { cursor: pointer; font-weight: 600; }
+details.msg pre, details.more pre { white-space: pre-wrap; font: 13px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; margin: 8px 0 0; }
+details.more { margin-top: 8px; font-size: 13px; } details.more summary { cursor: pointer; color: var(--ink-2); }
+.evlist li { margin: 2px 0; }
+
+.sig li { margin: 4px 0; }
+#searchResults:empty { display: none; }
+#searchResults { margin-top: 10px; display: grid; gap: 10px; }
+.sr { border: 1px solid var(--ring); border-radius: 10px; padding: 10px 12px; }
+.sr h3 { margin-bottom: 4px; }
+.sr-row { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-size: 14px; padding: 3px 0; }
+.sr-row .badge { flex: 0 0 auto; }
+.sr-row .sr-txt { flex: 1 1 200px; min-width: 0; color: var(--ink-2); }
+.sr-row a { font-size: 13px; color: var(--s1); text-decoration: none; white-space: nowrap; }
+.sr details.more .card { margin-top: 8px; }
+.res-win { color: var(--good-text); font-weight: 600; } .res-lose { color: var(--critical); font-weight: 600; } .res-void { color: var(--ink-2); }
+.demo-banner { background: var(--orange-bg); border: 1px solid var(--s2); border-radius: 12px; padding: 10px 14px; margin-top: 10px; font-size: 14px; }
+.toolbar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+.toolbar input[type=search] { flex: 1 1 220px; width: auto; }
+td a { color: var(--s1); text-decoration: none; }
+.meter { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin-top: 6px; }
+.meter > span { display: block; height: 100%; background: var(--s1); }
+</style>
+<style>
+.vid { display: grid; gap: 8px; }
+.vid h3 { margin: 0; }
+.vid .meta { font-size: 13px; color: var(--ink-2); }
+.pgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; }
+.pcell { border: 1px solid var(--grid); border-radius: 8px; padding: 6px 8px; font-size: 13px; }
+.pcell b { display: block; font-size: 16px; }
+.pcell a { color: var(--s1); text-decoration: none; font-size: 12px; }
+.funnel-row { display: grid; grid-template-columns: minmax(130px, 220px) 1fr auto; gap: 10px; align-items: center; margin: 7px 0; font-size: 14px; }
+.funnel-row .bar { height: 22px; background: var(--surface-2); border-radius: 6px; overflow: hidden; }
+.funnel-row .bar > span { display: block; height: 100%; background: var(--s1); border-radius: 6px; }
+.funnel-row .drop { font-size: 12px; color: var(--critical); }
+.funnel-row.worst .bar > span { background: var(--critical); }
+.web-site + .web-site { margin-top: 22px; }
+.tip { border-left: 4px solid var(--axis); }
+.tip.good { border-left-color: var(--good); } .tip.bad { border-left-color: var(--critical); }
+.tip.trend { border-left-color: var(--s1); } .tip.info { border-left-color: var(--warning); }
+.rank { font-size: 12px; font-weight: 600; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section id="login" class="card">
+    <h1>Nagyi meséi – statisztika</h1>
+    <p class="ink2">Az adatok titkosítva vannak. Add meg a jelszót a megnyitáshoz.</p>
+    <form id="loginForm" autocomplete="on">
+      <input id="pw" type="password" autocomplete="current-password" placeholder="Jelszó" required>
+      <label class="chk"><input id="remember" type="checkbox" checked> Emlékezz rám ezen az eszközön</label>
+      <button class="primary" type="submit" id="openBtn">Megnyitás</button>
+      <div id="err" role="alert"></div>
+    </form>
+  </section>
+
+  <main id="app" class="hidden">
+    <header class="top">
+      <div><h1>📊 Nagyi meséi – statisztika</h1><div class="muted" id="updated"></div></div>
+      <div class="chips">
+        <button id="themeBtn" type="button" aria-label="Világos/sötét mód">🌓 Mód</button>
+        <button id="logoutBtn" type="button">Kijelentkezés</button>
+      </div>
+    </header>
+    <nav class="quicknav">
+      <a href="#s-sum">Összesítő</a><a href="#s-web">Weboldal</a><a href="#s-tips">Értékelés</a><a href="#s-plat">Platformok</a>
+      <a href="#s-trend">Trend</a><a href="#s-vids">Videók</a><a href="#s-groups">Mi működik</a><a href="#s-queue">Sor</a>
+    </nav>
+
+    <h2 id="s-sum">Összesítő</h2>
+    <div class="grid tiles" id="tiles"></div>
+
+    <h2 id="s-web">Weboldal: látogatók és előrendelések</h2>
+    <div id="web"></div>
+
+    <h2 id="s-tips">Értékelés és javaslatok</h2>
+    <div class="grid" id="tips"></div>
+
+    <h2 id="s-plat">Platformonként</h2>
+    <div class="grid cards">
+      <div class="card"><h3>Megtekintések megoszlása</h3><div class="donut-box"><canvas id="donut"></canvas></div><ul class="legend-list" id="donutLegend"></ul></div>
+      <div class="card"><div class="table-wrap"><table id="platTbl"></table></div></div>
+    </div>
+
+    <h2 id="s-trend">Megtekintések alakulása</h2>
+    <div class="card"><div class="chart-box tall"><canvas id="trend"></canvas></div>
+      <div class="muted" style="font-size:13px;margin-top:6px">Összesített megtekintés naponta, platformonként (a napi lekéréskor mért állapot).</div></div>
+    <div class="card" style="margin-top:12px"><h3>Videónként (összes platform)</h3><div class="chart-box tall"><canvas id="bars"></canvas></div></div>
+
+    <h2 id="s-vids">Videók</h2>
+    <div class="toolbar"><input id="q" type="search" placeholder="Keresés címre, szereplőre, hookra…">
+      <div class="chips" id="sortChips">
+        <button class="chip" data-s="date" aria-pressed="true">Legújabb</button>
+        <button class="chip" data-s="views" aria-pressed="false">Legnézettebb</button>
+        <button class="chip" data-s="eng" aria-pressed="false">Legjobb arány</button>
+      </div></div>
+    <div class="grid" id="vids"></div>
+
+    <h2 id="s-groups">Mi működik? (átlag megtekintés csoportonként)</h2>
+    <div class="grid cards" id="groups"></div>
+
+    <h2 id="s-queue">Posztolási sor</h2>
+    <div class="card"><div class="table-wrap"><table id="queueTbl"></table></div></div>
+
+    <footer>Weboldal: az oldal saját mérése (Google Sheet, Események és Előrendelések), az előnézet és a tesztek nélkül; egy látogatás = egy böngésző-munkamenet. Videók: Upload-Post analitika (platformok API-ja), naponta frissítve. A TikTok/Instagram számai néhány órás késéssel
+      frissülhetnek. Megtekintés = a platform által „views”-ként adott érték; az „elérés” csak ott, ahol a platform adja.</footer>
+  </main>
+</div>
+
+<script>
+window.PLAIN_DATA = {"generated": "2026-12-26T16:33+00:00", "totals": {"views": 51359, "reach": 20065, "likes": 1135, "comments": 54, "shares": 17, "saves": 60, "engagement": 1266, "videos": 21, "followers": 501, "eng_rate": 0.0247}, "by_platform": {"instagram": {"views": 14590, "reach": 11866, "likes": 577, "comments": 15, "shares": 10, "saves": 28, "followers": 440, "videos": 21}, "facebook": {"views": 3096, "reach": 0, "likes": 3, "comments": 8, "shares": 0, "saves": 0, "followers": 4, "videos": 21}, "tiktok": {"views": 9491, "reach": 8199, "likes": 258, "comments": 8, "shares": 7, "saves": 32, "followers": 17, "videos": 20}, "youtube": {"views": 24182, "reach": 0, "likes": 297, "comments": 23, "shares": 0, "saves": 0, "followers": 40, "videos": 20}}, "profile": {"instagram": {"followers": 440, "reach": 12717.0, "views": 16017.0, "impressions": 16017.0, "profile_views": 530.0, "watch_minutes": null, "avg_view_sec": null}, "facebook": {"followers": 4, "reach": 5092, "views": null, "impressions": 5785, "profile_views": 0, "watch_minutes": null, "avg_view_sec": null}, "tiktok": {"followers": 17, "reach": 8474, "views": null, "impressions": 9782, "profile_views": 97, "watch_minutes": null, "avg_view_sec": null}, "youtube": {"followers": 40, "reach": 0, "views": null, "impressions": 22238, "profile_views": 0, "watch_minutes": 3305, "avg_view_sec": 9}}, "series": [{"date": "2026-12-12", "instagram": 2213, "facebook": 344, "tiktok": 1393, "youtube": 1248, "total": 5198, "new": 5198}, {"date": "2026-12-13", "instagram": 4833, "facebook": 734, "tiktok": 2697, "youtube": 5005, "total": 13269, "new": 8071}, {"date": "2026-12-14", "instagram": 6326, "facebook": 1166, "tiktok": 4071, "youtube": 7588, "total": 19151, "new": 5882}, {"date": "2026-12-15", "instagram": 8212, "facebook": 1566, "tiktok": 4973, "youtube": 10416, "total": 25167, "new": 6016}, {"date": "2026-12-16", "instagram": 8959, "facebook": 1580, "tiktok": 4978, "youtube": 11261, "total": 26778, "new": 1611}, {"date": "2026-12-17", "instagram": 9306, "facebook": 2028, "tiktok": 4816, "youtube": 13669, "total": 29819, "new": 3041}, {"date": "2026-12-18", "instagram": 9761, "facebook": 2150, "tiktok": 5932, "youtube": 17186, "total": 35029, "new": 5210}, {"date": "2026-12-19", "instagram": 10152, "facebook": 2324, "tiktok": 6233, "youtube": 19231, "total": 37940, "new": 2911}, {"date": "2026-12-20", "instagram": 10855, "facebook": 2453, "tiktok": 7228, "youtube": 19756, "total": 40292, "new": 2352}, {"date": "2026-12-21", "instagram": 11693, "facebook": 2471, "tiktok": 7238, "youtube": 19883, "total": 41285, "new": 993}, {"date": "2026-12-22", "instagram": 11895, "facebook": 2711, "tiktok": 8000, "youtube": 21085, "total": 43691, "new": 2406}, {"date": "2026-12-23", "instagram": 11914, "facebook": 2713, "tiktok": 8004, "youtube": 21115, "total": 43746, "new": 55}, {"date": "2026-12-24", "instagram": 13280, "facebook": 2813, "tiktok": 8570, "youtube": 21635, "total": 46298, "new": 2552}, {"date": "2026-12-25", "instagram": 13827, "facebook": 3075, "tiktok": 9071, "youtube": 23325, "total": 49298, "new": 3000}, {"date": "2026-12-26", "instagram": 14590, "facebook": 3096, "tiktok": 9491, "youtube": 24182, "total": 51359, "new": 2061}], "followers": [{"date": "2026-12-12", "instagram": 446, "facebook": 2, "tiktok": 16, "youtube": 6}, {"date": "2026-12-13", "instagram": 447, "facebook": 2, "tiktok": 16, "youtube": 11}, {"date": "2026-12-14", "instagram": 447, "facebook": 2, "tiktok": 16, "youtube": 17}, {"date": "2026-12-15", "instagram": 446, "facebook": 3, "tiktok": 16, "youtube": 16}, {"date": "2026-12-16", "instagram": 445, "facebook": 3, "tiktok": 16, "youtube": 16}, {"date": "2026-12-17", "instagram": 445, "facebook": 3, "tiktok": 17, "youtube": 21}, {"date": "2026-12-18", "instagram": 444, "facebook": 3, "tiktok": 17, "youtube": 28}, {"date": "2026-12-19", "instagram": 444, "facebook": 3, "tiktok": 17, "youtube": 30}, {"date": "2026-12-20", "instagram": 443, "facebook": 3, "tiktok": 17, "youtube": 30}, {"date": "2026-12-21", "instagram": 440, "facebook": 3, "tiktok": 19, "youtube": 31}, {"date": "2026-12-22", "instagram": 441, "facebook": 4, "tiktok": 19, "youtube": 32}, {"date": "2026-12-23", "instagram": 441, "facebook": 4, "tiktok": 18, "youtube": 32}, {"date": "2026-12-24", "instagram": 442, "facebook": 4, "tiktok": 18, "youtube": 33}, {"date": "2026-12-25", "instagram": 439, "facebook": 4, "tiktok": 17, "youtube": 37}, {"date": "2026-12-26", "instagram": 440, "facebook": 4, "tiktok": 17, "youtube": 40}], "videos": [{"id": "nm-h3-01-titkos-recept", "title": "Mennyi liszt kell bele?", "series": "nagyi_mesei", "posted_local": "2026-12-26 17:32", "slot": "este", "weekday": "szombat", "cast": ["lili", "nagyi"], "props": ["pogacsa"], "mood": "delutan", "decor": null, "hook_text": "MENNYI LISZT KELL BELE?", "hook_words": 6, "words": 23, "caption": "„Amennyit felvesz.” 😅 Nagyi receptjei sosem voltak leírva… most végre megmaradnak.\n\nNálatok kinek a receptjét kellene megmenteni? 👇", "hashtags": ["#nagyimeséi", "#nagymama", "#recept", "#család", "#emlékek"], "product": "", "platforms": {"youtube": {"url": "https://www.youtube.com/watch?v=Hp1nSPoQtK4", "metrics": {"views": 0, "reach": 0, "likes": 0, "comments": 1, "shares": 0, "saves": 0}, "followers": 38}, "facebook": {"url": "https://www.facebook.com/reel/2036340094419191", "metrics": {"views": 0, "reach": 0, "likes": 0, "comments": 1, "shares": 0, "saves": 0}, "followers": 4}, "instagram": {"url": "https://www.instagram.com/reel/DhaycHms1j7/", "metrics": {"views": 0, "reach": 0, "likes": 0, "comments": 1, "shares": 0, "saves": 0}, "followers": 438}, "tiktok": {"url": "https://www.tiktok.com/@nagyimeseihu/video/7723651347043716391", "metrics": {"views": 0, "reach": 0, "likes": 0, "comments": 1, "shares": 0, "saves": 0}, "followers": 17}}, "total": {"views": 0, "reach": 0, "likes": 0, "comments": 4, "shares": 0, "saves": 0}, "engagement": 4, "eng_rate": null, "age_h": 0.0}, {"id": "nm-h4-04-nincs-wifi", "title": "Hogyhogy nincs wifi?!", "series": "nagyi_mesei", "posted_local": "2026-12-25 17:31", "slot": "este", "weekday": "péntek", "cast": ["bence", "papa"], "props": [], "mood": "delutan", "decor": null, "hook_text": "HOGYHOGY NINCS WIFI?!", "hook_words": 5, "words": 33, "caption": "Nincs wifi a nagyszülőknél… de van egy Simsonos történet, amit senki nem hisz el. 🛵\n\nTe mit hallgatnál meg a nagyszüleidtől, ha nincs wifi? 👇", "hashtags": ["#nagyimeséi", "#nagypapa", "#nincswifi", "#családihumor", "#emlékek"], "product": "", "platforms": {"youtube": {"url": "https://www.youtube.com/watch?v=eE6TtLi6GN0", "metrics": {"views": 1454, "reach": 0, "likes": 27, "comments": 1, "shares": 0, "saves": 0}, "followers": 38}, "facebook": {"url": "https://www.facebook.com/reel/1949432806426102", "metrics": {"views": 218, "reach": 0, "likes": 0, "comments": 1, "shares": 0, "saves": 0}, "followers": 4}, "instagram": {"url": "https://www.instagram.com/reel/DhYNmcpB1L4/", "metrics": {"views": 1202, "reach": 1052, "likes": 57, "comments": 1, "shares": 0, "saves": 3}, "followers": 438}, "tiktok": {"url": "https://www.tiktok.com/@nagyimeseihu/video/7723280172442488097", "metrics": {"views": 752, "reach": 0, "likes": 6, "comments": 1, "shares": 0, "saves": 0}, "followers": 17}}, "total": {"views": 3626, "reach": 1052, "likes": 90, "comments": 4, "shares": 0, "saves": 3}, "engagement": 97, "eng_rate": 0.0268, "age_h": 24.0}, {"id": "nm-h4-03-tizennegy-perc", "title": "Tizennégy perces hangüzenet?!", "series": "nagyi_mesei", "posted_local": "2026-12-24 17:31", "slot": "este", "weekday": "csütörtök", "cast": ["anya", "nagyi"], "props": [], "mood": "delutan", "decor": null, "hook_text": "TIZENNÉGY PERCES HANGÜZENET?!", "hook_words": 5, "words": 31, "caption": "Tizennégy perces hangüzenet a piacról… 😅 Ismerős?\n\nNálatok ki küldi a leghosszabb hangüzeneteket? 👇", "hashtags": ["#nagyimeséi", "#hangüzenet", "#anyuka", "#családihumor", "#nagymama"], "product": "", "platforms": {"youtube": {"url": "https://www.youtube.com/watch?v=vMxUn8ppNps", "metrics": {"views": 1540, "reach": 0, "likes": 26, "comments": 4, "shares": 0, "saves": 0}, "followers": 38}, "facebook": {"url": "https://www.facebook.com/reel/1457307489500134", "metrics": {"views": 120, "reach": 0, "likes": 0, "comments": 1, "shares": 0, "saves": 0}, "followers": 4}, "tiktok": {"url": "https://www.tiktok.com/@nagyimeseihu/video/7722909064996457767", "metrics": {"views": 698, "reach": 672, "likes": 27, "comments": 1, "shares": 0, "saves": 1}, "followers": 17}, "instagram": {"url": "https://www.instagram.com/reel/DhVo6E-B6qA/", "metrics": {"views": 1401, "reach": 1190, "likes": 56, "comments": 1, "shares": 1, "saves": 0}, "followers": 438}}, "total": {"views": 3759, "reach": 1862, "likes": 109, "comments": 7, "shares": 1, "saves": 1}, "engagement": 118, "eng_rate": 0.0314, "age_h": 48.0}, {"id": "nm-h4-02-nagyapam-hangja", "title": "Nem emlékszem a nagyapám hangjára", "series": "nagyi_mesei", "posted_local": "2026-12-21 17:33", "slot": "este", "weekday": "hétfő", "cast": ["alkoto"], "props": [], "mood": "este", "decor": null, "hook_text": "NEM EMLÉKSZEM A NAGYAPÁM HANGJÁRA", "hook_words": 6, "words": 34, "caption": "Mindkét nagyapám elment, és ma már csak a család meséiből ismerem őket. Ezért készült a Nagyi meséi: egy könyv, ami kérdez, és megőrzi a hangjukat. 🤍\n\nTe emlékszel még a nagyszüleid hangjára? 👇", "hashtags": ["#nagyimeséi", "#nagyszülők", "#emlékek", "#család", "#történetek"], "product": "", "platforms": {"facebook": {"url": "https://www.facebook.com/reel/1867841964345350", "metrics": {"views": 217, "reach": 0, "likes": 0, "comments": 1, "shares": 0, "saves": 0}, "followers": 4}, "instagram": {"url": "https://www.instagram.com/reel/DhN6eEShsrB/", "metrics": {"views": 189, "reach": 165, "likes": 6, "comments": 1, "shares": 0, "saves": 0}, "followers": 438}, "tiktok": {"url": "https://www.tiktok.com/@nagyimeseihu/video/7721795921842851111", "metrics": {"views": 759, "reach": 720, "likes": 6, "comments": 1, "shares": 1, "saves": 0}, "followers": 17}, "youtube": {"url": "https://www.youtube.com/watch?v=g5HPFuOBi10", "metrics": {"views": 1256, "reach": 0, "likes": 15, "comments": 1, "shares": 0, "saves": 0}, "followers": 38}}, "total": {"views": 2421, "reach": 885, "likes": 27, "comments": 4, "shares": 1, "saves": 0}, "engagement": 32, "eng_rate": 0.0132, "age_h": 120.0}, {"id": "nm-h4-01-tancdalfesztival", "title": "Mama, te énekeltél a tévében?!", "series": "nagyi_mesei", "posted_local": "2026-12-20 17:31", "slot": "este", "weekday": "vasárnap", "cast": ["lili", "nagyi"], "props": [], "mood": "este", "decor": null, "hook_text": "MAMA, TE ÉNEKELTÉL A TÉVÉBEN?!", "hook_words": 6, "words": 28, "caption": "Egy régi felvétel, és kiderült, hogy nagyi 1968-ban a táncdalfesztiválon énekelt. 🎤 Csak eddig senki nem kérdezte…\n\nA te nagyidnak mi a titkos múltja? 👇", "hashtags": ["#nagyimeséi", "#nagymama", "#titok", "#családihumor", "#emlékek"], "product": "", "platforms": {"youtube": {"url": "https://www.youtube.com/watch?v=GJcjMSgAwDs", "metrics": {"views": 11, "reach": 0, "likes": 1, "comments": 1, "shares": 0, "saves": 0}, "followers": 38}, "facebook": {"url": "https://www.facebook.com/reel/1710054280508767", "metrics": {"views": 15, "reach": 0, "likes": 0, "comments": 1, "shares": 0, "saves": 0}, "followers": 4}, "instagram": {"url": "https://www.instagram.com/reel/DhLVmPEB5s5/", "metrics": {"views": 1307, "reach": 1078, "likes": 65, "comments": 1, "shares": 2, "saves": 5}, "followers": 438}, "tiktok": {"url": "https://www.tiktok.com/@nagyimeseihu/video/7721424636038237473", "metrics": {"views": 788, "reach": 717, "likes": 11, "comments": 1, "shares": 0, "saves": 0}, "followers": 17}}, "total": {"views": 2121, "reach": 1795, "likes": 77, "comments": 4, "shares": 2, "saves": 5}, "engagement": 88, "eng_rate": 0.0415, "age_h": 144.0}, {"id": "nm-h1-13-kesz-kerdesek", "title": "TERMÉK – kész kérdések", "series": "nagyi_mesei", "posted_local": "2026-12-19 17:31", "slot": "este", "weekday": "szombat", "cast": ["apa", "nagyi"], "props": ["kerdeskartyak"], "mood": "delutan", "decor": null, "hook_text": "NEM TUDOD, MIT KÉRDEZZ?", "hook_words": 9, "words": 36, "caption": "Nem tudod, mit kérdezz a szüleidtől? 🤔 A Nagyi meséi könyv kész kérdésekkel érkezik.\n\nMit kérdeznél meg elsőként a szüleidtől? 🤔 Írd meg kommentben! 👇", "hashtags": ["#nagyimeséi", "#nagymama", "#család", "#kérdések", "#ajándékötlet"], "product": "", "platforms": {"youtube": {"url": "https://www.youtube.com/watch?v=W5390EYuyUg", "metrics": {"views": 1, "reach": 0, "likes": 0, "comments": 1, "shares": 0, "saves": 0}, "followers": 38}, "facebook": {"url": "https://www.facebook.com/reel/1174939045083439", "metrics": {"views": 124, "reach": 0, "likes": 0, "comments": 1, "shares": 0, "saves": 0}, "followers": 4}, "instagram": {"url": "https://www.instagram.com/reel/DhIw0jbsY5I/", "metrics": {"views": 151, "reach": 127, "likes": 4, "comments": 1, "shares": 0, "saves": 0}, "followers": 438}, "tiktok": {"url": "https://www.tiktok.com/@nagyimeseihu/video/7721053603733064993", "metrics": {"views": 264, "reach": 250, "likes": 1, "comments": 1, "shares": 0, "saves": 0}, "followers": 17}}, "total": {"views": 540, "reach": 377, "likes": 5, "comments": 4, "shares": 0, "saves": 0}, "engagement": 9, "eng_rate": 0.0167, "age_h": 168.0}, {"id": "nm-h1-12-ig-fb", "title": "Este visszahallgatta anyja meséjét, és ezt még sosem hallotta. 🎧", "series": "nagyi_mesei", "posted_local": "2026-12-19 15:25", "slot": "este", "weekday": "szombat", "cast": ["csongor"], "props": [], "mood": "delutan", "decor": null, "hook_text": "", "hook_words": 0, "words": 0, "caption": "Este visszahallgatta anyja meséjét, és ezt még sosem hallotta. 🎧\n\nMelyik családi történetet hallgatnád meg újra? 🎧 Írd meg kommentben! 👇", "hashtags": ["#nagyimeséi", "#nagymama", "#család", "#emlékek", "#ajándékötlet"], "product": "", "profile": "default", "platforms": {"facebook": {"url": "https://www.facebook.com/reel/1802879067458508", "metrics": {"views": 138, "reach": 0, "likes": 1, "comments": 1, "shares": 0, "saves": 0}, "followers": 4}, "instagram": {"url": "https://www.instagram.com/reel/DhIiZL1h2nH/", "metrics": {"views": 394, "reach": 340, "likes": 9, "comments": 1, "shares": 0, "saves": 1}, "followers": 438}}, "total": {"views": 532, "reach": 340, "likes": 10, "comments": 2, "shares": 0, "saves": 1}, "engagement": 13, "eng_rate": 0.0244, "age_h": 170.1}, {"id": "nm-h1-12-visszahallgatas", "title": "TERMÉK – esti visszahallgatás", "series": "nagyi_mesei", "posted_local": "2026-12-19 12:31", "slot": "délben", "weekday": "szombat", "cast": ["anya", "nagyi"], "props": ["telefon_lejatszo"], "mood": "este", "decor": null, "hook_text": "EZT MÉG SOSEM HALLOTTA", "hook_words": 7, "words": 35, "caption": "Este visszahallgatta anyja meséjét, és ezt még sosem hallotta. 🎧\n\nMelyik családi történetet hallgatnád meg újra? 🎧 Írd meg kommentben! 👇", "hashtags": ["#nagyimeséi", "#nagymama", "#család", "#emlékek", "#ajándékötlet"], "product": "", "platforms": {"instagram": {"url": null, "metrics": {"views": 0, "reach": 0, "likes": 0, "comments": 0, "shares": 0, "saves": 0}, "followers": null}, "facebook": {"url": null, "metrics": {"views": 0, "reach": 0, "likes": 0, "comments": 0, "shares": 0, "saves": 0}, "followers": null}, "youtube": {"url": "https://www.youtube.com/watch?v=pDZAffUT0H4", "metrics": {"views": 7, "reach": 0, "likes": 0, "comments": 1, "shares": 0, "saves": 0}, "followers": 38}, "tiktok": {"url": "https://www.tiktok.com/@nagyimeseihu/video/7720976415419616545", "metrics": {"views": 254, "reach": 238, "likes": 0, "comments": 1, "shares": 0, "saves": 0}, "followers": 17}}, "total": {"views": 261, "reach": 238, "likes": 0, "comments": 2, "shares": 0, "saves": 0}, "engagement": 2, "eng_rate": 0.0077, "age_h": 173.0}, {"id": "nm-h1-11-elso-randi", "title": "Első randi", "series": "nagyi_mesei", "posted_local": "2026-12-18 17:32", "slot": "este", "weekday": "péntek", "cast": ["nagyi", "papa"], "props": ["mozijegy"], "mood": "este", "decor": null, "hook_text": "MOZI VAGY BÚCSÚ?", "hook_words": 8, "words": 27, "caption": "Mozi vagy búcsú? 💕 Fél évszázada vitatkoznak, most mindkét verzió fel van véve.\n\nHol ismerkedtek meg a nagyszüleid? 💕 Írd meg kommentben! 👇", "hashtags": ["#nagyimeséi", "#nagyszülők", "#család", "#szerelem", "#elsőrandi"], "product": "", "platforms": {"youtube": {"url": "https://www.youtube.com/watch?v=q3Dxlp3kG-k", "metrics": {"views": 1782, "reach": 0, "likes": 14, "comments": 1, "shares": 0, "saves": 0}, "followers": 38}, "facebook": {"url": "https://www.facebook.com/reel/1869465447514290", "metrics": {"views": 38, "reach": 0, "likes": 0, "comments": 1, "shares": 0, "saves": 0}, "followers": 4}, "instagram": {"url": "https://www.instagram.com/reel/DhGMEIFBZl0/", "metrics": {"views": 193, "reach": 151, "likes": 3, "comments": 1, "shares": 0, "saves": 0}, "followers": 438}, "tiktok": {"url": "https://www.tiktok.com/@nagyimeseihu/video/7720682591229103393", "metrics": {"views": 246, "reach": 225, "likes": 5, "comments": 1, "shares": 0, "saves": 0}, "followers": 17}}, "total": {"views": 2259, "reach": 376, "likes": 22, "comments": 4, "shares": 0, "saves": 0}, "engagement": 26, "eng_rate": 0.0115, "age_h": 192.0}, {"id": "nm-h1-10-szinkron", "title": "TERMÉK – vasárnapi szinkron", "series": "nagyi_mesei", "posted_local": "2026-12-18 12:32", "slot": "délben", "weekday": "péntek", "cast": ["anya", "nagyi"], "props": ["szinkron_kabel"], "mood": "delutan", "decor": null, "hook_text": "WIFI NÉLKÜL. JELSZÓ NÉLKÜL.", "hook_words": 6, "words": 36, "caption": "Egy kábel, és a heti mesék már a családnál vannak. ☕ Wifi és jelszó nélkül, nagyi közben kávét főz.\n\nA te nagyid boldogul a wifivel? 😄 Írd meg kommentben! 👇", "hashtags": ["#nagyimeséi", "#nagymama", "#család", "#egyszerű", "#ajándékötlet"], "product": "", "platforms": {"youtube": {"url": "https://www.youtube.com/watch?v=qXUPyrNB7s0", "metrics": {"views": 942, "reach": 0, "likes": 9, "comments": 0, "shares": 0, "saves": 0}, "followers": 38}, "facebook": {"url": "https://www.facebook.com/reel/1193569809835065", "metrics": {"views": 89, "reach": 0, "likes": 0, "comments": 0, "shares": 0, "saves": 0}, "followers": 4}, "instagram": {"url": "https://www.instagram.com/reel/DhFpxUVBtaR/", "metrics": {"views": 166, "reach": 139, "likes": 5, "comments": 0, "shares": 0, "saves": 0}, "followers": 438}, "tiktok": {"url": "https://www.tiktok.com/@nagyimeseihu/video/7720605373303901473", "metrics": {"views": 195, "reach": 180, "likes": 15, "comments": 0, "shares": 0, "saves": 0}, "followers": 17}}, "total": {"views": 1392, "reach": 319, "likes": 29, "comments": 0, "shares": 0, "saves": 0}, "engagement": 29, "eng_rate": 0.0208, "age_h": 197.0}, {"id": "nm-h1-09-papa80", "title": "Papa 80 lesz", "series": "nagyi_mesei", "posted_local": "2026-12-17 17:31", "slot": "este", "weekday": "csütörtök", "cast": ["lili", "nagyi", "papa"], "props": ["torta80"], "mood": "delutan", "decor": null, "hook_text": "MÁR MEGINT PULÓVER?", "hook_words": 7, "words": 33, "caption": "Négy pulóver és egy könyv, ami kérdez. 🎂 Holnap jön a következő kérdés: milyen volt papa első autója?\n\nMi volt a te papád első autója? 🚗 Írd meg kommentben! 👇", "hashtags": ["#nagyimeséi", "#nagypapa", "#család", "#születésnap", "#ajándékötlet"], "product": "", "platforms": {"youtube": {"url": "https://www.youtube.com/watch?v=Bj0JsTQFSis", "metrics": {"views": 1454, "reach": 0, "likes": 18, "comments": 2, "shares": 0, "saves": 0}, "followers": 38}, "facebook": {"url": "https://www.facebook.com/reel/1317840380527665", "metrics": {"views": 219, "reach": 0, "likes": 0, "comments": 0, "shares": 0, "saves": 0}, "followers": 4}, "instagram": {"url": "https://www.instagram.com/reel/DhDnOK4TiaT/", "metrics": {"views": 189, "reach": 149, "likes": 8, "comments": 0, "shares": 0, "saves": 0}, "followers": 438}, "tiktok": {"url": "https://www.tiktok.com/@nagyimeseihu/video/7720311412710477095", "metrics": {"views": 263, "reach": 245, "likes": 27, "comments": 0, "shares": 0, "saves": 2}, "followers": 17}}, "total": {"views": 2125, "reach": 394, "likes": 53, "comments": 2, "shares": 0, "saves": 2}, "engagement": 57, "eng_rate": 0.0268, "age_h": 216.0}, {"id": "nm-h1-08-altatodal", "title": "Altatódal", "series": "nagyi_mesei", "posted_local": "2026-12-17 12:31", "slot": "délben", "weekday": "csütörtök", "cast": ["lili", "nagyi"], "props": ["altatodal"], "mood": "ejjel", "decor": null, "hook_text": "EZT A DÉDUNOKA IS HALLJA", "hook_words": 7, "words": 36, "caption": "Nagyi altatója a könyvbe került: évek múlva a dédunoka is ezt hallgatja. 🌙\n\nNeked melyik altatót énekelték kiskorodban? 🌙 Írd meg kommentben! 👇", "hashtags": ["#nagyimeséi", "#nagymama", "#család", "#altatódal", "#emlékek"], "product": "", "platforms": {"youtube": {"url": "https://www.youtube.com/watch?v=bXfcibCQUyI", "metrics": {"views": 3440, "reach": 0, "likes": 41, "comments": 4, "shares": 0, "saves": 0}, "followers": 38}, "facebook": {"url": "https://www.facebook.com/reel/1692770859190182", "metrics": {"views": 264, "reach": 0, "likes": 0, "comments": 0, "shares": 0, "saves": 0}, "followers": 4}, "instagram": {"url": "https://www.instagram.com/reel/DhDE8ErhGOe/", "metrics": {"views": 292, "reach": 263, "likes": 12, "comments": 0, "shares": 0, "saves": 0}, "followers": 438}, "tiktok": {"url": "https://www.tiktok.com/@nagyimeseihu/video/7720234209746472225", "metrics": {"views": 254, "reach": 236, "likes": 16, "comments": 0, "shares": 1, "saves": 2}, "followers": 17}}, "total": {"views": 4250, "reach": 499, "likes": 69, "comments": 4, "shares": 1, "saves": 2}, "engagement": 76, "eng_rate": 0.0179, "age_h": 221.0}, {"id": "nm-h1-07-nyaralas", "title": "Nyaralás", "series": "nagyi_mesei", "posted_local": "2026-12-16 12:31", "slot": "délben", "weekday": "szerda", "cast": ["nagyi", "papa"], "props": ["kepeslap"], "mood": "reggel", "decor": null, "hook_text": "ŐK GÖRÖGORSZÁGBAN, MI ITTHON", "hook_words": 7, "words": 40, "caption": "Ők Görögországban, nagyiék itthon. ☀️ De a könyv megkérdezte, és jött a beázott sátor története.\n\nMi volt a legemlékezetesebb családi nyaralásotok? ☀️ Írd meg kommentben! 👇", "hashtags": ["#nagyimeséi", "#nagyszülők", "#család", "#balaton", "#nyaralás"], "product": "", "platforms": {"youtube": {"url": "https://www.youtube.com/watch?v=PCwgGsTusEo", "metrics": {"views": 0, "reach": 0, "likes": 0, "comments": 0, "shares": 0, "saves": 0}, "followers": 38}, "facebook": {"url": "https://www.facebook.com/reel/2086547775380699", "metrics": {"views": 0, "reach": 0, "likes": 0, "comments": 0, "shares": 0, "saves": 0}, "followers": 4}, "instagram": {"url": "https://www.instagram.com/reel/DhAgNJrzuUZ/", "metrics": {"views": 0, "reach": 0, "likes": 0, "comments": 0, "shares": 0, "saves": 0}, "followers": 438}, "tiktok": {"url": "https://www.tiktok.com/@nagyimeseihu/video/7719863062139850023", "metrics": {"views": 0, "reach": 0, "likes": 0, "comments": 0, "shares": 0, "saves": 0}, "followers": 17}}, "total": {"views": 0, "reach": 0, "likes": 0, "comments": 0, "shares": 0, "saves": 0}, "engagement": 0, "eng_rate": null, "age_h": 245.0}, {"id": "nm-h1-06-csaladfa", "title": "Családfa", "series": "nagyi_mesei", "posted_local": "2026-12-15 12:31", "slot": "délben", "weekday": "kedd", "cast": ["lili", "nagyi"], "props": ["csaladfa"], "mood": "delutan", "decor": null, "hook_text": "SENKI NEM TUDTA. ÉN IGEN.", "hook_words": 7, "words": 33, "caption": "A fél rokonságot felhívták, nagyit senki. 🌳 Pedig ő mind a hét testvér nevét tudja.\n\nHány testvére volt a te nagyszülődnek? Írd meg kommentben! 👇", "hashtags": ["#nagyimeséi", "#nagymama", "#család", "#családfa", "#iskola"], "product": "", "platforms": {"youtube": {"url": "https://www.youtube.com/watch?v=PjVgvog4BAM", "metrics": {"views": 2391, "reach": 0, "likes": 21, "comments": 0, "shares": 0, "saves": 0}, "followers": 38}, "facebook": {"url": "https://www.facebook.com/reel/1179582051289260", "metrics": {"views": 173, "reach": 0, "likes": 0, "comments": 0, "shares": 0, "saves": 0}, "followers": 4}, "tiktok": {"url": "https://www.tiktok.com/@nagyimeseihu/video/7719491966546791719", "metrics": {"views": 217, "reach": 207, "likes": 13, "comments": 0, "shares": 0, "saves": 2}, "followers": 17}, "instagram": {"url": "https://www.instagram.com/reel/Dg97XlohQ8f/", "metrics": {"views": 1325, "reach": 1019, "likes": 52, "comments": 5, "shares": 0, "saves": 4}, "followers": 438}}, "total": {"views": 4106, "reach": 1226, "likes": 86, "comments": 5, "shares": 0, "saves": 6}, "engagement": 97, "eng_rate": 0.0236, "age_h": 269.0}, {"id": "nm-h1-05-horgasz", "title": "Papa horgászik", "series": "nagyi_mesei", "posted_local": "2026-12-14 18:31", "slot": "este", "weekday": "hétfő", "cast": ["nagyi", "papa"], "props": ["horgasz"], "mood": "reggel", "decor": null, "hook_text": "MINDEN ÉVBEN NAGYOBB LETT", "hook_words": 8, "words": 36, "caption": "A hal minden évben nagyobb lett… 🎣 Most végre fel van véve, mekkora volt.\n\nA te papád mekkora halat fogott – és minden évben nagyobb lett? 🎣 Írd meg kommentben! 👇", "hashtags": ["#nagyimeséi", "#nagypapa", "#család", "#horgászat", "#családihumor"], "product": "", "platforms": {"youtube": {"url": "https://www.youtube.com/watch?v=VMq-C-XvB8s", "metrics": {"views": 1221, "reach": 0, "likes": 14, "comments": 4, "shares": 0, "saves": 0}, "followers": 38}, "facebook": {"url": "https://www.facebook.com/reel/1924433461883575", "metrics": {"views": 231, "reach": 0, "likes": 0, "comments": 0, "shares": 0, "saves": 0}, "followers": 4}, "instagram": {"url": "https://www.instagram.com/reel/Dg7_r-ROul6/", "metrics": {"views": 394, "reach": 307, "likes": 17, "comments": 0, "shares": 0, "saves": 0}, "followers": 438}, "tiktok": {"url": "https://www.tiktok.com/@nagyimeseihu/video/7719213584491875617", "metrics": {"views": 678, "reach": 650, "likes": 9, "comments": 0, "shares": 1, "saves": 2}, "followers": 17}}, "total": {"views": 2524, "reach": 957, "likes": 40, "comments": 4, "shares": 1, "saves": 2}, "engagement": 47, "eng_rate": 0.0186, "age_h": 287.0}, {"id": "nm-x-215-apa-buli", "title": "Apa legdurvább bulija", "series": "nagyi_mesei", "posted_local": "2026-12-14 12:31", "slot": "délben", "weekday": "hétfő", "cast": ["apa", "bence", "nagyi"], "props": [], "mood": "este", "decor": null, "hook_text": "APA LEGDURVÁBB BULIJA?", "hook_words": 6, "words": 39, "caption": "Apa legdurvább bulija? 🎉 Nagyi előtt hirtelen egész este tanult… de a könyv holnap reggel rákérdez. 😏\n\nNeked mi volt a legdurvább bulis sztorid? Írd meg kommentben! 👇", "hashtags": ["#nagyimeséi", "#nagymama", "#család", "#házibuli", "#családihumor"], "product": "", "platforms": {"youtube": {"url": "https://www.youtube.com/watch?v=EGuTgwtkWjQ", "metrics": {"views": 1337, "reach": 0, "likes": 20, "comments": 2, "shares": 0, "saves": 0}, "followers": 38}, "facebook": {"url": "https://www.facebook.com/reel/1949807246390055", "metrics": {"views": 179, "reach": 0, "likes": 0, "comments": 0, "shares": 0, "saves": 0}, "followers": 4}, "instagram": {"url": "https://www.instagram.com/reel/Dg7WfkQAjSM/", "metrics": {"views": 1089, "reach": 869, "likes": 49, "comments": 0, "shares": 2, "saves": 1}, "followers": 438}, "tiktok": {"url": "https://www.tiktok.com/@nagyimeseihu/video/7719120794156043553", "metrics": {"views": 731, "reach": 682, "likes": 47, "comments": 0, "shares": 1, "saves": 2}, "followers": 17}}, "total": {"views": 3336, "reach": 1551, "likes": 116, "comments": 2, "shares": 3, "saves": 3}, "engagement": 124, "eng_rate": 0.0372, "age_h": 293.0}, {"id": "nm-h1-04-videohivas", "title": "Videóhívás", "series": "nagyi_mesei", "posted_local": "2026-12-13 18:31", "slot": "este", "weekday": "vasárnap", "cast": ["nagyi", "papa"], "props": ["videohivas"], "mood": "delutan", "decor": null, "hook_text": "HALLOTOK? HALLOTOK?!", "hook_words": 4, "words": 32, "caption": "Tíz perc videóhívás, csak a homlok látszott. 😂 A könyvnél egy gomb, és nagyi mesél.\n\nNálatok is csak a homlok látszik a videóhívásban? 😄 Írd meg kommentben! 👇", "hashtags": ["#nagyimeséi", "#nagymama", "#család", "#videóhívás", "#nagyiéstechnika"], "product": "", "platforms": {"youtube": {"url": "https://www.youtube.com/watch?v=Kt_LVeyKIoY", "metrics": {"views": 1174, "reach": 0, "likes": 15, "comments": 0, "shares": 0, "saves": 0}, "followers": 38}, "facebook": {"url": "https://www.facebook.com/reel/1900614894718189", "metrics": {"views": 190, "reach": 0, "likes": 1, "comments": 0, "shares": 0, "saves": 0}, "followers": 4}, "instagram": {"url": "https://www.instagram.com/reel/Dg5a5MRt6u-/", "metrics": {"views": 1254, "reach": 1028, "likes": 44, "comments": 0, "shares": 0, "saves": 2}, "followers": 438}, "tiktok": {"url": "https://www.tiktok.com/@nagyimeseihu/video/7718842497950043425", "metrics": {"views": 656, "reach": 612, "likes": 5, "comments": 0, "shares": 1, "saves": 1}, "followers": 17}}, "total": {"views": 3274, "reach": 1640, "likes": 65, "comments": 0, "shares": 1, "saves": 3}, "engagement": 69, "eng_rate": 0.0211, "age_h": 311.0}, {"id": "nm-h1-03-lili-kerdez", "title": "TERMÉK – kérdés a családi oldalon", "series": "nagyi_mesei", "posted_local": "2026-12-13 12:31", "slot": "délben", "weekday": "vasárnap", "cast": ["lili", "nagyi"], "props": ["telefon_csaladi_oldal"], "mood": "delutan", "decor": null, "hook_text": "EGY KÉRDÉS, ÉS MÁR VÁR IS", "hook_words": 7, "words": 38, "caption": "Egy kérdés a családi oldalon, egy mese a nagyitól. 📖 Így kerül fel egy kérdés a Nagyi meséi könyvre.\n\nTe mit kérdeznél meg a nagymamádtól? Írd meg kommentben! 👇", "hashtags": ["#nagyimeséi", "#nagymama", "#család", "#kérdések", "#ajándékötlet"], "product": "", "platforms": {"youtube": {"url": "https://www.youtube.com/watch?v=_0pFrXJT3JI", "metrics": {"views": 1220, "reach": 0, "likes": 21, "comments": 0, "shares": 0, "saves": 0}, "followers": 38}, "facebook": {"url": "https://www.facebook.com/reel/2273320166935071", "metrics": {"views": 225, "reach": 0, "likes": 1, "comments": 0, "shares": 0, "saves": 0}, "followers": 4}, "instagram": {"url": "https://www.instagram.com/reel/Dg4xuwKMROs/", "metrics": {"views": 1243, "reach": 1076, "likes": 55, "comments": 2, "shares": 1, "saves": 5}, "followers": 438}, "tiktok": {"url": "https://www.tiktok.com/@nagyimeseihu/video/7718749786379210017", "metrics": {"views": 649, "reach": 624, "likes": 5, "comments": 0, "shares": 1, "saves": 2}, "followers": 17}}, "total": {"views": 3337, "reach": 1700, "likes": 82, "comments": 2, "shares": 2, "saves": 7}, "engagement": 93, "eng_rate": 0.0279, "age_h": 317.0}, {"id": "nm-h1-02-fotoalbum", "title": "Fotóalbum", "series": "nagyi_mesei", "posted_local": "2026-12-12 18:31", "slot": "este", "weekday": "szombat", "cast": ["lili", "nagyi"], "props": ["fotoalbum"], "mood": "delutan", "decor": null, "hook_text": "KI EZ A FIÚ, NAGYI?", "hook_words": 8, "words": 37, "caption": "Ki az a fiú a régi fotón? 👀 Lili beírta a kérdést, a könyv majd megkérdezi, nagyi elmeséli.\n\nNálatok ki van a legrégebbi családi fotón? Írd meg kommentben! 👇", "hashtags": ["#nagyimeséi", "#nagymama", "#család", "#régifotók", "#emlékek"], "product": "", "platforms": {"youtube": {"url": "https://www.youtube.com/watch?v=zf4BSHa4zck", "metrics": {"views": 2065, "reach": 0, "likes": 28, "comments": 0, "shares": 0, "saves": 0}, "followers": 38}, "facebook": {"url": "https://www.facebook.com/reel/4678062582452471", "metrics": {"views": 264, "reach": 0, "likes": 0, "comments": 0, "shares": 0, "saves": 0}, "followers": 4}, "instagram": {"url": "https://www.instagram.com/reel/Dg22J3wvl-P/", "metrics": {"views": 1461, "reach": 1169, "likes": 55, "comments": 0, "shares": 3, "saves": 1}, "followers": 438}, "tiktok": {"url": "https://www.tiktok.com/@nagyimeseihu/video/7718471531378052385", "metrics": {"views": 670, "reach": 638, "likes": 6, "comments": 0, "shares": 1, "saves": 1}, "followers": 17}}, "total": {"views": 4460, "reach": 1807, "likes": 89, "comments": 0, "shares": 4, "saves": 2}, "engagement": 95, "eng_rate": 0.0213, "age_h": 335.0}, {"id": "nm-h1-01-recept", "title": "Pogácsarecept", "series": "nagyi_mesei", "posted_local": "2026-12-12 09:55", "slot": "délben", "weekday": "szombat", "cast": ["lili", "nagyi"], "props": ["pogacsa"], "mood": "reggel", "decor": null, "hook_text": "SOHA NEM LESZ UGYANOLYAN", "hook_words": 6, "words": 41, "caption": "„Egy kis liszt, amennyit felvesz…” 😅 A pogácsa titka most a könyvbe kerül – és Lili már a következő receptre kíváncsi.", "hashtags": ["#nagyimeséi", "#nagymama", "#család", "#pogácsa", "#nagymamareceptje"], "product": "", "platforms": {"youtube": {"url": "https://www.youtube.com/watch?v=n901_xEPP6o", "metrics": {"views": 2866, "reach": 0, "likes": 26, "comments": 0, "shares": 0, "saves": 0}, "followers": 38}, "facebook": {"url": "https://www.facebook.com/reel/29263801679958948", "metrics": {"views": 158, "reach": 0, "likes": 0, "comments": 0, "shares": 0, "saves": 0}, "followers": 4}, "instagram": {"url": "https://www.instagram.com/reel/Dg17IS9J290/", "metrics": {"views": 1618, "reach": 1206, "likes": 48, "comments": 0, "shares": 1, "saves": 5}, "followers": 438}, "tiktok": {"url": "https://www.tiktok.com/@nagyimeseihu/video/7718338580212452647", "metrics": {"views": 721, "reach": 669, "likes": 43, "comments": 0, "shares": 0, "saves": 9}, "followers": 17}}, "total": {"views": 5363, "reach": 1875, "likes": 117, "comments": 0, "shares": 1, "saves": 14}, "engagement": 132, "eng_rate": 0.0246, "age_h": 343.6}, {"id": "nagyi-hook-final-fnmw8", "title": "Erős hookkal induló videó: a nagyszülők történetei elvesznek, ha senki nem kérdez. Nagyi felmutatja a Nagyi meséi könyvet, ami naponta kérdez, ő válaszol. A család bármikor visszahallgathatja. Baráti CTA az előrendelésre.\n", "series": "nagyi_mesei", "posted_local": "2026-12-11 19:50", "slot": "este", "weekday": "péntek", "cast": ["nagyi"], "props": [], "mood": "delutan", "decor": null, "hook_text": "EZT MAJD MEGBÁNOD", "hook_words": 3, "words": 31, "caption": "Egyszer majd megkérdeznéd… de már nem lesz kitől. 💛 A Nagyi meséi könyv minden nap kérdez, nagyi válaszol, a hangja megmarad.\n", "hashtags": ["#nagyimesei", "#nagymama", "#csaladitortenetek", "#emlekek", "#karacsonyiajandek"], "product": "", "platforms": {"facebook": {"url": "https://www.facebook.com/reel/1169928275732695", "metrics": {"views": 234, "reach": 0, "likes": 0, "comments": 0, "shares": 0, "saves": 0}, "followers": 4}, "instagram": {"url": "https://www.instagram.com/reel/Dg0aayAtF-X/", "metrics": {"views": 722, "reach": 538, "likes": 32, "comments": 0, "shares": 0, "saves": 1}, "followers": 438}, "tiktok": {"url": "https://www.tiktok.com/@nagyimeseihu/video/7718120864096537895", "metrics": {"views": 696, "reach": 634, "likes": 16, "comments": 0, "shares": 0, "saves": 8}, "followers": 17}, "youtube": {"url": "https://www.youtube.com/watch?v=b3KJXhr-xIw", "metrics": {"views": 21, "reach": 0, "likes": 1, "comments": 0, "shares": 0, "saves": 0}, "followers": 38}}, "total": {"views": 1673, "reach": 1172, "likes": 49, "comments": 0, "shares": 0, "saves": 9}, "engagement": 58, "eng_rate": 0.0347, "age_h": 357.7}], "insights": [{"type": "good", "text": "Legjobb: „Pogácsarecept” – 5 363 megtekintés (az átlag 2,1-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."}, {"type": "bad", "text": "Leggyengébb: „Nyaralás” – 0 megtekintés. Hook: „ŐK GÖRÖGORSZÁGBAN  MI ITTHON”. Ilyen nyitást/témát ritkábban."}, {"type": "trend", "text": "Szereplő: „Lili” átlag 3 680 vs. „Anya” 1 804 megtekintés → több „Lili” legyen."}, {"type": "trend", "text": "Nap: „csütörtök” átlag 3 378 vs. „szombat” 2 231 megtekintés → több „csütörtök” legyen."}, {"type": "trend", "text": "Legerősebb platform: YouTube – a megtekintések 47%-a innen jön. Az ottani trendekhez (hang, hossz, hook) érdemes igazítani."}, {"type": "good", "text": "Legtöbb mentés+megosztás arányosan: „Erős hookkal induló videó: a nagyszülők történetei elvesznek, ha senki nem kérdez. Nagyi felmutatja a Nagyi meséi könyvet, ami naponta kérdez, ő válaszol. A család bármikor visszahallgathatja. Baráti CTA az előrendelésre.\n”. Ez mutatja, mit tartanak a nézők hasznosnak vagy továbbküldésre méltónak – ebből jöhet folytatás."}], "groups": {"Szereplő": {"csak Nagyi": {"n": 1, "avg": 1673}, "Lili": {"n": 7, "avg": 3680}, "Papa": {"n": 6, "avg": 2301}, "Anya": {"n": 3, "avg": 1804}, "Apa": {"n": 2, "avg": 1938}, "alkoto": {"n": 1, "avg": 2421}, "Bence": {"n": 2, "avg": 3481}, "csongor": {"n": 1, "avg": 532}}, "Időpont": {"este": {"n": 12, "avg": 2443}, "délben": {"n": 8, "avg": 2756}}, "Napszak a jelenetben": {"délután": {"n": 11, "avg": 2620}, "reggel": {"n": 3, "avg": 2629}, "éjjel": {"n": 1, "avg": 4250}, "este": {"n": 5, "avg": 2080}}, "Nap": {"péntek": {"n": 4, "avg": 2238}, "szombat": {"n": 5, "avg": 2231}, "vasárnap": {"n": 3, "avg": 2911}, "hétfő": {"n": 3, "avg": 2760}, "kedd": {"n": 1, "avg": 4106}, "szerda": {"n": 1, "avg": 0}, "csütörtök": {"n": 3, "avg": 3378}}}, "queue": [{"id": "nm-h4-05-papa-hangja", "state": "approved", "approved_at": "2026-12-24 08:02:20"}], "by_lang": null, "web": [{"site": "nagyimesei", "url": "https://nagyimesei.netlify.app", "days": 30, "visits": 169, "orders": 1, "conv": 0.0059, "bounce": 0.497, "engaged": 18, "med_dur": 11, "leads": 0, "funnel": [{"key": "arrived", "label": "Megérkezett", "n": 169, "pct_all": 1.0, "pct_prev": 1.0, "lost": 0}, {"key": "stayed", "label": "10 mp-nél tovább maradt", "n": 85, "pct_all": 0.503, "pct_prev": 0.503, "lost": 84}, {"key": "scrolled", "label": "Görgetett (25%+)", "n": 18, "pct_all": 0.1065, "pct_prev": 0.2118, "lost": 67}, {"key": "product", "label": "Megnézte a terméket", "n": 37, "pct_all": 0.2189, "pct_prev": 2.0556, "lost": 0}, {"key": "offer", "label": "Eljutott az ajánlatig", "n": 22, "pct_all": 0.1302, "pct_prev": 0.5946, "lost": 15}, {"key": "form", "label": "Elkezdte az előrendelést", "n": 15, "pct_all": 0.0888, "pct_prev": 0.6818, "lost": 7}, {"key": "order", "label": "Előrendelt", "n": 1, "pct_all": 0.0059, "pct_prev": 0.0667, "lost": 14}], "sources": [{"src": "Közvetlen / ismeretlen", "n": 70, "stayed": 0.4286, "scrolled": 0.1714, "product": 0.1714, "offer": 0.1571, "form": 4, "orders": 1, "med_dur": 5}, {"src": "Meta-hirdetés", "n": 44, "stayed": 0.2727, "scrolled": 0.0455, "product": 0.0909, "offer": 0.1364, "form": 0, "orders": 0, "med_dur": 1}, {"src": "Facebook/Instagram (nem hirdetés)", "n": 22, "stayed": 0.5, "scrolled": 0.0, "product": 0.0455, "offer": 0.0909, "form": 9, "orders": 0, "med_dur": 24}, {"src": "YouTube (komment)", "n": 21, "stayed": 1.0, "scrolled": 0.0, "product": 0.7143, "offer": 0.0, "form": 0, "orders": 0, "med_dur": 10}, {"src": "Instagram (bio)", "n": 6, "stayed": 1.0, "scrolled": 0.3333, "product": 0.3333, "offer": 0.0, "form": 1, "orders": 0, "med_dur": 46}, {"src": "Instagram (social)", "n": 2, "stayed": 1.0, "scrolled": 0.0, "product": 0.5, "offer": 0.5, "form": 0, "orders": 0, "med_dur": 42}, {"src": "ferzi3dprint.github.io", "n": 2, "stayed": 0.5, "scrolled": 0.5, "product": 0.5, "offer": 0.5, "form": 0, "orders": 0, "med_dur": 21}, {"src": "Hírlevél", "n": 1, "stayed": 1.0, "scrolled": 1.0, "product": 1.0, "offer": 1.0, "form": 0, "orders": 0, "med_dur": 665}, {"src": "Facebook (komment)", "n": 1, "stayed": 1.0, "scrolled": 0.0, "product": 0.0, "offer": 0.0, "form": 1, "orders": 0, "med_dur": 34}], "campaigns": [["karacsony", 44], ["nm-h4-01-tancdalfesztival", 4], ["nm-h4-03-tizennegy-perc", 4], ["nm-h1-11-elso-randi", 3], ["nm-h1-12-visszahallgatas", 3], ["nm-h1-13-kesz-kerdesek", 3], ["nm-h3-01-titkos-recept", 3], ["nm-h4-04-nincs-wifi", 2]], "landings": [{"page": "/", "n": 162, "offer": 0.1358, "orders": 1, "search": 0}, {"page": "/ajandek-nagymamanak/", "n": 2, "offer": 0.0, "orders": 0, "search": 0}, {"page": "/nagyszulok-tortenetei-megorzese/", "n": 1, "offer": 0.0, "orders": 0, "search": 0}, {"page": "/szuletesnapi-ajandek-idos-nagymamanak/", "n": 1, "offer": 0.0, "orders": 0, "search": 0}, {"page": "/ajandek-nagypapanak/", "n": 1, "offer": 0.0, "orders": 0, "search": 0}, {"page": "/nonapi-ajandek-anyanak-nagymamanak/", "n": 1, "offer": 0.0, "orders": 0, "search": 0}, {"page": "/kozos-ajandek-testverekkel-szuloknek/", "n": 1, "offer": 0.0, "orders": 0, "search": 0}], "sections": [{"id": "demo", "label": "Kipróbálás", "n": 31, "pct": 0.1834}, {"id": "mesedoboz", "label": "Mesedoboz", "n": 18, "pct": 0.1065}, {"id": "tervezd", "label": "Tervező", "n": 17, "pct": 0.1006}, {"id": "ajandek", "label": "Ajándék", "n": 9, "pct": 0.0533}, {"id": "videok", "label": "Videók", "n": 8, "pct": 0.0473}, {"id": "igykeszul", "label": "Így készül", "n": 8, "pct": 0.0473}, {"id": "rolunk", "label": "Rólunk", "n": 9, "pct": 0.0533}, {"id": "velemenyek", "label": "Vélemények", "n": 0, "pct": 0.0}, {"id": "elorendeles", "label": "Előrendelés", "n": 6, "pct": 0.0355}, {"id": "kerdeslista", "label": "50 kérdés", "n": 6, "pct": 0.0355}, {"id": "gyik", "label": "GYIK", "n": 6, "pct": 0.0355}], "depth": {"0": 169, "25": 18, "50": 10, "75": 8, "100": 6}, "durations": [{"label": "< 5 mp", "n": 64}, {"label": "5–10 mp", "n": 12}, {"label": "10–30 mp", "n": 44}, {"label": "30–60 mp", "n": 32}, {"label": "1–3 perc", "n": 13}, {"label": "3 perc +", "n": 4}], "actions": [{"key": "giftbox_show", "label": "Ajándékdoboz feljött", "n": 39, "pct": 0.2308}, {"key": "form_start", "label": "Űrlapot kezdett", "n": 15, "pct": 0.0888}, {"key": "giftbox_open", "label": "Ajándékdobozt kinyitotta", "n": 9, "pct": 0.0533}, {"key": "lid_open", "label": "Kinyitotta a könyvet (demó)", "n": 8, "pct": 0.0473}, {"key": "question_read", "label": "Meghallgatta a kérdést", "n": 7, "pct": 0.0414}, {"key": "video_tesztlap", "label": "Videó: tesztlap", "n": 3, "pct": 0.0178}, {"key": "recording_start", "label": "Felvételt indított", "n": 2, "pct": 0.0118}, {"key": "sticky_cta", "label": "Lebegő gomb", "n": 1, "pct": 0.0059}], "giftbox": {"sav": 4, "?": 36, "urlap": 1, "visszagorget": 1}, "daily": [{"date": "2026-11-27", "visits": 4, "meta": 0, "engaged": 0, "offer": 1, "orders": 0}, {"date": "2026-11-28", "visits": 0, "meta": 0, "engaged": 0, "offer": 0, "orders": 0}, {"date": "2026-11-29", "visits": 1, "meta": 0, "engaged": 0, "offer": 0, "orders": 0}, {"date": "2026-11-30", "visits": 0, "meta": 0, "engaged": 0, "offer": 0, "orders": 0}, {"date": "2026-12-01", "visits": 0, "meta": 0, "engaged": 0, "offer": 0, "orders": 0}, {"date": "2026-12-02", "visits": 0, "meta": 0, "engaged": 0, "offer": 0, "orders": 0}, {"date": "2026-12-03", "visits": 0, "meta": 0, "engaged": 0, "offer": 0, "orders": 0}, {"date": "2026-12-04", "visits": 0, "meta": 0, "engaged": 0, "offer": 0, "orders": 0}, {"date": "2026-12-05", "visits": 0, "meta": 0, "engaged": 0, "offer": 0, "orders": 0}, {"date": "2026-12-06", "visits": 1, "meta": 0, "engaged": 0, "offer": 1, "orders": 0}, {"date": "2026-12-07", "visits": 0, "meta": 0, "engaged": 0, "offer": 0, "orders": 0}, {"date": "2026-12-08", "visits": 3, "meta": 0, "engaged": 0, "offer": 1, "orders": 0}, {"date": "2026-12-09", "visits": 32, "meta": 19, "engaged": 0, "offer": 5, "orders": 0}, {"date": "2026-12-10", "visits": 39, "meta": 20, "engaged": 1, "offer": 6, "orders": 1}, {"date": "2026-12-11", "visits": 12, "meta": 5, "engaged": 3, "offer": 2, "orders": 0}, {"date": "2026-12-12", "visits": 0, "meta": 0, "engaged": 0, "offer": 0, "orders": 0}, {"date": "2026-12-13", "visits": 0, "meta": 0, "engaged": 0, "offer": 0, "orders": 0}, {"date": "2026-12-14", "visits": 15, "meta": 0, "engaged": 5, "offer": 3, "orders": 0}, {"date": "2026-12-15", "visits": 0, "meta": 0, "engaged": 0, "offer": 0, "orders": 0}, {"date": "2026-12-16", "visits": 0, "meta": 0, "engaged": 0, "offer": 0, "orders": 0}, {"date": "2026-12-17", "visits": 6, "meta": 0, "engaged": 2, "offer": 1, "orders": 0}, {"date": "2026-12-18", "visits": 3, "meta": 0, "engaged": 0, "offer": 0, "orders": 0}, {"date": "2026-12-19", "visits": 7, "meta": 0, "engaged": 1, "offer": 1, "orders": 0}, {"date": "2026-12-20", "visits": 18, "meta": 0, "engaged": 1, "offer": 1, "orders": 0}, {"date": "2026-12-21", "visits": 8, "meta": 0, "engaged": 5, "offer": 0, "orders": 0}, {"date": "2026-12-22", "visits": 0, "meta": 0, "engaged": 0, "offer": 0, "orders": 0}, {"date": "2026-12-23", "visits": 0, "meta": 0, "engaged": 0, "offer": 0, "orders": 0}, {"date": "2026-12-24", "visits": 6, "meta": 0, "engaged": 0, "offer": 0, "orders": 0}, {"date": "2026-12-25", "visits": 2, "meta": 0, "engaged": 0, "offer": 0, "orders": 0}, {"date": "2026-12-26", "visits": 11, "meta": 0, "engaged": 0, "offer": 0, "orders": 0}], "insights": [{"type": "bad", "text": "A legtöbb látogatót itt veszítjük el: „10 mp-nél tovább maradt” lépésnél (84 fő, az előző lépés 50%-a). Ezt érdemes először javítani."}, {"type": "good", "text": "Az ajánlatig legjobb arányban innen jutnak el: Közvetlen / ismeretlen (16%)."}, {"type": "bad", "text": "A Meta-hirdetésből jövők csak 5%-a görget: a hirdetés és az oldal teteje nincs összhangban, vagy rossz a célzás."}, {"type": "bad", "text": "15 fő elkezdte az űrlapot, de csak 1 küldte el: az űrlap túl hosszú vagy valami elakasztja."}, {"type": "trend", "text": "Keresőből (Google, Bing stb.) 0 látogatás jött (0%). Ez az ingyenes forgalom; a keresőknek írt aloldalak 1–3 hónap alatt kezdenek hozni."}, {"type": "good", "text": "1 előrendelés az elmúlt 30 napban, konverzió: 0,6%."}]}]};
+const b64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const toB64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf)));
+async function deriveKey(password, saltB64, iterations, extractable) {
+  const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveKey"]);
+  return crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: b64(saltB64), iterations },
+    base, { name: "AES-GCM", length: 256 }, extractable, ["decrypt"]);
+}
+async function importRawKey(rawB64) { return crypto.subtle.importKey("raw", b64(rawB64), { name: "AES-GCM" }, false, ["decrypt"]); }
+async function decryptBlob(blob, key) {
+  const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(blob.iv) }, key, b64(blob.ct));
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+const KEY_STORE = "nm_dash_key_v1", THEME_STORE = "nm_dash_theme";
+const store = {
+  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+  del(k) { try { localStorage.removeItem(k); } catch (e) {} },
+};
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const nf = (x, d = 0) => {
+  if (x == null || isNaN(x)) return "–";
+  const [i, f] = Math.abs(Number(x)).toFixed(d).split(".");
+  return (x < 0 ? "−" : "") + i.replace(/\B(?=(\d{3})+(?!\d))/g, " ") + (f ? "," + f : "");
+};
+const pc = (x, d = 1) => x == null || isNaN(x) ? "–" : nf(x * 100, d) + "%";
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const PL = ["instagram", "facebook", "tiktok", "youtube"];
+const PLH = { instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok", youtube: "YouTube" };
+const PLC = { instagram: "--s5", facebook: "--s1", tiktok: "--s2", youtube: "--critical" };
+const CAST = { bence: "Bence", nagyi: "Nagyi", lili: "Lili", papa: "Papa", anya: "Anya", apa: "Apa" };
+let blob = null, DATA = null, charts = [], sortBy = "date";
+
+function applyTheme(t) { if (t) document.documentElement.setAttribute("data-theme", t); else document.documentElement.removeAttribute("data-theme"); }
+applyTheme(store.get(THEME_STORE));
+$("themeBtn").addEventListener("click", () => {
+  const dark = document.documentElement.getAttribute("data-theme") === "dark" ||
+    (!document.documentElement.getAttribute("data-theme") && matchMedia("(prefers-color-scheme: dark)").matches);
+  const t = dark ? "light" : "dark"; store.set(THEME_STORE, t); applyTheme(t); if (DATA) show();
+});
+$("loginForm").addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  $("err").textContent = ""; $("openBtn").disabled = true; $("openBtn").textContent = "Megnyitás…";
+  try {
+    const remember = $("remember").checked;
+    const key = await deriveKey($("pw").value, blob.salt, blob.iterations, remember);
+    DATA = await decryptBlob(blob, key);
+    if (remember) store.set(KEY_STORE, toB64(await crypto.subtle.exportKey("raw", key)));
+    $("pw").value = ""; show();
+  } catch (e) { $("err").textContent = "Hibás jelszó, vagy az adatfájl nem olvasható."; }
+  finally { $("openBtn").disabled = false; $("openBtn").textContent = "Megnyitás"; }
+});
+$("logoutBtn").addEventListener("click", () => {
+  store.del(KEY_STORE); DATA = null; charts.forEach((c) => c.destroy()); charts = [];
+  $("app").classList.add("hidden"); $("login").classList.remove("hidden");
+});
+
+function table(el, cols, rows) {
+  el.innerHTML = "<thead><tr>" + cols.map((c) => `<th class="${c.num ? "num" : ""}">${c.t}</th>`).join("") + "</tr></thead><tbody>" +
+    rows.map((r) => "<tr>" + cols.map((c) => `<td class="${c.num ? "num" : ""}">${c.f ? c.f(r) : esc(r[c.k])}</td>`).join("") + "</tr>").join("") + "</tbody>";
+}
+function chartDefaults() {
+  Chart.defaults.color = css("--ink-2"); Chart.defaults.borderColor = css("--grid");
+  Chart.defaults.locale = "hu-HU"; Chart.defaults.font.family = 'system-ui, -apple-system, "Segoe UI", sans-serif';
+}
+function tile(lbl, val, sub) { return `<div class="card tile"><div class="lbl">${lbl}</div><div class="val">${val}</div>${sub ? `<div class="sub">${sub}</div>` : ""}</div>`; }
+
+function show() {
+  $("login").classList.add("hidden"); $("app").classList.remove("hidden");
+  charts.forEach((c) => c.destroy()); charts = []; chartDefaults();
+  const T = DATA.totals, S = DATA.series || [], last = S[S.length - 1];
+  $("updated").textContent = "Frissítve: " + new Date(DATA.generated).toLocaleString("hu-HU", { timeZone: "Europe/Budapest" });
+  const reach = PL.reduce((a, p) => a + ((DATA.profile[p] || {}).reach || 0), 0);
+  $("tiles").innerHTML = [
+    tile("👁 Össz megtekintés", nf(T.views), last ? `+${nf(Math.max(0, last.new))} az előző lekérés óta` : ""),
+    tile("📣 Elérés (profil, 30 nap)", reach ? nf(reach) : "–", "ahol a platform adja"),
+    tile("❤️ Lájk", nf(T.likes)), tile("💬 Komment", nf(T.comments)),
+    tile("🔁 Megosztás", nf(T.shares)), tile("🔖 Mentés", nf(T.saves)),
+    tile("⚡ Interakciós arány", pc(T.eng_rate), "(lájk+komment+megosztás+mentés) / megtekintés"),
+    tile("👥 Követők", nf(T.followers), "4 platform összesen"),
+    tile("🎬 Kint lévő videók", nf(T.videos), T.videos ? `átlag ${nf(T.views / T.videos)} megtekintés/videó` : ""),
+  ].join("");
+
+  $("tips").innerHTML = (DATA.insights || []).map((t) => `<div class="card tip ${t.type}">${esc(t.text)}</div>`).join("") ||
+    '<div class="card muted">Még nincs elég adat.</div>';
+
+  const BP = DATA.by_platform;
+  const vals = PL.map((p) => BP[p].views), sum = vals.reduce((a, b) => a + b, 0);
+  charts.push(new Chart($("donut"), { type: "doughnut", data: { labels: PL.map((p) => PLH[p]),
+    datasets: [{ data: vals, backgroundColor: PL.map((p) => css(PLC[p])), borderWidth: 0 }] },
+    options: { maintainAspectRatio: false, cutout: "62%", plugins: { legend: { display: false } } } }));
+  $("donutLegend").innerHTML = PL.map((p, i) => `<li><span class="sw" style="background:${css(PLC[p])}"></span>${PLH[p]}<span class="pct">${nf(vals[i])} · ${sum ? pc(vals[i] / sum, 0) : "–"}</span></li>`).join("");
+  table($("platTbl"), [
+    { t: "Platform", f: (r) => PLH[r.p] }, { t: "Videó", num: 1, f: (r) => nf(r.videos) },
+    { t: "Megtekintés", num: 1, f: (r) => nf(r.views) }, { t: "Átlag/videó", num: 1, f: (r) => r.videos ? nf(r.views / r.videos) : "–" },
+    { t: "Lájk", num: 1, f: (r) => nf(r.likes) }, { t: "Komment", num: 1, f: (r) => nf(r.comments) },
+    { t: "Megosztás", num: 1, f: (r) => nf(r.shares) }, { t: "Mentés", num: 1, f: (r) => nf(r.saves) },
+    { t: "Követő", num: 1, f: (r) => nf(r.followers) },
+  ], PL.map((p) => ({ p, ...BP[p] })));
+
+  charts.push(new Chart($("trend"), { type: "line", data: { labels: S.map((r) => r.date.slice(5).replace("-", ".")),
+    datasets: PL.map((p) => ({ label: PLH[p], data: S.map((r) => r[p]), borderColor: css(PLC[p]), backgroundColor: css(PLC[p]), tension: 0.25, pointRadius: 3 })) },
+    options: { maintainAspectRatio: false, interaction: { mode: "index", intersect: false }, scales: { y: { beginAtZero: true } } } }));
+
+  const vs = [...DATA.videos].sort((a, b) => a.posted_local.localeCompare(b.posted_local));
+  charts.push(new Chart($("bars"), { type: "bar", data: { labels: vs.map((v) => v.title.length > 18 ? v.title.slice(0, 17) + "…" : v.title),
+    datasets: PL.map((p) => ({ label: PLH[p], data: vs.map((v) => (v.platforms[p] || { metrics: {} }).metrics.views || 0), backgroundColor: css(PLC[p]) })) },
+    options: { maintainAspectRatio: false, scales: { x: { stacked: true }, y: { stacked: true, beginAtZero: true } } } }));
+
+  renderVids();
+  renderWeb();
+
+  $("groups").innerHTML = Object.entries(DATA.groups || {}).map(([name, g]) => {
+    const rows = Object.entries(g).sort((a, b) => b[1].avg - a[1].avg), mx = Math.max(1, ...rows.map((r) => r[1].avg));
+    return `<div class="card"><h3>${esc(name)}</h3>` + rows.map(([k, x]) => `<div style="margin:6px 0"><div style="display:flex;font-size:13px"><span>${esc(k)} <span class="muted">(${x.n} videó)</span></span><span style="margin-left:auto">${nf(x.avg)}</span></div><div class="meter"><span style="width:${100 * x.avg / mx}%"></span></div></div>`).join("") + "</div>";
+  }).join("") || '<div class="card muted">Még nincs elég adat a csoportosításhoz.</div>';
+
+  table($("queueTbl"), [{ t: "#", f: (r) => r.i }, { t: "Videó", k: "id" }, { t: "Állapot", f: (r) => r.state === "approved" ? "✅ jóváhagyva" : "⏳ jóváhagyásra vár" }],
+    (DATA.queue || []).map((r, i) => ({ ...r, i: i + 1 })));
+}
+
+function renderWeb() {
+  const box = $("web"), W = DATA.web || [];
+  if (!W.length) { box.innerHTML = '<div class="card muted">A weboldal-adatok még nincsenek bekötve (NAGYIMESEI_STATS_URL / _KEY secret).</div>'; return; }
+  box.innerHTML = W.map((w, wi) => {
+    if (w.error) return `<div class="card muted">${esc(w.site)}: ${esc(w.error)}</div>`;
+    const F = w.funnel, worst = F.slice(1).reduce((a, b) => (b.lost > a.lost ? b : a), F[1]);
+    const f = Object.fromEntries(F.map((x) => [x.key, x.n]));
+    const tiles = [
+      tile("👀 Látogatás", nf(w.visits), `elmúlt ${w.days} nap`),
+      tile("🧾 Előrendelés", nf(w.orders), w.conv != null ? `konverzió ${pc(w.conv, 1)}` : ""),
+      tile("🏃 10 mp-en belül elment", pc(w.bounce, 0), "visszafordulási arány"),
+      tile("📜 Görgetett", nf(f.scrolled), w.visits ? pc(f.scrolled / w.visits, 0) + " a látogatókból" : ""),
+      tile("🎯 Ajánlatig jutott", nf(f.offer), w.visits ? pc(f.offer / w.visits, 0) : ""),
+      tile("✍️ Űrlapot kezdett", nf(f.form)),
+      tile("⏱ Medián idő az oldalon", w.med_dur != null ? nf(w.med_dur) + " mp" : "–"),
+      tile("📩 50 kérdés (e-mail)", nf(w.leads), "feliratkozás"),
+    ].join("");
+    const funnel = F.map((x, i) => `<div class="funnel-row ${x === worst && x.lost ? "worst" : ""}"><div>${esc(x.label)}</div>
+      <div class="bar"><span style="width:${Math.max(1, 100 * x.pct_all)}%"></span></div>
+      <div style="text-align:right">${nf(x.n)} <span class="muted">(${pc(x.pct_all, 0)})</span>${i && x.lost ? `<div class="drop">−${nf(x.lost)} · ${pc(1 - x.pct_prev, 0)} kiesett</div>` : ""}</div></div>`).join("");
+    const tips = (w.insights || []).map((t) => `<div class="card tip ${t.type}">${esc(t.text)}</div>`).join("");
+    return `<div class="web-site">
+      <div class="muted" style="margin-bottom:8px">${esc(w.url || w.site)}</div>
+      <div class="grid tiles">${tiles}</div>
+      <div class="grid" style="margin-top:12px">${tips}</div>
+      <div class="grid cards" style="margin-top:12px">
+        <div class="card"><h3>Hol esnek ki? (tölcsér)</h3>${funnel}
+          <div class="muted" style="font-size:12px;margin-top:8px">A piros sáv a legnagyobb veszteség. „Megnézte a terméket” = demó, mesedoboz vagy tervező; „ajánlat” = előrendelő/ajándék rész vagy bármelyik Előrendelem gomb.</div></div>
+        <div class="card"><h3>Meddig jutnak le az oldalon?</h3><div class="chart-box tall"><canvas id="wSec${wi}"></canvas></div></div>
+      </div>
+      <div class="card" style="margin-top:12px"><h3>Látogatók és előrendelések naponta</h3><div class="chart-box"><canvas id="wDay${wi}"></canvas></div></div>
+      <div class="card" style="margin-top:12px"><h3>Honnan jönnek, és mennyire jók?</h3><div class="table-wrap"><table id="wSrc${wi}"></table></div></div>
+      <div class="card" style="margin-top:12px"><h3>Melyik oldalra érkeznek? (főoldal és a keresőknek írt aloldalak)</h3><div class="table-wrap"><table id="wLand${wi}"></table></div></div>
+      <div class="grid cards" style="margin-top:12px">
+        <div class="card"><h3>Mennyi időt töltenek az oldalon?</h3><div class="chart-box"><canvas id="wDur${wi}"></canvas></div></div>
+        <div class="card"><h3>Mit csinálnak az oldalon?</h3><div class="table-wrap"><table id="wAct${wi}"></table></div>
+          ${Object.keys(w.giftbox || {}).length ? `<div class="muted" style="font-size:12px;margin-top:8px">Ajándékdoboz feljött: ${Object.entries(w.giftbox).map(([k, v]) => esc(k) + " " + v).join(", ")}</div>` : ""}</div>
+      </div></div>`;
+  }).join("");
+  W.forEach((w, wi) => {
+    if (w.error) return;
+    charts.push(new Chart($("wSec" + wi), { type: "bar", data: { labels: w.sections.map((s) => s.label),
+      datasets: [{ label: "A látogatók hány %-a látta", data: w.sections.map((s) => Math.round(s.pct * 100)), backgroundColor: css("--s3") }] },
+      options: { indexAxis: "y", maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, max: 100, ticks: { callback: (v) => v + "%" } } } } }));
+    const D = w.daily;
+    charts.push(new Chart($("wDay" + wi), { data: { labels: D.map((d) => d.date.slice(5).replace("-", ".")), datasets: [
+      { type: "bar", label: "Látogatás", data: D.map((d) => d.visits), backgroundColor: css("--s1"), stack: "v" },
+      { type: "line", label: "ebből Meta-hirdetés", data: D.map((d) => d.meta), borderColor: css("--s5"), backgroundColor: css("--s5"), pointRadius: 2, tension: 0.25 },
+      { type: "line", label: "Ajánlatig jutott", data: D.map((d) => d.offer), borderColor: css("--s3"), backgroundColor: css("--s3"), pointRadius: 2, tension: 0.25 },
+      { type: "line", label: "Előrendelés", data: D.map((d) => d.orders), borderColor: css("--s2"), backgroundColor: css("--s2"), pointRadius: 3, tension: 0.25 },
+    ] }, options: { maintainAspectRatio: false, interaction: { mode: "index", intersect: false }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } }));
+    charts.push(new Chart($("wDur" + wi), { type: "bar", data: { labels: w.durations.map((d) => d.label),
+      datasets: [{ label: "Látogatás", data: w.durations.map((d) => d.n), backgroundColor: css("--s4") }] },
+      options: { maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } } }));
+    table($("wSrc" + wi), [{ t: "Forrás", k: "src" }, { t: "Látogatás", num: 1, f: (r) => nf(r.n) }, { t: "Maradt 10 mp+", num: 1, f: (r) => pc(r.stayed, 0) },
+      { t: "Görgetett", num: 1, f: (r) => pc(r.scrolled, 0) }, { t: "Ajánlatig", num: 1, f: (r) => pc(r.offer, 0) },
+      { t: "Űrlap", num: 1, f: (r) => nf(r.form) }, { t: "Rendelés", num: 1, f: (r) => nf(r.orders) }, { t: "Medián idő", num: 1, f: (r) => r.med_dur != null ? nf(r.med_dur) + " mp" : "–" }], w.sources);
+    table($("wLand" + wi), [{ t: "Belépő oldal", f: (r) => esc(r.page === "/" ? "Főoldal" : r.page) }, { t: "Látogatás", num: 1, f: (r) => nf(r.n) },
+      { t: "ebből keresőből", num: 1, f: (r) => nf(r.search) }, { t: "Ajánlatig", num: 1, f: (r) => pc(r.offer, 0) }, { t: "Rendelés", num: 1, f: (r) => nf(r.orders) }], w.landings || []);
+    table($("wAct" + wi), [{ t: "Művelet", k: "label" }, { t: "Látogató", num: 1, f: (r) => nf(r.n) }, { t: "Arány", num: 1, f: (r) => pc(r.pct, 0) }], w.actions);
+  });
+}
+
+function renderVids() {
+  const q = $("q").value.trim().toLowerCase();
+  let vs = DATA.videos.filter((v) => !q || [v.title, v.hook_text, v.caption, ...v.cast.map((c) => CAST[c] || c)].join(" ").toLowerCase().includes(q));
+  const avg = DATA.totals.videos ? DATA.totals.views / DATA.totals.videos : 0;
+  vs = [...vs].sort(sortBy === "views" ? (a, b) => b.total.views - a.total.views : sortBy === "eng" ? (a, b) => (b.eng_rate || 0) - (a.eng_rate || 0) : (a, b) => b.posted_local.localeCompare(a.posted_local));
+  const ranked = [...DATA.videos].sort((a, b) => b.total.views - a.total.views).map((v) => v.id);
+  $("vids").innerHTML = vs.map((v) => {
+    const rel = avg ? v.total.views / avg : null;
+    const badge = rel == null || v.age_h < 24 ? '<span class="badge">friss</span>' : rel >= 1.3 ? '<span class="badge" style="border-color:var(--good);color:var(--good-text)">átlag felett</span>' : rel <= 0.7 ? '<span class="badge crit">átlag alatt</span>' : '<span class="badge">átlagos</span>';
+    return `<div class="card vid"><div><span class="rank">#${ranked.indexOf(v.id) + 1} a rangsorban</span> ${badge}</div>
+      <h3>${esc(v.title)}</h3>
+      <div class="meta">${esc(v.posted_local)} (${esc(v.weekday)}, ${esc(v.slot)}) · szereplők: ${v.cast.map((c) => CAST[c] || c).join(", ")} · hook: „${esc(v.hook_text)}”</div>
+      <div class="meta">👁 <b>${nf(v.total.views)}</b> · ❤️ ${nf(v.total.likes)} · 💬 ${nf(v.total.comments)} · 🔁 ${nf(v.total.shares)} · 🔖 ${nf(v.total.saves)} · arány ${pc(v.eng_rate)}</div>
+      <div class="pgrid">${PL.map((p) => { const d = v.platforms[p]; if (!d) return `<div class="pcell muted">${PLH[p]}<b>–</b></div>`;
+        const m = d.metrics; return `<div class="pcell">${PLH[p]}<b>${nf(m.views)}</b>❤️ ${nf(m.likes)} 💬 ${nf(m.comments)} 🔁 ${nf(m.shares)}${d.url ? `<br><a href="${esc(d.url)}" target="_blank" rel="noopener">megnyitás ↗</a>` : ""}</div>`; }).join("")}</div>
+    </div>`;
+  }).join("") || '<div class="card muted">Még nincs kiposztolt videó.</div>';
+}
+$("q").addEventListener("input", () => DATA && renderVids());
+$("sortChips").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return; sortBy = b.dataset.s;
+  $("sortChips").querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", x === b ? "true" : "false")); renderVids();
+});
+
+(async function start() {
+  if (window.PLAIN_DATA) { DATA = window.PLAIN_DATA; show(); return; }
+  try { const r = await fetch("data.enc.json", { cache: "no-store" }); blob = await r.json(); }
+  catch (e) { $("err").textContent = "Az adatfájl nem érhető el."; return; }
+  const raw = store.get(KEY_STORE);
+  if (raw) { try { DATA = await decryptBlob(blob, await importRawKey(raw)); show(); return; } catch (e) { store.del(KEY_STORE); } }
+})();
+</script>
+</body>
+</html>

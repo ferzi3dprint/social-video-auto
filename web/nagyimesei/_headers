@@ -1,0 +1,12 @@
+# Netlify gyorsítótár: a képeket és videókat a böngésző egy hétig helyben tartja,
+# és közben a háttérben ellenőrzi, van-e újabb (így a második látogatás azonnali).
+/album/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/video/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/*.webp
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/og.jpg
+  Cache-Control: public, max-age=604800
+/jogi/*
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
