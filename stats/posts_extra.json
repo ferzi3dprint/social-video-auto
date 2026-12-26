@@ -172,5 +172,41 @@
   ],
   "product": "fidget",
   "ok": true
+ },
+ {
+  "id": "ferzi-07-en",
+  "series": "ferzi_bemutato",
+  "profile": "Ferzi_eng",
+  "request_id": "0351a7f27412429db71bb43e52e88715",
+  "posted_at": "2026-12-26 18:02",
+  "caption": "Team building instead of a bonus… 🙃\nAt least this planetary gear fidget spins: 3D print it in one piece, no assembly. Download link in the first comment 👇\nBe honest – you got screwed on your bonus this year too, right? 😅",
+  "hook_text": "No bonus this year either?",
+  "hashtags": [
+   "#3dprinting",
+   "#fidget",
+   "#officehumor",
+   "#bonus",
+   "#ferzi3d"
+  ],
+  "product": "fidget",
+  "ok": true
+ },
+ {
+  "id": "ferzi-07-hu",
+  "series": "ferzi_bemutato",
+  "profile": "ferzi_hu",
+  "request_id": "7e571f3e697344f49018f1494064af36",
+  "posted_at": "2026-12-26 18:04",
+  "caption": "Prémium helyett csapatépítő… 🙃\nLegalább ez a bolygóműves fidget forog: 3D-nyomtatón egyben kinyomtatod, nem kell összerakni. A letöltési link az első kommentben 👇\nUgye te is szarul jártál idén a prémiummal? 😅",
+  "hook_text": "Idén sincs prémium?",
+  "hashtags": [
+   "#3dnyomtatás",
+   "#fidget",
+   "#irodaihumor",
+   "#prémium",
+   "#ferzi3d"
+  ],
+  "product": "fidget",
+  "ok": true
  }
 ]
