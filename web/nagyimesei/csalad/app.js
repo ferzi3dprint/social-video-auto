@@ -329,7 +329,7 @@ const bankItems = topic => { const t = BANK.find(x => x.topic === topic) || BANK
 /* untouched factory questions (a restored one gets the family's name as asker, so it is the family's own pick again) */
 const isHome = q => isPristine(q);
 /* ── the book's order: q.sort is the single source (may be fractional); on the book: order = sort × 1000.
-   The family's own questions go before the factory ones by default; any question can be moved (↑ ↓ „Legyen a következő”). */
+   A newly added question goes to the top of the queue; any question can be moved (↑ ↓ „Legyen a következő”). */
 const ordOf = q => Math.round((q.sort || 0) * 1000);
 const bySort = (a, b) => (a.sort || 0) - (b.sort || 0) || String(a.created_at || '').localeCompare(String(b.created_at || ''));
 const upcoming = () => A.questions.filter(q => isActive(q) && q.status !== 'answered' && !isTomb(q)).sort(bySort);   // still to be asked, in the book's order
@@ -750,7 +750,7 @@ function viewQuestions(){
   const est = estimateDates(U), show = A.showAllQ ? U : U.slice(0, 8);
   const grp = (list, title, cls) => list.length ? `<section class="qgroup ${cls || ''}"><div class="group">${title} <span>${list.length}</span></div>${list.map(q => qItem(q, {})).join('')}</section>` : '';
   const next = U.length ? `<section class="qgroup g-next"><div class="group">Így kérdez a könyv – ebben a sorrendben <span>${U.length}</span></div>
-      <p class="small muted" style="margin:0 4px 12px">Fentről lefelé haladva kérdez${A.devices.length ? ' (a könyv beállításai szerint' + (A.devices[0].settings ? ': ' + esc(String(A.devices[0].settings.freq || '').toLowerCase()) + ', ' + esc(String(A.devices[0].settings.day || '').toLowerCase()) + ' ' + esc(A.devices[0].settings.time || '') : '') + ')' : ''}. A ↑ ↓ gombokkal és a „Legyen a következő”-vel bármelyiket – a gyári alapkérdéseket is – áthelyezheted; az új sorrend a következő szinkronkor kerül a könyvre. A dátumok tájékoztató jellegűek: ha a nagyi kihagy egy kérdést, az a sor végére kerül.</p>
+      <p class="small muted" style="margin:0 4px 12px">Fentről lefelé haladva kérdez${A.devices.length ? ' (a könyv beállításai szerint' + (A.devices[0].settings ? ': ' + esc(String(A.devices[0].settings.freq || '').toLowerCase()) + ', ' + esc(String(A.devices[0].settings.day || '').toLowerCase()) + ' ' + esc(A.devices[0].settings.time || '') : '') + ')' : ''}. Az újonnan hozzáadott vagy felmondott kérdés mindig az első helyre kerül, a többi eggyel lejjebb csúszik. A ↑ ↓ gombokkal és a „Legyen a következő”-vel bármelyiket – a gyári alapkérdéseket is – áthelyezheted; az új sorrend a következő szinkronkor kerül a könyvre. A dátumok tájékoztató jellegűek: ha a nagyi kihagy egy kérdést, az a sor végére kerül.</p>
       ${show.map((q, i) => qItem(q, {order:true, first:i === 0, last:i === U.length - 1, est:est.get(q.id)})).join('')}
       ${U.length > 8 ? `<button class="btn ghost small" id="qShowAll" style="margin:2px 0 12px">${A.showAllQ ? 'Csak az első 8' : `Mind a ${U.length} mutatása`}</button>` : ''}</section>` : '';
   return `<h1>Kérdések</h1><p class="lead">Írjátok meg, mire kíváncsiak vagytok. A könyv egyenként felolvassa őket a nagyinak.</p>
@@ -959,12 +959,12 @@ async function recStart(){
 function recStop(){ if (REC.mr && REC.mr.state !== 'inactive') REC.mr.stop(); }
 function updRec(){ const b = $('#recbox'); if (b) b.innerHTML = recUI(); }
 function resetDraft(){ if (A.draft.audioUrl) URL.revokeObjectURL(A.draft.audioUrl); A.draft = {kind:'question', text:'', who:A.draft.who || A.fam?.name || '', topic:'', from:'', audio:null, seconds:0}; A.editing = null; }
-/* a new question of the family: after the family's other questions, before the first untouched factory question */
+/* a new question of the family (typed, recorded or picked from the bank): always FIRST in the queue,
+   the others slide down by one (Csongor, 2026-12-26). Dated questions keep their own day. */
 function nextSort(){
-  const U = upcoming(), fi = U.findIndex(isHome);
-  if (fi < 0) return Math.floor(U.length ? U[U.length-1].sort || 0 : 0) + 1;
-  const f = U[fi].sort || 0, prev = fi > 0 ? U[fi-1].sort || 0 : f - 2, cand = Math.floor(prev) + 1;
-  return cand < f ? cand : (prev + f) / 2;
+  const U = upcoming();
+  if (!U.length) return 1;
+  return Math.floor(Math.min(...U.map(q => q.sort || 0))) - 1;
 }
 const fromIso = v => v ? new Date(v+'T08:00:00').toISOString() : null;
 
