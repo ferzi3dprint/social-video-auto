@@ -1,9 +1,26 @@
 {
- "id": "nm-h3-01-titkos-recept",
- "series": "nagyi_mesei",
- "order": "400_titkos-recept.yaml",
- "file": "nm-h3-01-titkos-recept.mp4",
- "state": "held",
- "cta": true,
- "held_note": "2026-12-20: Csongor szerint túl hasonló a korábbiakhoz – félretéve"
+  "id": "nm-h3-01-titkos-recept",
+  "series": "nagyi_mesei",
+  "order": "400_titkos-recept.yaml",
+  "file": "nm-h3-01-titkos-recept.mp4",
+  "state": "posted",
+  "cta": true,
+  "held_note": "2026-12-20: Csongor szerint túl hasonló a korábbiakhoz – félretéve",
+  "was_held": true,
+  "result": {
+    "success": true,
+    "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=a80748d32e1847c6bf4217c0a69e10a3. Docs: https://docs.upload-post.com/api/upload-status",
+    "request_id": "a80748d32e1847c6bf4217c0a69e10a3",
+    "total_platforms": 4,
+    "job_id": "c35a8caad2ae41e7976bf241628944df",
+    "stories": {
+      "success": true,
+      "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=75ad5c5844b444fd8c34c47620bd159d. Docs: https://docs.upload-post.com/api/upload-status",
+      "request_id": "75ad5c5844b444fd8c34c47620bd159d",
+      "total_platforms": 2,
+      "job_id": "90a80a597e9142afbdb157d9638b1342"
+    },
+    "comment_variant": "link"
+  },
+  "posted_at": "2026-12-26 16:32"
 }
