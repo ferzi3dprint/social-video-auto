@@ -346,9 +346,13 @@ const needsDel = (q, B) => !!dlv(q)[B] && (q.status === 'removed' || (q.status !
 const recsOn = (q, B) => A.recordings.filter(r => r.question_id === q.id && (!B || (r.device_id || '') === B || !r.device_id));
 function statusOf(q){
   if (!isActive(q)) return q.status;
-  const T = targetsOf(q); if (!T.length || T.some(B => !dlv(q)[B])) return 'queued';
-  if (isMsg(q)) return q.answered_at ? 'answered' : 'on_device';      // message: "answered" = the book read it out
-  return A.recordings.some(r => r.question_id === q.id) ? 'answered' : 'on_device';
+  const T = targetsOf(q);
+  // megválaszolt marad akkor is, ha már nincs a könyvön (különben a szinkron újra feltenné) – több könyvnél: ha minden célkönyvről jött rá mese
+  if (!isMsg(q)){ const rb = new Set(A.recordings.filter(r => r.question_id === q.id).map(r => r.device_id || ''));
+    if (rb.size && (!T.length || rb.has('') || T.every(B => rb.has(B)))) return 'answered'; }
+  else if (q.answered_at) return 'answered';                          // message: "answered" = the book read it out
+  if (!T.length || T.some(B => !dlv(q)[B])) return 'queued';
+  return 'on_device';
 }
 /* keeps the summary status in step with the books; removed questions that are on no book any more are deleted */
 async function syncStatuses(){
