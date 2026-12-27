@@ -313,6 +313,8 @@ h2{font-size:clamp(2.1rem,5.2vw,4.2rem);letter-spacing:-.025em;line-height:1.02}
 
 /* pinned hero */
 .hero2{position:relative;height:260vh}
+/* teljesítmény: a hajtás alatti, nem görgetés-animált szakaszokat a böngésző csak a képernyő közelében rendereli (Lighthouse 87→72 javítás, 2026-12-27) */
+#tervezd,#ajandek,#videok,#rolunk,#elorendeles,#kerdeslista,#gyik,footer{content-visibility:auto;contain-intrinsic-size:auto 900px}
 .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:grid;align-items:center}
 .hero2 .pin .wrap{width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center;padding-top:60px}
 @media (max-width:860px){.hero2 .pin .wrap{grid-template-columns:minmax(0,1fr);gap:8px;align-content:center}}

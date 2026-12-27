@@ -4,7 +4,7 @@ upload_post_user: default
 # minden poszt végére (a hashtagek elé): a videót nézőket a weboldalra tereli
 link_line: "📖 A könyvről bővebben: link a bióban – nagyimesei.netlify.app"
 # a záróképen is megjelenik (kis betűvel a kommentkérdés alatt)
-cta_link_screen: "A könyvről: link a bióban"
+cta_link_screen: "Ingyenes kérdéslista → link a bióban"   # 2026-12-27: a zárókép az 50 kérdéses csalira terel
 hashtags_count: 5
 character: grandma
 set: nagyi_table
@@ -78,7 +78,7 @@ platforms:
 facebook_page_id: '1385958401267025'
 site_url: https://nagyimesei.netlify.app
 # automatikus első komment minden videó alá, minden platformon (platformonkénti UTM → mérhető, honnan jön a látogató)
-first_comment: "📖 Készítsd el a saját nagyis könyveteket! A Nagyi meséi kérdez, a nagyi mesél, a történetek megmaradnak az unokáknak. Előrendelés itt 👉 https://nagyimesei.netlify.app/?utm_source=social&utm_medium=komment&utm_campaign={id}"
+first_comment: "📖 Készítsd el a saját nagyis könyveteket! A Nagyi meséi kérdez, a nagyi mesél, a történetek megmaradnak az unokáknak. 🎁 Az oldalon ingyen letöltheted az 50 kérdést, amit érdemes feltenni nagyinak. Előrendelés és kérdéslista itt 👉 https://nagyimesei.netlify.app/?utm_source=social&utm_medium=komment&utm_campaign={id}"
 # Link-teszt (Csongor, 2026-12-19): 4 napig felváltva link-komment / link nélküli kérdés-komment, hogy kiderüljön,
 # rontja-e a link a nézettséget (főleg TikTokon). Páros nap = link, páratlan = link nélkül. Kiértékelés: 12.24.
 comment_test:
@@ -86,10 +86,10 @@ comment_test:
   days: 4
   no_link_comment: "💬 Te mit kérdeznél meg a nagyidtól, ha még ma megkérdezhetnéd? Írd meg kommentben! 👇"
 first_comments:
-  instagram: "📖 Készítsd el a saját nagyis könyveteket! A Nagyi meséi kérdez, a nagyi mesél, a történetek megmaradnak az unokáknak. Előrendelés itt 👉 https://nagyimesei.netlify.app/?utm_source=instagram&utm_medium=komment&utm_campaign={id}"
-  facebook: "📖 Készítsd el a saját nagyis könyveteket! A Nagyi meséi kérdez, a nagyi mesél, a történetek megmaradnak az unokáknak. Előrendelés itt 👉 https://nagyimesei.netlify.app/?utm_source=facebook&utm_medium=komment&utm_campaign={id}"
-  tiktok: "📖 Készítsd el a saját nagyis könyveteket! A Nagyi meséi kérdez, a nagyi mesél, a történetek megmaradnak az unokáknak. Előrendelés itt 👉 https://nagyimesei.netlify.app/?utm_source=tiktok&utm_medium=komment&utm_campaign={id}"
-  youtube: "📖 Készítsd el a saját nagyis könyveteket! A Nagyi meséi kérdez, a nagyi mesél, a történetek megmaradnak az unokáknak. Előrendelés itt 👉 https://nagyimesei.netlify.app/?utm_source=youtube&utm_medium=komment&utm_campaign={id}"
+  instagram: "📖 Készítsd el a saját nagyis könyveteket! A Nagyi meséi kérdez, a nagyi mesél, a történetek megmaradnak az unokáknak. 🎁 Az oldalon ingyen letöltheted az 50 kérdést, amit érdemes feltenni nagyinak. Előrendelés és kérdéslista itt 👉 https://nagyimesei.netlify.app/?utm_source=instagram&utm_medium=komment&utm_campaign={id}"
+  facebook: "📖 Készítsd el a saját nagyis könyveteket! A Nagyi meséi kérdez, a nagyi mesél, a történetek megmaradnak az unokáknak. 🎁 Az oldalon ingyen letöltheted az 50 kérdést, amit érdemes feltenni nagyinak. Előrendelés és kérdéslista itt 👉 https://nagyimesei.netlify.app/?utm_source=facebook&utm_medium=komment&utm_campaign={id}"
+  tiktok: "📖 Készítsd el a saját nagyis könyveteket! A Nagyi meséi kérdez, a nagyi mesél, a történetek megmaradnak az unokáknak. 🎁 Az oldalon ingyen letöltheted az 50 kérdést, amit érdemes feltenni nagyinak. Előrendelés és kérdéslista itt 👉 https://nagyimesei.netlify.app/?utm_source=tiktok&utm_medium=komment&utm_campaign={id}"
+  youtube: "📖 Készítsd el a saját nagyis könyveteket! A Nagyi meséi kérdez, a nagyi mesél, a történetek megmaradnak az unokáknak. 🎁 Az oldalon ingyen letöltheted az 50 kérdést, amit érdemes feltenni nagyinak. Előrendelés és kérdéslista itt 👉 https://nagyimesei.netlify.app/?utm_source=youtube&utm_medium=komment&utm_campaign={id}"
 
 pinterest_board_id: '235172480481303240'   # Pinterest: „Nagyi meséi” tábla (nagyi_mesei fiók)
 hashtag_rules: 'pontosan 5, magyar ékezetekkel: #nagyimeséi + 2 széles (#nagymama/#nagypapa/#nagyszülők,
