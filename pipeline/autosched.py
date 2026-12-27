@@ -25,7 +25,8 @@ import subprocess
 
 import yaml
 
-from .main import ROOT
+from . import telegram
+from .main import ROOT, load_cfg
 
 
 def _brief(vid):
@@ -54,6 +55,9 @@ def run(vid):
         print(f"[autosched] {vid}: nincs auto blokk – kihagyva")
         return
     wd = os.path.join(ROOT, "output", vid)
+    cfg = load_cfg()
+    telegram.use_channel((cfg["series"].get(b["series"]) or {}).get("telegram"))
+    title = b.get("brief") or vid
     if auto.get("approve"):
         sp = os.path.join(wd, "status.json")
         st = json.load(open(sp, encoding="utf-8"))
@@ -63,6 +67,8 @@ def run(vid):
             st["approved_by"] = "Csongor (heti témacsomag, 2026-12-28)"
             json.dump(st, open(sp, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
             print(f"[autosched] {vid}: jóváhagyva, sorrend {st['approved_at']}")
+        if telegram.enabled():   # Csongor kérése: minden kész videóról üzenet címmel és tervezett időponttal
+            telegram.send_text(f"🎬 Kész: {title}\n🗓 Tervezett posztolás: {auto.get('target_date', '?')} 17:30\n✅ Jóváhagyva (heti témacsomag) – a fenti előnézet ez a videó.")
     sc = auto.get("sched")
     if sc:
         script = json.load(open(os.path.join(wd, "script.json"), encoding="utf-8"))
@@ -84,6 +90,10 @@ def run(vid):
                 subprocess.run(["gh", "release", "upload", "videos", mp4, "--clobber"], check=False)
             _sched_entry(day, f"{base}-en", mp4, rb["caption"], rb["hashtags"], rb.get("hook_text"), en,
                          sc.get("product"), b["series"], sc.get("at", "19:00"))
+        if telegram.enabled():
+            sides = [f"{x.upper()}: {sc[x]['profile']} ({', '.join(sc[x]['platforms'])})" for x in ("hu", "en") if sc.get(x)]
+            telegram.send_text(f"🎬 Kész: {title}\n🗓 Beütemezve: {sc['date']} {sc.get('at', '19:00')}\n" + "\n".join(sides) +
+                               "\n(a fenti két előnézet a magyar és az angol változat)")
 
 
 if __name__ == "__main__":
