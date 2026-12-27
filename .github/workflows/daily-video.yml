@@ -93,7 +93,7 @@ jobs:
           merge-multiple: true
           path: output/${{ needs.prepare.outputs.id }}/frames/
       - run: python -m pipeline.main finish --id ${{ needs.prepare.outputs.id }}
-      - name: Automatikus jóváhagyás / ütemezés (a brief auto: blokkja szerint)
+      - name: Automatikus jóváhagyás / ütemezés (a brief auto blokkja szerint)
         run: python -m pipeline.autosched --id ${{ needs.prepare.outputs.id }}
       - name: Kész videó a "videos" release-be
         run: |
