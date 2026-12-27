@@ -28,3 +28,20 @@ else:
         connected = [k for k, v in socials.items() if v]
         lines.append(f"• {name}: {', '.join(connected) or 'nincs bekötött platform'}")
     telegram.send_text("✅ Upload-Post kulcs rendben.\n" + ("\n".join(lines) or json.dumps(data)[:800]))
+
+# Pinterest-táblák listája (a tábla-azonosító kell a posztoláshoz; nem titkos)
+try:
+    for prof in r.json().get("profiles", []):
+        if (prof.get("social_accounts") or {}).get("pinterest"):
+            b = requests.get("https://api.upload-post.com/api/uploadposts/pinterest/boards",
+                             params={"profile_username": prof.get("username")},
+                             headers={"Authorization": f"Apikey {os.environ.get('UPLOAD_POST_API_KEY', '')}"}, timeout=60)
+            print("PINTEREST", prof.get("username"), b.status_code)
+            try:
+                bj = b.json()
+                for bd in (bj.get("boards") or bj.get("data") or (bj if isinstance(bj, list) else [])):
+                    print("   TABLA", bd.get("id"), "|", bd.get("name"))
+            except Exception:
+                print("   ", b.text[:500])
+except Exception as e:
+    print("pinterest hiba:", e)
