@@ -1,10 +1,26 @@
 {
- "id": "nm-h4-05-papa-hangja",
- "series": "nagyi_mesei",
- "order": "414_papa-hangja-vacsoran.yaml",
- "file": "nm-h4-05-papa-hangja.mp4",
- "state": "approved",
- "cta": true,
- "approved_at": "2026-12-24 08:02:20",
- "approved_via": "chat (Csongor, 2026-12-20 előzetes jóváhagyás; 12-24 ellenőrizve)"
+  "id": "nm-h4-05-papa-hangja",
+  "series": "nagyi_mesei",
+  "order": "414_papa-hangja-vacsoran.yaml",
+  "file": "nm-h4-05-papa-hangja.mp4",
+  "state": "posted",
+  "cta": true,
+  "approved_at": "2026-12-24 08:02:20",
+  "approved_via": "chat (Csongor, 2026-12-20 előzetes jóváhagyás; 12-24 ellenőrizve)",
+  "result": {
+    "success": true,
+    "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=693adaf4c1ec4221b6fd5b0f9503d54a. Docs: https://docs.upload-post.com/api/upload-status",
+    "request_id": "693adaf4c1ec4221b6fd5b0f9503d54a",
+    "total_platforms": 4,
+    "job_id": "b917df0989d94d59a658fa5d48dfd00d",
+    "stories": {
+      "success": true,
+      "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=69d3b0fe2eba46dab2d27a56f1b87205. Docs: https://docs.upload-post.com/api/upload-status",
+      "request_id": "69d3b0fe2eba46dab2d27a56f1b87205",
+      "total_platforms": 2,
+      "job_id": "bb285a24dc7a41549c98cab8baba84e8"
+    },
+    "comment_variant": "link"
+  },
+  "posted_at": "2026-12-27 16:32"
 }
