@@ -208,5 +208,41 @@
   ],
   "product": "fidget",
   "ok": true
+ },
+ {
+  "id": "ferzi-04-en",
+  "series": "ferzi_bemutato",
+  "profile": "Ferzi_eng",
+  "request_id": "564b297a5ea14d82a286633a0f30a927",
+  "posted_at": "2026-12-27 18:02",
+  "caption": "Phone, AirPods, charging cable – always everywhere? 📱\nScrew this swing-out dock under your desk: MagSafe charger inside, the phone charges, AirPods next to it, swing it shut and it's all gone. 3D print it yourself. Download link in the first comment 👇\nBe honest – your desk is a mess too, right? 😅",
+  "hook_text": "Is your desk a cable jungle too?",
+  "hashtags": [
+   "#3dprinting",
+   "#iphone",
+   "#desksetup",
+   "#cablemanagement",
+   "#ferzi3d"
+  ],
+  "product": "swingdock",
+  "ok": true
+ },
+ {
+  "id": "ferzi-04-hu",
+  "series": "ferzi_bemutato",
+  "profile": "ferzi_hu",
+  "request_id": "fb5a5e2299ec494fa7a4f4f110495272",
+  "posted_at": "2026-12-27 18:03",
+  "caption": "Telefon, AirPods, töltőkábel – mindig minden szanaszét? 📱\nEzt a kiforduló tartót az asztal alá csavarozod: benne a MagSafe-töltő, a telefon tölt, az AirPods mellette, becsukod és eltűnt az egész. 3D-nyomtatón kinyomtatod. A letöltési link az első kommentben 👇\nUgye a te asztalodon is kibaszott káosz van? 😅",
+  "hook_text": "Ugye nálad is kábeldzsungel az asztal?",
+  "hashtags": [
+   "#3dnyomtatás",
+   "#iphone",
+   "#setup",
+   "#asztal",
+   "#ferzi3d"
+  ],
+  "product": "swingdock",
+  "ok": true
  }
 ]
