@@ -1,32 +1,32 @@
 {
- "generated": "2026-12-26T20:16+00:00",
+ "generated": "2026-12-27T11:32+00:00",
  "totals": {
-  "views": 10446,
-  "reach": 5021,
-  "likes": 178,
+  "views": 12752,
+  "reach": 6130,
+  "likes": 210,
   "comments": 35,
-  "shares": 8,
-  "saves": 12,
-  "engagement": 233,
+  "shares": 11,
+  "saves": 14,
+  "engagement": 270,
   "videos": 11,
-  "followers": 2052,
-  "eng_rate": 0.0223
+  "followers": 2053,
+  "eng_rate": 0.0212
  },
  "by_platform": {
   "instagram": {
-   "views": 1846,
-   "reach": 1568,
-   "likes": 19,
+   "views": 3069,
+   "reach": 2677,
+   "likes": 38,
    "comments": 10,
-   "shares": 2,
-   "saves": 3,
-   "followers": 276,
+   "shares": 4,
+   "saves": 5,
+   "followers": 277,
    "videos": 10
   },
   "facebook": {
-   "views": 167,
+   "views": 186,
    "reach": 0,
-   "likes": 2,
+   "likes": 3,
    "comments": 5,
    "shares": 0,
    "saves": 0,
@@ -34,17 +34,17 @@
    "videos": 5
   },
   "tiktok": {
-   "views": 6061,
+   "views": 7123,
    "reach": 3453,
-   "likes": 125,
+   "likes": 137,
    "comments": 10,
-   "shares": 6,
+   "shares": 7,
    "saves": 9,
    "followers": 1760,
    "videos": 10
   },
   "youtube": {
-   "views": 2372,
+   "views": 2374,
    "reach": 0,
    "likes": 32,
    "comments": 10,
@@ -56,11 +56,11 @@
  },
  "profile": {
   "instagram": {
-   "followers": 276,
-   "reach": 1080.0,
-   "views": 1340.0,
-   "impressions": 1340.0,
-   "profile_views": 25.0,
+   "followers": 277,
+   "reach": 2191.0,
+   "views": 2607.0,
+   "impressions": 2607.0,
+   "profile_views": 48.0,
    "watch_minutes": null,
    "avg_view_sec": null
   },
@@ -77,7 +77,7 @@
    "followers": 1760,
    "reach": 67201,
    "views": null,
-   "impressions": 79503,
+   "impressions": 80056,
    "profile_views": 9,
    "watch_minutes": null,
    "avg_view_sec": null
@@ -86,10 +86,10 @@
    "followers": 16,
    "reach": 0,
    "views": null,
-   "impressions": 1197,
+   "impressions": 2158,
    "profile_views": 0,
-   "watch_minutes": 136,
-   "avg_view_sec": 7
+   "watch_minutes": 232,
+   "avg_view_sec": 6
   }
  },
  "series": [
@@ -173,6 +173,15 @@
    "youtube": 2372,
    "total": 10446,
    "new": 1876
+  },
+  {
+   "date": "2026-12-27",
+   "instagram": 3069,
+   "facebook": 186,
+   "tiktok": 7123,
+   "youtube": 2374,
+   "total": 12752,
+   "new": 2306
   }
  ],
  "followers": [
@@ -238,6 +247,13 @@
    "facebook": null,
    "tiktok": 1760,
    "youtube": 16
+  },
+  {
+   "date": "2026-12-27",
+   "instagram": 277,
+   "facebook": null,
+   "tiktok": 1760,
+   "youtube": 16
   }
  ],
  "videos": [
@@ -271,7 +287,7 @@
     "youtube": {
      "url": "https://www.youtube.com/watch?v=hLax9ZWO2R4",
      "metrics": {
-      "views": 0,
+      "views": 1,
       "reach": 0,
       "likes": 0,
       "comments": 1,
@@ -283,9 +299,9 @@
     "facebook": {
      "url": "https://www.facebook.com/reel/1007911762399060",
      "metrics": {
-      "views": 9,
+      "views": 16,
       "reach": 0,
-      "likes": 0,
+      "likes": 1,
       "comments": 1,
       "shares": 0,
       "saves": 0
@@ -295,39 +311,39 @@
     "instagram": {
      "url": "https://www.instagram.com/reel/Dha89Vjhn2G/",
      "metrics": {
-      "views": 106,
-      "reach": 48,
-      "likes": 3,
+      "views": 1310,
+      "reach": 1139,
+      "likes": 21,
       "comments": 1,
-      "shares": 0,
-      "saves": 0
+      "shares": 2,
+      "saves": 2
      },
-     "followers": 276
+     "followers": 277
     },
     "tiktok": {
      "url": "https://www.tiktok.com/@ferzi_3dprint/video/7723675018902768929",
      "metrics": {
-      "views": 264,
+      "views": 783,
       "reach": 0,
-      "likes": 6,
+      "likes": 10,
       "comments": 1,
-      "shares": 0,
+      "shares": 1,
       "saves": 0
      },
      "followers": 1760
     }
    },
    "total": {
-    "views": 379,
-    "reach": 48,
-    "likes": 9,
+    "views": 2110,
+    "reach": 1139,
+    "likes": 32,
     "comments": 4,
-    "shares": 0,
-    "saves": 0
+    "shares": 3,
+    "saves": 2
    },
-   "engagement": 13,
-   "eng_rate": 0.0343,
-   "age_h": 2.2
+   "engagement": 41,
+   "eng_rate": 0.0194,
+   "age_h": 17.5
   },
   {
    "id": "ferzi-07-en",
@@ -371,8 +387,8 @@
     "instagram": {
      "url": "https://www.instagram.com/reel/Dha82YOTKRY/",
      "metrics": {
-      "views": 117,
-      "reach": 104,
+      "views": 119,
+      "reach": 106,
       "likes": 0,
       "comments": 1,
       "shares": 0,
@@ -383,9 +399,9 @@
     "tiktok": {
      "url": "https://www.tiktok.com/@ferzi3dprinten/video/7723674756024667425",
      "metrics": {
-      "views": 120,
+      "views": 655,
       "reach": 0,
-      "likes": 1,
+      "likes": 9,
       "comments": 1,
       "shares": 0,
       "saves": 0
@@ -394,16 +410,16 @@
     }
    },
    "total": {
-    "views": 237,
-    "reach": 104,
-    "likes": 1,
+    "views": 774,
+    "reach": 106,
+    "likes": 9,
     "comments": 3,
     "shares": 0,
     "saves": 0
    },
-   "engagement": 4,
-   "eng_rate": 0.0169,
-   "age_h": 2.2
+   "engagement": 12,
+   "eng_rate": 0.0155,
+   "age_h": 17.5
   },
   {
    "id": "ferzi-06-hu",
@@ -447,7 +463,7 @@
     "facebook": {
      "url": "https://www.facebook.com/reel/2110032879703141",
      "metrics": {
-      "views": 14,
+      "views": 22,
       "reach": 0,
       "likes": 1,
       "comments": 1,
@@ -459,7 +475,7 @@
     "tiktok": {
      "url": "https://www.tiktok.com/@ferzi_3dprint/video/7723303709014379809",
      "metrics": {
-      "views": 732,
+      "views": 735,
       "reach": 0,
       "likes": 9,
       "comments": 1,
@@ -471,27 +487,27 @@
     "instagram": {
      "url": "https://www.instagram.com/reel/DhYYIMlqGhV/",
      "metrics": {
-      "views": 316,
-      "reach": 276,
-      "likes": 3,
+      "views": 320,
+      "reach": 280,
+      "likes": 4,
       "comments": 1,
       "shares": 1,
       "saves": 1
      },
-     "followers": 276
+     "followers": 277
     }
    },
    "total": {
-    "views": 1062,
-    "reach": 276,
-    "likes": 13,
+    "views": 1077,
+    "reach": 280,
+    "likes": 14,
     "comments": 4,
     "shares": 1,
     "saves": 1
    },
-   "engagement": 19,
-   "eng_rate": 0.0179,
-   "age_h": 26.2
+   "engagement": 20,
+   "eng_rate": 0.0186,
+   "age_h": 41.5
   },
   {
    "id": "ferzi-06-en",
@@ -523,7 +539,7 @@
     "youtube": {
      "url": "https://www.youtube.com/watch?v=nkklSehLVSg",
      "metrics": {
-      "views": 5,
+      "views": 6,
       "reach": 0,
       "likes": 0,
       "comments": 1,
@@ -547,8 +563,8 @@
     "instagram": {
      "url": "https://www.instagram.com/reel/DhYYBrYT5s3/",
      "metrics": {
-      "views": 119,
-      "reach": 113,
+      "views": 121,
+      "reach": 115,
       "likes": 1,
       "comments": 1,
       "shares": 0,
@@ -558,16 +574,16 @@
     }
    },
    "total": {
-    "views": 879,
-    "reach": 113,
+    "views": 882,
+    "reach": 115,
     "likes": 11,
     "comments": 3,
     "shares": 0,
     "saves": 1
    },
    "engagement": 15,
-   "eng_rate": 0.0171,
-   "age_h": 26.2
+   "eng_rate": 0.017,
+   "age_h": 41.5
   },
   {
    "id": "ferzi-05-hu",
@@ -611,7 +627,7 @@
     "facebook": {
      "url": "https://www.facebook.com/reel/3729555497207374",
      "metrics": {
-      "views": 43,
+      "views": 45,
       "reach": 0,
       "likes": 0,
       "comments": 1,
@@ -623,19 +639,19 @@
     "instagram": {
      "url": "https://www.instagram.com/reel/DhV6EPkqKKD/",
      "metrics": {
-      "views": 429,
-      "reach": 372,
+      "views": 433,
+      "reach": 377,
       "likes": 7,
       "comments": 1,
       "shares": 1,
       "saves": 0
      },
-     "followers": 276
+     "followers": 277
     },
     "tiktok": {
      "url": "https://www.tiktok.com/@ferzi_3dprint/video/7722947937810124071",
      "metrics": {
-      "views": 254,
+      "views": 255,
       "reach": 228,
       "likes": 12,
       "comments": 1,
@@ -646,16 +662,16 @@
     }
    },
    "total": {
-    "views": 1895,
-    "reach": 600,
+    "views": 1902,
+    "reach": 605,
     "likes": 40,
     "comments": 4,
     "shares": 1,
     "saves": 1
    },
    "engagement": 46,
-   "eng_rate": 0.0243,
-   "age_h": 49.2
+   "eng_rate": 0.0242,
+   "age_h": 64.5
   },
   {
    "id": "ferzi-05-en",
@@ -731,7 +747,7 @@
    },
    "engagement": 12,
    "eng_rate": 0.0152,
-   "age_h": 49.3
+   "age_h": 64.5
   },
   {
    "id": "ferzi-03f-hu",
@@ -775,7 +791,7 @@
     "facebook": {
      "url": "https://www.facebook.com/reel/41385925434325991",
      "metrics": {
-      "views": 70,
+      "views": 72,
       "reach": 0,
       "likes": 1,
       "comments": 1,
@@ -787,19 +803,19 @@
     "instagram": {
      "url": "https://www.instagram.com/reel/DhIwsrohgg5/",
      "metrics": {
-      "views": 131,
-      "reach": 117,
+      "views": 136,
+      "reach": 120,
       "likes": 3,
       "comments": 1,
       "shares": 0,
       "saves": 1
      },
-     "followers": 276
+     "followers": 277
     },
     "tiktok": {
      "url": "https://www.tiktok.com/@ferzi_3dprint/video/7721053340049657121",
      "metrics": {
-      "views": 884,
+      "views": 887,
       "reach": 787,
       "likes": 11,
       "comments": 1,
@@ -810,16 +826,16 @@
     }
    },
    "total": {
-    "views": 2278,
-    "reach": 904,
+    "views": 2288,
+    "reach": 907,
     "likes": 26,
     "comments": 5,
     "shares": 1,
     "saves": 1
    },
    "engagement": 33,
-   "eng_rate": 0.0145,
-   "age_h": 171.8
+   "eng_rate": 0.0144,
+   "age_h": 187.0
   },
   {
    "id": "ferzi-03f-en",
@@ -895,7 +911,7 @@
    },
    "engagement": 8,
    "eng_rate": 0.0095,
-   "age_h": 171.8
+   "age_h": 187.0
   },
   {
    "id": "ferzi-02-en2",
@@ -971,7 +987,7 @@
    },
    "engagement": 11,
    "eng_rate": 0.0128,
-   "age_h": 177.0
+   "age_h": 192.3
   },
   {
    "id": "ferzi-02-hu-yt",
@@ -1023,7 +1039,7 @@
    },
    "engagement": 0,
    "eng_rate": null,
-   "age_h": 196.6
+   "age_h": 211.9
   },
   {
    "id": "ferzi-02-hu",
@@ -1067,19 +1083,19 @@
     "instagram": {
      "url": "https://www.instagram.com/reel/DhFpnMBOn0y/",
      "metrics": {
-      "views": 295,
-      "reach": 226,
+      "views": 297,
+      "reach": 228,
       "likes": 1,
       "comments": 1,
       "shares": 0,
       "saves": 1
      },
-     "followers": 276
+     "followers": 277
     },
     "tiktok": {
      "url": "https://www.tiktok.com/@ferzi_3dprint/video/7720604966389353767",
      "metrics": {
-      "views": 897,
+      "views": 898,
       "reach": 783,
       "likes": 55,
       "comments": 1,
@@ -1090,22 +1106,22 @@
     }
    },
    "total": {
-    "views": 1223,
-    "reach": 1009,
+    "views": 1226,
+    "reach": 1011,
     "likes": 56,
     "comments": 3,
     "shares": 5,
     "saves": 8
    },
    "engagement": 72,
-   "eng_rate": 0.0589,
-   "age_h": 200.8
+   "eng_rate": 0.0587,
+   "age_h": 216.0
   }
  ],
  "insights": [
   {
    "type": "good",
-   "text": "Legjobb: „Pár nap karácsonyig, és még semmid sincs? 🎄” – 2 278 megtekintés (az átlag 2,1-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
+   "text": "Legjobb: „Pár nap karácsonyig, és még semmid sincs? 🎄” – 2 288 megtekintés (az átlag 2,1-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
   },
   {
    "type": "bad",
@@ -1113,11 +1129,11 @@
   },
   {
    "type": "trend",
-   "text": "Termék: „fenyo” átlag 1 451 vs. „fidget” 805 megtekintés → több „fenyo” legyen."
+   "text": "Termék: „fenyo” átlag 1 456 vs. „fidget” 809 megtekintés → több „fenyo” legyen."
   },
   {
    "type": "trend",
-   "text": "Nap: „csütörtök” átlag 1 342 vs. „péntek” 791 megtekintés → több „csütörtök” legyen."
+   "text": "Nap: „csütörtök” átlag 1 346 vs. „péntek” 796 megtekintés → több „csütörtök” legyen."
   },
   {
    "type": "trend",
@@ -1132,41 +1148,41 @@
   "Termék": {
    "fidget": {
     "n": 5,
-    "avg": 805
+    "avg": 809
    },
    "fenyo": {
     "n": 4,
-    "avg": 1451
+    "avg": 1456
    }
   },
   "Szereplők": {
    "monológ": {
     "n": 9,
-    "avg": 1092
+    "avg": 1096
    }
   },
   "Időpont": {
    "délben": {
     "n": 2,
-    "avg": 1042
+    "avg": 1044
    },
    "este": {
     "n": 7,
-    "avg": 1107
+    "avg": 1112
    }
   },
   "Nap": {
    "péntek": {
     "n": 4,
-    "avg": 791
+    "avg": 796
    },
    "szombat": {
     "n": 3,
-    "avg": 1327
+    "avg": 1330
    },
    "csütörtök": {
     "n": 2,
-    "avg": 1342
+    "avg": 1346
    }
   }
  },
@@ -1174,15 +1190,15 @@
  "by_lang": {
   "HU": {
    "videos": 6,
-   "views": 6837,
-   "likes": 144,
+   "views": 8603,
+   "likes": 168,
    "comments": 20,
-   "followers": 2052
+   "followers": 2053
   },
   "EN": {
    "videos": 5,
-   "views": 3609,
-   "likes": 34,
+   "views": 4149,
+   "likes": 42,
    "comments": 15,
    "followers": 0
   }
