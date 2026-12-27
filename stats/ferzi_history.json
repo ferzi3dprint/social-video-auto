@@ -175,7 +175,7 @@
     "followers": 1760
    },
    "youtube": {
-    "followers": 16
+    "followers": null
    }
   }
  },
@@ -1251,7 +1251,7 @@
    },
    "tiktok": {
     "views": 898,
-    "reach": 783,
+    "reach": 784,
     "likes": 55,
     "comments": 1,
     "shares": 5,
@@ -1296,15 +1296,15 @@
   },
   "ferzi-03f-hu": {
    "youtube": {
-    "views": 1193,
+    "views": 0,
     "reach": 0,
-    "likes": 11,
-    "comments": 2,
+    "likes": 0,
+    "comments": 0,
     "shares": 0,
     "saves": 0
    },
    "facebook": {
-    "views": 72,
+    "views": 74,
     "reach": 0,
     "likes": 1,
     "comments": 1,
@@ -1365,7 +1365,7 @@
    },
    "tiktok": {
     "views": 677,
-    "reach": 264,
+    "reach": 677,
     "likes": 8,
     "comments": 1,
     "shares": 0,
@@ -1382,15 +1382,15 @@
   },
   "ferzi-05-hu": {
    "youtube": {
-    "views": 1169,
+    "views": 0,
     "reach": 0,
-    "likes": 21,
-    "comments": 1,
+    "likes": 0,
+    "comments": 0,
     "shares": 0,
     "saves": 0
    },
    "facebook": {
-    "views": 45,
+    "views": 47,
     "reach": 0,
     "likes": 0,
     "comments": 1,
@@ -1406,8 +1406,8 @@
     "saves": 0
    },
    "tiktok": {
-    "views": 255,
-    "reach": 228,
+    "views": 256,
+    "reach": 241,
     "likes": 12,
     "comments": 1,
     "shares": 0,
@@ -1425,7 +1425,7 @@
    },
    "tiktok": {
     "views": 755,
-    "reach": 0,
+    "reach": 342,
     "likes": 10,
     "comments": 1,
     "shares": 0,
@@ -1445,12 +1445,12 @@
     "views": 0,
     "reach": 0,
     "likes": 0,
-    "comments": 1,
+    "comments": 0,
     "shares": 0,
     "saves": 0
    },
    "facebook": {
-    "views": 22,
+    "views": 23,
     "reach": 0,
     "likes": 1,
     "comments": 1,
@@ -1458,8 +1458,8 @@
     "saves": 0
    },
    "tiktok": {
-    "views": 735,
-    "reach": 0,
+    "views": 736,
+    "reach": 292,
     "likes": 9,
     "comments": 1,
     "shares": 0,
@@ -1492,7 +1492,7 @@
     "saves": 0
    },
    "tiktok": {
-    "views": 655,
+    "views": 700,
     "reach": 0,
     "likes": 9,
     "comments": 1,
@@ -1502,15 +1502,15 @@
   },
   "ferzi-07-hu": {
    "youtube": {
-    "views": 1,
+    "views": 0,
     "reach": 0,
     "likes": 0,
-    "comments": 1,
+    "comments": 0,
     "shares": 0,
     "saves": 0
    },
    "facebook": {
-    "views": 16,
+    "views": 17,
     "reach": 0,
     "likes": 1,
     "comments": 1,
@@ -1518,15 +1518,15 @@
     "saves": 0
    },
    "instagram": {
-    "views": 1310,
-    "reach": 1139,
+    "views": 1348,
+    "reach": 1169,
     "likes": 21,
     "comments": 1,
     "shares": 2,
     "saves": 2
    },
    "tiktok": {
-    "views": 783,
+    "views": 785,
     "reach": 0,
     "likes": 10,
     "comments": 1,

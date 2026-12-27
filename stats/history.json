@@ -308,7 +308,7 @@
   },
   "2026-12-27": {
    "instagram": {
-    "followers": 438
+    "followers": 437
    },
    "facebook": {
     "followers": 4
@@ -317,7 +317,7 @@
     "followers": 17
    },
    "youtube": {
-    "followers": 46
+    "followers": 47
    }
   }
  },
@@ -7017,7 +7017,7 @@
    },
    "tiktok": {
     "views": 696,
-    "reach": 634,
+    "reach": 635,
     "likes": 16,
     "comments": 0,
     "shares": 0,
@@ -7076,7 +7076,7 @@
     "saves": 0
    },
    "facebook": {
-    "views": 267,
+    "views": 268,
     "reach": 0,
     "likes": 0,
     "comments": 0,
@@ -7084,8 +7084,8 @@
     "saves": 0
    },
    "instagram": {
-    "views": 1470,
-    "reach": 1177,
+    "views": 1476,
+    "reach": 1180,
     "likes": 55,
     "comments": 0,
     "shares": 3,
@@ -7126,7 +7126,7 @@
     "saves": 5
    },
    "tiktok": {
-    "views": 649,
+    "views": 650,
     "reach": 624,
     "likes": 5,
     "comments": 0,
@@ -7195,7 +7195,7 @@
    },
    "tiktok": {
     "views": 678,
-    "reach": 650,
+    "reach": 651,
     "likes": 9,
     "comments": 0,
     "shares": 1,
@@ -7204,7 +7204,7 @@
   },
   "nm-h1-06-csaladfa": {
    "youtube": {
-    "views": 2392,
+    "views": 2393,
     "reach": 0,
     "likes": 21,
     "comments": 0,
@@ -7331,7 +7331,7 @@
    },
    "tiktok": {
     "views": 263,
-    "reach": 245,
+    "reach": 246,
     "likes": 27,
     "comments": 0,
     "shares": 0,
@@ -7399,7 +7399,7 @@
    },
    "tiktok": {
     "views": 246,
-    "reach": 225,
+    "reach": 227,
     "likes": 5,
     "comments": 1,
     "shares": 0,
@@ -7476,7 +7476,7 @@
   },
   "nm-h3-01-titkos-recept": {
    "youtube": {
-    "views": 1128,
+    "views": 1171,
     "reach": 0,
     "likes": 14,
     "comments": 1,
@@ -7484,7 +7484,7 @@
     "saves": 0
    },
    "facebook": {
-    "views": 218,
+    "views": 220,
     "reach": 0,
     "likes": 0,
     "comments": 1,
@@ -7492,8 +7492,8 @@
     "saves": 0
    },
    "instagram": {
-    "views": 1202,
-    "reach": 1027,
+    "views": 1211,
+    "reach": 1035,
     "likes": 41,
     "comments": 1,
     "shares": 0,
@@ -7510,7 +7510,7 @@
   },
   "nm-h4-01-tancdalfesztival": {
    "youtube": {
-    "views": 11,
+    "views": 10,
     "reach": 0,
     "likes": 1,
     "comments": 1,
@@ -7518,7 +7518,7 @@
     "saves": 0
    },
    "facebook": {
-    "views": 15,
+    "views": 16,
     "reach": 0,
     "likes": 0,
     "comments": 1,
@@ -7526,8 +7526,8 @@
     "saves": 0
    },
    "instagram": {
-    "views": 1320,
-    "reach": 1090,
+    "views": 1322,
+    "reach": 1091,
     "likes": 66,
     "comments": 1,
     "shares": 2,
@@ -7578,9 +7578,9 @@
   },
   "nm-h4-03-tizennegy-perc": {
    "youtube": {
-    "views": 1702,
+    "views": 1749,
     "reach": 0,
-    "likes": 29,
+    "likes": 30,
     "comments": 4,
     "shares": 0,
     "saves": 0
@@ -7602,8 +7602,8 @@
     "saves": 1
    },
    "instagram": {
-    "views": 1448,
-    "reach": 1240,
+    "views": 1469,
+    "reach": 1255,
     "likes": 60,
     "comments": 1,
     "shares": 1,
@@ -7612,9 +7612,9 @@
   },
   "nm-h4-04-nincs-wifi": {
    "youtube": {
-    "views": 1805,
+    "views": 1911,
     "reach": 0,
-    "likes": 42,
+    "likes": 48,
     "comments": 1,
     "shares": 0,
     "saves": 0
@@ -7628,8 +7628,8 @@
     "saves": 0
    },
    "instagram": {
-    "views": 1203,
-    "reach": 1053,
+    "views": 1210,
+    "reach": 1059,
     "likes": 57,
     "comments": 1,
     "shares": 0,
@@ -7637,7 +7637,7 @@
    },
    "tiktok": {
     "views": 753,
-    "reach": 0,
+    "reach": 459,
     "likes": 6,
     "comments": 1,
     "shares": 0,
@@ -7680,7 +7680,7 @@
   },
   "nm-h1-12-ig-fb": {
    "facebook": {
-    "views": 138,
+    "views": 140,
     "reach": 0,
     "likes": 1,
     "comments": 1,
@@ -7688,12 +7688,46 @@
     "saves": 0
    },
    "instagram": {
-    "views": 394,
+    "views": 395,
     "reach": 340,
     "likes": 9,
     "comments": 1,
     "shares": 0,
     "saves": 1
+   }
+  },
+  "nm-h4-05-papa-hangja": {
+   "youtube": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "facebook": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
    }
   }
  }
