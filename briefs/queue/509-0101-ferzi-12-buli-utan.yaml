@@ -1,0 +1,128 @@
+# Ferzi heti csomag (2026-12-28) – 61 szó; tervezett nap: 2027-01-01 19:00, HU + EN
+id: ferzi-12-buli-utan
+series: ferzi_bemutato
+brief: Ki hagyott itt ennyi kábelt a buli után? – max. 30 mp, pörgős, 70% ordibálás,
+  trágár nyitó kérdés.
+scene:
+  set: otthon
+  product: swingdock
+script:
+  hook_text: Ki hagyott itt ennyi kábelt a buli után?
+  beats:
+  - speaker: csongor
+    say: '[shouting] Ugye nálad is szilveszter után kibaszott kábeldzsungel van?!'
+    shot: close
+    action: lean_in
+  - speaker: fonok
+    say: '[calm] Csak pár töltő maradt itt. Meg a hangfal.'
+    shot: close
+    action: talk
+  - speaker: csongor
+    say: '[angry] Pár?! Húsz kábel van az asztalon, a kurva életbe!'
+    shot: close
+    action: shrug
+  - speaker: fonok
+    say: '[calm] Újév, új kezdet. Rakj rendet.'
+    shot: close
+    action: think
+  - speaker: csongor
+    say: '[frustrated] Rakok. Ezt az asztal alá csavarozom.'
+    shot: close
+    action: point
+  - speaker: csongor
+    say: '[excited] MagSafe-töltő benne, AirPods mellette, kifordítod, becsukod, kész!'
+    shot: product
+    action: show_product
+  - speaker: csongor
+    say: '[shouting] Nyomtasd ki magadnak, és vidd haza a hangfalad! Link a kommentben!'
+    shot: wide
+    action: wave
+  caption: 'Szilveszter után kábeldzsungel az asztalon… 🎆
+
+    Az új évet ezzel kezdem: kiforduló tartó az asztal alá, benne a MagSafe-töltő,
+    mellette az AirPods, becsukod és eltűnik. 3D-nyomtatón kinyomtatod. A letöltési
+    link az első kommentben 👇
+
+    Nálad is kibaszott kábeldzsungel maradt a buli után?'
+  hashtags:
+  - '#3dnyomtatás'
+  - '#iphone'
+  - '#újév'
+  - '#asztal'
+  - '#ferzi3d'
+auto:
+  sched:
+    date: '2027-01-01'
+    at: '19:00'
+    product: swingdock
+    name: ferzi-12-buli-utan
+    hu:
+      profile: ferzi_hu
+      platforms:
+      - instagram
+      - tiktok
+      - facebook
+      first_comments:
+        instagram: '📱 Töltsd le és nyomtasd ki te is, iPhone 17 Pro Max + MagSafe:
+          https://ferzi3d.netlify.app/s-ig 🖨️ Kérdésed van a nyomtatáshoz? Írd meg
+          kommentben!'
+        tiktok: '📱 Töltsd le és nyomtasd ki te is, iPhone 17 Pro Max + MagSafe: https://ferzi3d.netlify.app/s-tt
+          🖨️ Kérdésed van a nyomtatáshoz? Írd meg kommentben!'
+        facebook: '📱 Töltsd le és nyomtasd ki te is, iPhone 17 Pro Max + MagSafe:
+          https://ferzi3d.netlify.app/s-fb 🖨️ Kérdésed van a nyomtatáshoz? Írd meg
+          kommentben!'
+    en:
+      profile: Ferzi_eng
+      platforms:
+      - instagram
+      - tiktok
+      - youtube
+      first_comments:
+        instagram: '📱 Download it and print it yourself, iPhone 17 Pro Max + MagSafe:
+          https://ferzi3d.netlify.app/es-ig 🖨️ Questions about printing? Ask in the
+          comments!'
+        tiktok: '📱 Download it and print it yourself, iPhone 17 Pro Max + MagSafe:
+          https://ferzi3d.netlify.app/es-tt 🖨️ Questions about printing? Ask in the
+          comments!'
+        youtube: '📱 Download it and print it yourself, iPhone 17 Pro Max + MagSafe:
+          https://ferzi3d.netlify.app/es-yt 🖨️ Questions about printing? Ask in the
+          comments!'
+      revoice:
+        new_id: ferzi-12-buli-utan-en
+        hook_text: Who left all these cables after the party?
+        beats:
+        - speaker: csongor
+          say: '[shouting] Is there a damn cable jungle at your place after New Year''s
+            too?!'
+        - speaker: fonok
+          say: '[calm] Just a few chargers left. And the speaker.'
+        - speaker: csongor
+          say: '[angry] A few?! There are twenty cables on the desk, for fuck''s sake!'
+        - speaker: fonok
+          say: '[calm] New year, new start. Clean up.'
+        - speaker: csongor
+          say: '[frustrated] I will. I''m screwing this under the desk.'
+        - speaker: csongor
+          say: '[excited] MagSafe charger inside, AirPods next to it, swing it out,
+            swing it shut, done!'
+        - speaker: csongor
+          say: '[shouting] Print your own and take your speaker home! Link in the
+            comments!'
+        cta:
+          say: '[sarcastic] Did the party leave you a damn cable jungle too?'
+          screen: Did the party leave you a damn cable?
+          label: Comment below!
+          caption: ''
+        caption: 'A cable jungle on the desk after New Year''s… 🎆
+
+          I''m starting the year with this: a swing-out dock under the desk, MagSafe
+          charger inside, AirPods next to it, swing it shut and it''s gone. 3D print
+          it yourself. Download link in the first comment 👇
+
+          Did the party leave you a damn cable jungle too?'
+        hashtags:
+        - '#3dprinting'
+        - '#iphone'
+        - '#newyear'
+        - '#desksetup'
+        - '#ferzi3d'

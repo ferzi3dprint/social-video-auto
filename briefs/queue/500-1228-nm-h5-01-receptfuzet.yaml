@@ -1,0 +1,48 @@
+# Kutatás-alapú formátum (h5, 2026-12-28): erős nyitó kérdés, nyitott hurok – 35 szó; tervezett nap: 2026-12-28 17:30
+id: nm-h5-01-receptfuzet
+series: nagyi_mesei
+brief: Ez 2 deka vagy 20?!
+scene:
+  props: []
+  mood: delutan
+  cast:
+  - lili
+  - nagyi
+script:
+  hook_text: EZ 2 DEKA VAGY 20?!
+  beats:
+  - speaker: lili
+    say: '[confused] Mama, ez két deka vagy húsz?!'
+    shot: close
+    action: lean_in
+  - speaker: nagyi
+    say: '[laughs] Azt még az anyám írta. Ő szemre mérte.'
+    shot: close
+    action: laugh
+  - speaker: lili
+    say: Akkor senki nem tudja a pogácsát?
+    shot: close
+    action: shrug
+  - speaker: nagyi
+    say: Most elmondom a könyvnek, lépésről lépésre.
+    shot: product
+    action: show_product
+  - speaker: lili
+    say: '[whispers] És ezt is felveszi? A szemmértéket?'
+    shot: close
+    action: think
+  caption: 'A dédi receptfüzetét már senki nem tudja elolvasni… de nagyi még fejből
+    tudja. 📒
+
+
+    Nálatok kinek a receptje veszne el, ha nem írnátok le? 👇'
+  hashtags:
+  - '#nagyimeséi'
+  - '#receptfüzet'
+  - '#nagymama'
+  - '#családirecept'
+  - '#emlékek'
+auto:
+  approve: true
+  approved_at: 2026-12-28 00:10
+  target_date: '2026-12-28'

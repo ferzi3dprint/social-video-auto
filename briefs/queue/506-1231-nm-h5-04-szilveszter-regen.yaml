@@ -1,0 +1,49 @@
+# Kutatás-alapú formátum (h5, 2026-12-28): erős nyitó kérdés, nyitott hurok – 36 szó; tervezett nap: 2026-12-31 17:30
+id: nm-h5-04-szilveszter-regen
+series: nagyi_mesei
+brief: Éjfélkor mit csináltatok régen?
+scene:
+  props: []
+  mood: ejjel
+  cast:
+  - lili
+  - nagyi
+  - papa
+script:
+  hook_text: ÉJFÉLKOR MIT CSINÁLTATOK?
+  beats:
+  - speaker: lili
+    say: '[excited] Mama, régen mit csináltatok éjfélkor?!'
+    shot: close
+    action: lean_in
+  - speaker: nagyi
+    say: '[laughs] A papa ólmot öntött, és hajó lett belőle.'
+    shot: close
+    action: laugh
+  - speaker: papa
+    say: '[proudly] Az nem hajó volt, hanem egy autó!'
+    shot: close
+    action: point
+  - speaker: nagyi
+    say: Majd a könyv eldönti, ott van, ahogy elmesélted.
+    shot: product
+    action: show_product
+  - speaker: lili
+    say: '[whispers] Most is öntsünk, papa?'
+    shot: close
+    action: think
+  caption: 'Szilveszter éjjel előkerült a régi ólomöntés története… csak abban nincs
+    egyetértés, mi lett belőle. 🥂
+
+
+    Nálatok mi volt a szilveszteri hagyomány régen? 👇'
+  hashtags:
+  - '#nagyimeséi'
+  - '#szilveszter'
+  - '#hagyomány'
+  - '#nagyszülők'
+  - '#emlékek'
+auto:
+  approve: true
+  approved_at: 2026-12-28 00:13
+  target_date: '2026-12-31'

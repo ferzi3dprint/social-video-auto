@@ -1,0 +1,49 @@
+# Kutatás-alapú formátum (h5, 2026-12-28): erős nyitó kérdés, nyitott hurok – 32 szó; tervezett nap: 2027-01-03 17:30
+id: nm-h5-07-elso-teve
+series: nagyi_mesei
+brief: Az első tévé a faluban
+scene:
+  props: []
+  mood: este
+  cast:
+  - lili
+  - papa
+  set: nappali
+script:
+  hook_text: AZ EGÉSZ FALU NÁLATOK?!
+  beats:
+  - speaker: lili
+    say: '[shocked] Az egész falu nálatok nézte a tévét?!'
+    shot: close
+    action: lean_in
+  - speaker: papa
+    say: '[laughs] Mindenki hozott egy széket, meg pogácsát.'
+    shot: close
+    action: laugh
+  - speaker: lili
+    say: És mit néztetek?
+    shot: close
+    action: think
+  - speaker: papa
+    say: Azt majd a könyvnek mondom el. Hosszú történet.
+    shot: product
+    action: show_product
+  - speaker: lili
+    say: '[excited] Akkor most mondd, papa, most!'
+    shot: close
+    action: point
+  caption: 'A faluban náluk volt az első tévé, és esténként mindenki átjött a saját
+    székével. 📺
+
+
+    Te emlékszel, mit néztetek először tévében? 👇'
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagypapa'
+  - '#régitévé'
+  - '#emlékek'
+  - '#családihumor'
+auto:
+  approve: true
+  approved_at: 2026-12-28 00:16
+  target_date: '2027-01-03'

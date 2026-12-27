@@ -1,0 +1,127 @@
+# Ferzi heti csomag (2026-12-28) – 63 szó; tervezett nap: 2026-12-28 19:00, HU + EN
+id: ferzi-08-toltom
+series: ferzi_bemutato
+brief: Már megint elvitték a töltőmet? – max. 30 mp, pörgős, 70% ordibálás, trágár
+  nyitó kérdés.
+scene:
+  set: iroda
+  product: swingdock
+script:
+  hook_text: Már megint elvitték a töltőmet?
+  beats:
+  - speaker: csongor
+    say: '[shouting] Ugye nálad is mindig valaki ellopja a töltődet, bazd meg?!'
+    shot: close
+    action: lean_in
+  - speaker: fonok
+    say: '[calm] Csak kölcsönvettem. Öt percre.'
+    shot: close
+    action: talk
+  - speaker: csongor
+    say: '[angry] Három napja! És a kábelt is elvitted, a kurva életbe!'
+    shot: close
+    action: shrug
+  - speaker: fonok
+    say: '[calm] Nálad úgyis mindig káosz van.'
+    shot: close
+    action: think
+  - speaker: csongor
+    say: '[frustrated] Na ezért nyomtattam ezt. Kiforduló tartó az asztal alá.'
+    shot: close
+    action: point
+  - speaker: csongor
+    say: '[excited] MagSafe-töltő benne, AirPods mellette, becsukod, és eltűnik!'
+    shot: product
+    action: show_product
+  - speaker: csongor
+    say: '[shouting] Nyomtasd ki magadnak, és hozd vissza a töltőmet! Link a kommentben!'
+    shot: wide
+    action: wave
+  caption: 'Már megint elvitték a töltőmet… 📱
+
+    Ezt a kiforduló tartót az asztal alá csavarozod: benne a MagSafe-töltő, mellette
+    az AirPods, becsukod és senki nem találja. 3D-nyomtatón kinyomtatod. A letöltési
+    link az első kommentben 👇
+
+    Nálad is mindig elviszik a kibaszott töltődet?'
+  hashtags:
+  - '#3dnyomtatás'
+  - '#iphone'
+  - '#irodaihumor'
+  - '#asztal'
+  - '#ferzi3d'
+auto:
+  sched:
+    date: '2026-12-28'
+    at: '19:00'
+    product: swingdock
+    name: ferzi-08-toltom
+    hu:
+      profile: ferzi_hu
+      platforms:
+      - instagram
+      - tiktok
+      - facebook
+      first_comments:
+        instagram: '📱 Töltsd le és nyomtasd ki te is, iPhone 17 Pro Max + MagSafe:
+          https://ferzi3d.netlify.app/s-ig 🖨️ Kérdésed van a nyomtatáshoz? Írd meg
+          kommentben!'
+        tiktok: '📱 Töltsd le és nyomtasd ki te is, iPhone 17 Pro Max + MagSafe: https://ferzi3d.netlify.app/s-tt
+          🖨️ Kérdésed van a nyomtatáshoz? Írd meg kommentben!'
+        facebook: '📱 Töltsd le és nyomtasd ki te is, iPhone 17 Pro Max + MagSafe:
+          https://ferzi3d.netlify.app/s-fb 🖨️ Kérdésed van a nyomtatáshoz? Írd meg
+          kommentben!'
+    en:
+      profile: Ferzi_eng
+      platforms:
+      - instagram
+      - tiktok
+      - youtube
+      first_comments:
+        instagram: '📱 Download it and print it yourself, iPhone 17 Pro Max + MagSafe:
+          https://ferzi3d.netlify.app/es-ig 🖨️ Questions about printing? Ask in the
+          comments!'
+        tiktok: '📱 Download it and print it yourself, iPhone 17 Pro Max + MagSafe:
+          https://ferzi3d.netlify.app/es-tt 🖨️ Questions about printing? Ask in the
+          comments!'
+        youtube: '📱 Download it and print it yourself, iPhone 17 Pro Max + MagSafe:
+          https://ferzi3d.netlify.app/es-yt 🖨️ Questions about printing? Ask in the
+          comments!'
+      revoice:
+        new_id: ferzi-08-toltom-en
+        hook_text: Someone stole your charger again?
+        beats:
+        - speaker: csongor
+          say: '[shouting] Does someone always steal your charger too, dammit?!'
+        - speaker: fonok
+          say: '[calm] I just borrowed it. Five minutes.'
+        - speaker: csongor
+          say: '[angry] Three days ago! And you took the cable too, for fuck''s sake!'
+        - speaker: fonok
+          say: '[calm] Your desk is always a mess anyway.'
+        - speaker: csongor
+          say: '[frustrated] That''s why I printed this. A swing-out dock under the
+            desk.'
+        - speaker: csongor
+          say: '[excited] MagSafe charger inside, AirPods next to it, swing it shut,
+            gone!'
+        - speaker: csongor
+          say: '[shouting] Print your own and bring my charger back! Link in the comments!'
+        cta:
+          say: '[sarcastic] Does someone keep stealing your damn charger too?'
+          screen: Does someone keep stealing your damn?
+          label: Comment below!
+          caption: ''
+        caption: 'Someone took my charger again… 📱
+
+          Screw this swing-out dock under your desk: MagSafe charger inside, AirPods
+          next to it, swing it shut and nobody finds it. 3D print it yourself. Download
+          link in the first comment 👇
+
+          Does someone keep stealing your damn charger too?'
+        hashtags:
+        - '#3dprinting'
+        - '#iphone'
+        - '#officehumor'
+        - '#desksetup'
+        - '#ferzi3d'

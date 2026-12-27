@@ -1,0 +1,127 @@
+# Ferzi heti csomag (2026-12-28) – 57 szó; tervezett nap: 2027-01-03 19:00, HU + EN
+id: ferzi-14-holnap-melo
+series: ferzi_bemutato
+brief: Ugye neked is holnap kezdődik a meló? – max. 30 mp, pörgős, 70% ordibálás,
+  trágár nyitó kérdés.
+scene:
+  set: otthon
+  product: fidget
+script:
+  hook_text: Ugye neked is holnap kezdődik a meló?
+  beats:
+  - speaker: csongor
+    say: '[shouting] Ugye neked is holnap kezdődik a kibaszott meló?!'
+    shot: close
+    action: lean_in
+  - speaker: fonok
+    say: '[calm] Holnap reggel nyolckor meeting. Csak egy gyors.'
+    shot: close
+    action: talk
+  - speaker: csongor
+    say: '[angry] Vasárnap este írsz?! Még szabadságon vagyok, bazd meg!'
+    shot: close
+    action: shrug
+  - speaker: fonok
+    say: '[calm] Csak emlékeztetlek.'
+    shot: close
+    action: think
+  - speaker: csongor
+    say: '[frustrated] Na jó. Ezt viszem be holnap a meetingre.'
+    shot: close
+    action: point
+  - speaker: csongor
+    say: '[excited] Bolygóműves fidget, egyben nyomtatod, és csendben forog!'
+    shot: product
+    action: show_product
+  - speaker: csongor
+    say: '[shouting] Nyomtasd ki magadnak, mert holnap kelleni fog! Link a kommentben!'
+    shot: wide
+    action: wave
+  caption: 'Vasárnap este, és holnap megint meló… 🙃
+
+    Holnap ez jön velem a meetingre: bolygóműves fidget, 3D-nyomtatón egyben kinyomtatod,
+    nem kell összerakni, és csendben forog. A letöltési link az első kommentben 👇
+
+    Nálad is vasárnap este ír a kibaszott főnök?'
+  hashtags:
+  - '#3dnyomtatás'
+  - '#fidget'
+  - '#irodaihumor'
+  - '#hétfő'
+  - '#ferzi3d'
+auto:
+  sched:
+    date: '2027-01-03'
+    at: '19:00'
+    product: fidget
+    name: ferzi-14-holnap-melo
+    hu:
+      profile: ferzi_hu
+      platforms:
+      - instagram
+      - tiktok
+      - facebook
+      first_comments:
+        instagram: '🌀 Töltsd le és nyomtasd ki te is, egyben jön ki, nem kell összerakni:
+          https://ferzi3d.netlify.app/f-ig 🖨️ Kérdésed van a nyomtatáshoz? Írd meg
+          kommentben!'
+        tiktok: '🌀 Töltsd le és nyomtasd ki te is, egyben jön ki, nem kell összerakni:
+          https://ferzi3d.netlify.app/f-tt 🖨️ Kérdésed van a nyomtatáshoz? Írd meg
+          kommentben!'
+        facebook: '🌀 Töltsd le és nyomtasd ki te is, egyben jön ki, nem kell összerakni:
+          https://ferzi3d.netlify.app/f-fb 🖨️ Kérdésed van a nyomtatáshoz? Írd meg
+          kommentben!'
+    en:
+      profile: Ferzi_eng
+      platforms:
+      - instagram
+      - tiktok
+      - youtube
+      first_comments:
+        instagram: '🌀 Download it and print it yourself, prints in one piece, no assembly:
+          https://ferzi3d.netlify.app/e-ig 🖨️ Questions about printing? Ask in the
+          comments!'
+        tiktok: '🌀 Download it and print it yourself, prints in one piece, no assembly:
+          https://ferzi3d.netlify.app/e-tt 🖨️ Questions about printing? Ask in the
+          comments!'
+        youtube: '🌀 Download it and print it yourself, prints in one piece, no assembly:
+          https://ferzi3d.netlify.app/e-yt 🖨️ Questions about printing? Ask in the
+          comments!'
+      revoice:
+        new_id: ferzi-14-holnap-melo-en
+        hook_text: Back to work tomorrow?
+        beats:
+        - speaker: csongor
+          say: '[shouting] Does your damn job start again tomorrow too?!'
+        - speaker: fonok
+          say: '[calm] Meeting tomorrow at eight. Just a quick one.'
+        - speaker: csongor
+          say: '[angry] You''re texting me on Sunday night?! I''m still on holiday,
+            dammit!'
+        - speaker: fonok
+          say: '[calm] Just a reminder.'
+        - speaker: csongor
+          say: '[frustrated] Fine. I''m bringing this to the meeting tomorrow.'
+        - speaker: csongor
+          say: '[excited] Planetary gear fidget, prints in one piece, and it spins
+            silently!'
+        - speaker: csongor
+          say: '[shouting] Print your own, you''ll need it tomorrow! Link in the comments!'
+        cta:
+          say: '[sarcastic] Does your damn boss text you on Sunday night too?'
+          screen: Does your damn boss text you on?
+          label: Comment below!
+          caption: ''
+        caption: 'Sunday night, and back to work tomorrow… 🙃
+
+          This comes with me to the meeting: a planetary gear fidget, 3D print it
+          in one piece, no assembly, and it spins silently. Download link in the first
+          comment 👇
+
+          Does your damn boss text you on Sunday night too?'
+        hashtags:
+        - '#3dprinting'
+        - '#fidget'
+        - '#officehumor'
+        - '#monday'
+        - '#ferzi3d'

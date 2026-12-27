@@ -1,0 +1,129 @@
+# Ferzi heti csomag (2026-12-28) – 67 szó; tervezett nap: 2027-01-02 19:00, HU + EN
+id: ferzi-13-uj-ev-uj-asztal
+series: ferzi_bemutato
+brief: Új év, új asztal, vagy ugyanaz a káosz? – max. 30 mp, pörgős, 70% ordibálás,
+  trágár nyitó kérdés.
+scene:
+  set: otthon
+  product: swingdock
+script:
+  hook_text: Új év, új asztal, vagy ugyanaz a káosz?
+  beats:
+  - speaker: csongor
+    say: '[shouting] Ugye neked is ugyanaz a kibaszott káosz az asztalodon, mint tavaly?!'
+    shot: close
+    action: lean_in
+  - speaker: fonok
+    say: '[calm] Újévi fogadalom: rendes asztal.'
+    shot: close
+    action: talk
+  - speaker: csongor
+    say: '[angry] Tavaly is ez volt a fogadalom, és két nap alatt szétbaszódott!'
+    shot: close
+    action: shrug
+  - speaker: fonok
+    say: '[calm] Most talán sikerül.'
+    shot: close
+    action: think
+  - speaker: csongor
+    say: '[frustrated] Most sikerül, mert ezt nyomtattam az asztal alá.'
+    shot: close
+    action: point
+  - speaker: csongor
+    say: '[excited] Kifordítod, ott tölt a telefon, mellette az AirPods, becsukod,
+      és rend van!'
+    shot: product
+    action: show_product
+  - speaker: csongor
+    say: '[shouting] Nyomtasd ki magadnak, és tartsd meg a fogadalmad! Link a kommentben!'
+    shot: wide
+    action: wave
+  caption: 'Új év, új asztal… vagy ugyanaz a káosz? 🙃
+
+    Idén ez tartja a fogadalmat: kiforduló tartó az asztal alá, benne tölt a telefon,
+    mellette az AirPods, becsukod és rend van. 3D-nyomtatón kinyomtatod. A letöltési
+    link az első kommentben 👇
+
+    Meddig bírtad tavaly a kibaszott újévi fogadalmat?'
+  hashtags:
+  - '#3dnyomtatás'
+  - '#iphone'
+  - '#újévifogadalom'
+  - '#desksetup'
+  - '#ferzi3d'
+auto:
+  sched:
+    date: '2027-01-02'
+    at: '19:00'
+    product: swingdock
+    name: ferzi-13-uj-ev-uj-asztal
+    hu:
+      profile: ferzi_hu
+      platforms:
+      - instagram
+      - tiktok
+      - facebook
+      first_comments:
+        instagram: '📱 Töltsd le és nyomtasd ki te is, iPhone 17 Pro Max + MagSafe:
+          https://ferzi3d.netlify.app/s-ig 🖨️ Kérdésed van a nyomtatáshoz? Írd meg
+          kommentben!'
+        tiktok: '📱 Töltsd le és nyomtasd ki te is, iPhone 17 Pro Max + MagSafe: https://ferzi3d.netlify.app/s-tt
+          🖨️ Kérdésed van a nyomtatáshoz? Írd meg kommentben!'
+        facebook: '📱 Töltsd le és nyomtasd ki te is, iPhone 17 Pro Max + MagSafe:
+          https://ferzi3d.netlify.app/s-fb 🖨️ Kérdésed van a nyomtatáshoz? Írd meg
+          kommentben!'
+    en:
+      profile: Ferzi_eng
+      platforms:
+      - instagram
+      - tiktok
+      - youtube
+      first_comments:
+        instagram: '📱 Download it and print it yourself, iPhone 17 Pro Max + MagSafe:
+          https://ferzi3d.netlify.app/es-ig 🖨️ Questions about printing? Ask in the
+          comments!'
+        tiktok: '📱 Download it and print it yourself, iPhone 17 Pro Max + MagSafe:
+          https://ferzi3d.netlify.app/es-tt 🖨️ Questions about printing? Ask in the
+          comments!'
+        youtube: '📱 Download it and print it yourself, iPhone 17 Pro Max + MagSafe:
+          https://ferzi3d.netlify.app/es-yt 🖨️ Questions about printing? Ask in the
+          comments!'
+      revoice:
+        new_id: ferzi-13-uj-ev-uj-asztal-en
+        hook_text: New year, new desk, or the same mess?
+        beats:
+        - speaker: csongor
+          say: '[shouting] Is your desk the same damn mess as last year too?!'
+        - speaker: fonok
+          say: '[calm] New Year''s resolution: a tidy desk.'
+        - speaker: csongor
+          say: '[angry] That was last year''s resolution too, and it fell apart in
+            two days!'
+        - speaker: fonok
+          say: '[calm] Maybe this time it works.'
+        - speaker: csongor
+          say: '[frustrated] This time it works, because I printed this for under
+            the desk.'
+        - speaker: csongor
+          say: '[excited] Swing it out, the phone charges, AirPods next to it, swing
+            it shut, tidy!'
+        - speaker: csongor
+          say: '[shouting] Print your own and keep your resolution! Link in the comments!'
+        cta:
+          say: '[sarcastic] How long did you last on your damn resolution?'
+          screen: How long did you last on your damn?
+          label: Comment below!
+          caption: ''
+        caption: 'New year, new desk… or the same mess? 🙃
+
+          This year this keeps the resolution: a swing-out dock under the desk, the
+          phone charges inside, AirPods next to it, swing it shut and it''s tidy.
+          3D print it yourself. Download link in the first comment 👇
+
+          How long did you last on your damn resolution?'
+        hashtags:
+        - '#3dprinting'
+        - '#iphone'
+        - '#newyearsresolution'
+        - '#desksetup'
+        - '#ferzi3d'

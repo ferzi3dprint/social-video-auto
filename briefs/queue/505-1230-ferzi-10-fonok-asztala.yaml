@@ -1,0 +1,129 @@
+# Ferzi heti csomag (2026-12-28) – 63 szó; tervezett nap: 2026-12-30 19:00, HU + EN
+id: ferzi-10-fonok-asztala
+series: ferzi_bemutato
+brief: Miért a főnök asztala tiszta? – max. 30 mp, pörgős, 70% ordibálás, trágár nyitó
+  kérdés.
+scene:
+  set: iroda
+  product: swingdock
+script:
+  hook_text: Miért a főnök asztala tiszta?
+  beats:
+  - speaker: csongor
+    say: '[shouting] Ugye nálad is a főnök asztala tiszta, a tiéd meg egy kibaszott
+      szemétdomb?!'
+    shot: close
+    action: lean_in
+  - speaker: fonok
+    say: '[calm] Nálam nincsenek kábelek. Rend van.'
+    shot: close
+    action: talk
+  - speaker: csongor
+    say: '[angry] Mert mindent az én asztalomra pakolsz, a kurva életbe!'
+    shot: close
+    action: shrug
+  - speaker: fonok
+    say: '[calm] Neked is lehetne rend.'
+    shot: close
+    action: think
+  - speaker: csongor
+    say: '[frustrated] Lesz is. Ezt az asztal alá csavarozom.'
+    shot: close
+    action: point
+  - speaker: csongor
+    say: '[excited] Kifordul, a telefon tölt, AirPods mellette, becsukod, és tiszta
+      az asztal!'
+    shot: product
+    action: show_product
+  - speaker: csongor
+    say: '[shouting] Nyomtasd ki magadnak, főnök! Link a kommentben!'
+    shot: wide
+    action: wave
+  caption: 'Miért mindig a főnök asztala tiszta? 🙃
+
+    Ez a kiforduló tartó az asztal alá kerül: benne tölt a telefon, mellette az AirPods,
+    becsukod és eltűnik a káosz. 3D-nyomtatón kinyomtatod. A letöltési link az első
+    kommentben 👇
+
+    Nálad is a te asztalod a kibaszott szemétdomb?'
+  hashtags:
+  - '#3dnyomtatás'
+  - '#iphone'
+  - '#irodaihumor'
+  - '#desksetup'
+  - '#ferzi3d'
+auto:
+  sched:
+    date: '2026-12-30'
+    at: '19:00'
+    product: swingdock
+    name: ferzi-10-fonok-asztala
+    hu:
+      profile: ferzi_hu
+      platforms:
+      - instagram
+      - tiktok
+      - facebook
+      first_comments:
+        instagram: '📱 Töltsd le és nyomtasd ki te is, iPhone 17 Pro Max + MagSafe:
+          https://ferzi3d.netlify.app/s-ig 🖨️ Kérdésed van a nyomtatáshoz? Írd meg
+          kommentben!'
+        tiktok: '📱 Töltsd le és nyomtasd ki te is, iPhone 17 Pro Max + MagSafe: https://ferzi3d.netlify.app/s-tt
+          🖨️ Kérdésed van a nyomtatáshoz? Írd meg kommentben!'
+        facebook: '📱 Töltsd le és nyomtasd ki te is, iPhone 17 Pro Max + MagSafe:
+          https://ferzi3d.netlify.app/s-fb 🖨️ Kérdésed van a nyomtatáshoz? Írd meg
+          kommentben!'
+    en:
+      profile: Ferzi_eng
+      platforms:
+      - instagram
+      - tiktok
+      - youtube
+      first_comments:
+        instagram: '📱 Download it and print it yourself, iPhone 17 Pro Max + MagSafe:
+          https://ferzi3d.netlify.app/es-ig 🖨️ Questions about printing? Ask in the
+          comments!'
+        tiktok: '📱 Download it and print it yourself, iPhone 17 Pro Max + MagSafe:
+          https://ferzi3d.netlify.app/es-tt 🖨️ Questions about printing? Ask in the
+          comments!'
+        youtube: '📱 Download it and print it yourself, iPhone 17 Pro Max + MagSafe:
+          https://ferzi3d.netlify.app/es-yt 🖨️ Questions about printing? Ask in the
+          comments!'
+      revoice:
+        new_id: ferzi-10-fonok-asztala-en
+        hook_text: Why is the boss's desk always clean?
+        beats:
+        - speaker: csongor
+          say: '[shouting] Is your boss''s desk clean while yours is a damn garbage
+            dump?!'
+        - speaker: fonok
+          say: '[calm] I don''t have cables. I keep things tidy.'
+        - speaker: csongor
+          say: '[angry] Because you dump everything on my desk, for fuck''s sake!'
+        - speaker: fonok
+          say: '[calm] You could be tidy too.'
+        - speaker: csongor
+          say: '[frustrated] I will be. I''m screwing this under the desk.'
+        - speaker: csongor
+          say: '[excited] It swings out, the phone charges, AirPods next to it, swing
+            it shut, clean desk!'
+        - speaker: csongor
+          say: '[shouting] Print your own, boss! Link in the comments!'
+        cta:
+          say: '[sarcastic] Is your desk the damn garbage dump too?'
+          screen: Is your desk the damn garbage dump too?
+          label: Comment below!
+          caption: ''
+        caption: 'Why is the boss''s desk always clean? 🙃
+
+          This swing-out dock goes under your desk: the phone charges inside, AirPods
+          next to it, swing it shut and the mess is gone. 3D print it yourself. Download
+          link in the first comment 👇
+
+          Is your desk the damn garbage dump too?'
+        hashtags:
+        - '#3dprinting'
+        - '#iphone'
+        - '#officehumor'
+        - '#desksetup'
+        - '#ferzi3d'

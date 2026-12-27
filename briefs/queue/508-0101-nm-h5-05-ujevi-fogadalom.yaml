@@ -1,0 +1,49 @@
+# Kutatás-alapú formátum (h5, 2026-12-28): erős nyitó kérdés, nyitott hurok – 34 szó; tervezett nap: 2027-01-01 17:30
+id: nm-h5-05-ujevi-fogadalom
+series: nagyi_mesei
+brief: Nagyi újévi fogadalma
+scene:
+  props: []
+  mood: reggel
+  cast:
+  - bence
+  - nagyi
+  set: nappali
+script:
+  hook_text: NAGYI FOGADALMA?!
+  beats:
+  - speaker: bence
+    say: '[surprised] Mama, neked is van újévi fogadalmad?!'
+    shot: close
+    action: lean_in
+  - speaker: nagyi
+    say: Persze. Minden héten elmesélek egy történetet.
+    shot: close
+    action: talk
+  - speaker: bence
+    say: Ennyi? Nem fogysz, nem futsz?
+    shot: close
+    action: shrug
+  - speaker: nagyi
+    say: '[laughs] Futni a te dolgod. Az enyém a mesélés.'
+    shot: close
+    action: laugh
+  - speaker: nagyi
+    say: Már a könyv is tudja, vasárnap kérdez.
+    shot: product
+    action: show_product
+  caption: 'Bence fogadalma a futás, nagyié az, hogy minden héten elmesél egy történetet.
+    Kíváncsiak vagyunk, ki bírja tovább. 😄
+
+
+    Mi a te újévi fogadalmad? 👇'
+  hashtags:
+  - '#nagyimeséi'
+  - '#újév'
+  - '#fogadalom'
+  - '#nagymama'
+  - '#családihumor'
+auto:
+  approve: true
+  approved_at: 2026-12-28 00:14
+  target_date: '2027-01-01'

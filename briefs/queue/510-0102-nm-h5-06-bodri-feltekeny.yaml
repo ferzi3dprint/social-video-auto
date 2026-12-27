@@ -1,0 +1,49 @@
+# Kutatás-alapú formátum (h5, 2026-12-28): erős nyitó kérdés, nyitott hurok – 34 szó; tervezett nap: 2027-01-02 17:30
+id: nm-h5-06-bodri-feltekeny
+series: nagyi_mesei
+brief: Bodri féltékeny a könyvre
+scene:
+  props: []
+  mood: delutan
+  cast:
+  - papa
+  - nagyi
+  set: nappali
+script:
+  hook_text: BODRI FÉLTÉKENY?!
+  beats:
+  - speaker: nagyi
+    say: '[laughs] Te, Bodri már megint morog a könyvre!'
+    shot: close
+    action: point
+  - speaker: papa
+    say: Eddig csak neki meséltem a horgászatot.
+    shot: close
+    action: shrug
+  - speaker: nagyi
+    say: Most a könyv is hallja, és megmarad.
+    shot: product
+    action: show_product
+  - speaker: papa
+    say: '[sighs] Bodri azt hiszi, elvették az állását.'
+    shot: close
+    action: think
+  - speaker: nagyi
+    say: Majd neki is mesélsz. Kétszer is.
+    shot: close
+    action: talk
+  caption: 'Bodri évekig az egyetlen hallgatósága volt papa horgásztörténeteinek.
+    Most kapott egy vetélytársat. 🐶
+
+
+    Nálatok ki hallgatja a legtöbbet a nagypapa történeteit? 👇'
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagypapa'
+  - '#kutya'
+  - '#családihumor'
+  - '#történetek'
+auto:
+  approve: true
+  approved_at: 2026-12-28 00:15
+  target_date: '2027-01-02'

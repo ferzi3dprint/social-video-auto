@@ -1,0 +1,125 @@
+# Ferzi heti csomag (2026-12-28) – 60 szó; tervezett nap: 2026-12-31 19:00, HU + EN
+id: ferzi-11-tollam
+series: ferzi_bemutato
+brief: Ki vitte el már megint a tollamat? – max. 30 mp, pörgős, 70% ordibálás, trágár
+  nyitó kérdés.
+scene:
+  set: iroda
+  product: fidget
+script:
+  hook_text: Ki vitte el már megint a tollamat?
+  beats:
+  - speaker: csongor
+    say: '[shouting] Ugye nálad is mindig eltűnik a kibaszott tollad?!'
+    shot: close
+    action: lean_in
+  - speaker: fonok
+    say: '[calm] Ez az én tollam. Nálam volt.'
+    shot: close
+    action: talk
+  - speaker: csongor
+    say: '[angry] Az enyém! Rajta van a fogam nyoma, bazd meg!'
+    shot: close
+    action: shrug
+  - speaker: fonok
+    say: '[calm] Akkor miért kattogtatod egész nap?'
+    shot: close
+    action: think
+  - speaker: csongor
+    say: '[frustrated] Mert ideges vagyok. De mostantól ezt pörgetem.'
+    shot: close
+    action: point
+  - speaker: csongor
+    say: '[excited] Bolygóműves fidget, egyben nyomtatod, és nem kattog!'
+    shot: product
+    action: show_product
+  - speaker: csongor
+    say: '[shouting] Nyomtass magadnak egyet, a tollat meg tartsd meg! Link a kommentben!'
+    shot: wide
+    action: wave
+  caption: 'Ki vitte el már megint a tollamat? 🖊️
+
+    Mostantól ezt pörgetem: bolygóműves fidget, 3D-nyomtatón egyben kinyomtatod, nem
+    kell összerakni, és nem kattog. A letöltési link az első kommentben 👇
+
+    Nálad is mindig eltűnik a kibaszott tollad?'
+  hashtags:
+  - '#3dnyomtatás'
+  - '#fidget'
+  - '#irodaihumor'
+  - '#stresszlevezetés'
+  - '#ferzi3d'
+auto:
+  sched:
+    date: '2026-12-31'
+    at: '19:00'
+    product: fidget
+    name: ferzi-11-tollam
+    hu:
+      profile: ferzi_hu
+      platforms:
+      - instagram
+      - tiktok
+      - facebook
+      first_comments:
+        instagram: '🌀 Töltsd le és nyomtasd ki te is, egyben jön ki, nem kell összerakni:
+          https://ferzi3d.netlify.app/f-ig 🖨️ Kérdésed van a nyomtatáshoz? Írd meg
+          kommentben!'
+        tiktok: '🌀 Töltsd le és nyomtasd ki te is, egyben jön ki, nem kell összerakni:
+          https://ferzi3d.netlify.app/f-tt 🖨️ Kérdésed van a nyomtatáshoz? Írd meg
+          kommentben!'
+        facebook: '🌀 Töltsd le és nyomtasd ki te is, egyben jön ki, nem kell összerakni:
+          https://ferzi3d.netlify.app/f-fb 🖨️ Kérdésed van a nyomtatáshoz? Írd meg
+          kommentben!'
+    en:
+      profile: Ferzi_eng
+      platforms:
+      - instagram
+      - tiktok
+      - youtube
+      first_comments:
+        instagram: '🌀 Download it and print it yourself, prints in one piece, no assembly:
+          https://ferzi3d.netlify.app/e-ig 🖨️ Questions about printing? Ask in the
+          comments!'
+        tiktok: '🌀 Download it and print it yourself, prints in one piece, no assembly:
+          https://ferzi3d.netlify.app/e-tt 🖨️ Questions about printing? Ask in the
+          comments!'
+        youtube: '🌀 Download it and print it yourself, prints in one piece, no assembly:
+          https://ferzi3d.netlify.app/e-yt 🖨️ Questions about printing? Ask in the
+          comments!'
+      revoice:
+        new_id: ferzi-11-tollam-en
+        hook_text: Who took my pen again?
+        beats:
+        - speaker: csongor
+          say: '[shouting] Does your damn pen always disappear too?!'
+        - speaker: fonok
+          say: '[calm] This is my pen. I had it.'
+        - speaker: csongor
+          say: '[angry] It''s mine! It has my teeth marks on it, dammit!'
+        - speaker: fonok
+          say: '[calm] Then why do you click it all day?'
+        - speaker: csongor
+          say: '[frustrated] Because I''m stressed. But from now on I spin this.'
+        - speaker: csongor
+          say: '[excited] Planetary gear fidget, prints in one piece, and it doesn''t
+            click!'
+        - speaker: csongor
+          say: '[shouting] Print one for yourself and keep the pen! Link in the comments!'
+        cta:
+          say: '[sarcastic] Does your damn pen always disappear too?'
+          screen: Does your damn pen always disappear too?
+          label: Comment below!
+          caption: ''
+        caption: 'Who took my pen again? 🖊️
+
+          From now on I spin this: a planetary gear fidget, 3D print it in one piece,
+          no assembly, and it doesn''t click. Download link in the first comment 👇
+
+          Does your damn pen always disappear too?'
+        hashtags:
+        - '#3dprinting'
+        - '#fidget'
+        - '#officehumor'
+        - '#stressrelief'
+        - '#ferzi3d'

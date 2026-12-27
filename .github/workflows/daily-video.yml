@@ -93,6 +93,8 @@ jobs:
           merge-multiple: true
           path: output/${{ needs.prepare.outputs.id }}/frames/
       - run: python -m pipeline.main finish --id ${{ needs.prepare.outputs.id }}
+      - name: Automatikus jóváhagyás / ütemezés (a brief auto: blokkja szerint)
+        run: python -m pipeline.autosched --id ${{ needs.prepare.outputs.id }}
       - name: Kész videó a "videos" release-be
         run: |
           gh release view videos >/dev/null 2>&1 || gh release create videos --title "Kész videók" --notes "A legyártott videók. A publish workflow innen posztol."
@@ -100,7 +102,7 @@ jobs:
       - name: Brief a done mappába + állapot mentése
         run: |
           git config user.name "video-bot" && git config user.email "bot@users.noreply.github.com"
-          git add -A briefs output/*/status.json output/*/script.json
+          git add -A briefs sched output/*/status.json output/*/script.json
           git commit -m "Videó kész: ${{ needs.prepare.outputs.id }}" || true
           for i in 1 2 3; do git pull --rebase -q && git push && break; sleep 5; done
       - name: Következő téma indítása, ha maradt

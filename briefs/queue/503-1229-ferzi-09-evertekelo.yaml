@@ -1,0 +1,127 @@
+# Ferzi heti csomag (2026-12-28) – 66 szó; tervezett nap: 2026-12-29 19:00, HU + EN
+id: ferzi-09-evertekelo
+series: ferzi_bemutato
+brief: Ugye nálad is van évértékelő meeting? – max. 30 mp, pörgős, 70% ordibálás,
+  trágár nyitó kérdés.
+scene:
+  set: iroda
+  product: fidget
+script:
+  hook_text: Ugye nálad is van évértékelő meeting?
+  beats:
+  - speaker: csongor
+    say: '[shouting] Ugye nálad is jön a kibaszott évértékelő meeting?!'
+    shot: close
+    action: lean_in
+  - speaker: fonok
+    say: '[calm] Csak egy gyors évértékelés. Három óra.'
+    shot: close
+    action: talk
+  - speaker: csongor
+    say: '[angry] Három óra?! Az egész év nem volt három óra, bazd meg!'
+    shot: close
+    action: shrug
+  - speaker: fonok
+    say: '[calm] Kezdjük a januári célokkal.'
+    shot: close
+    action: think
+  - speaker: csongor
+    say: '[frustrated] Na jó. Ezért hoztam be ezt a fidgetet.'
+    shot: close
+    action: point
+  - speaker: csongor
+    say: '[excited] Bolygóműves, egyben jön ki a nyomtatóból, és csendben forog!'
+    shot: product
+    action: show_product
+  - speaker: csongor
+    say: '[shouting] Nyomtasd ki magadnak, mert ez a meeting sosem ér véget! Link
+      a kommentben!'
+    shot: wide
+    action: wave
+  caption: 'Évértékelő meeting, csak három óra… 🙃
+
+    Legalább ez a bolygóműves fidget csendben forog: 3D-nyomtatón egyben kinyomtatod,
+    nem kell összerakni. A letöltési link az első kommentben 👇
+
+    Nálatok is ilyen kibaszott hosszú az évértékelő?'
+  hashtags:
+  - '#3dnyomtatás'
+  - '#fidget'
+  - '#irodaihumor'
+  - '#meeting'
+  - '#ferzi3d'
+auto:
+  sched:
+    date: '2026-12-29'
+    at: '19:00'
+    product: fidget
+    name: ferzi-09-evertekelo
+    hu:
+      profile: ferzi_hu
+      platforms:
+      - instagram
+      - tiktok
+      - facebook
+      first_comments:
+        instagram: '🌀 Töltsd le és nyomtasd ki te is, egyben jön ki, nem kell összerakni:
+          https://ferzi3d.netlify.app/f-ig 🖨️ Kérdésed van a nyomtatáshoz? Írd meg
+          kommentben!'
+        tiktok: '🌀 Töltsd le és nyomtasd ki te is, egyben jön ki, nem kell összerakni:
+          https://ferzi3d.netlify.app/f-tt 🖨️ Kérdésed van a nyomtatáshoz? Írd meg
+          kommentben!'
+        facebook: '🌀 Töltsd le és nyomtasd ki te is, egyben jön ki, nem kell összerakni:
+          https://ferzi3d.netlify.app/f-fb 🖨️ Kérdésed van a nyomtatáshoz? Írd meg
+          kommentben!'
+    en:
+      profile: Ferzi_eng
+      platforms:
+      - instagram
+      - tiktok
+      - youtube
+      first_comments:
+        instagram: '🌀 Download it and print it yourself, prints in one piece, no assembly:
+          https://ferzi3d.netlify.app/e-ig 🖨️ Questions about printing? Ask in the
+          comments!'
+        tiktok: '🌀 Download it and print it yourself, prints in one piece, no assembly:
+          https://ferzi3d.netlify.app/e-tt 🖨️ Questions about printing? Ask in the
+          comments!'
+        youtube: '🌀 Download it and print it yourself, prints in one piece, no assembly:
+          https://ferzi3d.netlify.app/e-yt 🖨️ Questions about printing? Ask in the
+          comments!'
+      revoice:
+        new_id: ferzi-09-evertekelo-en
+        hook_text: Year-end review meeting again?
+        beats:
+        - speaker: csongor
+          say: '[shouting] Do you have that damn year-end review meeting too?!'
+        - speaker: fonok
+          say: '[calm] Just a quick year review. Three hours.'
+        - speaker: csongor
+          say: '[angry] Three hours?! The whole year didn''t feel like three hours,
+            dammit!'
+        - speaker: fonok
+          say: '[calm] Let''s start with the January goals.'
+        - speaker: csongor
+          say: '[frustrated] Fine. That''s why I brought this fidget.'
+        - speaker: csongor
+          say: '[excited] Planetary gears, prints in one piece, and it spins silently!'
+        - speaker: csongor
+          say: '[shouting] Print your own, this meeting will never end! Link in the
+            comments!'
+        cta:
+          say: '[sarcastic] Is your year-end review this damn long too?'
+          screen: Is your year-end review this damn?
+          label: Comment below!
+          caption: ''
+        caption: 'Year-end review meeting, just three hours… 🙃
+
+          At least this planetary gear fidget spins silently: 3D print it in one piece,
+          no assembly. Download link in the first comment 👇
+
+          Is your year-end review this damn long too?'
+        hashtags:
+        - '#3dprinting'
+        - '#fidget'
+        - '#officehumor'
+        - '#meeting'
+        - '#ferzi3d'
