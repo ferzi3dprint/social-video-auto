@@ -91,6 +91,6 @@ first_comments:
   tiktok: "📖 Készítsd el a saját nagyis könyveteket! A Nagyi meséi kérdez, a nagyi mesél, a történetek megmaradnak az unokáknak. Előrendelés itt 👉 https://nagyimesei.netlify.app/?utm_source=tiktok&utm_medium=komment&utm_campaign={id}"
   youtube: "📖 Készítsd el a saját nagyis könyveteket! A Nagyi meséi kérdez, a nagyi mesél, a történetek megmaradnak az unokáknak. Előrendelés itt 👉 https://nagyimesei.netlify.app/?utm_source=youtube&utm_medium=komment&utm_campaign={id}"
 
-# pinterest_board_id: ''   # Pinterest bekötése után ide jön a tábla azonosítója (Upload-Post: /api/uploadposts/pinterest/boards)
+pinterest_board_id: '235172480481303240'   # Pinterest: „Nagyi meséi” tábla (nagyi_mesei fiók)
 hashtag_rules: 'pontosan 5, magyar ékezetekkel: #nagyimeséi + 2 széles (#nagymama/#nagypapa/#nagyszülők,
   #család) + 2 témás'
