@@ -303,7 +303,11 @@ def finish(vid, cfg):
             print(f"    ⚠️ CTA-zárás kimaradt: {e}")
         break
     if telegram.enabled():
-        telegram.send_preview(mp4, vid, script)
+        for _try in range(3):        # átmeneti hálózati hiba (connection reset) ne állítsa le a gyártást
+            try:
+                telegram.send_preview(mp4, vid, script); break
+            except Exception as e:
+                print(f"    ⚠️ Telegram-előnézet hiba ({_try + 1}/3): {e}"); time.sleep(20)
     json.dump(status, open(f"{wd}/status.json", "w"), ensure_ascii=False, indent=2, default=str)
     if brief_file:
         shutil.move(brief_file, os.path.join(ROOT, "briefs/done", os.path.basename(brief_file)))
