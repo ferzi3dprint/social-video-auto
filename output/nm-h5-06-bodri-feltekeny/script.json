@@ -1,0 +1,44 @@
+{
+  "hook_text": "BODRI FÉLTÉKENY?!",
+  "beats": [
+    {
+      "speaker": "nagyi",
+      "say": "[laughs] Te, Bodri már megint morog a könyvre!",
+      "shot": "close",
+      "action": "point"
+    },
+    {
+      "speaker": "papa",
+      "say": "Eddig csak neki meséltem a horgászatot.",
+      "shot": "close",
+      "action": "shrug"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Most a könyv is hallja, és megmarad.",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "papa",
+      "say": "[sighs] Bodri azt hiszi, elvették az állását.",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Majd neki is mesélsz. Kétszer is.",
+      "shot": "close",
+      "action": "talk"
+    }
+  ],
+  "caption": "Bodri évekig az egyetlen hallgatósága volt papa horgásztörténeteinek. Most kapott egy vetélytársat. 🐶\n\nNálatok ki hallgatja papa meséit? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagypapa",
+    "#kutya",
+    "#családihumor",
+    "#történetek"
+  ],
+  "voiceover": "[laughs] Te, Bodri már megint morog a könyvre! Eddig csak neki meséltem a horgászatot. Most a könyv is hallja, és megmarad. [sighs] Bodri azt hiszi, elvették az állását. Majd neki is mesélsz. Kétszer is."
+}
