@@ -3,6 +3,10 @@
 voice_id: UVtCoryYv5rls9YZIdP7
 model: eleven_multilingual_v2
 settings: {stability: 0.5, similarity_boost: 0.8, style: 0.3, use_speaker_boost: true}
+variants:   # kiejtés-próba: A = a Ferzi-videók beállítása (v3), B = v2 erősebb hasonlósággal, C = turbo v2.5 magyar nyelvkóddal
+  - {name: A, model: eleven_v3, language_code: hu, settings: {stability: 0.5, similarity_boost: 0.8, style: 0.3, use_speaker_boost: true}}
+  - {name: B, model: eleven_multilingual_v2, settings: {stability: 0.75, similarity_boost: 0.95, style: 0.0, use_speaker_boost: true}}
+  - {name: C, model: eleven_turbo_v2_5, language_code: hu, settings: {stability: 0.6, similarity_boost: 0.9, style: 0.0, use_speaker_boost: true}}
 lines:
   - {at: 0.2, text: "Mi lenne, ha egy könyv kérdezné meg a nagymamádat, milyen volt az élete?"}
   - {at: 4.6, text: "Én most megépítem. Itthon, a saját asztalomon."}
