@@ -261,5 +261,41 @@
    "#fejlesztésinapló"
   ],
   "product": ""
+ },
+ {
+  "id": "ferzi-08-toltom-en",
+  "series": "ferzi_bemutato",
+  "profile": "Ferzi_eng",
+  "request_id": "ef56e2e960c44edebf99a0cf86db4653",
+  "posted_at": "2026-12-28 18:03",
+  "caption": "Someone took my charger again… 📱\nScrew this swing-out dock under your desk: MagSafe charger inside, AirPods next to it, swing it shut and nobody finds it. 3D print it yourself. Download link in the first comment 👇\nDoes someone keep stealing your damn charger too?",
+  "hook_text": "Someone stole your charger again?",
+  "hashtags": [
+   "#3dprinting",
+   "#iphone",
+   "#officehumor",
+   "#desksetup",
+   "#ferzi3d"
+  ],
+  "product": "swingdock",
+  "ok": true
+ },
+ {
+  "id": "ferzi-08-toltom-hu",
+  "series": "ferzi_bemutato",
+  "profile": "ferzi_hu",
+  "request_id": "ebcf6be015c64eb8b3778c08798bc281",
+  "posted_at": "2026-12-28 18:05",
+  "caption": "Már megint elvitték a töltőmet… 📱\nEzt a kiforduló tartót az asztal alá csavarozod: benne a MagSafe-töltő, mellette az AirPods, becsukod és senki nem találja. 3D-nyomtatón kinyomtatod. A letöltési link az első kommentben 👇\nNálad is mindig elviszik a kibaszott töltődet?",
+  "hook_text": "Már megint elvitték a töltőmet?",
+  "hashtags": [
+   "#3dnyomtatás",
+   "#iphone",
+   "#irodaihumor",
+   "#asztal",
+   "#ferzi3d"
+  ],
+  "product": "swingdock",
+  "ok": true
  }
 ]
