@@ -244,5 +244,22 @@
   ],
   "product": "swingdock",
   "ok": true
+ },
+ {
+  "id": "nagyi-naplo-03-forrasztas",
+  "series": "nagyi_mesei",
+  "profile": "default",
+  "request_id": "f1ef105740d74067b6fa5f90a07c6811",
+  "posted_at": "2026-12-28 13:36",
+  "caption": "Fejlesztési napló #3 🔧 Itthon, a saját asztalomon építem a könyvet, ami kérdez, és megőrzi a nagyi meséit. Ma forrasztás és jön a kijelző… vajon bekapcsol? 👀 Kiderül a következő részben!\nA Nagyi meséi 2027 tavaszán érkezik.",
+  "hook_text": "Mi lenne, ha egy könyv kérdezné meg a nagymamádat?",
+  "hashtags": [
+   "#nagyimeséi",
+   "#nagymama",
+   "#családitörténetek",
+   "#forrasztás",
+   "#fejlesztésinapló"
+  ],
+  "product": ""
  }
 ]
