@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       brief: { description: "briefs/vo/... yaml", default: "briefs/vo/forrasztas-naplo3.yaml" }
+permissions: { contents: write }
 jobs:
   vo:
     runs-on: ubuntu-latest
@@ -13,5 +14,6 @@ jobs:
       - run: python tools/vo_lines.py "${{ github.event.inputs.brief }}"
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
-      - uses: actions/upload-artifact@v4
-        with: { name: vo, path: out/vo }
+      - run: |
+          git config user.name vo-bot; git config user.email vo-bot@users.noreply.github.com
+          git checkout -B vo-out && git add -f out/vo && git commit -qm "vo" && git push -f -q origin vo-out
