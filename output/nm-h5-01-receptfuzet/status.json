@@ -3,8 +3,24 @@
   "series": "nagyi_mesei",
   "order": "500-1228-nm-h5-01-receptfuzet.yaml",
   "file": "nm-h5-01-receptfuzet.mp4",
-  "state": "approved",
+  "state": "posted",
   "cta": true,
   "approved_at": "2026-12-28 00:10",
-  "approved_by": "Csongor (heti témacsomag, 2026-12-28)"
+  "approved_by": "Csongor (heti témacsomag, 2026-12-28)",
+  "result": {
+    "success": true,
+    "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=28bd8c92e8e44f7287bafc771c442e0c. Docs: https://docs.upload-post.com/api/upload-status",
+    "request_id": "28bd8c92e8e44f7287bafc771c442e0c",
+    "total_platforms": 5,
+    "job_id": "6d3a7113a248436bb49a3a1b15e35052",
+    "stories": {
+      "success": true,
+      "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=19e191d0373843588001fffddb9cd619. Docs: https://docs.upload-post.com/api/upload-status",
+      "request_id": "19e191d0373843588001fffddb9cd619",
+      "total_platforms": 2,
+      "job_id": "756572cfea5247d8abaf3a0b3e8ae791"
+    },
+    "comment_variant": "link"
+  },
+  "posted_at": "2026-12-28 16:32"
 }
