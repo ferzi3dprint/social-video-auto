@@ -1,0 +1,37 @@
+new_id: ferzi-09-evertekelo-en
+hook_text: Year-end review meeting again?
+beats:
+- speaker: csongor
+  say: '[shouting] Do you have that damn year-end review meeting too?!'
+- speaker: fonok
+  say: '[calm] Just a quick year review. Three hours.'
+- speaker: csongor
+  say: '[angry] Three hours?! The whole year didn''t feel like three hours, dammit!'
+- speaker: fonok
+  say: '[calm] Let''s start with the January goals.'
+- speaker: csongor
+  say: '[frustrated] Fine. That''s why I brought this fidget.'
+- speaker: csongor
+  say: '[excited] Planetary gears, prints in one piece, and it spins silently!'
+- speaker: csongor
+  say: '[shouting] Print your own, this meeting will never end! Link in the comments!'
+cta:
+  say: '[sarcastic] Is your review this damn long?'
+  screen: Is your review this damn long?
+  label: Comment below!
+  caption: ''
+caption: 'Year-end review meeting, just three hours… 🙃
+
+  At least this planetary gear fidget spins silently: 3D print it in one piece, no
+  assembly. Download link in the first comment 👇
+
+  Is your review this damn long?'
+hashtags:
+- '#3dprinting'
+- '#fidget'
+- '#officehumor'
+- '#meeting'
+- '#ferzi3d'
+src_id: ferzi-09-evertekelo
+series: ferzi_bemutato
+no_preview: true

@@ -1,0 +1,56 @@
+{
+  "hook_text": "Ugye nálad is van évértékelő meeting?",
+  "beats": [
+    {
+      "speaker": "csongor",
+      "say": "[shouting] Ugye nálad is jön a kibaszott évértékelő meeting?!",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "fonok",
+      "say": "[calm] Csak egy gyors évértékelés. Három óra.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[angry] Három óra?! Az egész év nem volt három óra, bazd meg!",
+      "shot": "close",
+      "action": "shrug"
+    },
+    {
+      "speaker": "fonok",
+      "say": "[calm] Kezdjük a januári célokkal.",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[frustrated] Na jó. Ezért hoztam be ezt a fidgetet.",
+      "shot": "close",
+      "action": "point"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[excited] Bolygóműves, egyben jön ki a nyomtatóból, és csendben forog!",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[shouting] Nyomtasd ki magadnak, mert ez a meeting sosem ér véget! Link a kommentben!",
+      "shot": "wide",
+      "action": "wave"
+    }
+  ],
+  "caption": "Évértékelő meeting, csak három óra… 🙃\nLegalább ez a bolygóműves fidget csendben forog: 3D-nyomtatón egyben kinyomtatod, nem kell összerakni. A letöltési link az első kommentben 👇\nNálatok is ilyen kibaszott hosszú?",
+  "hashtags": [
+    "#3dnyomtatás",
+    "#fidget",
+    "#irodaihumor",
+    "#meeting",
+    "#ferzi3d"
+  ],
+  "voiceover": "[shouting] Ugye nálad is jön a kibaszott évértékelő meeting?! [calm] Csak egy gyors évértékelés. Három óra. [angry] Három óra?! Az egész év nem volt három óra, bazd meg! [calm] Kezdjük a januári célokkal. [frustrated] Na jó. Ezért hoztam be ezt a fidgetet. [excited] Bolygóműves, egyben jön ki a nyomtatóból, és csendben forog! [shouting] Nyomtasd ki magadnak, mert ez a meeting sosem ér véget! Link a kommentben!"
+}
