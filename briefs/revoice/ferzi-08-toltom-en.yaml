@@ -1,0 +1,38 @@
+new_id: ferzi-08-toltom-en
+hook_text: Someone stole your charger again?
+beats:
+- speaker: csongor
+  say: '[shouting] Does someone always steal your charger too, dammit?!'
+- speaker: fonok
+  say: '[calm] I just borrowed it. Five minutes.'
+- speaker: csongor
+  say: '[angry] Three days ago! And you took the cable too, for fuck''s sake!'
+- speaker: fonok
+  say: '[calm] Your desk is always a mess anyway.'
+- speaker: csongor
+  say: '[frustrated] That''s why I printed this. A swing-out dock under the desk.'
+- speaker: csongor
+  say: '[excited] MagSafe charger inside, AirPods next to it, swing it shut, gone!'
+- speaker: csongor
+  say: '[shouting] Print your own and bring my charger back! Link in the comments!'
+cta:
+  say: '[sarcastic] Does someone keep stealing your damn charger too?'
+  screen: Does someone keep stealing your damn?
+  label: Comment below!
+  caption: ''
+caption: 'Someone took my charger again… 📱
+
+  Screw this swing-out dock under your desk: MagSafe charger inside, AirPods next
+  to it, swing it shut and nobody finds it. 3D print it yourself. Download link in
+  the first comment 👇
+
+  Does someone keep stealing your damn charger too?'
+hashtags:
+- '#3dprinting'
+- '#iphone'
+- '#officehumor'
+- '#desksetup'
+- '#ferzi3d'
+src_id: ferzi-08-toltom
+series: ferzi_bemutato
+no_preview: false

@@ -1,0 +1,56 @@
+{
+  "hook_text": "Már megint elvitték a töltőmet?",
+  "beats": [
+    {
+      "speaker": "csongor",
+      "say": "[shouting] Ugye nálad is mindig valaki ellopja a töltődet, bazd meg?!",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "fonok",
+      "say": "[calm] Csak kölcsönvettem. Öt percre.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[angry] Három napja! És a kábelt is elvitted, a kurva életbe!",
+      "shot": "close",
+      "action": "shrug"
+    },
+    {
+      "speaker": "fonok",
+      "say": "[calm] Nálad úgyis mindig káosz van.",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[frustrated] Na ezért nyomtattam ezt. Kiforduló tartó az asztal alá.",
+      "shot": "close",
+      "action": "point"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[excited] MagSafe-töltő benne, AirPods mellette, becsukod, és eltűnik!",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[shouting] Nyomtasd ki magadnak, és hozd vissza a töltőmet! Link a kommentben!",
+      "shot": "wide",
+      "action": "wave"
+    }
+  ],
+  "caption": "Már megint elvitték a töltőmet… 📱\nEzt a kiforduló tartót az asztal alá csavarozod: benne a MagSafe-töltő, mellette az AirPods, becsukod és senki nem találja. 3D-nyomtatón kinyomtatod. A letöltési link az első kommentben 👇\nNálad is mindig elviszik a kibaszott töltődet?",
+  "hashtags": [
+    "#3dnyomtatás",
+    "#iphone",
+    "#irodaihumor",
+    "#asztal",
+    "#ferzi3d"
+  ],
+  "voiceover": "[shouting] Ugye nálad is mindig valaki ellopja a töltődet, bazd meg?! [calm] Csak kölcsönvettem. Öt percre. [angry] Három napja! És a kábelt is elvitted, a kurva életbe! [calm] Nálad úgyis mindig káosz van. [frustrated] Na ezért nyomtattam ezt. Kiforduló tartó az asztal alá. [excited] MagSafe-töltő benne, AirPods mellette, becsukod, és eltűnik! [shouting] Nyomtasd ki magadnak, és hozd vissza a töltőmet! Link a kommentben!"
+}
