@@ -1,0 +1,17 @@
+# NARRÁCIÓ: egy briefs/vo/*.yaml mondatait felolvastatja Csongor hangján, az mp3-ak artifactként letölthetők.
+name: vo-lines
+on:
+  workflow_dispatch:
+    inputs:
+      brief: { description: "briefs/vo/... yaml", default: "briefs/vo/forrasztas-naplo3.yaml" }
+jobs:
+  vo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install requests pyyaml
+      - run: python tools/vo_lines.py "${{ github.event.inputs.brief }}"
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+      - uses: actions/upload-artifact@v4
+        with: { name: vo, path: out/vo }

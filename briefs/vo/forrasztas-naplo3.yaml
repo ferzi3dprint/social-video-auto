@@ -1,0 +1,16 @@
+# Narráció a „Fejlesztési napló #3” (forrasztós) videóhoz – Csongor saját hangja.
+# at: másodperc a videóban, ahol a mondat kezdődik. Nincs káromkodás.
+voice_id: UVtCoryYv5rls9YZIdP7
+model: eleven_multilingual_v2
+settings: {stability: 0.5, similarity_boost: 0.8, style: 0.3, use_speaker_boost: true}
+lines:
+  - {at: 0.2, text: "Mi lenne, ha egy könyv kérdezné meg a nagymamádat, milyen volt az élete?"}
+  - {at: 4.6, text: "Én most megépítem. Itthon, a saját asztalomon."}
+  - {at: 7.6, text: "Páka be. Lassan, de biztosan."}
+  - {at: 10.2, text: "Minden alkatrész a helyére… és kész a felső oldal."}
+  - {at: 13.4, text: "A lábakat levágom."}
+  - {at: 15.6, text: "Jön a három és fél colos kijelző."}
+  - {at: 18.3, text: "Tüskesort vágok, és ráforrasztom a kijelzőre."}
+  - {at: 25.0, text: "Rápattintom…"}
+  - {at: 27.6, text: "És most jön a nagy kérdés: bekapcsol?"}
+  - {at: 30.0, text: "Kiderül a következő részben."}
