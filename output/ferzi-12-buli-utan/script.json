@@ -1,0 +1,56 @@
+{
+  "hook_text": "Ki hagyott itt ennyi kábelt a",
+  "beats": [
+    {
+      "speaker": "csongor",
+      "say": "[shouting] Ugye nálad is szilveszter után kibaszott kábeldzsungel van?!",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "fonok",
+      "say": "[calm] Csak pár töltő maradt itt. Meg a hangfal.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[angry] Pár?! Húsz kábel van az asztalon, a kurva életbe!",
+      "shot": "close",
+      "action": "shrug"
+    },
+    {
+      "speaker": "fonok",
+      "say": "[calm] Újév, új kezdet. Rakj rendet.",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[frustrated] Rakok. Ezt az asztal alá csavarozom.",
+      "shot": "close",
+      "action": "point"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[excited] MagSafe-töltő benne, AirPods mellette, kifordítod, becsukod, kész!",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[shouting] Nyomtasd ki magadnak, és vidd haza a hangfalad! Link a kommentben!",
+      "shot": "wide",
+      "action": "wave"
+    }
+  ],
+  "caption": "Szilveszter után kábeldzsungel az asztalon… 🎆\nAz új évet ezzel kezdem: kiforduló tartó az asztal alá, benne a MagSafe-töltő, mellette az AirPods, becsukod és eltűnik. 3D-nyomtatón kinyomtatod. A letöltési link az első kommentben 👇\nNálad is kábeldzsungel van, bazd meg?",
+  "hashtags": [
+    "#3dnyomtatás",
+    "#iphone",
+    "#újév",
+    "#asztal",
+    "#ferzi3d"
+  ],
+  "voiceover": "[shouting] Ugye nálad is szilveszter után kibaszott kábeldzsungel van?! [calm] Csak pár töltő maradt itt. Meg a hangfal. [angry] Pár?! Húsz kábel van az asztalon, a kurva életbe! [calm] Újév, új kezdet. Rakj rendet. [frustrated] Rakok. Ezt az asztal alá csavarozom. [excited] MagSafe-töltő benne, AirPods mellette, kifordítod, becsukod, kész! [shouting] Nyomtasd ki magadnak, és vidd haza a hangfalad! Link a kommentben!"
+}
