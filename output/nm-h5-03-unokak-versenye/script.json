@@ -1,0 +1,44 @@
+{
+  "hook_text": "KINEK A KÉRDÉSÉRE?!",
+  "beats": [
+    {
+      "speaker": "lili",
+      "say": "[shouting] Mama, ma az én kérdésemre válaszolsz!",
+      "shot": "close",
+      "action": "point"
+    },
+    {
+      "speaker": "bence",
+      "say": "Nem! Én írtam be előbb a könyvbe!",
+      "shot": "close",
+      "action": "shrug"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "[laughs] Gyerekek, a könyv dönt. Ő kérdez.",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "lili",
+      "say": "[whispers] És ha a tiédet kérdezi?",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Akkor holnap a tiéd jön. Mindenki kap mesét.",
+      "shot": "close",
+      "action": "talk"
+    }
+  ],
+  "caption": "Két unoka, egy nagyi, és mindkettő azt akarja, hogy ma az ő kérdésére jöjjön a mese. 😄\n\nTe mit kérdeznél a nagymamádtól? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#unokák",
+    "#nagymama",
+    "#családihumor",
+    "#kérdések"
+  ],
+  "voiceover": "[shouting] Mama, ma az én kérdésemre válaszolsz! Nem! Én írtam be előbb a könyvbe! [laughs] Gyerekek, a könyv dönt. Ő kérdez. [whispers] És ha a tiédet kérdezi? Akkor holnap a tiéd jön. Mindenki kap mesét."
+}
