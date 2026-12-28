@@ -48,6 +48,16 @@ def _sched_entry(day_dir, name, mp4, caption, hashtags, hook, side, product, ser
     print(f"[autosched] beütemezve: {day_dir}/{name} ({side['profile']}, {', '.join(side['platforms'])}, {at})")
 
 
+def _safe(fn):
+    """Telegram-hívás: átmeneti hálózati hiba ne akassza meg az ütemezést."""
+    import time
+    for i in range(3):
+        try:
+            return fn()
+        except Exception as e:
+            print(f"[autosched] Telegram-hiba ({i + 1}/3): {e}"); time.sleep(15)
+
+
 def run(vid):
     b = _brief(vid)
     auto = (b or {}).get("auto")
@@ -68,7 +78,7 @@ def run(vid):
             json.dump(st, open(sp, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
             print(f"[autosched] {vid}: jóváhagyva, sorrend {st['approved_at']}")
         if telegram.enabled():   # Csongor kérése: minden kész videóról üzenet címmel és tervezett időponttal
-            telegram.send_text(f"🎬 Kész: {title}\n🗓 Tervezett posztolás: {auto.get('target_date', '?')} 17:30\n✅ Jóváhagyva (heti témacsomag) – a fenti előnézet ez a videó.")
+            _safe(lambda: telegram.send_text(f"🎬 Kész: {title}\n🗓 Tervezett posztolás: {auto.get('target_date', '?')} 17:30\n✅ Jóváhagyva (heti témacsomag) – a fenti előnézet ez a videó."))
     sc = auto.get("sched")
     if sc:
         script = json.load(open(os.path.join(wd, "script.json"), encoding="utf-8"))
@@ -80,7 +90,7 @@ def run(vid):
                          b["script"].get("hook_text"), hu, sc.get("product"), b["series"], sc.get("at", "19:00"))
         en = sc.get("en")
         if en and en.get("revoice"):
-            rb = dict(en["revoice"], src_id=vid, series=b["series"], no_preview=False)
+            rb = dict(en["revoice"], src_id=vid, series=b["series"], no_preview=True)
             rp = os.path.join(ROOT, "briefs/revoice", f"{rb['new_id']}.yaml")
             yaml.safe_dump(rb, open(rp, "w", encoding="utf-8"), allow_unicode=True, sort_keys=False)
             subprocess.run(["python", "-m", "pipeline.revoice", rp], check=True, cwd=ROOT)
@@ -88,12 +98,13 @@ def run(vid):
             mp4 = os.path.join(ROOT, "output", new, f"{new}.mp4")
             if os.getenv("GH_TOKEN"):
                 subprocess.run(["gh", "release", "upload", "videos", mp4, "--clobber"], check=False)
+            _safe(lambda: telegram.send_preview(mp4, new, {"caption": rb["caption"], "hashtags": rb["hashtags"], "title": new}))
             _sched_entry(day, f"{base}-en", mp4, rb["caption"], rb["hashtags"], rb.get("hook_text"), en,
                          sc.get("product"), b["series"], sc.get("at", "19:00"))
         if telegram.enabled():
             sides = [f"{x.upper()}: {sc[x]['profile']} ({', '.join(sc[x]['platforms'])})" for x in ("hu", "en") if sc.get(x)]
-            telegram.send_text(f"🎬 Kész: {title}\n🗓 Beütemezve: {sc['date']} {sc.get('at', '19:00')}\n" + "\n".join(sides) +
-                               "\n(a fenti két előnézet a magyar és az angol változat)")
+            _safe(lambda: telegram.send_text(f"🎬 Kész: {title}\n🗓 Beütemezve: {sc['date']} {sc.get('at', '19:00')}\n" + "\n".join(sides) +
+                               "\n(a fenti két előnézet a magyar és az angol változat)"))
 
 
 if __name__ == "__main__":
