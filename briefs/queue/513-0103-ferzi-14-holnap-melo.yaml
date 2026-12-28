@@ -1,4 +1,4 @@
-# Ferzi heti csomag (2026-12-28) – 57 szó; tervezett nap: 2027-01-03 19:00, HU + EN
+
 id: ferzi-14-holnap-melo
 series: ferzi_bemutato
 brief: Ugye neked is holnap kezdődik a meló? – max. 30 mp, pörgős, 70% ordibálás,
@@ -42,7 +42,7 @@ script:
     Holnap ez jön velem a meetingre: bolygóműves fidget, 3D-nyomtatón egyben kinyomtatod,
     nem kell összerakni, és csendben forog. A letöltési link az első kommentben 👇
 
-    Nálad is vasárnap este ír a kibaszott főnök?'
+    Nálad is vasárnap ír a kibaszott főnök?'
   hashtags:
   - '#3dnyomtatás'
   - '#fidget'
@@ -108,8 +108,8 @@ auto:
         - speaker: csongor
           say: '[shouting] Print your own, you''ll need it tomorrow! Link in the comments!'
         cta:
-          say: '[sarcastic] Does your damn boss text you on Sunday night too?'
-          screen: Does your damn boss text you on?
+          say: '[sarcastic] Does your damn boss text on Sundays?'
+          screen: Does your damn boss text on Sundays?
           label: Comment below!
           caption: ''
         caption: 'Sunday night, and back to work tomorrow… 🙃
@@ -118,7 +118,7 @@ auto:
           in one piece, no assembly, and it spins silently. Download link in the first
           comment 👇
 
-          Does your damn boss text you on Sunday night too?'
+          Does your damn boss text on Sundays?'
         hashtags:
         - '#3dprinting'
         - '#fidget'

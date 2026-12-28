@@ -1,4 +1,4 @@
-# Ferzi heti csomag (2026-12-28) – 60 szó; tervezett nap: 2026-12-31 19:00, HU + EN
+
 id: ferzi-11-tollam
 series: ferzi_bemutato
 brief: Ki vitte el már megint a tollamat? – max. 30 mp, pörgős, 70% ordibálás, trágár
@@ -42,7 +42,7 @@ script:
     Mostantól ezt pörgetem: bolygóműves fidget, 3D-nyomtatón egyben kinyomtatod, nem
     kell összerakni, és nem kattog. A letöltési link az első kommentben 👇
 
-    Nálad is mindig eltűnik a kibaszott tollad?'
+    Nálad is eltűnik a kibaszott tollad?'
   hashtags:
   - '#3dnyomtatás'
   - '#fidget'
@@ -92,7 +92,7 @@ auto:
         hook_text: Who took my pen again?
         beats:
         - speaker: csongor
-          say: '[shouting] Does your damn pen always disappear too?!'
+          say: '[shouting] Does your damn pen vanish too?!'
         - speaker: fonok
           say: '[calm] This is my pen. I had it.'
         - speaker: csongor
@@ -107,8 +107,8 @@ auto:
         - speaker: csongor
           say: '[shouting] Print one for yourself and keep the pen! Link in the comments!'
         cta:
-          say: '[sarcastic] Does your damn pen always disappear too?'
-          screen: Does your damn pen always disappear too?
+          say: '[sarcastic] Does your damn pen vanish too?'
+          screen: Does your damn pen vanish too?
           label: Comment below!
           caption: ''
         caption: 'Who took my pen again? 🖊️
@@ -116,7 +116,7 @@ auto:
           From now on I spin this: a planetary gear fidget, 3D print it in one piece,
           no assembly, and it doesn''t click. Download link in the first comment 👇
 
-          Does your damn pen always disappear too?'
+          Does your damn pen vanish too?'
         hashtags:
         - '#3dprinting'
         - '#fidget'

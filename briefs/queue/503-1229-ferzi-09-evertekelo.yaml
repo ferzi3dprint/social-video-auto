@@ -1,4 +1,4 @@
-# Ferzi heti csomag (2026-12-28) – 66 szó; tervezett nap: 2026-12-29 19:00, HU + EN
+
 id: ferzi-09-evertekelo
 series: ferzi_bemutato
 brief: Ugye nálad is van évértékelő meeting? – max. 30 mp, pörgős, 70% ordibálás,
@@ -43,7 +43,7 @@ script:
     Legalább ez a bolygóműves fidget csendben forog: 3D-nyomtatón egyben kinyomtatod,
     nem kell összerakni. A letöltési link az első kommentben 👇
 
-    Nálatok is ilyen kibaszott hosszú az évértékelő?'
+    Nálatok is ilyen kibaszott hosszú?'
   hashtags:
   - '#3dnyomtatás'
   - '#fidget'
@@ -109,8 +109,8 @@ auto:
           say: '[shouting] Print your own, this meeting will never end! Link in the
             comments!'
         cta:
-          say: '[sarcastic] Is your year-end review this damn long too?'
-          screen: Is your year-end review this damn?
+          say: '[sarcastic] Is your review this damn long?'
+          screen: Is your review this damn long?
           label: Comment below!
           caption: ''
         caption: 'Year-end review meeting, just three hours… 🙃
@@ -118,7 +118,7 @@ auto:
           At least this planetary gear fidget spins silently: 3D print it in one piece,
           no assembly. Download link in the first comment 👇
 
-          Is your year-end review this damn long too?'
+          Is your review this damn long?'
         hashtags:
         - '#3dprinting'
         - '#fidget'

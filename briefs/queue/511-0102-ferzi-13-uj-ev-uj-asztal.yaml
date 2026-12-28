@@ -1,4 +1,4 @@
-# Ferzi heti csomag (2026-12-28) – 67 szó; tervezett nap: 2027-01-02 19:00, HU + EN
+
 id: ferzi-13-uj-ev-uj-asztal
 series: ferzi_bemutato
 brief: Új év, új asztal, vagy ugyanaz a káosz? – max. 30 mp, pörgős, 70% ordibálás,
@@ -44,7 +44,7 @@ script:
     mellette az AirPods, becsukod és rend van. 3D-nyomtatón kinyomtatod. A letöltési
     link az első kommentben 👇
 
-    Meddig bírtad tavaly a kibaszott újévi fogadalmat?'
+    Meddig bírtad a kibaszott fogadalmat?'
   hashtags:
   - '#3dnyomtatás'
   - '#iphone'
@@ -110,8 +110,8 @@ auto:
         - speaker: csongor
           say: '[shouting] Print your own and keep your resolution! Link in the comments!'
         cta:
-          say: '[sarcastic] How long did you last on your damn resolution?'
-          screen: How long did you last on your damn?
+          say: '[sarcastic] How long did your damn resolution last?'
+          screen: How long did your damn resolution last?
           label: Comment below!
           caption: ''
         caption: 'New year, new desk… or the same mess? 🙃
@@ -120,7 +120,7 @@ auto:
           phone charges inside, AirPods next to it, swing it shut and it''s tidy.
           3D print it yourself. Download link in the first comment 👇
 
-          How long did you last on your damn resolution?'
+          How long did your damn resolution last?'
         hashtags:
         - '#3dprinting'
         - '#iphone'

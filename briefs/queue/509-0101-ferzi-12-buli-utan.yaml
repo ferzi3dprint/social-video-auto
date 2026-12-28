@@ -1,4 +1,4 @@
-# Ferzi heti csomag (2026-12-28) – 61 szó; tervezett nap: 2027-01-01 19:00, HU + EN
+
 id: ferzi-12-buli-utan
 series: ferzi_bemutato
 brief: Ki hagyott itt ennyi kábelt a buli után? – max. 30 mp, pörgős, 70% ordibálás,
@@ -43,7 +43,7 @@ script:
     mellette az AirPods, becsukod és eltűnik. 3D-nyomtatón kinyomtatod. A letöltési
     link az első kommentben 👇
 
-    Nálad is kibaszott kábeldzsungel maradt a buli után?'
+    Nálad is kábeldzsungel van, bazd meg?'
   hashtags:
   - '#3dnyomtatás'
   - '#iphone'
@@ -109,8 +109,8 @@ auto:
           say: '[shouting] Print your own and take your speaker home! Link in the
             comments!'
         cta:
-          say: '[sarcastic] Did the party leave you a damn cable jungle too?'
-          screen: Did the party leave you a damn cable?
+          say: '[sarcastic] Damn cable jungle after the party?'
+          screen: Damn cable jungle after the party?
           label: Comment below!
           caption: ''
         caption: 'A cable jungle on the desk after New Year''s… 🎆
@@ -119,7 +119,7 @@ auto:
           charger inside, AirPods next to it, swing it shut and it''s gone. 3D print
           it yourself. Download link in the first comment 👇
 
-          Did the party leave you a damn cable jungle too?'
+          Damn cable jungle after the party?'
         hashtags:
         - '#3dprinting'
         - '#iphone'

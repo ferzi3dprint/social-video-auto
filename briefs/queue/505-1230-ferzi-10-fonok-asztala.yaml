@@ -1,4 +1,4 @@
-# Ferzi heti csomag (2026-12-28) – 63 szó; tervezett nap: 2026-12-30 19:00, HU + EN
+
 id: ferzi-10-fonok-asztala
 series: ferzi_bemutato
 brief: Miért a főnök asztala tiszta? – max. 30 mp, pörgős, 70% ordibálás, trágár nyitó
@@ -45,7 +45,7 @@ script:
     becsukod és eltűnik a káosz. 3D-nyomtatón kinyomtatod. A letöltési link az első
     kommentben 👇
 
-    Nálad is a te asztalod a kibaszott szemétdomb?'
+    Nálad is szemétdomb az asztal, bazd meg?'
   hashtags:
   - '#3dnyomtatás'
   - '#iphone'
@@ -110,8 +110,8 @@ auto:
         - speaker: csongor
           say: '[shouting] Print your own, boss! Link in the comments!'
         cta:
-          say: '[sarcastic] Is your desk the damn garbage dump too?'
-          screen: Is your desk the damn garbage dump too?
+          say: '[sarcastic] Is your desk a damn garbage dump?'
+          screen: Is your desk a damn garbage dump?
           label: Comment below!
           caption: ''
         caption: 'Why is the boss''s desk always clean? 🙃
@@ -120,7 +120,7 @@ auto:
           next to it, swing it shut and the mess is gone. 3D print it yourself. Download
           link in the first comment 👇
 
-          Is your desk the damn garbage dump too?'
+          Is your desk a damn garbage dump?'
         hashtags:
         - '#3dprinting'
         - '#iphone'
