@@ -4,7 +4,7 @@ series: ferzi_bemutato
 brief: Már megint elvitték a töltőmet? – max. 30 mp, pörgős, 70% ordibálás, trágár
   nyitó kérdés.
 scene:
-  set: iroda
+  set: otthon
   product: swingdock
 script:
   hook_text: Már megint elvitték a töltőmet?

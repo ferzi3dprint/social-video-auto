@@ -4,7 +4,7 @@ series: ferzi_bemutato
 brief: Miért a főnök asztala tiszta? – max. 30 mp, pörgős, 70% ordibálás, trágár nyitó
   kérdés.
 scene:
-  set: iroda
+  set: otthon
   product: swingdock
 script:
   hook_text: Miért a főnök asztala tiszta?

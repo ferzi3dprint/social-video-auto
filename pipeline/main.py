@@ -213,6 +213,8 @@ def render(vid, cfg, start=0, end=-1, res=None, workers=1):
     t0 = time.time()
     for p in procs:
         if p.wait() != 0:
+            for lg in sorted(glob.glob(f"{wd}/render_*.log")):   # a Blender-hiba a futás naplójába is kerüljön
+                print(f"--- {lg} (vége) ---\n" + "".join(open(lg, errors="replace").readlines()[-40:]))
             raise RuntimeError(f"Render hiba, lásd {wd}/render_*.log")
     print(f"    kész {time.time() - t0:.0f} s alatt")
 
