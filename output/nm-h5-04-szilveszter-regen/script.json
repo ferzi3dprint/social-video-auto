@@ -1,0 +1,44 @@
+{
+  "hook_text": "ÉJFÉLKOR MIT CSINÁLTATOK?",
+  "beats": [
+    {
+      "speaker": "lili",
+      "say": "[excited] Mama, régen mit csináltatok éjfélkor?!",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "[laughs] A papa ólmot öntött, és hajó lett belőle.",
+      "shot": "close",
+      "action": "laugh"
+    },
+    {
+      "speaker": "papa",
+      "say": "[proudly] Az nem hajó volt, hanem egy autó!",
+      "shot": "close",
+      "action": "point"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Majd a könyv eldönti, ott van, ahogy elmesélted.",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "lili",
+      "say": "[whispers] Most is öntsünk, papa?",
+      "shot": "close",
+      "action": "think"
+    }
+  ],
+  "caption": "Szilveszter éjjel előkerült a régi ólomöntés története… csak abban nincs egyetértés, mi lett belőle. 🥂\n\nNálatok mi volt a szilveszteri szokás? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#szilveszter",
+    "#hagyomány",
+    "#nagyszülők",
+    "#emlékek"
+  ],
+  "voiceover": "[excited] Mama, régen mit csináltatok éjfélkor?! [laughs] A papa ólmot öntött, és hajó lett belőle. [proudly] Az nem hajó volt, hanem egy autó! Majd a könyv eldönti, ott van, ahogy elmesélted. [whispers] Most is öntsünk, papa?"
+}
