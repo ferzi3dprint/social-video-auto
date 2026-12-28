@@ -1,0 +1,56 @@
+{
+  "hook_text": "Miért a főnök asztala tiszta?",
+  "beats": [
+    {
+      "speaker": "csongor",
+      "say": "[shouting] Ugye nálad is a főnök asztala tiszta, a tiéd meg egy kibaszott szemétdomb?!",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "fonok",
+      "say": "[calm] Nálam nincsenek kábelek. Rend van.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[angry] Mert mindent az én asztalomra pakolsz, a kurva életbe!",
+      "shot": "close",
+      "action": "shrug"
+    },
+    {
+      "speaker": "fonok",
+      "say": "[calm] Neked is lehetne rend.",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[frustrated] Lesz is. Ezt az asztal alá csavarozom.",
+      "shot": "close",
+      "action": "point"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[excited] Kifordul, a telefon tölt, AirPods mellette, becsukod, és tiszta az asztal!",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[shouting] Nyomtasd ki magadnak, főnök! Link a kommentben!",
+      "shot": "wide",
+      "action": "wave"
+    }
+  ],
+  "caption": "Miért mindig a főnök asztala tiszta? 🙃\nEz a kiforduló tartó az asztal alá kerül: benne tölt a telefon, mellette az AirPods, becsukod és eltűnik a káosz. 3D-nyomtatón kinyomtatod. A letöltési link az első kommentben 👇\nNálad is szemétdomb az asztal, bazd meg?",
+  "hashtags": [
+    "#3dnyomtatás",
+    "#iphone",
+    "#irodaihumor",
+    "#desksetup",
+    "#ferzi3d"
+  ],
+  "voiceover": "[shouting] Ugye nálad is a főnök asztala tiszta, a tiéd meg egy kibaszott szemétdomb?! [calm] Nálam nincsenek kábelek. Rend van. [angry] Mert mindent az én asztalomra pakolsz, a kurva életbe! [calm] Neked is lehetne rend. [frustrated] Lesz is. Ezt az asztal alá csavarozom. [excited] Kifordul, a telefon tölt, AirPods mellette, becsukod, és tiszta az asztal! [shouting] Nyomtasd ki magadnak, főnök! Link a kommentben!"
+}

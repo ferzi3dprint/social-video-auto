@@ -1,0 +1,39 @@
+new_id: ferzi-10-fonok-asztala-en
+hook_text: Why is the boss's desk always clean?
+beats:
+- speaker: csongor
+  say: '[shouting] Is your boss''s desk clean while yours is a damn garbage dump?!'
+- speaker: fonok
+  say: '[calm] I don''t have cables. I keep things tidy.'
+- speaker: csongor
+  say: '[angry] Because you dump everything on my desk, for fuck''s sake!'
+- speaker: fonok
+  say: '[calm] You could be tidy too.'
+- speaker: csongor
+  say: '[frustrated] I will be. I''m screwing this under the desk.'
+- speaker: csongor
+  say: '[excited] It swings out, the phone charges, AirPods next to it, swing it shut,
+    clean desk!'
+- speaker: csongor
+  say: '[shouting] Print your own, boss! Link in the comments!'
+cta:
+  say: '[sarcastic] Is your desk a damn garbage dump?'
+  screen: Is your desk a damn garbage dump?
+  label: Comment below!
+  caption: ''
+caption: 'Why is the boss''s desk always clean? 🙃
+
+  This swing-out dock goes under your desk: the phone charges inside, AirPods next
+  to it, swing it shut and the mess is gone. 3D print it yourself. Download link in
+  the first comment 👇
+
+  Is your desk a damn garbage dump?'
+hashtags:
+- '#3dprinting'
+- '#iphone'
+- '#officehumor'
+- '#desksetup'
+- '#ferzi3d'
+src_id: ferzi-10-fonok-asztala
+series: ferzi_bemutato
+no_preview: true
