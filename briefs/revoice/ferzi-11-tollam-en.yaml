@@ -1,0 +1,37 @@
+new_id: ferzi-11-tollam-en
+hook_text: Who took my pen again?
+beats:
+- speaker: csongor
+  say: '[shouting] Does your damn pen vanish too?!'
+- speaker: fonok
+  say: '[calm] This is my pen. I had it.'
+- speaker: csongor
+  say: '[angry] It''s mine! It has my teeth marks on it, dammit!'
+- speaker: fonok
+  say: '[calm] Then why do you click it all day?'
+- speaker: csongor
+  say: '[frustrated] Because I''m stressed. But from now on I spin this.'
+- speaker: csongor
+  say: '[excited] Planetary gear fidget, prints in one piece, and it doesn''t click!'
+- speaker: csongor
+  say: '[shouting] Print one for yourself and keep the pen! Link in the comments!'
+cta:
+  say: '[sarcastic] Does your damn pen vanish too?'
+  screen: Does your damn pen vanish too?
+  label: Comment below!
+  caption: ''
+caption: 'Who took my pen again? 🖊️
+
+  From now on I spin this: a planetary gear fidget, 3D print it in one piece, no assembly,
+  and it doesn''t click. Download link in the first comment 👇
+
+  Does your damn pen vanish too?'
+hashtags:
+- '#3dprinting'
+- '#fidget'
+- '#officehumor'
+- '#stressrelief'
+- '#ferzi3d'
+src_id: ferzi-11-tollam
+series: ferzi_bemutato
+no_preview: true

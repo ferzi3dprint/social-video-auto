@@ -1,0 +1,56 @@
+{
+  "hook_text": "Ki vitte el már megint a",
+  "beats": [
+    {
+      "speaker": "csongor",
+      "say": "[shouting] Ugye nálad is mindig eltűnik a kibaszott tollad?!",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "fonok",
+      "say": "[calm] Ez az én tollam. Nálam volt.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[angry] Az enyém! Rajta van a fogam nyoma, bazd meg!",
+      "shot": "close",
+      "action": "shrug"
+    },
+    {
+      "speaker": "fonok",
+      "say": "[calm] Akkor miért kattogtatod egész nap?",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[frustrated] Mert ideges vagyok. De mostantól ezt pörgetem.",
+      "shot": "close",
+      "action": "point"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[excited] Bolygóműves fidget, egyben nyomtatod, és nem kattog!",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[shouting] Nyomtass magadnak egyet, a tollat meg tartsd meg! Link a kommentben!",
+      "shot": "wide",
+      "action": "wave"
+    }
+  ],
+  "caption": "Ki vitte el már megint a tollamat? 🖊️\nMostantól ezt pörgetem: bolygóműves fidget, 3D-nyomtatón egyben kinyomtatod, nem kell összerakni, és nem kattog. A letöltési link az első kommentben 👇\nNálad is eltűnik a kibaszott tollad?",
+  "hashtags": [
+    "#3dnyomtatás",
+    "#fidget",
+    "#irodaihumor",
+    "#stresszlevezetés",
+    "#ferzi3d"
+  ],
+  "voiceover": "[shouting] Ugye nálad is mindig eltűnik a kibaszott tollad?! [calm] Ez az én tollam. Nálam volt. [angry] Az enyém! Rajta van a fogam nyoma, bazd meg! [calm] Akkor miért kattogtatod egész nap? [frustrated] Mert ideges vagyok. De mostantól ezt pörgetem. [excited] Bolygóműves fidget, egyben nyomtatod, és nem kattog! [shouting] Nyomtass magadnak egyet, a tollat meg tartsd meg! Link a kommentben!"
+}
