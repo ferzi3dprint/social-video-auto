@@ -1,0 +1,56 @@
+{
+  "hook_text": "Ugye neked is holnap kezdődik a",
+  "beats": [
+    {
+      "speaker": "csongor",
+      "say": "[shouting] Ugye neked is holnap kezdődik a kibaszott meló?!",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "fonok",
+      "say": "[calm] Holnap reggel nyolckor meeting. Csak egy gyors.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[angry] Vasárnap este írsz?! Még szabadságon vagyok, bazd meg!",
+      "shot": "close",
+      "action": "shrug"
+    },
+    {
+      "speaker": "fonok",
+      "say": "[calm] Csak emlékeztetlek.",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[frustrated] Na jó. Ezt viszem be holnap a meetingre.",
+      "shot": "close",
+      "action": "point"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[excited] Bolygóműves fidget, egyben nyomtatod, és csendben forog!",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[shouting] Nyomtasd ki magadnak, mert holnap kelleni fog! Link a kommentben!",
+      "shot": "wide",
+      "action": "wave"
+    }
+  ],
+  "caption": "Vasárnap este, és holnap megint meló… 🙃\nHolnap ez jön velem a meetingre: bolygóműves fidget, 3D-nyomtatón egyben kinyomtatod, nem kell összerakni, és csendben forog. A letöltési link az első kommentben 👇\nNálad is vasárnap ír a kibaszott főnök?",
+  "hashtags": [
+    "#3dnyomtatás",
+    "#fidget",
+    "#irodaihumor",
+    "#hétfő",
+    "#ferzi3d"
+  ],
+  "voiceover": "[shouting] Ugye neked is holnap kezdődik a kibaszott meló?! [calm] Holnap reggel nyolckor meeting. Csak egy gyors. [angry] Vasárnap este írsz?! Még szabadságon vagyok, bazd meg! [calm] Csak emlékeztetlek. [frustrated] Na jó. Ezt viszem be holnap a meetingre. [excited] Bolygóműves fidget, egyben nyomtatod, és csendben forog! [shouting] Nyomtasd ki magadnak, mert holnap kelleni fog! Link a kommentben!"
+}

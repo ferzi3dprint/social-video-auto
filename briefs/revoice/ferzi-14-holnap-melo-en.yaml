@@ -1,0 +1,37 @@
+new_id: ferzi-14-holnap-melo-en
+hook_text: Back to work tomorrow?
+beats:
+- speaker: csongor
+  say: '[shouting] Does your damn job start again tomorrow too?!'
+- speaker: fonok
+  say: '[calm] Meeting tomorrow at eight. Just a quick one.'
+- speaker: csongor
+  say: '[angry] You''re texting me on Sunday night?! I''m still on holiday, dammit!'
+- speaker: fonok
+  say: '[calm] Just a reminder.'
+- speaker: csongor
+  say: '[frustrated] Fine. I''m bringing this to the meeting tomorrow.'
+- speaker: csongor
+  say: '[excited] Planetary gear fidget, prints in one piece, and it spins silently!'
+- speaker: csongor
+  say: '[shouting] Print your own, you''ll need it tomorrow! Link in the comments!'
+cta:
+  say: '[sarcastic] Does your damn boss text on Sundays?'
+  screen: Does your damn boss text on Sundays?
+  label: Comment below!
+  caption: ''
+caption: 'Sunday night, and back to work tomorrow… 🙃
+
+  This comes with me to the meeting: a planetary gear fidget, 3D print it in one piece,
+  no assembly, and it spins silently. Download link in the first comment 👇
+
+  Does your damn boss text on Sundays?'
+hashtags:
+- '#3dprinting'
+- '#fidget'
+- '#officehumor'
+- '#monday'
+- '#ferzi3d'
+src_id: ferzi-14-holnap-melo
+series: ferzi_bemutato
+no_preview: true
