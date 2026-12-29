@@ -2130,7 +2130,7 @@
     "saves": 0
    },
    "facebook": {
-    "views": 58,
+    "views": 60,
     "reach": 0,
     "likes": 0,
     "comments": 1,
@@ -2259,14 +2259,14 @@
    },
    "instagram": {
     "views": 1398,
-    "reach": 1209,
+    "reach": 1210,
     "likes": 21,
     "comments": 1,
     "shares": 2,
     "saves": 2
    },
    "tiktok": {
-    "views": 795,
+    "views": 796,
     "reach": 728,
     "likes": 10,
     "comments": 1,
@@ -2302,7 +2302,7 @@
   },
   "ferzi-04-hu": {
    "facebook": {
-    "views": 26,
+    "views": 33,
     "reach": 0,
     "likes": 1,
     "comments": 1,
@@ -2318,7 +2318,7 @@
     "saves": 0
    },
    "tiktok": {
-    "views": 738,
+    "views": 741,
     "reach": 244,
     "likes": 16,
     "comments": 1,
@@ -2328,7 +2328,7 @@
   },
   "ferzi-08-toltom-en": {
    "youtube": {
-    "views": 1,
+    "views": 132,
     "reach": 0,
     "likes": 0,
     "comments": 1,
@@ -2336,17 +2336,17 @@
     "saves": 0
    },
    "instagram": {
-    "views": 22,
-    "reach": 21,
+    "views": 25,
+    "reach": 23,
     "likes": 0,
     "comments": 1,
     "shares": 0,
     "saves": 0
    },
    "tiktok": {
-    "views": 455,
+    "views": 668,
     "reach": 0,
-    "likes": 4,
+    "likes": 7,
     "comments": 1,
     "shares": 0,
     "saves": 0
@@ -2354,7 +2354,7 @@
   },
   "ferzi-08-toltom-hu": {
    "facebook": {
-    "views": 15,
+    "views": 17,
     "reach": 0,
     "likes": 0,
     "comments": 1,
@@ -2362,20 +2362,20 @@
     "saves": 0
    },
    "instagram": {
-    "views": 101,
-    "reach": 78,
+    "views": 133,
+    "reach": 102,
     "likes": 0,
     "comments": 1,
     "shares": 0,
     "saves": 0
    },
    "tiktok": {
-    "views": 272,
+    "views": 709,
     "reach": 0,
-    "likes": 3,
+    "likes": 7,
     "comments": 1,
     "shares": 0,
-    "saves": 0
+    "saves": 1
    }
   }
  }
