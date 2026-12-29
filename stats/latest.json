@@ -1,22 +1,22 @@
 {
- "generated": "2026-12-29T00:44+00:00",
+ "generated": "2026-12-29T11:33+00:00",
  "totals": {
-  "views": 63565,
-  "reach": 24740,
-  "likes": 1374,
+  "views": 64363,
+  "reach": 24950,
+  "likes": 1389,
   "comments": 66,
   "shares": 19,
   "saves": 72,
-  "engagement": 1531,
+  "engagement": 1546,
   "videos": 24,
-  "followers": 519,
-  "eng_rate": 0.0241
+  "followers": 523,
+  "eng_rate": 0.024
  },
  "by_platform": {
   "instagram": {
-   "views": 17483,
-   "reach": 14357,
-   "likes": 683,
+   "views": 17715,
+   "reach": 14567,
+   "likes": 689,
    "comments": 18,
    "shares": 10,
    "saves": 38,
@@ -24,7 +24,7 @@
    "videos": 24
   },
   "facebook": {
-   "views": 3948,
+   "views": 3981,
    "reach": 0,
    "likes": 4,
    "comments": 11,
@@ -34,61 +34,61 @@
    "videos": 24
   },
   "tiktok": {
-   "views": 12458,
+   "views": 12466,
    "reach": 10383,
    "likes": 283,
    "comments": 11,
    "shares": 9,
    "saves": 34,
-   "followers": 18,
+   "followers": 20,
    "videos": 23
   },
   "youtube": {
-   "views": 29676,
+   "views": 30201,
    "reach": 0,
-   "likes": 404,
+   "likes": 413,
    "comments": 26,
    "shares": 0,
    "saves": 0,
-   "followers": 57,
+   "followers": 59,
    "videos": 23
   }
  },
  "profile": {
   "instagram": {
    "followers": 439,
-   "reach": 15176.0,
-   "views": 18922.0,
-   "impressions": 18922.0,
-   "profile_views": 604.0,
+   "reach": 15392.0,
+   "views": 19169.0,
+   "impressions": 19169.0,
+   "profile_views": 608.0,
    "watch_minutes": null,
    "avg_view_sec": null
   },
   "facebook": {
    "followers": 5,
-   "reach": 5754,
+   "reach": 5790,
    "views": null,
-   "impressions": 6517,
+   "impressions": 6553,
    "profile_views": 0,
    "watch_minutes": null,
    "avg_view_sec": null
   },
   "tiktok": {
-   "followers": 18,
+   "followers": 20,
    "reach": 8716,
    "views": null,
-   "impressions": 10662,
+   "impressions": 10670,
    "profile_views": 100,
    "watch_minutes": null,
    "avg_view_sec": null
   },
   "youtube": {
-   "followers": 57,
+   "followers": 59,
    "reach": 0,
    "views": null,
-   "impressions": 25064,
+   "impressions": 26911,
    "profile_views": 0,
-   "watch_minutes": 3810,
+   "watch_minutes": 4088,
    "avg_view_sec": 9
   }
  },
@@ -249,13 +249,13 @@
   },
   {
    "date": "2026-12-29",
-   "instagram": 17483,
-   "facebook": 3948,
-   "tiktok": 12458,
-   "youtube": 29676,
+   "instagram": 17715,
+   "facebook": 3981,
+   "tiktok": 12466,
+   "youtube": 30201,
    "pinterest": 0,
-   "total": 63565,
-   "new": 4232
+   "total": 64363,
+   "new": 5030
   }
  ],
  "followers": [
@@ -382,8 +382,8 @@
    "date": "2026-12-29",
    "instagram": 439,
    "facebook": 5,
-   "tiktok": 18,
-   "youtube": 57
+   "tiktok": 20,
+   "youtube": 59
   }
  ],
  "videos": [
@@ -417,50 +417,50 @@
     "youtube": {
      "url": "https://www.youtube.com/watch?v=KoMbp0vuAjw",
      "metrics": {
-      "views": 866,
+      "views": 1133,
       "reach": 0,
-      "likes": 14,
+      "likes": 17,
       "comments": 1,
       "shares": 0,
       "saves": 0
      },
-     "followers": 51
+     "followers": 59
     },
     "facebook": {
      "url": "https://www.facebook.com/reel/1638733118023813",
      "metrics": {
-      "views": 163,
+      "views": 178,
       "reach": 0,
       "likes": 0,
       "comments": 1,
       "shares": 0,
       "saves": 0
      },
-     "followers": 4
+     "followers": 5
     },
     "instagram": {
      "url": "https://www.instagram.com/reel/Dhf8FgKhqcE/",
      "metrics": {
-      "views": 1006,
-      "reach": 847,
-      "likes": 51,
+      "views": 1194,
+      "reach": 1022,
+      "likes": 57,
       "comments": 1,
       "shares": 0,
       "saves": 6
      },
-     "followers": 436
+     "followers": 439
     },
     "tiktok": {
      "url": "https://www.tiktok.com/@nagyimeseihu/video/7724393626977045793",
      "metrics": {
-      "views": 728,
+      "views": 730,
       "reach": 0,
       "likes": 13,
       "comments": 1,
       "shares": 1,
       "saves": 0
      },
-     "followers": 17
+     "followers": 19
     },
     "pinterest": {
      "url": "https://www.pinterest.com/pin/235172411788965762/",
@@ -476,16 +476,16 @@
     }
    },
    "total": {
-    "views": 2763,
-    "reach": 847,
-    "likes": 78,
+    "views": 3235,
+    "reach": 1022,
+    "likes": 87,
     "comments": 4,
     "shares": 1,
     "saves": 6
    },
-   "engagement": 89,
-   "eng_rate": 0.0322,
-   "age_h": 8.2
+   "engagement": 98,
+   "eng_rate": 0.0303,
+   "age_h": 19.0
   },
   {
    "id": "nagyi-naplo-03-forrasztas",
@@ -517,50 +517,50 @@
     "youtube": {
      "url": "https://www.youtube.com/watch?v=LctR9EMo__k",
      "metrics": {
-      "views": 520,
+      "views": 618,
       "reach": 0,
       "likes": 3,
       "comments": 1,
       "shares": 0,
       "saves": 0
      },
-     "followers": 51
+     "followers": 59
     },
     "facebook": {
      "url": "https://www.facebook.com/reel/1494506806200569",
      "metrics": {
-      "views": 198,
+      "views": 201,
       "reach": 0,
       "likes": 0,
       "comments": 1,
       "shares": 0,
       "saves": 0
      },
-     "followers": 4
+     "followers": 5
     },
     "instagram": {
      "url": "https://www.instagram.com/reel/Dhfn4R-BEf5/",
      "metrics": {
-      "views": 162,
-      "reach": 138,
+      "views": 169,
+      "reach": 145,
       "likes": 3,
       "comments": 1,
       "shares": 0,
       "saves": 0
      },
-     "followers": 436
+     "followers": 439
     },
     "tiktok": {
      "url": "https://www.tiktok.com/@nagyimeseihu/video/7724348121542593831",
      "metrics": {
-      "views": 756,
+      "views": 761,
       "reach": 0,
       "likes": 1,
       "comments": 1,
       "shares": 0,
       "saves": 0
      },
-     "followers": 17
+     "followers": 19
     },
     "pinterest": {
      "url": "https://www.pinterest.com/pin/235172411788956082/",
@@ -576,16 +576,16 @@
     }
    },
    "total": {
-    "views": 1636,
-    "reach": 138,
+    "views": 1749,
+    "reach": 145,
     "likes": 7,
     "comments": 4,
     "shares": 0,
     "saves": 0
    },
    "engagement": 11,
-   "eng_rate": 0.0067,
-   "age_h": 11.1
+   "eng_rate": 0.0063,
+   "age_h": 21.9
   },
   {
    "id": "nm-h4-05-papa-hangja",
@@ -618,14 +618,14 @@
     "youtube": {
      "url": "https://www.youtube.com/watch?v=OS2JmvcxIs8",
      "metrics": {
-      "views": 987,
+      "views": 992,
       "reach": 0,
       "likes": 12,
       "comments": 1,
       "shares": 0,
       "saves": 0
      },
-     "followers": 51
+     "followers": 59
     },
     "facebook": {
      "url": "https://www.facebook.com/reel/1767163535082205",
@@ -637,7 +637,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 4
+     "followers": 5
     },
     "instagram": {
      "url": "https://www.instagram.com/reel/DhdXN9eNIF6/",
@@ -649,7 +649,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 436
+     "followers": 439
     },
     "tiktok": {
      "url": "https://www.tiktok.com/@nagyimeseihu/video/7724022391516499233",
@@ -661,11 +661,11 @@
       "shares": 0,
       "saves": 1
      },
-     "followers": 17
+     "followers": 19
     }
    },
    "total": {
-    "views": 2086,
+    "views": 2091,
     "reach": 841,
     "likes": 18,
     "comments": 4,
@@ -674,7 +674,7 @@
    },
    "engagement": 23,
    "eng_rate": 0.011,
-   "age_h": 32.2
+   "age_h": 43.0
   },
   {
    "id": "nm-h3-01-titkos-recept",
@@ -708,38 +708,38 @@
     "youtube": {
      "url": "https://www.youtube.com/watch?v=Hp1nSPoQtK4",
      "metrics": {
-      "views": 1395,
+      "views": 1427,
       "reach": 0,
       "likes": 18,
       "comments": 1,
       "shares": 0,
       "saves": 0
      },
-     "followers": 51
+     "followers": 59
     },
     "facebook": {
      "url": "https://www.facebook.com/reel/2036340094419191",
      "metrics": {
-      "views": 229,
+      "views": 230,
       "reach": 0,
       "likes": 0,
       "comments": 1,
       "shares": 0,
       "saves": 0
      },
-     "followers": 4
+     "followers": 5
     },
     "instagram": {
      "url": "https://www.instagram.com/reel/DhaycHms1j7/",
      "metrics": {
-      "views": 1213,
-      "reach": 1038,
+      "views": 1214,
+      "reach": 1039,
       "likes": 41,
       "comments": 1,
       "shares": 0,
       "saves": 3
      },
-     "followers": 436
+     "followers": 439
     },
     "tiktok": {
      "url": "https://www.tiktok.com/@nagyimeseihu/video/7723651347043716391",
@@ -751,20 +751,20 @@
       "shares": 1,
       "saves": 1
      },
-     "followers": 17
+     "followers": 19
     }
    },
    "total": {
-    "views": 3600,
-    "reach": 1793,
+    "views": 3634,
+    "reach": 1794,
     "likes": 67,
     "comments": 4,
     "shares": 1,
     "saves": 4
    },
    "engagement": 76,
-   "eng_rate": 0.0211,
-   "age_h": 56.2
+   "eng_rate": 0.0209,
+   "age_h": 67.0
   },
   {
    "id": "nm-h4-04-nincs-wifi",
@@ -796,14 +796,14 @@
     "youtube": {
      "url": "https://www.youtube.com/watch?v=eE6TtLi6GN0",
      "metrics": {
-      "views": 2818,
+      "views": 2941,
       "reach": 0,
-      "likes": 81,
+      "likes": 87,
       "comments": 1,
       "shares": 0,
       "saves": 0
      },
-     "followers": 51
+     "followers": 59
     },
     "facebook": {
      "url": "https://www.facebook.com/reel/1949432806426102",
@@ -815,19 +815,19 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 4
+     "followers": 5
     },
     "instagram": {
      "url": "https://www.instagram.com/reel/DhYNmcpB1L4/",
      "metrics": {
-      "views": 1272,
-      "reach": 1116,
+      "views": 1279,
+      "reach": 1124,
       "likes": 59,
       "comments": 1,
       "shares": 0,
       "saves": 4
      },
-     "followers": 436
+     "followers": 439
     },
     "tiktok": {
      "url": "https://www.tiktok.com/@nagyimeseihu/video/7723280172442488097",
@@ -839,20 +839,20 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 17
+     "followers": 19
     }
    },
    "total": {
-    "views": 5063,
-    "reach": 1855,
-    "likes": 146,
+    "views": 5193,
+    "reach": 1863,
+    "likes": 152,
     "comments": 4,
     "shares": 0,
     "saves": 4
    },
-   "engagement": 154,
-   "eng_rate": 0.0304,
-   "age_h": 80.2
+   "engagement": 160,
+   "eng_rate": 0.0308,
+   "age_h": 91.0
   },
   {
    "id": "nm-h4-03-tizennegy-perc",
@@ -891,7 +891,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 51
+     "followers": 59
     },
     "facebook": {
      "url": "https://www.facebook.com/reel/1457307489500134",
@@ -903,7 +903,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 4
+     "followers": 5
     },
     "tiktok": {
      "url": "https://www.tiktok.com/@nagyimeseihu/video/7722909064996457767",
@@ -915,32 +915,32 @@
       "shares": 0,
       "saves": 1
      },
-     "followers": 17
+     "followers": 19
     },
     "instagram": {
      "url": "https://www.instagram.com/reel/DhVo6E-B6qA/",
      "metrics": {
-      "views": 1563,
-      "reach": 1337,
+      "views": 1579,
+      "reach": 1348,
       "likes": 60,
       "comments": 1,
       "shares": 1,
       "saves": 0
      },
-     "followers": 436
+     "followers": 439
     }
    },
    "total": {
-    "views": 4251,
-    "reach": 2010,
+    "views": 4267,
+    "reach": 2021,
     "likes": 119,
     "comments": 7,
     "shares": 1,
     "saves": 1
    },
    "engagement": 128,
-   "eng_rate": 0.0301,
-   "age_h": 104.2
+   "eng_rate": 0.03,
+   "age_h": 115.0
   },
   {
    "id": "nm-h4-02-nagyapam-hangja",
@@ -978,7 +978,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 4
+     "followers": 5
     },
     "instagram": {
      "url": "https://www.instagram.com/reel/DhN6eEShsrB/",
@@ -990,7 +990,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 436
+     "followers": 439
     },
     "tiktok": {
      "url": "https://www.tiktok.com/@nagyimeseihu/video/7721795921842851111",
@@ -1002,7 +1002,7 @@
       "shares": 1,
       "saves": 0
      },
-     "followers": 17
+     "followers": 19
     },
     "youtube": {
      "url": "https://www.youtube.com/watch?v=g5HPFuOBi10",
@@ -1014,7 +1014,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 51
+     "followers": 59
     }
    },
    "total": {
@@ -1027,7 +1027,7 @@
    },
    "engagement": 32,
    "eng_rate": 0.0132,
-   "age_h": 176.2
+   "age_h": 187.0
   },
   {
    "id": "nm-h4-01-tancdalfesztival",
@@ -1066,31 +1066,31 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 51
+     "followers": 59
     },
     "facebook": {
      "url": "https://www.facebook.com/reel/1710054280508767",
      "metrics": {
-      "views": 17,
+      "views": 19,
       "reach": 0,
       "likes": 0,
       "comments": 1,
       "shares": 0,
       "saves": 0
      },
-     "followers": 4
+     "followers": 5
     },
     "instagram": {
      "url": "https://www.instagram.com/reel/DhLVmPEB5s5/",
      "metrics": {
-      "views": 1359,
-      "reach": 1128,
+      "views": 1368,
+      "reach": 1136,
       "likes": 66,
       "comments": 1,
       "shares": 2,
       "saves": 5
      },
-     "followers": 436
+     "followers": 439
     },
     "tiktok": {
      "url": "https://www.tiktok.com/@nagyimeseihu/video/7721424636038237473",
@@ -1102,20 +1102,20 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 17
+     "followers": 19
     }
    },
    "total": {
-    "views": 2177,
-    "reach": 1845,
+    "views": 2188,
+    "reach": 1853,
     "likes": 78,
     "comments": 4,
     "shares": 2,
     "saves": 5
    },
    "engagement": 89,
-   "eng_rate": 0.0409,
-   "age_h": 200.2
+   "eng_rate": 0.0407,
+   "age_h": 211.0
   },
   {
    "id": "nm-h1-13-kesz-kerdesek",
@@ -1156,19 +1156,19 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 51
+     "followers": 59
     },
     "facebook": {
      "url": "https://www.facebook.com/reel/1174939045083439",
      "metrics": {
-      "views": 135,
+      "views": 138,
       "reach": 0,
       "likes": 0,
       "comments": 1,
       "shares": 0,
       "saves": 0
      },
-     "followers": 4
+     "followers": 5
     },
     "instagram": {
      "url": "https://www.instagram.com/reel/DhIw0jbsY5I/",
@@ -1180,7 +1180,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 436
+     "followers": 439
     },
     "tiktok": {
      "url": "https://www.tiktok.com/@nagyimeseihu/video/7721053603733064993",
@@ -1192,11 +1192,11 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 17
+     "followers": 19
     }
    },
    "total": {
-    "views": 555,
+    "views": 558,
     "reach": 378,
     "likes": 5,
     "comments": 4,
@@ -1204,8 +1204,8 @@
     "saves": 0
    },
    "engagement": 9,
-   "eng_rate": 0.0162,
-   "age_h": 224.2
+   "eng_rate": 0.0161,
+   "age_h": 235.0
   },
   {
    "id": "nm-h1-12-ig-fb",
@@ -1244,7 +1244,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 4
+     "followers": 5
     },
     "instagram": {
      "url": "https://www.instagram.com/reel/DhIiZL1h2nH/",
@@ -1256,7 +1256,7 @@
       "shares": 0,
       "saves": 1
      },
-     "followers": 436
+     "followers": 439
     }
    },
    "total": {
@@ -1269,7 +1269,7 @@
    },
    "engagement": 13,
    "eng_rate": 0.0243,
-   "age_h": 226.3
+   "age_h": 237.1
   },
   {
    "id": "nm-h1-12-visszahallgatas",
@@ -1334,7 +1334,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 51
+     "followers": 59
     },
     "tiktok": {
      "url": "https://www.tiktok.com/@nagyimeseihu/video/7720976415419616545",
@@ -1346,7 +1346,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 17
+     "followers": 19
     }
    },
    "total": {
@@ -1359,7 +1359,7 @@
    },
    "engagement": 2,
    "eng_rate": 0.0076,
-   "age_h": 229.2
+   "age_h": 240.0
   },
   {
    "id": "nm-h1-11-elso-randi",
@@ -1400,7 +1400,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 51
+     "followers": 59
     },
     "facebook": {
      "url": "https://www.facebook.com/reel/1869465447514290",
@@ -1412,7 +1412,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 4
+     "followers": 5
     },
     "instagram": {
      "url": "https://www.instagram.com/reel/DhGMEIFBZl0/",
@@ -1424,7 +1424,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 436
+     "followers": 439
     },
     "tiktok": {
      "url": "https://www.tiktok.com/@nagyimeseihu/video/7720682591229103393",
@@ -1436,7 +1436,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 17
+     "followers": 19
     }
    },
    "total": {
@@ -1449,7 +1449,7 @@
    },
    "engagement": 26,
    "eng_rate": 0.0115,
-   "age_h": 248.2
+   "age_h": 259.0
   },
   {
    "id": "nm-h1-10-szinkron",
@@ -1490,7 +1490,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 51
+     "followers": 59
     },
     "facebook": {
      "url": "https://www.facebook.com/reel/1193569809835065",
@@ -1502,7 +1502,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 4
+     "followers": 5
     },
     "instagram": {
      "url": "https://www.instagram.com/reel/DhFpxUVBtaR/",
@@ -1514,7 +1514,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 436
+     "followers": 439
     },
     "tiktok": {
      "url": "https://www.tiktok.com/@nagyimeseihu/video/7720605373303901473",
@@ -1526,7 +1526,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 17
+     "followers": 19
     }
    },
    "total": {
@@ -1539,7 +1539,7 @@
    },
    "engagement": 29,
    "eng_rate": 0.0208,
-   "age_h": 253.2
+   "age_h": 264.0
   },
   {
    "id": "nm-h1-09-papa80",
@@ -1581,7 +1581,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 51
+     "followers": 59
     },
     "facebook": {
      "url": "https://www.facebook.com/reel/1317840380527665",
@@ -1593,7 +1593,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 4
+     "followers": 5
     },
     "instagram": {
      "url": "https://www.instagram.com/reel/DhDnOK4TiaT/",
@@ -1605,7 +1605,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 436
+     "followers": 439
     },
     "tiktok": {
      "url": "https://www.tiktok.com/@nagyimeseihu/video/7720311412710477095",
@@ -1617,7 +1617,7 @@
       "shares": 0,
       "saves": 2
      },
-     "followers": 17
+     "followers": 19
     }
    },
    "total": {
@@ -1630,7 +1630,7 @@
    },
    "engagement": 57,
    "eng_rate": 0.0268,
-   "age_h": 272.2
+   "age_h": 283.0
   },
   {
    "id": "nm-h1-08-altatodal",
@@ -1671,19 +1671,19 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 51
+     "followers": 59
     },
     "facebook": {
      "url": "https://www.facebook.com/reel/1692770859190182",
      "metrics": {
-      "views": 264,
+      "views": 265,
       "reach": 0,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saves": 0
      },
-     "followers": 4
+     "followers": 5
     },
     "instagram": {
      "url": "https://www.instagram.com/reel/DhDE8ErhGOe/",
@@ -1695,7 +1695,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 436
+     "followers": 439
     },
     "tiktok": {
      "url": "https://www.tiktok.com/@nagyimeseihu/video/7720234209746472225",
@@ -1707,11 +1707,11 @@
       "shares": 1,
       "saves": 2
      },
-     "followers": 17
+     "followers": 19
     }
    },
    "total": {
-    "views": 4252,
+    "views": 4253,
     "reach": 500,
     "likes": 69,
     "comments": 4,
@@ -1720,7 +1720,7 @@
    },
    "engagement": 76,
    "eng_rate": 0.0179,
-   "age_h": 277.2
+   "age_h": 288.0
   },
   {
    "id": "nm-h1-07-nyaralas",
@@ -1761,7 +1761,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 51
+     "followers": 59
     },
     "facebook": {
      "url": "https://www.facebook.com/reel/2086547775380699",
@@ -1773,7 +1773,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 4
+     "followers": 5
     },
     "instagram": {
      "url": "https://www.instagram.com/reel/DhAgNJrzuUZ/",
@@ -1785,7 +1785,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 436
+     "followers": 439
     },
     "tiktok": {
      "url": "https://www.tiktok.com/@nagyimeseihu/video/7719863062139850023",
@@ -1797,7 +1797,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 17
+     "followers": 19
     }
    },
    "total": {
@@ -1810,7 +1810,7 @@
    },
    "engagement": 0,
    "eng_rate": null,
-   "age_h": 301.2
+   "age_h": 312.0
   },
   {
    "id": "nm-h1-06-csaladfa",
@@ -1851,7 +1851,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 51
+     "followers": 59
     },
     "facebook": {
      "url": "https://www.facebook.com/reel/1179582051289260",
@@ -1863,35 +1863,35 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 4
+     "followers": 5
     },
     "tiktok": {
      "url": "https://www.tiktok.com/@nagyimeseihu/video/7719491966546791719",
      "metrics": {
-      "views": 218,
+      "views": 219,
       "reach": 208,
       "likes": 13,
       "comments": 0,
       "shares": 0,
       "saves": 2
      },
-     "followers": 17
+     "followers": 19
     },
     "instagram": {
      "url": "https://www.instagram.com/reel/Dg97XlohQ8f/",
      "metrics": {
-      "views": 1325,
+      "views": 1326,
       "reach": 1019,
       "likes": 52,
       "comments": 5,
       "shares": 0,
       "saves": 4
      },
-     "followers": 436
+     "followers": 439
     }
    },
    "total": {
-    "views": 4116,
+    "views": 4118,
     "reach": 1227,
     "likes": 86,
     "comments": 5,
@@ -1900,7 +1900,7 @@
    },
    "engagement": 97,
    "eng_rate": 0.0236,
-   "age_h": 325.2
+   "age_h": 336.0
   },
   {
    "id": "nm-h1-05-horgasz",
@@ -1941,7 +1941,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 51
+     "followers": 59
     },
     "facebook": {
      "url": "https://www.facebook.com/reel/1924433461883575",
@@ -1953,7 +1953,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 4
+     "followers": 5
     },
     "instagram": {
      "url": "https://www.instagram.com/reel/Dg7_r-ROul6/",
@@ -1965,7 +1965,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 436
+     "followers": 439
     },
     "tiktok": {
      "url": "https://www.tiktok.com/@nagyimeseihu/video/7719213584491875617",
@@ -1977,7 +1977,7 @@
       "shares": 1,
       "saves": 2
      },
-     "followers": 17
+     "followers": 19
     }
    },
    "total": {
@@ -1990,7 +1990,7 @@
    },
    "engagement": 47,
    "eng_rate": 0.0186,
-   "age_h": 343.2
+   "age_h": 354.0
   },
   {
    "id": "nm-x-215-apa-buli",
@@ -2030,19 +2030,19 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 51
+     "followers": 59
     },
     "facebook": {
      "url": "https://www.facebook.com/reel/1949807246390055",
      "metrics": {
-      "views": 184,
+      "views": 185,
       "reach": 0,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saves": 0
      },
-     "followers": 4
+     "followers": 5
     },
     "instagram": {
      "url": "https://www.instagram.com/reel/Dg7WfkQAjSM/",
@@ -2054,7 +2054,7 @@
       "shares": 2,
       "saves": 1
      },
-     "followers": 436
+     "followers": 439
     },
     "tiktok": {
      "url": "https://www.tiktok.com/@nagyimeseihu/video/7719120794156043553",
@@ -2066,11 +2066,11 @@
       "shares": 1,
       "saves": 2
      },
-     "followers": 17
+     "followers": 19
     }
    },
    "total": {
-    "views": 3342,
+    "views": 3343,
     "reach": 1552,
     "likes": 116,
     "comments": 2,
@@ -2079,7 +2079,7 @@
    },
    "engagement": 124,
    "eng_rate": 0.0371,
-   "age_h": 349.2
+   "age_h": 360.0
   },
   {
    "id": "nm-h1-04-videohivas",
@@ -2120,19 +2120,19 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 51
+     "followers": 59
     },
     "facebook": {
      "url": "https://www.facebook.com/reel/1900614894718189",
      "metrics": {
-      "views": 191,
+      "views": 192,
       "reach": 0,
       "likes": 1,
       "comments": 0,
       "shares": 0,
       "saves": 0
      },
-     "followers": 4
+     "followers": 5
     },
     "instagram": {
      "url": "https://www.instagram.com/reel/Dg5a5MRt6u-/",
@@ -2144,7 +2144,7 @@
       "shares": 0,
       "saves": 2
      },
-     "followers": 436
+     "followers": 439
     },
     "tiktok": {
      "url": "https://www.tiktok.com/@nagyimeseihu/video/7718842497950043425",
@@ -2156,11 +2156,11 @@
       "shares": 1,
       "saves": 1
      },
-     "followers": 17
+     "followers": 19
     }
    },
    "total": {
-    "views": 3277,
+    "views": 3278,
     "reach": 1641,
     "likes": 65,
     "comments": 0,
@@ -2168,8 +2168,8 @@
     "saves": 3
    },
    "engagement": 69,
-   "eng_rate": 0.0211,
-   "age_h": 367.2
+   "eng_rate": 0.021,
+   "age_h": 378.0
   },
   {
    "id": "nm-h1-03-lili-kerdez",
@@ -2210,7 +2210,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 51
+     "followers": 59
     },
     "facebook": {
      "url": "https://www.facebook.com/reel/2273320166935071",
@@ -2222,7 +2222,7 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 4
+     "followers": 5
     },
     "instagram": {
      "url": "https://www.instagram.com/reel/Dg4xuwKMROs/",
@@ -2234,7 +2234,7 @@
       "shares": 1,
       "saves": 5
      },
-     "followers": 436
+     "followers": 439
     },
     "tiktok": {
      "url": "https://www.tiktok.com/@nagyimeseihu/video/7718749786379210017",
@@ -2246,7 +2246,7 @@
       "shares": 1,
       "saves": 2
      },
-     "followers": 17
+     "followers": 19
     }
    },
    "total": {
@@ -2259,7 +2259,7 @@
    },
    "engagement": 93,
    "eng_rate": 0.0278,
-   "age_h": 373.2
+   "age_h": 384.0
   },
   {
    "id": "nm-h1-02-fotoalbum",
@@ -2300,31 +2300,31 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 51
+     "followers": 59
     },
     "facebook": {
      "url": "https://www.facebook.com/reel/4678062582452471",
      "metrics": {
-      "views": 275,
+      "views": 276,
       "reach": 0,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saves": 0
      },
-     "followers": 4
+     "followers": 5
     },
     "instagram": {
      "url": "https://www.instagram.com/reel/Dg22J3wvl-P/",
      "metrics": {
-      "views": 1495,
+      "views": 1498,
       "reach": 1200,
       "likes": 57,
       "comments": 0,
       "shares": 3,
       "saves": 1
      },
-     "followers": 436
+     "followers": 439
     },
     "tiktok": {
      "url": "https://www.tiktok.com/@nagyimeseihu/video/7718471531378052385",
@@ -2336,11 +2336,11 @@
       "shares": 1,
       "saves": 1
      },
-     "followers": 17
+     "followers": 19
     }
    },
    "total": {
-    "views": 4507,
+    "views": 4511,
     "reach": 1838,
     "likes": 91,
     "comments": 0,
@@ -2349,7 +2349,7 @@
    },
    "engagement": 97,
    "eng_rate": 0.0215,
-   "age_h": 391.2
+   "age_h": 402.0
   },
   {
    "id": "nm-h1-01-recept",
@@ -2390,19 +2390,19 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 51
+     "followers": 59
     },
     "facebook": {
      "url": "https://www.facebook.com/reel/29263801679958948",
      "metrics": {
-      "views": 163,
+      "views": 166,
       "reach": 0,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saves": 0
      },
-     "followers": 4
+     "followers": 5
     },
     "instagram": {
      "url": "https://www.instagram.com/reel/Dg17IS9J290/",
@@ -2414,7 +2414,7 @@
       "shares": 1,
       "saves": 5
      },
-     "followers": 436
+     "followers": 439
     },
     "tiktok": {
      "url": "https://www.tiktok.com/@nagyimeseihu/video/7718338580212452647",
@@ -2426,11 +2426,11 @@
       "shares": 0,
       "saves": 9
      },
-     "followers": 17
+     "followers": 19
     }
    },
    "total": {
-    "views": 5376,
+    "views": 5379,
     "reach": 1879,
     "likes": 117,
     "comments": 0,
@@ -2438,8 +2438,8 @@
     "saves": 14
    },
    "engagement": 132,
-   "eng_rate": 0.0246,
-   "age_h": 399.8
+   "eng_rate": 0.0245,
+   "age_h": 410.6
   },
   {
    "id": "nagyi-hook-final-fnmw8",
@@ -2470,14 +2470,14 @@
     "facebook": {
      "url": "https://www.facebook.com/reel/1169928275732695",
      "metrics": {
-      "views": 240,
+      "views": 242,
       "reach": 0,
       "likes": 0,
       "comments": 0,
       "shares": 0,
       "saves": 0
      },
-     "followers": 4
+     "followers": 5
     },
     "instagram": {
      "url": "https://www.instagram.com/reel/Dg0aayAtF-X/",
@@ -2489,7 +2489,7 @@
       "shares": 0,
       "saves": 1
      },
-     "followers": 436
+     "followers": 439
     },
     "tiktok": {
      "url": "https://www.tiktok.com/@nagyimeseihu/video/7718120864096537895",
@@ -2501,7 +2501,7 @@
       "shares": 0,
       "saves": 8
      },
-     "followers": 17
+     "followers": 19
     },
     "youtube": {
      "url": "https://www.youtube.com/watch?v=b3KJXhr-xIw",
@@ -2513,11 +2513,11 @@
       "shares": 0,
       "saves": 0
      },
-     "followers": 51
+     "followers": 59
     }
    },
    "total": {
-    "views": 1682,
+    "views": 1684,
     "reach": 1173,
     "likes": 49,
     "comments": 0,
@@ -2525,14 +2525,14 @@
     "saves": 9
    },
    "engagement": 58,
-   "eng_rate": 0.0345,
-   "age_h": 413.9
+   "eng_rate": 0.0344,
+   "age_h": 424.7
   }
  ],
  "insights": [
   {
    "type": "good",
-   "text": "Legjobb: „Pogácsarecept” – 5 376 megtekintés (az átlag 2,0-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
+   "text": "Legjobb: „Pogácsarecept” – 5 379 megtekintés (az átlag 2,0-szerese). Érdemes hasonló témát/szereplőt/hookot hozni."
   },
   {
    "type": "bad",
@@ -2540,15 +2540,15 @@
   },
   {
    "type": "trend",
-   "text": "Szereplő: „Bence” átlag 4 202 vs. „Apa” 1 948 megtekintés → több „Bence” legyen."
+   "text": "Szereplő: „Bence” átlag 4 268 vs. „Apa” 1 950 megtekintés → több „Bence” legyen."
   },
   {
    "type": "trend",
-   "text": "Napszak a jelenetben: „délután” átlag 2 871 vs. „este” 2 094 megtekintés → több „délután” legyen."
+   "text": "Napszak a jelenetben: „délután” átlag 2 887 vs. „este” 2 096 megtekintés → több „délután” legyen."
   },
   {
    "type": "trend",
-   "text": "Nap: „csütörtök” átlag 3 544 vs. „szombat” 2 473 megtekintés → több „csütörtök” legyen."
+   "text": "Nap: „csütörtök” átlag 3 549 vs. „szombat” 2 480 megtekintés → több „csütörtök” legyen."
   },
   {
    "type": "trend",
@@ -2563,23 +2563,23 @@
   "Szereplő": {
    "csak Nagyi": {
     "n": 1,
-    "avg": 1682
+    "avg": 1684
    },
    "Lili": {
     "n": 9,
-    "avg": 3509
+    "avg": 3516
    },
    "Papa": {
     "n": 7,
-    "avg": 2478
+    "avg": 2497
    },
    "Anya": {
     "n": 3,
-    "avg": 1969
+    "avg": 1975
    },
    "Apa": {
     "n": 2,
-    "avg": 1948
+    "avg": 1950
    },
    "alkoto": {
     "n": 1,
@@ -2587,7 +2587,7 @@
    },
    "Bence": {
     "n": 2,
-    "avg": 4202
+    "avg": 4268
    },
    "csongor": {
     "n": 1,
@@ -2597,43 +2597,43 @@
   "Időpont": {
    "este": {
     "n": 14,
-    "avg": 2649
+    "avg": 2663
    },
    "délben": {
     "n": 8,
-    "avg": 2761
+    "avg": 2762
    }
   },
   "Napszak a jelenetben": {
    "délután": {
     "n": 12,
-    "avg": 2871
+    "avg": 2887
    },
    "reggel": {
     "n": 3,
-    "avg": 2634
+    "avg": 2635
    },
    "éjjel": {
     "n": 1,
-    "avg": 4252
+    "avg": 4253
    },
    "este": {
     "n": 6,
-    "avg": 2094
+    "avg": 2096
    }
   },
   "Nap": {
    "péntek": {
     "n": 4,
-    "avg": 2601
+    "avg": 2634
    },
    "szombat": {
     "n": 6,
-    "avg": 2473
+    "avg": 2480
    },
    "vasárnap": {
     "n": 4,
-    "avg": 2720
+    "avg": 2725
    },
    "hétfő": {
     "n": 3,
@@ -2641,7 +2641,7 @@
    },
    "kedd": {
     "n": 1,
-    "avg": 4116
+    "avg": 4118
    },
    "szerda": {
     "n": 1,
@@ -2649,7 +2649,7 @@
    },
    "csütörtök": {
     "n": 3,
-    "avg": 3544
+    "avg": 3549
    }
   }
  },
@@ -2678,6 +2678,11 @@
    "id": "nm-h5-06-bodri-feltekeny",
    "state": "approved",
    "approved_at": "2026-12-28 00:15"
+  },
+  {
+   "id": "nm-h5-07-elso-teve",
+   "state": "approved",
+   "approved_at": "2026-12-28 00:16"
   }
  ],
  "by_lang": null
