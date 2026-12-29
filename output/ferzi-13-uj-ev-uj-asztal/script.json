@@ -1,0 +1,56 @@
+{
+  "hook_text": "Új év, új asztal, vagy ugyanaz",
+  "beats": [
+    {
+      "speaker": "csongor",
+      "say": "[shouting] Ugye neked is ugyanaz a kibaszott káosz az asztalodon, mint tavaly?!",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "fonok",
+      "say": "[calm] Újévi fogadalom: rendes asztal.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[angry] Tavaly is ez volt a fogadalom, és két nap alatt szétbaszódott!",
+      "shot": "close",
+      "action": "shrug"
+    },
+    {
+      "speaker": "fonok",
+      "say": "[calm] Most talán sikerül.",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[frustrated] Most sikerül, mert ezt nyomtattam az asztal alá.",
+      "shot": "close",
+      "action": "point"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[excited] Kifordítod, ott tölt a telefon, mellette az AirPods, becsukod, és rend van!",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[shouting] Nyomtasd ki magadnak, és tartsd meg a fogadalmad! Link a kommentben!",
+      "shot": "wide",
+      "action": "wave"
+    }
+  ],
+  "caption": "Új év, új asztal… vagy ugyanaz a káosz? 🙃\nIdén ez tartja a fogadalmat: kiforduló tartó az asztal alá, benne tölt a telefon, mellette az AirPods, becsukod és rend van. 3D-nyomtatón kinyomtatod. A letöltési link az első kommentben 👇\nMeddig bírtad a kibaszott fogadalmat?",
+  "hashtags": [
+    "#3dnyomtatás",
+    "#iphone",
+    "#újévifogadalom",
+    "#desksetup",
+    "#ferzi3d"
+  ],
+  "voiceover": "[shouting] Ugye neked is ugyanaz a kibaszott káosz az asztalodon, mint tavaly?! [calm] Újévi fogadalom: rendes asztal. [angry] Tavaly is ez volt a fogadalom, és két nap alatt szétbaszódott! [calm] Most talán sikerül. [frustrated] Most sikerül, mert ezt nyomtattam az asztal alá. [excited] Kifordítod, ott tölt a telefon, mellette az AirPods, becsukod, és rend van! [shouting] Nyomtasd ki magadnak, és tartsd meg a fogadalmad! Link a kommentben!"
+}

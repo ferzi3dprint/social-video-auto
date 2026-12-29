@@ -1,0 +1,39 @@
+new_id: ferzi-13-uj-ev-uj-asztal-en
+hook_text: New year, new desk, or the same mess?
+beats:
+- speaker: csongor
+  say: '[shouting] Is your desk the same damn mess as last year too?!'
+- speaker: fonok
+  say: '[calm] New Year''s resolution: a tidy desk.'
+- speaker: csongor
+  say: '[angry] That was last year''s resolution too, and it fell apart in two days!'
+- speaker: fonok
+  say: '[calm] Maybe this time it works.'
+- speaker: csongor
+  say: '[frustrated] This time it works, because I printed this for under the desk.'
+- speaker: csongor
+  say: '[excited] Swing it out, the phone charges, AirPods next to it, swing it shut,
+    tidy!'
+- speaker: csongor
+  say: '[shouting] Print your own and keep your resolution! Link in the comments!'
+cta:
+  say: '[sarcastic] How long did your damn resolution last?'
+  screen: How long did your damn resolution last?
+  label: Comment below!
+  caption: ''
+caption: 'New year, new desk… or the same mess? 🙃
+
+  This year this keeps the resolution: a swing-out dock under the desk, the phone
+  charges inside, AirPods next to it, swing it shut and it''s tidy. 3D print it yourself.
+  Download link in the first comment 👇
+
+  How long did your damn resolution last?'
+hashtags:
+- '#3dprinting'
+- '#iphone'
+- '#newyearsresolution'
+- '#desksetup'
+- '#ferzi3d'
+src_id: ferzi-13-uj-ev-uj-asztal
+series: ferzi_bemutato
+no_preview: true
