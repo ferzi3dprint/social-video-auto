@@ -3,8 +3,24 @@
   "series": "nagyi_mesei",
   "order": "502-1229-nm-h5-02-regi-penz.yaml",
   "file": "nm-h5-02-regi-penz.mp4",
-  "state": "approved",
+  "state": "posted",
   "cta": true,
   "approved_at": "2026-12-28 00:11",
-  "approved_by": "Csongor (heti témacsomag, 2026-12-28)"
+  "approved_by": "Csongor (heti témacsomag, 2026-12-28)",
+  "result": {
+    "success": true,
+    "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=910284004f2547dc8161b45d9faccd00. Docs: https://docs.upload-post.com/api/upload-status",
+    "request_id": "910284004f2547dc8161b45d9faccd00",
+    "total_platforms": 5,
+    "job_id": "63ed39d8aa93441cb36e13f80c014b4d",
+    "stories": {
+      "success": true,
+      "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=cd3fdfe08f5a4b18a705e9e5a8cc916b. Docs: https://docs.upload-post.com/api/upload-status",
+      "request_id": "cd3fdfe08f5a4b18a705e9e5a8cc916b",
+      "total_platforms": 2,
+      "job_id": "441fe409d1ef4f73883c64cbc03131e4"
+    },
+    "comment_variant": "link"
+  },
+  "posted_at": "2026-12-29 16:32"
 }
