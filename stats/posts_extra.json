@@ -297,5 +297,41 @@
   ],
   "product": "swingdock",
   "ok": true
+ },
+ {
+  "id": "ferzi-09-evertekelo-en",
+  "series": "ferzi_bemutato",
+  "profile": "Ferzi_eng",
+  "request_id": "13e6188340a34a2ea658e4685bad43df",
+  "posted_at": "2026-12-29 18:04",
+  "caption": "Year-end review meeting, just three hours… 🙃\nAt least this planetary gear fidget spins silently: 3D print it in one piece, no assembly. Download link in the first comment 👇\nIs your review this damn long?",
+  "hook_text": "Year-end review meeting again?",
+  "hashtags": [
+   "#3dprinting",
+   "#fidget",
+   "#officehumor",
+   "#meeting",
+   "#ferzi3d"
+  ],
+  "product": "fidget",
+  "ok": true
+ },
+ {
+  "id": "ferzi-09-evertekelo-hu",
+  "series": "ferzi_bemutato",
+  "profile": "ferzi_hu",
+  "request_id": "9c48252d9e7043a09b68d0968dd3aae6",
+  "posted_at": "2026-12-29 18:05",
+  "caption": "Évértékelő meeting, csak három óra… 🙃\nLegalább ez a bolygóműves fidget csendben forog: 3D-nyomtatón egyben kinyomtatod, nem kell összerakni. A letöltési link az első kommentben 👇\nNálatok is ilyen kibaszott hosszú?",
+  "hook_text": "Ugye nálad is van évértékelő meeting?",
+  "hashtags": [
+   "#3dnyomtatás",
+   "#fidget",
+   "#irodaihumor",
+   "#meeting",
+   "#ferzi3d"
+  ],
+  "product": "fidget",
+  "ok": true
  }
 ]
