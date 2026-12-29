@@ -274,6 +274,9 @@ def finish(vid, cfg):
     ser_cfg = cfg["series"].get(plan["series"], {})
     if ser_cfg.get("preview_only"):     # próbavideó: csak előnézet, soha nem kerül posztolási sorba
         status["state"] = "preview"
+    _bf = yaml.safe_load(open(brief_file, encoding="utf-8")) if brief_file else {}
+    if (_bf or {}).get("preview_only"):  # briefenként: csak előnézet (pl. a modell még nincs feltöltve), nem posztolható
+        status["state"] = "preview"
     json.dump(status, open(f"{wd}/status.json", "w"), ensure_ascii=False, indent=2, default=str)
     # kommentre hívó zárás: ha a videó szerepel valamelyik briefs/cta_*.yaml-ban, a jóváhagyás előtt hozzáfűzzük
     items = [((yaml.safe_load(open(cf, encoding="utf-8")) or {}).get(vid), os.path.basename(cf))
@@ -308,6 +311,11 @@ def finish(vid, cfg):
                 telegram.send_preview(mp4, vid, script); break
             except Exception as e:
                 print(f"    ⚠️ Telegram-előnézet hiba ({_try + 1}/3): {e}"); time.sleep(20)
+        if (_bf or {}).get("preview_note"):
+            try:
+                telegram.send_text(str(_bf["preview_note"]))
+            except Exception as e:
+                print(f"    ⚠️ Telegram-megjegyzés hiba: {e}")
     json.dump(status, open(f"{wd}/status.json", "w"), ensure_ascii=False, indent=2, default=str)
     if brief_file:
         shutil.move(brief_file, os.path.join(ROOT, "briefs/done", os.path.basename(brief_file)))

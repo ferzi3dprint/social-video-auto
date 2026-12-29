@@ -1,0 +1,59 @@
+id: ferzi-16-kupacok
+series: ferzi_bemutato
+brief: Ez nem rendszerezés, csak kisebb kupacokba szórt rendetlenség! – moduláris
+  szerszámosláda vs. a régi kaotikus láda, max. 30 mp.
+preview_only: true
+preview_note: 🔒 Előnézet – a modell feltöltése után megy ki (a letöltési link még
+  nincs meg, a pipeline addig nem engedi posztolni).
+scene:
+  set: otthon
+  product: szerszamlada
+script:
+  hook_text: Ugye a te ládád is egy kibaszott szeméttelep?
+  beats:
+  - speaker: csongor
+    say: '[shouting] Ugye a te szerszámosládád is egy kibaszott szeméttelep?!'
+    shot: close
+    action: lean_in
+  - speaker: fonok
+    say: '[calm] Az enyém rendszerezve van. Kis dobozokban.'
+    shot: close
+    action: talk
+  - speaker: csongor
+    say: '[angry] Rendszerezve?! Az csak kisebb kupacokba szórt rendetlenség, bazd
+      meg!'
+    shot: close
+    action: shrug
+  - speaker: fonok
+    say: '[calm] Nekem bevált.'
+    shot: close
+    action: think
+  - speaker: csongor
+    say: '[frustrated] Neked a fúrószár is a zoknis fiókban van!'
+    shot: close
+    action: point
+  - speaker: csongor
+    say: '[excited] Moduláris láda: fúrórendező, tűs tábla, Gridfinity betétek, és
+      a zár kattan!'
+    shot: product
+    action: show_product
+  - speaker: csongor
+    say: '[shouting] Felcímkézed, egymásra rakod, elgurítod. Link a kommentben!'
+    shot: wide
+    action: wave
+  caption: '„Rendszerezve van, kis dobozokban.” Persze. Az csak kisebb kupacokba szórt
+    rendetlenség 🙃
+
+    Ez egy moduláris, 3D-nyomtatható szerszámosláda: fúrószár-rendező, tűs tábla,
+    Gridfinity-betétek, kattanó zárak, címketartó és görgős kocsi. A letöltési link
+    az első kommentben 👇
+
+    Nálad is szarkupacban áll a szerszám?'
+  hashtags:
+  - '#3dnyomtatás'
+  - '#barkács'
+  - '#rendrakás'
+  - '#műhely'
+  - '#ferzi3d'
+  first_comment: '🧰 Töltsd le és nyomtasd ki te is: LINK_KITOLTENDO 🖨️ Kérdésed van
+    a nyomtatáshoz? Írd meg kommentben!'

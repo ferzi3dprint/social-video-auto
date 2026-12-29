@@ -1,0 +1,57 @@
+id: ferzi-15-tizes-kulcs
+series: ferzi_bemutato
+brief: Hol a k*rva 10-es kulcs?! – moduláris szerszámosláda, max. 30 mp, Mucsi-stílusú
+  szerelős kiakadás, nyugodt após.
+preview_only: true
+preview_note: 🔒 Előnézet – a modell feltöltése után megy ki (a letöltési link még
+  nincs meg, a pipeline addig nem engedi posztolni).
+scene:
+  set: otthon
+  product: szerszamlada
+script:
+  hook_text: Ugye nálad is eltűnik a kibaszott 10-es kulcs?
+  beats:
+  - speaker: csongor
+    say: '[shouting] Ugye nálad is eltűnik a kibaszott tízes kulcs?!'
+    shot: close
+    action: lean_in
+  - speaker: fonok
+    say: '[calm] Fiam, ott van, ahol hagytad.'
+    shot: close
+    action: talk
+  - speaker: csongor
+    say: '[angry] Ahol hagytam?! Fél órája túrom ezt a szar ládát, bazd meg!'
+    shot: close
+    action: shrug
+  - speaker: fonok
+    say: '[calm] Nyugodj meg. Ott lesz valahol.'
+    shot: close
+    action: think
+  - speaker: csongor
+    say: '[frustrated] Valahol. Na, ezért nyomtattam magamnak egy rendes ládát.'
+    shot: close
+    action: point
+  - speaker: csongor
+    say: '[excited] Tűs tábla, minden szerszámnak saját helye! Egymásra pattintod,
+      görgőn tolod.'
+    shot: product
+    action: show_product
+  - speaker: csongor
+    say: '[shouting] És itt a tízes, a kurva életbe! Link a kommentben!'
+    shot: wide
+    action: wave
+  caption: 'Fél óra keresés a tízes kulcs után… 🔧
+
+    Inkább kinyomtattam egy moduláris szerszámosládát: tűs tábla, ahol minden szerszámnak
+    saját körvonala van, egymásra pattintható dobozok, Gridfinity-betétek, görgős
+    kocsi. A letöltési link az első kommentben 👇
+
+    Nálad hova tűnik el a kibaszott tízes kulcs?'
+  hashtags:
+  - '#3dnyomtatás'
+  - '#barkács'
+  - '#szerszám'
+  - '#műhely'
+  - '#ferzi3d'
+  first_comment: '🧰 Töltsd le és nyomtasd ki te is: LINK_KITOLTENDO 🖨️ Kérdésed van
+    a nyomtatáshoz? Írd meg kommentben!'

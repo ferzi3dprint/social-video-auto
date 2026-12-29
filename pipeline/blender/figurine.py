@@ -497,6 +497,70 @@ class DockProduct:
         self.pivot.rotation_euler.z = math.radians(-self.angle(t))
 
 
+class ToolboxProduct:
+    """Moduláris szerszámosláda kocsis tornya (2 oszlop: 250 + 150 + fedél). A bal fedél felnyílik, a felső dobozból
+    kiemelkedik a tűs tábla a 10-es villáskulccsal a saját körvonalában. Hálók mm-ben, z fel, a kocsi közepe az origó."""
+    COLS = {"box": ("#131416", 0.5), "box2": ("#2B2D31", 0.48), "lid": ("#0A0A0B", 0.5), "orange": ("#E8642A", 0.38),
+            "steel": ("#B8B8B4", 0.32), "wood": ("#9A6A3E", 0.6), "rubber": ("#050505", 0.7), "paper": ("#EDEDE8", 0.6),
+            "ink": ("#050505", 0.6)}
+
+    def __init__(self, folder, loc, height=0.11, spin_from=None):
+        import os
+        self.root = empty("product", loc)
+        self.spin_from = spin_from
+        k = height / 570.0
+        self.k = k
+        self.turn = empty("tbx_turn", (0, 0, 0)); self.turn.parent = self.root
+        for f in sorted(x for x in os.listdir(folder) if x.endswith(".obj")):
+            bpy.ops.object.select_all(action="DESELECT")
+            bpy.ops.wm.obj_import(filepath=os.path.join(folder, f), forward_axis="Y", up_axis="Z")
+            o = bpy.context.selected_objects[0]
+            key = f[:-4]
+            ck = "lid" if key.startswith("lid") else key
+            c, r = self.COLS.get(ck, ("#777777", 0.5))
+            o.data.materials.clear(); o.data.materials.append(mat("tbx_" + ck, hexc(c), r, metal=0.6 if ck == "steel" else 0.0))
+            bpy.ops.object.shade_flat()
+            o.scale = (k, k, k)
+            if key == "lid0":     # a bal fedél a hátsó éle körül nyílik
+                self.hinge = empty("tbx_hinge", (-196 * k, 196 * k, 570 * k)); self.hinge.parent = self.turn
+                o.parent = self.hinge; o.location = (196 * k, -196 * k, -570 * k)
+            else:
+                o.parent = self.turn; o.location = (0, 0, 0)
+        # tűs tábla + 10-es villáskulcs (a bal oszlop felső dobozában), felemelkedik a nyitás után
+        self.lift = empty("tbx_lift", (-196 * k, 0, 520 * k)); self.lift.parent = self.turn
+        board = box("tbx_board", (0, 0, 0), (360 * k, 300 * k, 6 * k), mat("tbx_board", hexc("#4A4D55"), 0.5), 0.0005)
+        board.parent = self.lift; board.location = (0, 0, 0)
+        steel = mat("tbx_wrench", hexc("#E6E8EA"), 0.18, emit=0.25, metal=0.7)
+        orange = mat("tbx_pin", hexc("#E8642A"), 0.38)
+        L = 250.0
+        h = box("tbx_wr_h", (0, 0, 0), (L * k, 22 * k, 8 * k), steel, 0.0003); h.parent = self.lift; h.location = (0, 0, 10 * k)
+        for sx in (-1, 1):
+            j = cyl(f"tbx_wr_j{sx}", (0, 0, 0), 22 * k, 8 * k, steel, verts=24); j.parent = self.lift; j.location = (sx * L / 2 * k, 0, 10 * k)
+            g = box(f"tbx_wr_g{sx}", (0, 0, 0), (24 * k, 12 * k, 10 * k), mat("tbx_gap", hexc("#2B2D31"), 0.5), 0); g.parent = self.lift
+            g.location = (sx * (L / 2 + 12) * k, 0, 12 * k)
+        import math as _m
+        pts = [(x, s * 32) for x in range(-130, 131, 26) for s in (-1, 1)] + [(s * 165, y) for s in (-1, 1) for y in (-24, 0, 24)]
+        for i, (x, y) in enumerate(pts):
+            pn = cyl(f"tbx_pin{i}", (0, 0, 0), 3.5 * k, 26 * k, orange, verts=10); pn.parent = self.lift; pn.location = (x * k, y * k, 15 * k)
+        self.focus_local = (0.0, 0.0, 330 * k)
+        self.shot_offset = (0.05, -0.36, 0.10)
+        self.lift.scale = (1, 1, 1)
+
+    def phase(self, t):
+        if self.spin_from is None:
+            return 0.0
+        return min(1.0, max(0.0, (t - self.spin_from) / 1.4))
+
+    def animate(self, ok, t):
+        u = self.phase(t)
+        a = smoothstep(min(1.0, u / 0.5))                 # 0–0,7 mp: fedél nyílik
+        self.hinge.rotation_euler.x = math.radians(-105 * a)
+        b = smoothstep(max(0.0, (u - 0.4) / 0.6))          # utána a tűs tábla a kulccsal kiemelkedik
+        self.lift.location.z = (520 + 190 * b) * self.k
+        self.lift.rotation_euler.x = math.radians(55 * b)  # a kamera felé billen, hogy látsszon a körvonal
+        self.turn.rotation_euler.z = math.radians(-18 + 10 * math.sin(t * 0.6))
+
+
 def _build_home(scfg, spin_from):
     """Otthoni dolgozósarok: íróasztal (alatta a Swing Dock), kábeldzsungel, monitor, lámpa, polc, ablak."""
     import os
@@ -561,6 +625,8 @@ def _build_home(scfg, spin_from):
     folder = os.path.join(ASSETS, "products", pname)
     if pname == "swingdock":
         prod = DockProduct(folder, (0.09, 0.03 - 0.085, 0.064), width=(scfg or {}).get("product_width", 0.10), spin_from=spin_from)
+    elif os.path.exists(os.path.join(folder, "lid0.obj")):   # moduláris szerszámosláda az íróasztalon (makett-méret)
+        prod = ToolboxProduct(folder, (0.075, -0.015, 0.0742), height=(scfg or {}).get("product_height", 0.10), spin_from=spin_from)
     elif os.path.exists(os.path.join(folder, "tray1.obj")):   # a fenyő az íróasztalon
         prod = TreeProduct(folder, (0.065, -0.02, 0.0742), height=(scfg or {}).get("product_height", 0.11), spin_from=spin_from)
     else:                                                                          # pl. fidget az íróasztalon

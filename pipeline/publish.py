@@ -12,6 +12,8 @@ API = "https://api.upload-post.com/api/upload"
 
 
 def post_video(mp4, script, series, cfg):
+    if "LINK_KITOLTENDO" in json.dumps(script, ensure_ascii=False):   # ALAPSZABÁLY: kitöltetlen letöltési link nem mehet ki
+        raise RuntimeError("A posztban még LINK_KITOLTENDO helykitöltő van – előbb a valódi letöltési linket kell beírni.")
     caption = script["caption"].strip()
     if series.get("satire_label"):
         caption += "\n\n" + series["satire_label"]
