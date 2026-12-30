@@ -3,8 +3,24 @@
   "series": "nagyi_mesei",
   "order": "504-1230-nm-h5-03-unokak-versenye.yaml",
   "file": "nm-h5-03-unokak-versenye.mp4",
-  "state": "approved",
+  "state": "posted",
   "cta": true,
   "approved_at": "2026-12-28 00:12",
-  "approved_by": "Csongor (heti témacsomag, 2026-12-28)"
+  "approved_by": "Csongor (heti témacsomag, 2026-12-28)",
+  "result": {
+    "success": true,
+    "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=385f08987afa4772bc0987a20e7ef955. Docs: https://docs.upload-post.com/api/upload-status",
+    "request_id": "385f08987afa4772bc0987a20e7ef955",
+    "total_platforms": 5,
+    "job_id": "5ec52d34a2d6494c8df7f8ce14f80c4a",
+    "stories": {
+      "success": true,
+      "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=b5747c1572b34b83be7dadef9ebaedbc. Docs: https://docs.upload-post.com/api/upload-status",
+      "request_id": "b5747c1572b34b83be7dadef9ebaedbc",
+      "total_platforms": 2,
+      "job_id": "b62e5f934c2e4e5184258c07be1a91ca"
+    },
+    "comment_variant": "link"
+  },
+  "posted_at": "2026-12-30 16:31"
 }
