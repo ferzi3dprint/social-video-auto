@@ -2664,7 +2664,7 @@
     "saves": 0
    },
    "tiktok": {
-    "views": 742,
+    "views": 743,
     "reach": 729,
     "likes": 9,
     "comments": 1,
@@ -2732,8 +2732,8 @@
     "saves": 2
    },
    "tiktok": {
-    "views": 796,
-    "reach": 735,
+    "views": 797,
+    "reach": 736,
     "likes": 10,
     "comments": 1,
     "shares": 1,
@@ -2785,7 +2785,7 @@
    },
    "tiktok": {
     "views": 741,
-    "reach": 701,
+    "reach": 706,
     "likes": 16,
     "comments": 1,
     "shares": 0,
@@ -2794,7 +2794,7 @@
   },
   "ferzi-08-toltom-en": {
    "youtube": {
-    "views": 402,
+    "views": 397,
     "reach": 0,
     "likes": 1,
     "comments": 1,
@@ -2811,7 +2811,7 @@
    },
    "tiktok": {
     "views": 668,
-    "reach": 255,
+    "reach": 655,
     "likes": 7,
     "comments": 1,
     "shares": 0,
@@ -2820,7 +2820,7 @@
   },
   "ferzi-08-toltom-hu": {
    "facebook": {
-    "views": 19,
+    "views": 20,
     "reach": 0,
     "likes": 0,
     "comments": 1,
@@ -2837,7 +2837,7 @@
    },
    "tiktok": {
     "views": 726,
-    "reach": 230,
+    "reach": 689,
     "likes": 7,
     "comments": 1,
     "shares": 0,
@@ -2847,22 +2847,22 @@
   "ferzi-09-evertekelo-en": {
    "tiktok": {
     "views": 737,
-    "reach": 0,
+    "reach": 465,
     "likes": 3,
     "comments": 1,
     "shares": 0,
     "saves": 0
    },
    "instagram": {
-    "views": 38,
-    "reach": 32,
+    "views": 39,
+    "reach": 34,
     "likes": 0,
     "comments": 1,
     "shares": 0,
     "saves": 0
    },
    "youtube": {
-    "views": 145,
+    "views": 164,
     "reach": 0,
     "likes": 0,
     "comments": 1,
@@ -2872,7 +2872,7 @@
   },
   "ferzi-09-evertekelo-hu": {
    "facebook": {
-    "views": 12,
+    "views": 14,
     "reach": 0,
     "likes": 1,
     "comments": 1,
@@ -2880,17 +2880,61 @@
     "saves": 0
    },
    "instagram": {
-    "views": 80,
-    "reach": 68,
+    "views": 83,
+    "reach": 72,
     "likes": 0,
     "comments": 1,
     "shares": 0,
     "saves": 0
    },
    "tiktok": {
-    "views": 792,
-    "reach": 0,
+    "views": 794,
+    "reach": 723,
     "likes": 16,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   }
+  },
+  "ferzi-10-fonok-asztala-en": {
+   "instagram": {
+    "views": 130,
+    "reach": 112,
+    "likes": 2,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 223,
+    "reach": 0,
+    "likes": 5,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   }
+  },
+  "ferzi-10-fonok-asztala-hu": {
+   "facebook": {
+    "views": 3,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 40,
+    "reach": 28,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 459,
+    "reach": 0,
+    "likes": 1,
     "comments": 1,
     "shares": 0,
     "saves": 0
