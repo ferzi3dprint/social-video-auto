@@ -333,5 +333,41 @@
   ],
   "product": "fidget",
   "ok": true
+ },
+ {
+  "id": "ferzi-10-fonok-asztala-en",
+  "series": "ferzi_bemutato",
+  "profile": "Ferzi_eng",
+  "request_id": "b9e55d861ad74dc6bbcc73f56204931b",
+  "posted_at": "2026-12-30 18:02",
+  "caption": "Why is the boss's desk always clean? 🙃\nThis swing-out dock goes under your desk: the phone charges inside, AirPods next to it, swing it shut and the mess is gone. 3D print it yourself. Download link in the first comment 👇\nIs your desk a damn garbage dump?",
+  "hook_text": "Why is the boss's desk always clean?",
+  "hashtags": [
+   "#3dprinting",
+   "#iphone",
+   "#officehumor",
+   "#desksetup",
+   "#ferzi3d"
+  ],
+  "product": "swingdock",
+  "ok": true
+ },
+ {
+  "id": "ferzi-10-fonok-asztala-hu",
+  "series": "ferzi_bemutato",
+  "profile": "ferzi_hu",
+  "request_id": "b327f808b0944fc19ad1ae772152dc54",
+  "posted_at": "2026-12-30 18:04",
+  "caption": "Miért mindig a főnök asztala tiszta? 🙃\nEz a kiforduló tartó az asztal alá kerül: benne tölt a telefon, mellette az AirPods, becsukod és eltűnik a káosz. 3D-nyomtatón kinyomtatod. A letöltési link az első kommentben 👇\nNálad is szemétdomb az asztal, bazd meg?",
+  "hook_text": "Miért a főnök asztala tiszta?",
+  "hashtags": [
+   "#3dnyomtatás",
+   "#iphone",
+   "#irodaihumor",
+   "#desksetup",
+   "#ferzi3d"
+  ],
+  "product": "swingdock",
+  "ok": true
  }
 ]
