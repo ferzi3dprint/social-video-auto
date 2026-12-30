@@ -3,5 +3,6 @@
   "series": "ferzi_bemutato",
   "order": "514-hold-ferzi-15-tizes-kulcs.yaml",
   "file": "ferzi-15-tizes-kulcs.mp4",
-  "state": "preview"
+  "state": "preview",
+  "cta": true
 }
