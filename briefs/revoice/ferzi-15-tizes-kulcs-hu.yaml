@@ -1,0 +1,40 @@
+new_id: ferzi-15-tizes-kulcs-hu
+hook_text: Ugye nálad is eltűnik a 10-es kulcs?
+beats:
+- speaker: csongor
+  say: '[shouting] Ugye nálad is eltűnik a kibaszott tízes kulcs?!'
+- speaker: fonok
+  say: '[calm] Fiam, ott van, ahol hagytad.'
+- speaker: csongor
+  say: '[angry] Ahol hagytam?! Fél órája túrom ezt a szar ládát, bazd meg!'
+- speaker: fonok
+  say: '[calm] Nyugodj meg. Ott lesz valahol.'
+- speaker: csongor
+  say: '[frustrated] Valahol. Na, ezért nyomtattam magamnak egy rendes ládát.'
+- speaker: csongor
+  say: '[excited] Tűs tábla, minden szerszámnak saját helye! Egymásra pattintod, görgőn
+    tolod.'
+- speaker: csongor
+  say: '[shouting] És itt a tízes, a kurva életbe! Link a kommentben!'
+cta:
+  say: '[sarcastic] Nálad hova tűnik el a kibaszott tízes kulcs?'
+  screen: Nálad hova tűnik el a 10-es kulcs?
+  caption: ''
+  label: Írd meg kommentben!
+caption: 'Fél óra keresés a tízes kulcs után… 🔧
+
+  Inkább kinyomtattam egy moduláris szerszámosládát: tűs tábla, ahol minden szerszámnak
+  saját körvonala van, egymásra pattintható dobozok, Gridfinity-betétek, görgős kocsi.
+  A letöltési link az első kommentben 👇
+
+  Nálad hova tűnik el a kibaszott tízes kulcs?'
+hashtags:
+- '#3dnyomtatás'
+- '#barkács'
+- '#szerszám'
+- '#műhely'
+- '#ferzi3d'
+first_comment: '🧰 Töltsd le és nyomtasd ki te is: LINK_KITOLTENDO 🖨️ Kérdésed van
+  a nyomtatáshoz? Írd meg kommentben!'
+src_id: ferzi-15-tizes-kulcs
+series: ferzi_bemutato
