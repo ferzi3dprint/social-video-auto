@@ -39,7 +39,7 @@ def _estimate_timings(text, wav_path):
     return [(w, float(edges[i]), float(edges[i + 1])) for i, w in enumerate(words)]
 
 
-def _elevenlabs(text, out_wav, voice_id, model, settings=None):
+def _elevenlabs(text, out_wav, voice_id, model, settings=None, _try=0):
     r = requests.post(
         f"https://api.elevenlabs.io/v1/text-to-speech/{voice_id}/with-timestamps",
         headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]},
@@ -49,8 +49,13 @@ def _elevenlabs(text, out_wav, voice_id, model, settings=None):
     )
     r.raise_for_status()
     j = r.json()
+    audio = base64.b64decode(j.get("audio_base64") or "")
+    if len(audio) < 2000 and _try < 3:   # a v3 néha üres hangot ad (rövid, címkés mondat) – újrapróbáljuk
+        import time as _t
+        _t.sleep(3)
+        return _elevenlabs(text, out_wav, voice_id, model, settings, _try + 1)
     mp3 = out_wav.replace(".wav", ".mp3")
-    open(mp3, "wb").write(base64.b64decode(j["audio_base64"]))
+    open(mp3, "wb").write(audio)
     _to_wav(mp3, out_wav)
     al = j["alignment"]
     words, cur, start, intag = [], "", None, False

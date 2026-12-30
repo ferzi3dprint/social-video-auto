@@ -121,6 +121,8 @@ def main():
     cfg = load_cfg()
     items = yaml.safe_load(open(os.path.join(ROOT, sys.argv[1]), encoding="utf-8"))
     only = sys.argv[2:]  # opcionális: csak ezek az azonosítók
+    if "ferzi" in os.path.basename(sys.argv[1]):   # Ferzi-zárás: a minta a Ferzi Telegramra menjen, ne a Nagyira
+        telegram.use_channel("ferzi")
     done = []
     for vid, item in items.items():
         if only and vid not in only:
@@ -129,7 +131,7 @@ def main():
         if not os.path.exists(sp):
             continue
         st = json.load(open(sp, encoding="utf-8"))
-        if st.get("cta") or st.get("state") not in ("approved", "awaiting_approval"):
+        if st.get("cta") or st.get("state") not in ("approved", "awaiting_approval", "preview"):
             print(f"{vid}: kihagyva ({st.get('state')}, cta={st.get('cta')})")
             continue
         add_cta(cfg, vid, item)
