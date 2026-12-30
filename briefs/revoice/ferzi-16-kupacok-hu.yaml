@@ -38,3 +38,5 @@ first_comment: '🧰 Töltsd le és nyomtasd ki te is: LINK_KITOLTENDO 🖨️ K
   a nyomtatáshoz? Írd meg kommentben!'
 src_id: ferzi-16-kupacok
 series: ferzi_bemutato
+preview_note: 🔒 Előnézet – a modell feltöltése után megy ki (a letöltési link még
+  nincs meg, a pipeline addig nem engedi posztolni).

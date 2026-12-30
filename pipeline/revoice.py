@@ -127,6 +127,8 @@ def main(brief_path):
         print("kommentre hívó zárás hozzáadva")
     if telegram.enabled() and not rb.get("no_preview"):
         telegram.send_preview(mp4, new, script)
+        if rb.get("preview_note"):
+            telegram.send_text(str(rb["preview_note"]))
     print(mp4)
 
 
