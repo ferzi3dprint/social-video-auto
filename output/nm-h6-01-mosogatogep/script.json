@@ -1,0 +1,44 @@
+{
+  "hook_text": "MIÉRT MOSOGATSZ ELŐTTE?!",
+  "beats": [
+    {
+      "speaker": "bence",
+      "say": "[shocked] Mama, miért mosogatsz el a mosogatógép előtt?!",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Mert az csak a vizsga. Én előtte kijavítom.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "bence",
+      "say": "Akkor minek vettük meg?",
+      "shot": "close",
+      "action": "shrug"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "[laughs] Hogy legyen hol tartani a tányérokat.",
+      "shot": "close",
+      "action": "laugh"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Régen hárman mosogattunk egy lavórban. Azt majd a könyvnek mesélem el.",
+      "shot": "product",
+      "action": "show_product"
+    }
+  ],
+  "caption": "Nagyi elmosogat, mielőtt a mosogatógépbe teszi a tányért. Mert „az csak a vizsga”. 🍽️😄\n\nNálatok is így megy? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagymama",
+    "#mosogatógép",
+    "#családihumor",
+    "#régenésma"
+  ],
+  "voiceover": "[shocked] Mama, miért mosogatsz el a mosogatógép előtt?! Mert az csak a vizsga. Én előtte kijavítom. Akkor minek vettük meg? [laughs] Hogy legyen hol tartani a tányérokat. Régen hárman mosogattunk egy lavórban. Azt majd a könyvnek mesélem el."
+}
