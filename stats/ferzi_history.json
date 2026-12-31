@@ -3114,7 +3114,7 @@
     "saves": 0
    },
    "facebook": {
-    "views": 70,
+    "views": 72,
     "reach": 0,
     "likes": 0,
     "comments": 1,
@@ -3130,7 +3130,7 @@
     "saves": 0
    },
    "tiktok": {
-    "views": 260,
+    "views": 261,
     "reach": 252,
     "likes": 12,
     "comments": 1,
@@ -3182,8 +3182,8 @@
     "saves": 0
    },
    "tiktok": {
-    "views": 744,
-    "reach": 729,
+    "views": 745,
+    "reach": 730,
     "likes": 9,
     "comments": 1,
     "shares": 0,
@@ -3354,7 +3354,7 @@
     "saves": 0
    },
    "tiktok": {
-    "views": 726,
+    "views": 727,
     "reach": 689,
     "likes": 7,
     "comments": 1,
@@ -3365,7 +3365,7 @@
   "ferzi-09-evertekelo-en": {
    "tiktok": {
     "views": 737,
-    "reach": 465,
+    "reach": 715,
     "likes": 3,
     "comments": 1,
     "shares": 0,
@@ -3390,7 +3390,7 @@
   },
   "ferzi-09-evertekelo-hu": {
    "facebook": {
-    "views": 18,
+    "views": 19,
     "reach": 0,
     "likes": 1,
     "comments": 1,
@@ -3406,8 +3406,8 @@
     "saves": 0
    },
    "tiktok": {
-    "views": 800,
-    "reach": 723,
+    "views": 801,
+    "reach": 742,
     "likes": 16,
     "comments": 1,
     "shares": 0,
@@ -3424,15 +3424,15 @@
     "saves": 0
    },
    "tiktok": {
-    "views": 686,
-    "reach": 0,
+    "views": 721,
+    "reach": 270,
     "likes": 10,
     "comments": 1,
     "shares": 0,
     "saves": 0
    },
    "youtube": {
-    "views": 677,
+    "views": 848,
     "reach": 0,
     "likes": 3,
     "comments": 1,
@@ -3442,7 +3442,7 @@
   },
   "ferzi-10-fonok-asztala-hu": {
    "facebook": {
-    "views": 10,
+    "views": 12,
     "reach": 0,
     "likes": 0,
     "comments": 1,
@@ -3450,20 +3450,64 @@
     "saves": 0
    },
    "instagram": {
-    "views": 150,
-    "reach": 122,
+    "views": 152,
+    "reach": 124,
     "likes": 1,
     "comments": 1,
     "shares": 0,
     "saves": 0
    },
    "tiktok": {
-    "views": 757,
-    "reach": 0,
+    "views": 760,
+    "reach": 610,
     "likes": 5,
     "comments": 1,
     "shares": 0,
     "saves": 1
+   }
+  },
+  "ferzi-11-tollam-en": {
+   "instagram": {
+    "views": 14,
+    "reach": 12,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 204,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   }
+  },
+  "ferzi-11-tollam-hu": {
+   "facebook": {
+    "views": 6,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 14,
+    "reach": 11,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 269,
+    "reach": 0,
+    "likes": 2,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
    }
   }
  }
