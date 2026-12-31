@@ -1,0 +1,40 @@
+new_id: ferzi-16b-kupacok-en
+hook_text: Is your toolbox a damn junkyard too?
+beats:
+- speaker: csongor
+  say: '[shouting] Is your toolbox a damn junkyard too?!'
+- speaker: fonok
+  say: '[calm] Mine is organized. In little boxes.'
+- speaker: csongor
+  say: '[angry] Organized?! That''s just mess split into smaller piles, dammit!'
+- speaker: fonok
+  say: '[calm] Works for me.'
+- speaker: csongor
+  say: '[frustrated] You keep drill bits in your sock drawer!'
+- speaker: csongor
+  say: '[excited] Modular toolbox: drill organizer, pegboard, Gridfinity inserts,
+    and the latch clicks!'
+- speaker: csongor
+  say: '[shouting] Label it, stack it, roll it away. Link in the comments!'
+cta:
+  say: '[sarcastic] Are your tools sitting in a crap pile too?'
+  screen: Are your tools in a pile too?
+  label: Comment below!
+  caption: ''
+caption: '"It''s organized, in little boxes." Sure. That''s just mess split into smaller
+  piles 🙃
+
+  This is a modular, 3D printable toolbox: drill bit organizer, pegboard, Gridfinity
+  inserts, clicking latches, label holders and a rolling cart. Download link in the
+  first comment 👇
+
+  Are your tools sitting in a crap pile too?'
+hashtags:
+- '#3dprinting'
+- '#diy'
+- '#organization'
+- '#workshop'
+- '#ferzi3d'
+src_id: ferzi-16b-kupacok
+series: ferzi_bemutato
+no_preview: true
