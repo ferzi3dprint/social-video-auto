@@ -1,0 +1,57 @@
+{
+  "hook_text": "Ugye nálad is eltűnik a 10-es",
+  "beats": [
+    {
+      "speaker": "csongor",
+      "say": "[shouting] Ugye nálad is eltűnik a kibaszott tízes kulcs?!",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "fonok",
+      "say": "[calm] Fiam, ott van, ahol hagytad.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[angry] Ahol hagytam?! Fél órája túrom ezt a szar ládát, bazd meg!",
+      "shot": "close",
+      "action": "shrug"
+    },
+    {
+      "speaker": "fonok",
+      "say": "[calm] Nyugodj meg. Ott lesz valahol.",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[frustrated] Valahol. Na, ezért nyomtattam magamnak egy rendes ládát.",
+      "shot": "close",
+      "action": "point"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[excited] Tűs tábla, minden szerszámnak saját helye! Egymásra pattintod, görgőn tolod.",
+      "shot": "product",
+      "action": "show_product"
+    },
+    {
+      "speaker": "csongor",
+      "say": "[shouting] És itt a tízes, a kurva életbe! Link a kommentben!",
+      "shot": "wide",
+      "action": "wave"
+    }
+  ],
+  "caption": "Fél óra keresés a tízes kulcs után… 🔧\nInkább kinyomtattam egy moduláris szerszámosládát: tűs tábla, ahol minden szerszámnak saját körvonala van, egymásra pattintható dobozok, Gridfinity-betétek, görgős kocsi. A letöltési link az első kommentben 👇\nNálad hova tűnik el a kibaszott tízes kulcs?",
+  "hashtags": [
+    "#3dnyomtatás",
+    "#barkács",
+    "#szerszám",
+    "#műhely",
+    "#ferzi3d"
+  ],
+  "first_comment": "🧰 Töltsd le és nyomtasd ki te is: https://cults3d.com/:5623664 🖨️ Kérdésed van a nyomtatáshoz? Írd meg kommentben!",
+  "voiceover": "[shouting] Ugye nálad is eltűnik a kibaszott tízes kulcs?! [calm] Fiam, ott van, ahol hagytad. [angry] Ahol hagytam?! Fél órája túrom ezt a szar ládát, bazd meg! [calm] Nyugodj meg. Ott lesz valahol. [frustrated] Valahol. Na, ezért nyomtattam magamnak egy rendes ládát. [excited] Tűs tábla, minden szerszámnak saját helye! Egymásra pattintod, görgőn tolod. [shouting] És itt a tízes, a kurva életbe! Link a kommentben!"
+}

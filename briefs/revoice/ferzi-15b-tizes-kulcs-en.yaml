@@ -1,0 +1,40 @@
+new_id: ferzi-15b-tizes-kulcs-en
+hook_text: Does your damn 10mm socket vanish too?
+beats:
+- speaker: csongor
+  say: '[shouting] Does your damn ten millimeter wrench vanish too?!'
+- speaker: fonok
+  say: '[calm] Son, it''s where you left it.'
+- speaker: csongor
+  say: '[angry] Where I left it?! I''ve been digging through this crap box for half
+    an hour, dammit!'
+- speaker: fonok
+  say: '[calm] Relax. It''s somewhere.'
+- speaker: csongor
+  say: '[frustrated] Somewhere. That''s why I printed myself a proper toolbox.'
+- speaker: csongor
+  say: '[excited] Pegboard, every tool gets its own spot! Snap them together, roll
+    it around.'
+- speaker: csongor
+  say: '[shouting] And there''s the ten, for fuck''s sake! Link in the comments!'
+cta:
+  say: '[sarcastic] Where does your damn ten millimeter disappear to?'
+  screen: Where does YOUR 10mm disappear to?
+  label: Comment below!
+  caption: ''
+caption: 'Half an hour hunting for the 10mm… 🔧
+
+  So I printed a modular toolbox: a pegboard where every tool has its own outline,
+  snap-together stacking boxes, Gridfinity inserts and a rolling cart. Download link
+  in the first comment 👇
+
+  Where does your damn 10mm disappear to?'
+hashtags:
+- '#3dprinting'
+- '#diy'
+- '#tools'
+- '#workshop'
+- '#ferzi3d'
+src_id: ferzi-15b-tizes-kulcs
+series: ferzi_bemutato
+no_preview: true
