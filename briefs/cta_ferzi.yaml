@@ -47,3 +47,11 @@ ferzi-16-kupacok:
   say: "[sarcastic] Nálad is szarkupacban áll a szerszám?"
   screen: Nálad is kupacban áll a szerszám?
   caption: ""
+ferzi-15b-tizes-kulcs:
+  say: "[sarcastic] Nálad hova tűnik el a kibaszott tízes kulcs?"
+  screen: Nálad hova tűnik el a 10-es kulcs?
+  caption: ""
+ferzi-16b-kupacok:
+  say: "[sarcastic] Nálad is szarkupacban áll a szerszám?"
+  screen: Nálad is kupacban áll a szerszám?
+  caption: ""

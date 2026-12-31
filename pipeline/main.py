@@ -305,12 +305,27 @@ def finish(vid, cfg):
         except Exception as e:
             print(f"    ⚠️ CTA-zárás kimaradt: {e}")
         break
+    # TikTok-kísérlet (2027-01-01 – 01-14): külön 15–20 mp-es TikTok-vágás (pipeline/ttcut.py)
+    tt = None
+    try:
+        from . import ttcut
+        if ttcut.in_window(cfg, _bf):
+            tt = ttcut.make_cut(cfg, vid, mp4, plan)
+            if tt:
+                status["tt_file"] = os.path.basename(tt)
+    except Exception as e:
+        print(f"    ⚠️ TikTok-vágás kimaradt: {e}")
     if telegram.enabled():
         for _try in range(3):        # átmeneti hálózati hiba (connection reset) ne állítsa le a gyártást
             try:
                 telegram.send_preview(mp4, vid, script); break
             except Exception as e:
                 print(f"    ⚠️ Telegram-előnézet hiba ({_try + 1}/3): {e}"); time.sleep(20)
+        if tt:
+            try:
+                telegram.send_preview(tt, vid + "-tt", dict(script, caption="✂️ TikTok-vágás (kísérlet): " + script.get("caption", "")))
+            except Exception as e:
+                print(f"    ⚠️ Telegram TikTok-előnézet hiba: {e}")
         if (_bf or {}).get("preview_note"):
             try:
                 telegram.send_text(str(_bf["preview_note"]))
@@ -498,7 +513,12 @@ def publish_next(cfg, force=False):
                        check=True)
     script = json.load(open(os.path.join(wd, "script.json"), encoding="utf-8"))
     script.setdefault("id", st["id"])          # az első komment UTM-kampánya a videó azonosítója
-    st["result"] = publish.post_video(mp4, script, cfg["series"][st["series"]], cfg)
+    tt = None
+    if st.get("tt_file"):                      # TikTok-kísérlet: külön TikTok-vágás
+        tt = os.path.join(wd, st["tt_file"])
+        if not os.path.exists(tt):
+            subprocess.run(["gh", "release", "download", "videos", "-p", st["tt_file"], "-D", wd, "--clobber"], check=False)
+    st["result"] = publish.post_split(mp4, script, cfg["series"][st["series"]], cfg, tt)
     st["state"] = "posted" if not cfg.get("dry_run") else "posted_dry_run"
     st["posted_at"] = time.strftime("%Y-%m-%d %H:%M")
     print(f"{st['id']}: {st['state']}")

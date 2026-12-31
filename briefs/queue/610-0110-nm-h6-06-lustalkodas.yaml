@@ -1,0 +1,48 @@
+# típus: humor – témamix (Csongor 2026-12-31, diagnosztika); 37 szó; tervezett nap: 2027-01-10 17:30 – jóváhagyásra vár
+id: nm-h6-06-lustalkodas
+series: nagyi_mesei
+brief: Bence 11-kor kel
+scene:
+  props: []
+  mood: reggel
+  cast:
+  - bence
+  - papa
+  set: nappali
+script:
+  hook_text: MÁR TIZENEGY VAN?!
+  beats:
+  - speaker: papa
+    say: '[sarcastic] Jó reggelt! Már tizenegy van.'
+    shot: close
+    action: talk
+  - speaker: bence
+    say: '[yawns] Hétvége van, papa.'
+    shot: close
+    action: shrug
+  - speaker: papa
+    say: Én ennyi idő alatt kapáltam, fát vágtam, és udvaroltam a mamának.
+    shot: close
+    action: lean_in
+  - speaker: bence
+    say: '[laughs] Mind egy délelőtt alatt?!'
+    shot: close
+    action: laugh
+  - speaker: papa
+    say: A mama szerint az udvarlás tovább tartott. Az a könyvben van.
+    shot: product
+    action: show_product
+  caption: 'Bence tizenegykor kel. Papa ennyi idő alatt kapált, fát vágott és udvarolt. 😴🪓
+
+
+    Nálatok ki kel a legkésőbb hétvégén? 👇'
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagypapa'
+  - '#hétvége'
+  - '#családihumor'
+  - '#régenésma'
+auto:
+  approve: false
+  approved_at: 2026-12-31 13:05
+  target_date: '2027-01-10'

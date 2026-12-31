@@ -1,0 +1,48 @@
+# típus: humor – témamix (Csongor 2026-12-31, diagnosztika); 38 szó; tervezett nap: 2027-01-11 17:30 – jóváhagyásra vár
+id: nm-h6-07-szakadt-farmer
+series: nagyi_mesei
+brief: Papa és a szakadt farmer
+scene:
+  props: []
+  mood: delutan
+  cast:
+  - bence
+  - papa
+  set: nappali
+script:
+  hook_text: EZT DRÁGÁN VETTED?!
+  beats:
+  - speaker: papa
+    say: '[shocked] Ezt a szakadt nadrágot drágán vetted?!'
+    shot: close
+    action: lean_in
+  - speaker: bence
+    say: Ez divat, papa.
+    shot: close
+    action: shrug
+  - speaker: papa
+    say: Nekem ilyen ingyen lett. Három nyár alatt, a fára mászástól.
+    shot: close
+    action: talk
+  - speaker: bence
+    say: '[laughs] Akkor te voltál az első influenszer!'
+    shot: close
+    action: laugh
+  - speaker: papa
+    say: Mondjuk a fáról leesni nem volt divat. Az a könyvben van.
+    shot: product
+    action: show_product
+  caption: 'Papa szerint a szakadt farmer régen ingyen volt: három nyár fára mászás kellett hozzá. 👖🌳
+
+
+    Mi volt a te nagyszüleid fiatalkori divatja? 👇'
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagypapa'
+  - '#divat'
+  - '#családihumor'
+  - '#régenésma'
+auto:
+  approve: false
+  approved_at: 2026-12-31 13:06
+  target_date: '2027-01-11'

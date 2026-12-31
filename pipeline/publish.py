@@ -114,3 +114,27 @@ def post_video(mp4, script, series, cfg):
     if isinstance(res, dict):
         res["comment_variant"] = variant
     return res
+
+
+def post_split(mp4, script, series, cfg, tt_mp4=None):
+    """TikTok-kísérlet: ha van külön TikTok-vágás, a TikTok azt kapja, a többi platform a teljes videót.
+    A TikTok-poszt UTM-azonosítója `<id>-tt`, így a statisztikában külön mérhető."""
+    platforms = list(series.get("platforms") or cfg["publish"]["platforms"])
+    if not tt_mp4 or not os.path.exists(tt_mp4) or "tiktok" not in platforms:
+        return post_video(mp4, script, series, cfg)
+    rest = [p for p in platforms if p != "tiktok"]
+    res = {}
+    if rest:
+        res = post_video(mp4, script, dict(series, platforms=rest), cfg) or {}
+    tt_series = {k: v for k, v in series.items() if k != "pinterest_board_id"}
+    tt_series.update(platforms=["tiktok"], stories=False)
+    tt_script = dict(script, id=str(script.get("id") or "video") + "-tt")
+    res_tt = post_video(tt_mp4, tt_script, tt_series, cfg) or {}
+    if not res:
+        return dict(res_tt, tt_cut=True)
+    res = dict(res)
+    res["tiktok_cut"] = res_tt
+    res["tt_cut"] = True
+    if not (res.get("request_id") or res.get("success")):
+        res["request_id"] = res_tt.get("request_id")
+    return res

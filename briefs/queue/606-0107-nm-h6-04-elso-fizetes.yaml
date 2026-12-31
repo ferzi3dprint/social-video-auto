@@ -1,0 +1,49 @@
+# típus: érzelmes – témamix (Csongor 2026-12-31, diagnosztika); 37 szó; tervezett nap: 2027-01-07 17:30 – jóváhagyásra vár
+id: nm-h6-04-elso-fizetes
+series: nagyi_mesei
+brief: Nagyi első fizetése
+scene:
+  props: []
+  mood: este
+  cast:
+  - apa
+  - nagyi
+  set: nappali
+script:
+  hook_text: MIRE KÖLTÖTTED AZ ELSŐ FIZETÉSED?
+  beats:
+  - speaker: apa
+    say: Anya, mire költötted az első fizetésedet?
+    shot: close
+    action: lean_in
+  - speaker: nagyi
+    say: '[soft] Egy piros cipőre. Egy egész hónapig spóroltam rá.'
+    shot: close
+    action: talk
+  - speaker: apa
+    say: És megérte?
+    shot: close
+    action: think
+  - speaker: nagyi
+    say: '[soft] A maradékból neked vettem egy kisautót. Az jobban megérte.'
+    shot: close
+    action: talk
+  - speaker: nagyi
+    say: Ezt még sosem mondtam el senkinek. Most a könyvnek elmondom.
+    shot: product
+    action: show_product
+  caption: 'Egy piros cipő, és a maradékból egy kisautó a fiának. Néhány történet csak akkor kerül elő,
+    ha valaki megkérdezi. ❤️
+
+
+    Te tudod, mire költötték a szüleid az első fizetésüket? 👇'
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagymama'
+  - '#emlékek'
+  - '#családitörténetek'
+  - '#anyaésfia'
+auto:
+  approve: false
+  approved_at: 2026-12-31 13:03
+  target_date: '2027-01-07'

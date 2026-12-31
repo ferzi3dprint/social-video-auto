@@ -1,0 +1,112 @@
+# Szerszámosláda-videó, újravágva (Csongor 2026-12-31): az 1. beat a tárgy működése, alatta a hook; tervezett nap: 2027-01-05 19:00
+id: ferzi-16b-kupacok
+series: ferzi_bemutato
+brief: Ez nem rendszerezés, csak kisebb kupacokba szórt rendetlenség! – moduláris szerszámosláda vs. a
+  régi kaotikus láda, max. 30 mp.
+scene:
+  set: otthon
+  product: szerszamlada
+script:
+  hook_text: Ugye a te ládád is szeméttelep?
+  beats:
+  - speaker: csongor
+    say: '[shouting] Ugye a te szerszámosládád is egy kibaszott szeméttelep?!'
+    shot: product
+    action: show_product
+  - speaker: fonok
+    say: '[calm] Az enyém rendszerezve van. Kis dobozokban.'
+    shot: close
+    action: talk
+  - speaker: csongor
+    say: '[angry] Rendszerezve?! Az csak kisebb kupacokba szórt rendetlenség, bazd meg!'
+    shot: close
+    action: shrug
+  - speaker: fonok
+    say: '[calm] Nekem bevált.'
+    shot: close
+    action: think
+  - speaker: csongor
+    say: '[frustrated] Neked a fúrószár is a zoknis fiókban van!'
+    shot: close
+    action: point
+  - speaker: csongor
+    say: '[excited] Moduláris láda: fúrórendező, tűs tábla, Gridfinity betétek, és a zár kattan!'
+    shot: product
+    action: show_product
+  - speaker: csongor
+    say: '[shouting] Felcímkézed, egymásra rakod, elgurítod. Link a kommentben!'
+    shot: wide
+    action: wave
+  caption: '„Rendszerezve van, kis dobozokban.” Persze. Az csak kisebb kupacokba szórt rendetlenség 🙃
+
+    Ez egy moduláris, 3D-nyomtatható szerszámosláda: fúrószár-rendező, tűs tábla, Gridfinity-betétek,
+    kattanó zárak, címketartó és görgős kocsi. A letöltési link az első kommentben 👇
+
+    Nálad is szarkupacban áll a szerszám?'
+  hashtags:
+  - '#3dnyomtatás'
+  - '#barkács'
+  - '#rendrakás'
+  - '#műhely'
+  - '#ferzi3d'
+  first_comment: '🧰 Töltsd le és nyomtasd ki te is: https://cults3d.com/:5623664 🖨️ Kérdésed van a nyomtatáshoz?
+    Írd meg kommentben!'
+auto:
+  sched:
+    date: '2027-01-05'
+    at: '19:00'
+    product: szerszamlada
+    name: ferzi-16b-kupacok
+    hu:
+      profile: ferzi_hu
+      platforms:
+      - instagram
+      - tiktok
+      - facebook
+      first_comment: '🧰 Töltsd le és nyomtasd ki te is: https://cults3d.com/:5623664 🖨️ Kérdésed van a
+        nyomtatáshoz? Írd meg kommentben!'
+    en:
+      profile: Ferzi_eng
+      platforms:
+      - instagram
+      - tiktok
+      - youtube
+      first_comment: '🧰 Download it and print it yourself: https://cults3d.com/:5623664 🖨️ Questions about
+        printing? Ask in the comments!'
+      revoice:
+        new_id: ferzi-16b-kupacok-en
+        hook_text: Is your toolbox a damn junkyard too?
+        beats:
+        - speaker: csongor
+          say: '[shouting] Is your toolbox a damn junkyard too?!'
+        - speaker: fonok
+          say: '[calm] Mine is organized. In little boxes.'
+        - speaker: csongor
+          say: '[angry] Organized?! That''s just mess split into smaller piles, dammit!'
+        - speaker: fonok
+          say: '[calm] Works for me.'
+        - speaker: csongor
+          say: '[frustrated] You keep drill bits in your sock drawer!'
+        - speaker: csongor
+          say: '[excited] Modular toolbox: drill organizer, pegboard, Gridfinity inserts, and the latch
+            clicks!'
+        - speaker: csongor
+          say: '[shouting] Label it, stack it, roll it away. Link in the comments!'
+        cta:
+          say: '[sarcastic] Are your tools sitting in a crap pile too?'
+          screen: Are your tools in a pile too?
+          label: Comment below!
+          caption: ''
+        caption: '"It''s organized, in little boxes." Sure. That''s just mess split into smaller piles
+          🙃
+
+          This is a modular, 3D printable toolbox: drill bit organizer, pegboard, Gridfinity inserts,
+          clicking latches, label holders and a rolling cart. Download link in the first comment 👇
+
+          Are your tools sitting in a crap pile too?'
+        hashtags:
+        - '#3dprinting'
+        - '#diy'
+        - '#organization'
+        - '#workshop'
+        - '#ferzi3d'

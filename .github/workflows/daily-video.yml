@@ -99,6 +99,7 @@ jobs:
         run: |
           gh release view videos >/dev/null 2>&1 || gh release create videos --title "Kész videók" --notes "A legyártott videók. A publish workflow innen posztol."
           gh release upload videos output/${{ needs.prepare.outputs.id }}/${{ needs.prepare.outputs.id }}.mp4 --clobber
+          TT=output/${{ needs.prepare.outputs.id }}/${{ needs.prepare.outputs.id }}-tt.mp4; if [ -f "$TT" ]; then gh release upload videos "$TT" --clobber; fi
       - name: Brief a done mappába + állapot mentése
         run: |
           git config user.name "video-bot" && git config user.email "bot@users.noreply.github.com"

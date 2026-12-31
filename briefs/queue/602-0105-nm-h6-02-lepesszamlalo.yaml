@@ -1,0 +1,48 @@
+# típus: humor – témamix (Csongor 2026-12-31, diagnosztika); 35 szó; tervezett nap: 2027-01-05 17:30 – jóváhagyásra vár
+id: nm-h6-02-lepesszamlalo
+series: nagyi_mesei
+brief: Papa és a lépésszámláló
+scene:
+  props: []
+  mood: reggel
+  cast:
+  - bence
+  - papa
+  set: nappali
+script:
+  hook_text: MINEK NEKED LÉPÉSSZÁMLÁLÓ?!
+  beats:
+  - speaker: bence
+    say: '[surprised] Papa, minek neked lépésszámláló?!'
+    shot: close
+    action: lean_in
+  - speaker: papa
+    say: Hogy lássam, mennyit lustulnak a mai fiatalok.
+    shot: close
+    action: talk
+  - speaker: bence
+    say: Te hány lépést mentél régen?
+    shot: close
+    action: shrug
+  - speaker: papa
+    say: '[laughs] Iskolába nyolc kilométer. Hóban. Hegynek fel, mindkét irányba.'
+    shot: close
+    action: laugh
+  - speaker: papa
+    say: A többit a könyvnek mondom el, az nem számolja.
+    shot: product
+    action: show_product
+  caption: 'Papa szerint régen az iskola mindkét irányba hegynek fel volt. Hóban. 🥾❄️
+
+
+    A te nagyszüleid hány kilométert gyalogoltak az iskolába? 👇'
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagypapa'
+  - '#régenésma'
+  - '#családihumor'
+  - '#nagyszülők'
+auto:
+  approve: false
+  approved_at: 2026-12-31 13:01
+  target_date: '2027-01-05'

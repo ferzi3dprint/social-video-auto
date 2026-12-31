@@ -45,7 +45,8 @@ jobs:
               series["upload_post_user"] = j["_profile"]
               series["platforms"] = j["_platforms"]
               try:
-                  res = publish.post_video(f[:-5] + ".mp4", j, series, cfg)
+                  tt = f[:-5] + "-tt.mp4"
+                  res = publish.post_split(f[:-5] + ".mp4", j, series, cfg, tt if os.path.exists(tt) else None)
                   ok = bool(res.get("request_id") or res.get("success"))
               except Exception as e:
                   res, ok = {"error": str(e)[:300]}, False
@@ -56,10 +57,11 @@ jobs:
               ex.append({"id": os.path.basename(f)[:-5], "series": j.get("_series", "ferzi_bemutato"), "profile": j["_profile"],
                          "request_id": res.get("request_id"), "posted_at": dt.datetime.utcnow().strftime("%Y-%m-%d %H:%M"),
                          "caption": j.get("caption", ""), "hook_text": j.get("hook_text", ""), "hashtags": j.get("hashtags", []),
-                         "product": j.get("product", ""), "ok": ok})
+                         "product": j.get("product", ""), "ok": ok, "tt_cut": bool(res.get("tt_cut"))})
               json.dump(ex, open(path, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
               if ok:
                   os.remove(f); os.remove(f[:-5] + ".mp4")
+                  if os.path.exists(f[:-5] + "-tt.mp4"): os.remove(f[:-5] + "-tt.mp4")
           if out and os.environ.get("TELEGRAM_BOT_TOKEN"):
               try:
                   requests.post(f"https://api.telegram.org/bot{os.environ['TELEGRAM_BOT_TOKEN']}/sendMessage",

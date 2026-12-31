@@ -1,0 +1,48 @@
+# típus: humor – témamix (Csongor 2026-12-31, diagnosztika); 33 szó; tervezett nap: 2027-01-12 17:30 – jóváhagyásra vár
+id: nm-h6-08-ragasztoszalag
+series: nagyi_mesei
+brief: Papa mindent megjavít
+scene:
+  props: []
+  mood: delutan
+  cast:
+  - bence
+  - papa
+  set: kert
+script:
+  hook_text: EZT RAGASZTÓSZALAGGAL JAVÍTOTTAD?!
+  beats:
+  - speaker: bence
+    say: '[shocked] Papa, ezt ragasztószalaggal javítottad meg?!'
+    shot: close
+    action: lean_in
+  - speaker: papa
+    say: Negyven éve működik. Miért cserélnék?
+    shot: close
+    action: talk
+  - speaker: bence
+    say: Mert szétesik!
+    shot: close
+    action: point
+  - speaker: papa
+    say: '[laughs] Ami szétesik, azt megint megragasztod. Így tanultuk.'
+    shot: close
+    action: laugh
+  - speaker: papa
+    say: Egyszer egy Trabantot is így hoztunk haza. Azt a könyvnek mesélem el.
+    shot: product
+    action: show_product
+  caption: 'Papa negyven éve mindent ragasztószalaggal javít meg. Egyszer egy Trabantot is. 🔧🚗
+
+
+    A te nagyapádnak mi volt a csodaszere? 👇'
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagypapa'
+  - '#barkács'
+  - '#családihumor'
+  - '#régenésma'
+auto:
+  approve: false
+  approved_at: 2026-12-31 13:07
+  target_date: '2027-01-12'

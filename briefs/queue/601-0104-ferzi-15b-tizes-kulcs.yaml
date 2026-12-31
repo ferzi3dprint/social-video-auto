@@ -1,0 +1,111 @@
+# Szerszámosláda-videó, újravágva (Csongor 2026-12-31): az 1. beat a tárgy működése, alatta a hook; tervezett nap: 2027-01-04 19:00
+id: ferzi-15b-tizes-kulcs
+series: ferzi_bemutato
+brief: Hol a k*rva 10-es kulcs?! – moduláris szerszámosláda, max. 30 mp, Mucsi-stílusú szerelős kiakadás,
+  nyugodt após.
+scene:
+  set: otthon
+  product: szerszamlada
+script:
+  hook_text: Ugye nálad is eltűnik a 10-es kulcs?
+  beats:
+  - speaker: csongor
+    say: '[shouting] Ugye nálad is eltűnik a kibaszott tízes kulcs?!'
+    shot: product
+    action: show_product
+  - speaker: fonok
+    say: '[calm] Fiam, ott van, ahol hagytad.'
+    shot: close
+    action: talk
+  - speaker: csongor
+    say: '[angry] Ahol hagytam?! Fél órája túrom ezt a szar ládát, bazd meg!'
+    shot: close
+    action: shrug
+  - speaker: fonok
+    say: '[calm] Nyugodj meg. Ott lesz valahol.'
+    shot: close
+    action: think
+  - speaker: csongor
+    say: '[frustrated] Valahol. Na, ezért nyomtattam magamnak egy rendes ládát.'
+    shot: close
+    action: point
+  - speaker: csongor
+    say: '[excited] Tűs tábla, minden szerszámnak saját helye! Egymásra pattintod, görgőn tolod.'
+    shot: product
+    action: show_product
+  - speaker: csongor
+    say: '[shouting] És itt a tízes, a kurva életbe! Link a kommentben!'
+    shot: wide
+    action: wave
+  caption: 'Fél óra keresés a tízes kulcs után… 🔧
+
+    Inkább kinyomtattam egy moduláris szerszámosládát: tűs tábla, ahol minden szerszámnak saját körvonala
+    van, egymásra pattintható dobozok, Gridfinity-betétek, görgős kocsi. A letöltési link az első kommentben
+    👇
+
+    Nálad hova tűnik el a kibaszott tízes kulcs?'
+  hashtags:
+  - '#3dnyomtatás'
+  - '#barkács'
+  - '#szerszám'
+  - '#műhely'
+  - '#ferzi3d'
+  first_comment: '🧰 Töltsd le és nyomtasd ki te is: https://cults3d.com/:5623664 🖨️ Kérdésed van a nyomtatáshoz?
+    Írd meg kommentben!'
+auto:
+  sched:
+    date: '2027-01-04'
+    at: '19:00'
+    product: szerszamlada
+    name: ferzi-15b-tizes-kulcs
+    hu:
+      profile: ferzi_hu
+      platforms:
+      - instagram
+      - tiktok
+      - facebook
+      first_comment: '🧰 Töltsd le és nyomtasd ki te is: https://cults3d.com/:5623664 🖨️ Kérdésed van a
+        nyomtatáshoz? Írd meg kommentben!'
+    en:
+      profile: Ferzi_eng
+      platforms:
+      - instagram
+      - tiktok
+      - youtube
+      first_comment: '🧰 Download it and print it yourself: https://cults3d.com/:5623664 🖨️ Questions about
+        printing? Ask in the comments!'
+      revoice:
+        new_id: ferzi-15b-tizes-kulcs-en
+        hook_text: Does your damn 10mm socket vanish too?
+        beats:
+        - speaker: csongor
+          say: '[shouting] Does your damn ten millimeter wrench vanish too?!'
+        - speaker: fonok
+          say: '[calm] Son, it''s where you left it.'
+        - speaker: csongor
+          say: '[angry] Where I left it?! I''ve been digging through this crap box for half an hour, dammit!'
+        - speaker: fonok
+          say: '[calm] Relax. It''s somewhere.'
+        - speaker: csongor
+          say: '[frustrated] Somewhere. That''s why I printed myself a proper toolbox.'
+        - speaker: csongor
+          say: '[excited] Pegboard, every tool gets its own spot! Snap them together, roll it around.'
+        - speaker: csongor
+          say: '[shouting] And there''s the ten, for fuck''s sake! Link in the comments!'
+        cta:
+          say: '[sarcastic] Where does your damn ten millimeter disappear to?'
+          screen: Where does YOUR 10mm disappear to?
+          label: Comment below!
+          caption: ''
+        caption: 'Half an hour hunting for the 10mm… 🔧
+
+          So I printed a modular toolbox: a pegboard where every tool has its own outline, snap-together
+          stacking boxes, Gridfinity inserts and a rolling cart. Download link in the first comment 👇
+
+          Where does your damn 10mm disappear to?'
+        hashtags:
+        - '#3dprinting'
+        - '#diy'
+        - '#tools'
+        - '#workshop'
+        - '#ferzi3d'

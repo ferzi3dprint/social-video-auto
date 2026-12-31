@@ -1,0 +1,49 @@
+# típus: humor – témamix (Csongor 2026-12-31, diagnosztika); 33 szó; tervezett nap: 2027-01-08 17:30 – jóváhagyásra vár
+id: nm-h6-05-jelszo
+series: nagyi_mesei
+brief: 'Papa jelszava: jelszó'
+scene:
+  props: []
+  mood: delutan
+  cast:
+  - bence
+  - papa
+  set: nappali
+script:
+  hook_text: A JELSZÓ TÉNYLEG AZ, HOGY JELSZÓ?!
+  beats:
+  - speaker: bence
+    say: '[shocked] Papa, a jelszavad tényleg az, hogy jelszó?!'
+    shot: close
+    action: lean_in
+  - speaker: papa
+    say: Mit kell azon bonyolítani?
+    shot: close
+    action: shrug
+  - speaker: bence
+    say: Bárki kitalálja!
+    shot: close
+    action: point
+  - speaker: papa
+    say: '[laughs] Régen kulcs se volt az ajtón. A szomszéd is bejött köszönni.'
+    shot: close
+    action: laugh
+  - speaker: papa
+    say: A szomszédról viszont csak a könyvnek mesélek.
+    shot: product
+    action: show_product
+  caption: 'Papa jelszava: „jelszó”. Szerinte régen kulcs se volt az ajtón, mégse vitt el senki semmit.
+    🔑😄
+
+
+    A te nagyszüleid mit írnak jelszónak? 👇'
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagypapa'
+  - '#jelszó'
+  - '#családihumor'
+  - '#régenésma'
+auto:
+  approve: false
+  approved_at: 2026-12-31 13:04
+  target_date: '2027-01-08'

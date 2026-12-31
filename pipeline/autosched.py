@@ -88,6 +88,10 @@ def run(vid):
         if hu:
             _sched_entry(day, f"{base}-hu", os.path.join(wd, f"{vid}.mp4"), script["caption"], script.get("hashtags") or b["script"]["hashtags"],
                          b["script"].get("hook_text"), hu, sc.get("product"), b["series"], sc.get("at", "19:00"))
+            tt = os.path.join(wd, f"{vid}-tt.mp4")      # TikTok-kísérlet: a magyar TikTok a rövid vágást kapja
+            if os.path.exists(tt) and "tiktok" in hu.get("platforms", []):
+                shutil.copy(tt, os.path.join(day, f"{base}-hu-tt.mp4"))
+                print(f"[autosched] TikTok-vágás is: {day}/{base}-hu-tt.mp4")
         en = sc.get("en")
         if en and en.get("revoice"):
             rb = dict(en["revoice"], src_id=vid, series=b["series"], no_preview=True)

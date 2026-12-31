@@ -1,0 +1,48 @@
+# típus: humor – témamix (Csongor 2026-12-31, diagnosztika); 38 szó; tervezett nap: 2027-01-04 17:30 – jóváhagyásra vár
+id: nm-h6-01-mosogatogep
+series: nagyi_mesei
+brief: Nagyi elmosogat a mosogatógép előtt
+scene:
+  props: []
+  mood: delutan
+  cast:
+  - bence
+  - nagyi
+  set: konyha
+script:
+  hook_text: MIÉRT MOSOGATSZ ELŐTTE?!
+  beats:
+  - speaker: bence
+    say: '[shocked] Mama, miért mosogatsz el a mosogatógép előtt?!'
+    shot: close
+    action: lean_in
+  - speaker: nagyi
+    say: Mert az csak a vizsga. Én előtte kijavítom.
+    shot: close
+    action: talk
+  - speaker: bence
+    say: Akkor minek vettük meg?
+    shot: close
+    action: shrug
+  - speaker: nagyi
+    say: '[laughs] Hogy legyen hol tartani a tányérokat.'
+    shot: close
+    action: laugh
+  - speaker: nagyi
+    say: Régen hárman mosogattunk egy lavórban. Azt majd a könyvnek mesélem el.
+    shot: product
+    action: show_product
+  caption: 'Nagyi elmosogat, mielőtt a mosogatógépbe teszi a tányért. Mert „az csak a vizsga”. 🍽️😄
+
+
+    Nálatok is így megy? 👇'
+  hashtags:
+  - '#nagyimeséi'
+  - '#nagymama'
+  - '#mosogatógép'
+  - '#családihumor'
+  - '#régenésma'
+auto:
+  approve: false
+  approved_at: 2026-12-31 13:00
+  target_date: '2027-01-04'
