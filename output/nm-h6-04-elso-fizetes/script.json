@@ -1,0 +1,44 @@
+{
+  "hook_text": "MIRE KÖLTÖTTED AZ ELSŐ FIZETÉSED?",
+  "beats": [
+    {
+      "speaker": "apa",
+      "say": "Anya, mire költötted az első fizetésedet?",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "[soft] Egy piros cipőre. Egy egész hónapig spóroltam rá.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "apa",
+      "say": "És megérte?",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "[soft] A maradékból neked vettem egy kisautót. Az jobban megérte.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Ezt még sosem mondtam el senkinek. Most a könyvnek elmondom.",
+      "shot": "product",
+      "action": "show_product"
+    }
+  ],
+  "caption": "Egy piros cipő, és a maradékból egy kisautó a fiának. Néhány történet csak akkor kerül elő, ha valaki megkérdezi. ❤️\n\nTe tudod, mire költötték a szüleid az első fizetésüket? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagymama",
+    "#emlékek",
+    "#családitörténetek",
+    "#anyaésfia"
+  ],
+  "voiceover": "Anya, mire költötted az első fizetésedet? [soft] Egy piros cipőre. Egy egész hónapig spóroltam rá. És megérte? [soft] A maradékból neked vettem egy kisautót. Az jobban megérte. Ezt még sosem mondtam el senkinek. Most a könyvnek elmondom."
+}
