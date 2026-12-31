@@ -1,0 +1,44 @@
+{
+  "hook_text": "MÁR TIZENEGY VAN?!",
+  "beats": [
+    {
+      "speaker": "papa",
+      "say": "[sarcastic] Jó reggelt! Már tizenegy van.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "bence",
+      "say": "[yawns] Hétvége van, papa.",
+      "shot": "close",
+      "action": "shrug"
+    },
+    {
+      "speaker": "papa",
+      "say": "Én ennyi idő alatt kapáltam, fát vágtam, és udvaroltam a mamának.",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "bence",
+      "say": "[laughs] Mind egy délelőtt alatt?!",
+      "shot": "close",
+      "action": "laugh"
+    },
+    {
+      "speaker": "papa",
+      "say": "A mama szerint az udvarlás tovább tartott. Az a könyvben van.",
+      "shot": "product",
+      "action": "show_product"
+    }
+  ],
+  "caption": "Bence tizenegykor kel. Papa ennyi idő alatt kapált, fát vágott és udvarolt. 😴🪓\n\nNálatok ki kel a legkésőbb hétvégén? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagypapa",
+    "#hétvége",
+    "#családihumor",
+    "#régenésma"
+  ],
+  "voiceover": "[sarcastic] Jó reggelt! Már tizenegy van. [yawns] Hétvége van, papa. Én ennyi idő alatt kapáltam, fát vágtam, és udvaroltam a mamának. [laughs] Mind egy délelőtt alatt?! A mama szerint az udvarlás tovább tartott. Az a könyvben van."
+}
