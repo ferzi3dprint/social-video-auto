@@ -369,5 +369,43 @@
   ],
   "product": "swingdock",
   "ok": true
+ },
+ {
+  "id": "ferzi-11-tollam-en",
+  "series": "ferzi_bemutato",
+  "profile": "Ferzi_eng",
+  "request_id": "a6e1ad3b2e7d4a69bc637f374ee62910",
+  "posted_at": "2026-12-31 18:03",
+  "caption": "Who took my pen again? 🖊️\nFrom now on I spin this: a planetary gear fidget, 3D print it in one piece, no assembly, and it doesn't click. Download link in the first comment 👇\nDoes your damn pen vanish too?",
+  "hook_text": "Who took my pen again?",
+  "hashtags": [
+   "#3dprinting",
+   "#fidget",
+   "#officehumor",
+   "#stressrelief",
+   "#ferzi3d"
+  ],
+  "product": "fidget",
+  "ok": true,
+  "tt_cut": false
+ },
+ {
+  "id": "ferzi-11-tollam-hu",
+  "series": "ferzi_bemutato",
+  "profile": "ferzi_hu",
+  "request_id": "aabde3dc9cec419c9e2624690e4ba532",
+  "posted_at": "2026-12-31 18:03",
+  "caption": "Ki vitte el már megint a tollamat? 🖊️\nMostantól ezt pörgetem: bolygóműves fidget, 3D-nyomtatón egyben kinyomtatod, nem kell összerakni, és nem kattog. A letöltési link az első kommentben 👇\nNálad is eltűnik a kibaszott tollad?",
+  "hook_text": "Ki vitte el már megint a tollamat?",
+  "hashtags": [
+   "#3dnyomtatás",
+   "#fidget",
+   "#irodaihumor",
+   "#stresszlevezetés",
+   "#ferzi3d"
+  ],
+  "product": "fidget",
+  "ok": true,
+  "tt_cut": false
  }
 ]
