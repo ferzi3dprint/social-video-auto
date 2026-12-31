@@ -1,0 +1,44 @@
+{
+  "hook_text": "MINEK NEKED LÉPÉSSZÁMLÁLÓ?!",
+  "beats": [
+    {
+      "speaker": "bence",
+      "say": "[surprised] Papa, minek neked lépésszámláló?!",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "papa",
+      "say": "Hogy lássam, mennyit lustulnak a mai fiatalok.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "bence",
+      "say": "Te hány lépést mentél régen?",
+      "shot": "close",
+      "action": "shrug"
+    },
+    {
+      "speaker": "papa",
+      "say": "[laughs] Iskolába nyolc kilométer. Hóban. Hegynek fel, mindkét irányba.",
+      "shot": "close",
+      "action": "laugh"
+    },
+    {
+      "speaker": "papa",
+      "say": "A többit a könyvnek mondom el, az nem számolja.",
+      "shot": "product",
+      "action": "show_product"
+    }
+  ],
+  "caption": "Papa szerint régen az iskola mindkét irányba hegynek fel volt. Hóban. 🥾❄️\n\nA te nagyszüleid hány kilométert gyalogoltak az iskolába? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagypapa",
+    "#régenésma",
+    "#családihumor",
+    "#nagyszülők"
+  ],
+  "voiceover": "[surprised] Papa, minek neked lépésszámláló?! Hogy lássam, mennyit lustulnak a mai fiatalok. Te hány lépést mentél régen? [laughs] Iskolába nyolc kilométer. Hóban. Hegynek fel, mindkét irányba. A többit a könyvnek mondom el, az nem számolja."
+}
