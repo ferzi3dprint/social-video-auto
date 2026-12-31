@@ -74,7 +74,7 @@ def run(vid):
         if st.get("state") == "awaiting_approval":
             st["state"] = "approved"
             st["approved_at"] = str(auto.get("approved_at") or "")
-            st["approved_by"] = "Csongor (heti témacsomag, 2026-12-28)"
+            st["approved_by"] = "Csongor (témacsomag jóváhagyás)"
             json.dump(st, open(sp, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
             print(f"[autosched] {vid}: jóváhagyva, sorrend {st['approved_at']}")
         if telegram.enabled():   # Csongor kérése: minden kész videóról üzenet címmel és tervezett időponttal

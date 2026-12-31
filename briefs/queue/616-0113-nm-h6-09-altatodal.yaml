@@ -44,6 +44,6 @@ script:
   - '#emlékek'
   - '#családitörténetek'
 auto:
-  approve: false
+  approve: true
   approved_at: 2026-12-31 13:08
   target_date: '2027-01-13'

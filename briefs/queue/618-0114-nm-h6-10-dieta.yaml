@@ -43,6 +43,6 @@ script:
   - '#családihumor'
   - '#nagyimondja'
 auto:
-  approve: false
+  approve: true
   approved_at: 2026-12-31 13:09
   target_date: '2027-01-14'

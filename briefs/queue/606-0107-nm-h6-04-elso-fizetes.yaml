@@ -44,6 +44,6 @@ script:
   - '#családitörténetek'
   - '#anyaésfia'
 auto:
-  approve: false
+  approve: true
   approved_at: 2026-12-31 13:03
   target_date: '2027-01-07'
