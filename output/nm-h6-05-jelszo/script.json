@@ -1,0 +1,44 @@
+{
+  "hook_text": "A JELSZÓ TÉNYLEG AZ, HOGY JELSZÓ?!",
+  "beats": [
+    {
+      "speaker": "bence",
+      "say": "[shocked] Papa, a jelszavad tényleg az, hogy jelszó?!",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "papa",
+      "say": "Mit kell azon bonyolítani?",
+      "shot": "close",
+      "action": "shrug"
+    },
+    {
+      "speaker": "bence",
+      "say": "Bárki kitalálja!",
+      "shot": "close",
+      "action": "point"
+    },
+    {
+      "speaker": "papa",
+      "say": "[laughs] Régen kulcs se volt az ajtón. A szomszéd is bejött köszönni.",
+      "shot": "close",
+      "action": "laugh"
+    },
+    {
+      "speaker": "papa",
+      "say": "A szomszédról viszont csak a könyvnek mesélek.",
+      "shot": "product",
+      "action": "show_product"
+    }
+  ],
+  "caption": "Papa jelszava: „jelszó”. Szerinte régen kulcs se volt az ajtón, mégse vitt el senki semmit. 🔑😄\n\nA te nagyszüleid mit írnak jelszónak? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagypapa",
+    "#jelszó",
+    "#családihumor",
+    "#régenésma"
+  ],
+  "voiceover": "[shocked] Papa, a jelszavad tényleg az, hogy jelszó?! Mit kell azon bonyolítani? Bárki kitalálja! [laughs] Régen kulcs se volt az ajtón. A szomszéd is bejött köszönni. A szomszédról viszont csak a könyvnek mesélek."
+}
