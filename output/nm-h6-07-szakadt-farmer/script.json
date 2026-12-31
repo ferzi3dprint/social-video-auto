@@ -1,0 +1,44 @@
+{
+  "hook_text": "EZT DRÁGÁN VETTED?!",
+  "beats": [
+    {
+      "speaker": "papa",
+      "say": "[shocked] Ezt a szakadt nadrágot drágán vetted?!",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "bence",
+      "say": "Ez divat, papa.",
+      "shot": "close",
+      "action": "shrug"
+    },
+    {
+      "speaker": "papa",
+      "say": "Nekem ilyen ingyen lett. Három nyár alatt, a fára mászástól.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "bence",
+      "say": "[laughs] Akkor te voltál az első influenszer!",
+      "shot": "close",
+      "action": "laugh"
+    },
+    {
+      "speaker": "papa",
+      "say": "Mondjuk a fáról leesni nem volt divat. Az a könyvben van.",
+      "shot": "product",
+      "action": "show_product"
+    }
+  ],
+  "caption": "Papa szerint a szakadt farmer régen ingyen volt: három nyár fára mászás kellett hozzá. 👖🌳\n\nMi volt a te nagyszüleid fiatalkori divatja? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagypapa",
+    "#divat",
+    "#családihumor",
+    "#régenésma"
+  ],
+  "voiceover": "[shocked] Ezt a szakadt nadrágot drágán vetted?! Ez divat, papa. Nekem ilyen ingyen lett. Három nyár alatt, a fára mászástól. [laughs] Akkor te voltál az első influenszer! Mondjuk a fáról leesni nem volt divat. Az a könyvben van."
+}
