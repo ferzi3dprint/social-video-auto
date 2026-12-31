@@ -1,0 +1,44 @@
+{
+  "hook_text": "RENDELJÜNK PIZZÁT?!",
+  "beats": [
+    {
+      "speaker": "lili",
+      "say": "[excited] Mama, rendeljünk pizzát!",
+      "shot": "close",
+      "action": "point"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Rendelni? Van itthon liszt.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "lili",
+      "say": "[gasps] Te pizzát is tudsz sütni?!",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "[laughs] Régen a kenyér is itthon készült. Meg a tészta. Meg minden.",
+      "shot": "close",
+      "action": "laugh"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "A titkos receptet viszont csak a könyvnek árulom el.",
+      "shot": "product",
+      "action": "show_product"
+    }
+  ],
+  "caption": "„Rendeljünk pizzát!” – „Van itthon liszt.” 🍕 Nagyinál a futár neve: nagyi.\n\nNálatok ki süt a legjobban a családban? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagymama",
+    "#pizza",
+    "#családihumor",
+    "#régenésma"
+  ],
+  "voiceover": "[excited] Mama, rendeljünk pizzát! Rendelni? Van itthon liszt. [gasps] Te pizzát is tudsz sütni?! [laughs] Régen a kenyér is itthon készült. Meg a tészta. Meg minden. A titkos receptet viszont csak a könyvnek árulom el."
+}
