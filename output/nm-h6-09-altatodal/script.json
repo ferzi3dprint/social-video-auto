@@ -1,0 +1,44 @@
+{
+  "hook_text": "MIT ÉNEKELTÉL ANYÁNAK?",
+  "beats": [
+    {
+      "speaker": "lili",
+      "say": "[whispers] Mama, mit énekeltél anyának esténként?",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "[soft] Egy dalt, amit az én anyukámtól tanultam.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "lili",
+      "say": "Elénekled nekem is?",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "[soft] El. És felvesszük, hogy egyszer a te kislányod is hallja.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Így megmarad a hangom is, nem csak a dal.",
+      "shot": "product",
+      "action": "show_product"
+    }
+  ],
+  "caption": "Egy altatódal, ami három generáción át szállt anyáról lányra. Most már a hangja is megmarad. 🌙❤️\n\nTe emlékszel, mit énekeltek neked esténként? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagymama",
+    "#altatódal",
+    "#emlékek",
+    "#családitörténetek"
+  ],
+  "voiceover": "[whispers] Mama, mit énekeltél anyának esténként? [soft] Egy dalt, amit az én anyukámtól tanultam. Elénekled nekem is? [soft] El. És felvesszük, hogy egyszer a te kislányod is hallja. Így megmarad a hangom is, nem csak a dal."
+}
