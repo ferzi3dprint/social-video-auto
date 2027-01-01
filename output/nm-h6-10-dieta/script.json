@@ -1,0 +1,44 @@
+{
+  "hook_text": "TE IS DIÉTÁZOL?!",
+  "beats": [
+    {
+      "speaker": "lili",
+      "say": "[surprised] Mama, te is diétázol januárban?!",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "Persze. Csak egy szeletet eszem.",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "lili",
+      "say": "Egy szeletet? Miből?",
+      "shot": "close",
+      "action": "think"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "[laughs] Minden tortából.",
+      "shot": "close",
+      "action": "laugh"
+    },
+    {
+      "speaker": "nagyi",
+      "say": "A tortás történeteim viszont a könyvbe kerülnek, azok nem híznak.",
+      "shot": "product",
+      "action": "show_product"
+    }
+  ],
+  "caption": "Nagyi januári diétája: csak egy szeletet eszik. Minden tortából. 🍰😄\n\nNálatok ki bírja a legtovább a januári fogadalmat? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagymama",
+    "#január",
+    "#családihumor",
+    "#nagyimondja"
+  ],
+  "voiceover": "[surprised] Mama, te is diétázol januárban?! Persze. Csak egy szeletet eszem. Egy szeletet? Miből? [laughs] Minden tortából. A tortás történeteim viszont a könyvbe kerülnek, azok nem híznak."
+}
