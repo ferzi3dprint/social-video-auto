@@ -1,0 +1,44 @@
+{
+  "hook_text": "EZT RAGASZTÓSZALAGGAL JAVÍTOTTAD?!",
+  "beats": [
+    {
+      "speaker": "bence",
+      "say": "[shocked] Papa, ezt ragasztószalaggal javítottad meg?!",
+      "shot": "close",
+      "action": "lean_in"
+    },
+    {
+      "speaker": "papa",
+      "say": "Negyven éve működik. Miért cserélnék?",
+      "shot": "close",
+      "action": "talk"
+    },
+    {
+      "speaker": "bence",
+      "say": "Mert szétesik!",
+      "shot": "close",
+      "action": "point"
+    },
+    {
+      "speaker": "papa",
+      "say": "[laughs] Ami szétesik, azt megint megragasztod. Így tanultuk.",
+      "shot": "close",
+      "action": "laugh"
+    },
+    {
+      "speaker": "papa",
+      "say": "Egyszer egy Trabantot is így hoztunk haza. Azt a könyvnek mesélem el.",
+      "shot": "product",
+      "action": "show_product"
+    }
+  ],
+  "caption": "Papa negyven éve mindent ragasztószalaggal javít meg. Egyszer egy Trabantot is. 🔧🚗\n\nA te nagyapádnak mi volt a csodaszere? 👇",
+  "hashtags": [
+    "#nagyimeséi",
+    "#nagypapa",
+    "#barkács",
+    "#családihumor",
+    "#régenésma"
+  ],
+  "voiceover": "[shocked] Papa, ezt ragasztószalaggal javítottad meg?! Negyven éve működik. Miért cserélnék? Mert szétesik! [laughs] Ami szétesik, azt megint megragasztod. Így tanultuk. Egyszer egy Trabantot is így hoztunk haza. Azt a könyvnek mesélem el."
+}
