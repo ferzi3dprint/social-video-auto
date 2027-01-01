@@ -407,5 +407,43 @@
   "product": "fidget",
   "ok": true,
   "tt_cut": false
+ },
+ {
+  "id": "ferzi-12-buli-utan-en",
+  "series": "ferzi_bemutato",
+  "profile": "Ferzi_eng",
+  "request_id": "b03e5934d3f741979c7ab09417c68ccc",
+  "posted_at": "2027-01-01 18:02",
+  "caption": "A cable jungle on the desk after New Year's… 🎆\nI'm starting the year with this: a swing-out dock under the desk, MagSafe charger inside, AirPods next to it, swing it shut and it's gone. 3D print it yourself. Download link in the first comment 👇\nDamn cable jungle after the party?",
+  "hook_text": "Who left all these cables after the party?",
+  "hashtags": [
+   "#3dprinting",
+   "#iphone",
+   "#newyear",
+   "#desksetup",
+   "#ferzi3d"
+  ],
+  "product": "swingdock",
+  "ok": true,
+  "tt_cut": false
+ },
+ {
+  "id": "ferzi-12-buli-utan-hu",
+  "series": "ferzi_bemutato",
+  "profile": "ferzi_hu",
+  "request_id": "81f4d88f0ee24d738d9f9b2d80c30ad9",
+  "posted_at": "2027-01-01 18:03",
+  "caption": "Szilveszter után kábeldzsungel az asztalon… 🎆\nAz új évet ezzel kezdem: kiforduló tartó az asztal alá, benne a MagSafe-töltő, mellette az AirPods, becsukod és eltűnik. 3D-nyomtatón kinyomtatod. A letöltési link az első kommentben 👇\nNálad is kábeldzsungel van, bazd meg?",
+  "hook_text": "Ki hagyott itt ennyi kábelt a buli után?",
+  "hashtags": [
+   "#3dnyomtatás",
+   "#iphone",
+   "#újév",
+   "#asztal",
+   "#ferzi3d"
+  ],
+  "product": "swingdock",
+  "ok": true,
+  "tt_cut": false
  }
 ]
