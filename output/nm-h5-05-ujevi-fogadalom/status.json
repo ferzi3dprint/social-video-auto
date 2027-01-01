@@ -3,8 +3,24 @@
   "series": "nagyi_mesei",
   "order": "508-0101-nm-h5-05-ujevi-fogadalom.yaml",
   "file": "nm-h5-05-ujevi-fogadalom.mp4",
-  "state": "approved",
+  "state": "posted",
   "cta": true,
   "approved_at": "2026-12-28 00:14",
-  "approved_by": "Csongor (heti témacsomag, 2026-12-28)"
+  "approved_by": "Csongor (heti témacsomag, 2026-12-28)",
+  "result": {
+    "success": true,
+    "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=f51c54422f224a4d93cd2e4e4b79af56. Docs: https://docs.upload-post.com/api/upload-status",
+    "request_id": "f51c54422f224a4d93cd2e4e4b79af56",
+    "total_platforms": 5,
+    "job_id": "c37f9fa6e7a0445f901ebde4fd8957f9",
+    "stories": {
+      "success": true,
+      "message": "Upload initiated successfully in background. Your synchronous request was taking too long and has been durably handed off to the upload worker. Check its status with GET /api/uploadposts/status?request_id=95cf3e8e8bd44d22b33e538f1cb4210b. Docs: https://docs.upload-post.com/api/upload-status",
+      "request_id": "95cf3e8e8bd44d22b33e538f1cb4210b",
+      "total_platforms": 2,
+      "job_id": "04d9fe21b6634d86b51e76d4addd7958"
+    },
+    "comment_variant": "link"
+  },
+  "posted_at": "2027-01-01 16:32"
 }
