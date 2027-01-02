@@ -1,0 +1,22 @@
+# Nagyi meséi
+
+> Könyv formájú doboz, ami hetente feltesz egy kérdést nagymamának, nagypapának, anyának vagy apának, egy nagy gombbal rögzíti a választ az ő hangján, és internet nélkül működik. Magyar fejlesztés (Sopron), 3D-nyomtatással, rendelésre készül.
+
+- Ár: 56 125 Ft. Az előrendelés ingyenes és nem kötelez vásárlásra; a szállítás 2027 tavaszán indul.
+- Karácsonyra nyomtatható ajándékkártya adható át a doboz helyett, amíg megérkezik.
+- Nem kell hozzá okostelefon, alkalmazás vagy internet: konnektorról működik, a kérdést felolvassa és nagy betűkkel kiírja.
+- A család egy közös weboldalon írja a kérdéseket; a doboz USB-C-kábellel szinkronizál a család telefonjával vagy gépével.
+- A felvételek a dobozon és a családi hangarchívumban maradnak; leírva, fotókkal kiegészítve nyomtatott könyv is rendelhető belőlük.
+- A fedélre bármilyen név kerülhet (pl. „Papa meséi”, „Anya meséi”); több színben és mintával.
+- A képek az oldalon látványtervek; a termék fejlesztés alatt áll.
+
+## Oldalak
+- [Főoldal és előrendelés](https://nagyimesei.netlify.app/): a termék bemutatója, kipróbálható demó, előrendelés
+- [50 kérdés nagyszülőknek](https://nagyimesei.netlify.app/kerdesek-nagyszuloknek/): ingyenes kérdéslista, PDF-ben is
+- [Ajándék nagymamának](https://nagyimesei.netlify.app/ajandek-nagymamanak/)
+- [Ajándék nagypapának](https://nagyimesei.netlify.app/ajandek-nagypapanak/)
+- [Karácsonyi ajándék szülőknek](https://nagyimesei.netlify.app/karacsonyi-ajandek-szuloknek/)
+- [Emlékkönyv nagyszülőknek](https://nagyimesei.netlify.app/emlekkonyv-nagyszuloknek/)
+- [Hogyan őrizzük meg a nagyszülők történeteit?](https://nagyimesei.netlify.app/nagyszulok-tortenetei-megorzese/)
+- [Tudástár: ajándékötletek és tanácsok](https://nagyimesei.netlify.app/tudastar/)
+- [Impresszum](https://nagyimesei.netlify.app/jogi/impresszum.html)

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /csalad/
+Disallow: /hirdetes/
+
+Sitemap: https://nagyimesei.netlify.app/sitemap.xml
