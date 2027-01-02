@@ -247,6 +247,20 @@
    "youtube": {
     "followers": null
    }
+  },
+  "2027-01-02": {
+   "instagram": {
+    "followers": 278
+   },
+   "facebook": {
+    "followers": null
+   },
+   "tiktok": {
+    "followers": 1758
+   },
+   "youtube": {
+    "followers": null
+   }
   }
  },
  "2026-12-19": {
@@ -4127,6 +4141,622 @@
     "views": 657,
     "reach": 0,
     "likes": 7,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   }
+  }
+ },
+ "2027-01-02": {
+  "ferzi-02-hu": {
+   "facebook": {
+    "views": 32,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 300,
+    "reach": 230,
+    "likes": 1,
+    "comments": 1,
+    "shares": 0,
+    "saves": 1
+   },
+   "tiktok": {
+    "views": 900,
+    "reach": 788,
+    "likes": 55,
+    "comments": 1,
+    "shares": 5,
+    "saves": 7
+   }
+  },
+  "ferzi-02-hu-yt": {
+   "youtube": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   }
+  },
+  "ferzi-02-en2": {
+   "youtube": {
+    "views": 3,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 107,
+    "reach": 99,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 752,
+    "reach": 694,
+    "likes": 8,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   }
+  },
+  "ferzi-03f-hu": {
+   "youtube": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "facebook": {
+    "views": 83,
+    "reach": 0,
+    "likes": 1,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 139,
+    "reach": 122,
+    "likes": 3,
+    "comments": 1,
+    "shares": 0,
+    "saves": 1
+   },
+   "tiktok": {
+    "views": 892,
+    "reach": 792,
+    "likes": 11,
+    "comments": 1,
+    "shares": 1,
+    "saves": 0
+   }
+  },
+  "ferzi-03f-en": {
+   "youtube": {
+    "views": 2,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 113,
+    "reach": 107,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 729,
+    "reach": 700,
+    "likes": 5,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   }
+  },
+  "ferzi-05-en": {
+   "youtube": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 678,
+    "reach": 678,
+    "likes": 8,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 113,
+    "reach": 106,
+    "likes": 1,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   }
+  },
+  "ferzi-05-hu": {
+   "youtube": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "facebook": {
+    "views": 77,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 438,
+    "reach": 378,
+    "likes": 8,
+    "comments": 1,
+    "shares": 1,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 262,
+    "reach": 253,
+    "likes": 12,
+    "comments": 1,
+    "shares": 0,
+    "saves": 1
+   }
+  },
+  "ferzi-06-en": {
+   "youtube": {
+    "views": 7,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 756,
+    "reach": 726,
+    "likes": 10,
+    "comments": 1,
+    "shares": 0,
+    "saves": 1
+   },
+   "instagram": {
+    "views": 121,
+    "reach": 115,
+    "likes": 1,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   }
+  },
+  "ferzi-06-hu": {
+   "youtube": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "facebook": {
+    "views": 27,
+    "reach": 0,
+    "likes": 1,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 747,
+    "reach": 732,
+    "likes": 9,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 324,
+    "reach": 285,
+    "likes": 4,
+    "comments": 1,
+    "shares": 1,
+    "saves": 1
+   }
+  },
+  "ferzi-07-en": {
+   "youtube": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 119,
+    "reach": 106,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 701,
+    "reach": 701,
+    "likes": 9,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   }
+  },
+  "ferzi-07-hu": {
+   "youtube": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 0,
+    "shares": 0,
+    "saves": 0
+   },
+   "facebook": {
+    "views": 26,
+    "reach": 0,
+    "likes": 1,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 1406,
+    "reach": 1217,
+    "likes": 22,
+    "comments": 1,
+    "shares": 2,
+    "saves": 2
+   },
+   "tiktok": {
+    "views": 799,
+    "reach": 736,
+    "likes": 10,
+    "comments": 1,
+    "shares": 1,
+    "saves": 0
+   }
+  },
+  "ferzi-04-en": {
+   "youtube": {
+    "views": 35,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 107,
+    "reach": 102,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 720,
+    "reach": 686,
+    "likes": 16,
+    "comments": 1,
+    "shares": 0,
+    "saves": 1
+   }
+  },
+  "ferzi-04-hu": {
+   "facebook": {
+    "views": 40,
+    "reach": 0,
+    "likes": 1,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 192,
+    "reach": 149,
+    "likes": 3,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 743,
+    "reach": 706,
+    "likes": 16,
+    "comments": 1,
+    "shares": 0,
+    "saves": 1
+   }
+  },
+  "ferzi-08-toltom-en": {
+   "youtube": {
+    "views": 396,
+    "reach": 0,
+    "likes": 1,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 30,
+    "reach": 29,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 668,
+    "reach": 655,
+    "likes": 7,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   }
+  },
+  "ferzi-08-toltom-hu": {
+   "facebook": {
+    "views": 22,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 139,
+    "reach": 111,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 729,
+    "reach": 689,
+    "likes": 7,
+    "comments": 1,
+    "shares": 0,
+    "saves": 1
+   }
+  },
+  "ferzi-09-evertekelo-en": {
+   "tiktok": {
+    "views": 737,
+    "reach": 715,
+    "likes": 3,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 40,
+    "reach": 35,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "youtube": {
+    "views": 167,
+    "reach": 0,
+    "likes": 1,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   }
+  },
+  "ferzi-09-evertekelo-hu": {
+   "facebook": {
+    "views": 22,
+    "reach": 0,
+    "likes": 1,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 85,
+    "reach": 75,
+    "likes": 1,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 802,
+    "reach": 746,
+    "likes": 16,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   }
+  },
+  "ferzi-10-fonok-asztala-en": {
+   "instagram": {
+    "views": 133,
+    "reach": 114,
+    "likes": 2,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 722,
+    "reach": 709,
+    "likes": 10,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "youtube": {
+    "views": 857,
+    "reach": 0,
+    "likes": 3,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   }
+  },
+  "ferzi-10-fonok-asztala-hu": {
+   "facebook": {
+    "views": 19,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 154,
+    "reach": 126,
+    "likes": 1,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 762,
+    "reach": 703,
+    "likes": 5,
+    "comments": 1,
+    "shares": 0,
+    "saves": 1
+   }
+  },
+  "ferzi-11-tollam-en": {
+   "instagram": {
+    "views": 58,
+    "reach": 55,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 749,
+    "reach": 241,
+    "likes": 2,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "youtube": {
+    "views": 79,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   }
+  },
+  "ferzi-11-tollam-hu": {
+   "facebook": {
+    "views": 16,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 40,
+    "reach": 31,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 780,
+    "reach": 263,
+    "likes": 9,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   }
+  },
+  "ferzi-12-buli-utan-en": {
+   "instagram": {
+    "views": 36,
+    "reach": 35,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 690,
+    "reach": 0,
+    "likes": 3,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "youtube": {
+    "views": 0,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   }
+  },
+  "ferzi-12-buli-utan-hu": {
+   "facebook": {
+    "views": 22,
+    "reach": 0,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "instagram": {
+    "views": 96,
+    "reach": 77,
+    "likes": 0,
+    "comments": 1,
+    "shares": 0,
+    "saves": 0
+   },
+   "tiktok": {
+    "views": 729,
+    "reach": 0,
+    "likes": 9,
     "comments": 1,
     "shares": 0,
     "saves": 0
